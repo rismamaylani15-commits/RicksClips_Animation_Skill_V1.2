@@ -1,0 +1,6 @@
+{
+  "sfx_dirs": ["C:/Users/PC/Music/RicksClips_SoundPack_V1.2/sfx"],
+  "music_dirs": ["C:/Users/PC/Music/RicksClips_SoundPack_V1.2/music"],
+  "target_lufs": -16.0,
+  "true_peak_max": -1.0
+}
