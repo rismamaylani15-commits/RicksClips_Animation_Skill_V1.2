@@ -1,4 +1,4 @@
-# Rule slices (GENERATED 2026-11-25). Master CB_RULES.md = 199,064 bytes, about 49,766 tokens.
+# Rule slices (GENERATED 2026-12-08). Master CB_RULES.md = 199,064 bytes, about 49,766 tokens.
 
 | department | bytes | about tokens | share of the master |
 |---|---|---|---|
