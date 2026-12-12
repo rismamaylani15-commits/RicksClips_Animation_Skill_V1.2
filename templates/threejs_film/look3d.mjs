@@ -459,5 +459,5 @@ gl_Position = projectionMatrix * mvPosition;`;
   F.skyKind = undefined;
   const sky = { clouds: o => { F.skyKind = o && o.kind || 'dusk-storm'; return clouds(o); }, flash, kinds: Object.keys(SKY) };   // sky.flash(where, strength, { spread, slot }): see the storm fix note above
   const fx = makeFx(THREE, scene, L, used.tick);   // FX BOLT HOOK (vfx-artist 2026-11-15): always available (not gated by kit3d); adds nothing until a set calls fx.bolt()
-  return { fx, pbr: { metal, kinds: Object.keys(METAL), on: !!F.pbr }, relief: Object.assign(relief, { kinds: Object.keys(RELIEF), on: !!F.relief }), sky: Object.assign(sky, { on: !!F.sky }), trees: { tree, grass, wind, kinds: Object.keys(TREE), on: !!F.trees }, finish };
+  return { fx, pbr: { metal, kinds: Object.keys(METAL), on: !!F.pbr }, relief: Object.assign(relief, { kinds: Object.keys(RELIEF), on: !!F.relief }), sky: Object.assign(sky, { on: !!F.sky }), trees: { tree, grass, wind, sway: (mat, o) => (windTick(), windify(mat, o)) /* a set's own plants (flowers, palm fronds) bend with the same wind: o as windify */, kinds: Object.keys(TREE), on: !!F.trees }, finish };
 }
