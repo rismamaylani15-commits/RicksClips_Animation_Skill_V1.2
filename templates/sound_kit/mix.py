@@ -49,9 +49,11 @@ log('cues %d, beds %d, power %d, film %d frames = %.3f s' % (len(cues), len(beds
 CL, REL = {}, {}
 for k in sorted(set(c['clip'] for c in cues) | set(l[0] for b in beds for l in b['layers'])):
     d = CJ.get('clips', {}).get(k)
+    if d and d.get('earshot') and '<' in str(d.get('file', '<')):   # no library file: earshot renders the clip from words
+        d = dict(d, file=SL.earshot(k, d['earshot'], os.path.join(HERE, 'clips'), force='--recut' in sys.argv))
     if not d or '<' in str(d.get('file', '<')):
-        raise SystemExit('clip "%s" has no library file in cues.json "clips" (find one: python templates/sound_kit/find_sound.py <words>)' % k)
-    o = {kk: v for kk, v in d.items() if kk != 'file'}
+        raise SystemExit('clip "%s" has no library file in cues.json "clips" (find one: python templates/sound_kit/find_sound.py <words>, or write "earshot": "<the sound in words>")' % k)
+    o = {kk: v for kk, v in d.items() if kk not in ('file', 'earshot')}
     x, sync, rel = SL.prep(k, d['file'], o, os.path.join(HERE, 'clips'), force='--recut' in sys.argv)
     CL[k] = (x, sync); REL[k] = rel
 

@@ -52,6 +52,26 @@ def lib(frag, kind='sfx'):
     return h[0]
 
 
+def earshot(key, ask, cache_dir, force=False):
+    """Render a clip with earshot (github.com/Leonxlnx/earshot) and return the file path.
+    ask: the request in words ("a wooden door slam"), or a dict of earshot.make arguments
+    ({"want": "three knocks", "sound": "door/shut", "seed": 2, "events": 3, "dur": 1.5}).
+    Cached in cache_dir/<key>.earshot.wav; rendered again when the request changes or with force."""
+    os.makedirs(cache_dir, exist_ok=True)
+    a = dict(want=ask) if isinstance(ask, str) else dict(ask)
+    p = os.path.join(cache_dir, key + '.earshot.wav'); tag = json.dumps(a, sort_keys=True)
+    if os.path.exists(p + '.txt') and os.path.exists(p) and not force and io.open(p + '.txt', encoding='utf-8').read().split('\n')[0] == tag:
+        return p
+    try:
+        from earshot.make import make
+    except ImportError:
+        raise SystemExit('clip "%s" asks earshot, which is not installed: pip install "earshot @ git+https://github.com/Leonxlnx/earshot"' % key)
+    r = make(out=p, **a)
+    io.open(p + '.txt', 'w', encoding='utf-8').write(tag + '\n' + r['summary'])
+    print('earshot %-14s %s' % (key, r['summary'].split('\n')[0]))
+    return p
+
+
 def _env(x, w=240):
     n = max(1, len(x) // w); return np.sqrt((x[:n * w].reshape(n, w) ** 2).mean(1)) + 1e-9
 

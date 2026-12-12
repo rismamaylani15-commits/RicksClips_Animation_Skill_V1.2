@@ -31,7 +31,25 @@ Check the licence of each file before you use it, keep a `credits.txt` in each f
    python templates/sound_kit/find_sound.py --music comedy piano
    ```
 
-No library? The kit can still make sound in code (`templates/audio/`: synthesized effects and a composed theme). The rules say: library first, a synthesized sound only when the library has nothing, and it is named "synthesized" in the cue sheet.
+No library, or nothing in it for one cue? earshot makes the effect from words (below). The rules say: library first, a synthesized sound only when the library has nothing, and it is named "synthesized" in the cue sheet. `templates/audio/` (effects and a composed theme in code) is the last resort.
+
+### earshot: sound effects from words
+
+[earshot](https://github.com/Leonxlnx/earshot) (MIT) renders a new take of one of 922 sound designs from a request in words, on the CPU, with no audio files and no model to download. Every sound it makes is yours to use. Install it once into the Python that runs `mix.py` (Python 3.10 or newer):
+
+```
+pip install "earshot @ git+https://github.com/Leonxlnx/earshot"
+```
+
+In `cues.json` "clips", write `earshot` instead of `file` for a cue the library has nothing for. The other clip options still work:
+
+```json
+"door":  {"earshot": "a wooden door slam", "sync": "peak"},
+"knock": {"earshot": {"want": "three knocks on a wooden door", "seed": 2}},
+"steps": {"earshot": {"want": "footsteps on gravel", "events": 6, "dur": 3.0}}
+```
+
+The dict form passes `earshot.make` arguments: `want` (the words), `sound` (a design id from the last run's "also" line), `seed` (another take), `events`, `dur`. `mix.py` renders each clip once into `sound/clips/<key>.earshot.wav` and prints what earshot picked. It renders again when the request changes, or with `--recut`. The mix report names the clip "synthesized". Listen to it: if earshot picked the wrong kind of sound, name the design with `sound`.
 
 ## 2. What Claude does for each film (step 12 of the order of work)
 
