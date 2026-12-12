@@ -65,7 +65,7 @@ def _rot(pos, aim, up_hint, roll_deg):
 ROLL_SIGN = 1.0     # +roll in the plan = the horizon drops on the right of the frame, the same as templates/threejs_film (checked on the demo)
 
 def camera(scene, frames, cards=None, fstop=5.6, sensor=24.0):
-    d = bpy.data.cameras.new("FilmCam"); d.sensor_fit = "VERTICAL"; d.sensor_height = sensor; d.clip_start = .05; d.clip_end = 20000; d.dof.use_dof = True; d.dof.aperture_fstop = fstop
+    d = bpy.data.cameras.new("FilmCam"); d.sensor_fit = "VERTICAL"; d.sensor_height = sensor; d.clip_start = .05; d.clip_end = 20000; d.dof.use_dof = False  # CB 2026-12-12: no background blur; d.dof.aperture_fstop = fstop
     o = bpy.data.objects.new("FilmCam", d); scene.collection.objects.link(o); o.rotation_mode = "QUATERNION"; scene.camera = o; prev = None
     for c in frames:
         f = c["f"]; o.location = c["pos"]; q = _rot(c["pos"], c["aim"], c.get("up"), c.get("roll", 0.0))

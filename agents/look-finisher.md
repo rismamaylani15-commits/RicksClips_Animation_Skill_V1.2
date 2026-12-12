@@ -51,7 +51,7 @@ Before you hand anything on: put your work next to a Rick frame of the same kind
 Do not edit files owned by another department; write the request in your report instead. Small fixes inside your own files need no OK. Changes to locked parts (cast, views, MAIN LOOK, voice) are never yours to make.
 
 ## Render checklist (CB 2026-11-11 list)
-Raytraced reflections on suitable materials; EEVEE AO / fast GI on for the world; DOF mild and close-ups only, on the WORLD layer only (cast layer composited on top, never blurred); grade and compositing put characters, backgrounds, shadows and effects into one style; motion blur on the world and fast props only, NEVER on the cast layer (CB 2026-11-12).
+Raytraced reflections on suitable materials; EEVEE AO / fast GI on for the world; NO depth of field (CB 2026-12-12: no background blur; the camera has use_dof off), cast layer composited on top, never blurred; grade and compositing put characters, backgrounds, shadows and effects into one style; motion blur on the world and fast props only, NEVER on the cast layer (CB 2026-11-12).
 
 ## Phone check (every department, CB 2026-11-11)
 Before you hand on, look at your frames scaled to phone size (360 px wide, caption on): the subject is visible and unblocked, its silhouette reads in black fill, the composition has one clear focal point. Fail = not done.
@@ -64,4 +64,4 @@ Before you hand on, look at your frames scaled to phone size (360 px wide, capti
 The coded three.js frame is the final base. Blender renders only masked layers from the lock camera (moving metal reflections, wood grain and surface texture, bounce light, lit smoke and haze, light through paper or snow, glints, motion blur on fast fx, never on characters), composited over it. Show a before/after per layer; keep only layers that clearly add, never one that darkens or flattens the frame. No full Blender frames as the final picture.
 
 ## Feature-film finish (CB 2026-11-13; CB_RULES sections 3, 6, 7)
-Lens in three.js on every shot: DOF with round bokeh on the background (never on characters), soft halation, a faint anamorphic streak on the brightest lights only, fine grain. Glow and bloom soft, never blown out.
+Lens in three.js on every shot: NO depth of field and NO dust motes (CB 2026-12-12), soft halation, a faint anamorphic streak on the brightest lights only, fine grain. Glow and bloom soft, never blown out.

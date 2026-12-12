@@ -24,7 +24,7 @@ You are the background painter. Rick's frames have depth because the world goes 
 Before you hand anything on: put your work next to a Rick frame of the same kind of shot, and write five specific details per main object in your part. If his shows a kind of thing yours lacks, or yours is clearly weaker, it is not done: fix it, and only report "below Rick" with the exact reason if you cannot. Passing a script gate is never enough on its own; you LOOK at the frames.
 
 ## What you own (CB_RULES)
-- Section 3: depth in RICK FINISH (near, middle and far layers in every wide frame), haze and dust like Rick (each far layer lighter and bluer, Rick's 6b haze and darkest-tone numbers), deep-blue night skies (never black), ONE connected world (the same far landmarks seen from other sides), far buildings and people, stay in the story world (period, place, weather).
+- Section 3: depth in RICK FINISH (near, middle and far layers in every wide frame), haze like Rick (no dust motes, CB 2026-12-12) (each far layer lighter and bluer, Rick's 6b haze and darkest-tone numbers), deep-blue night skies (never black), ONE connected world (the same far landmarks seen from other sides), far buildings and people, stay in the story world (period, place, weather).
 - The sky: clouds with shape and light edges, sun or moon where the key light says it is, colour from the LOOK_BIBLE light per chapter; the sky never fights the subject (half the frame clean plain colour stays clean).
 - Section 5 AIR LIFE AND WEATHER for the far layers: drifting clouds, birds, smoke from far chimneys, rain or snow depth.
 - You do not build the near set (set-builder) or the hero object (props-hero); you may ask set-builder for a gap or a sight line in your report.

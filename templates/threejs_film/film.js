@@ -5,6 +5,7 @@
 //   await window.renderFrame(f)      draws frame f (WebGL canvas + caption overlay), ready for a screenshot
 //   window.stations()                every station with its START / END frame, for the storyboard
 //   window.visibility(f)             projected centre + height of every character and named prop
+//   await window.bgCount(f)          set objects seen behind the characters on frame f (render.mjs --bg-count)
 import * as THREE from './vendor/three.module.js';
 import { initPuppets, svgFor, stateKey, metrics, CARD, moveHands, moveFeet, poseHands, drawnView } from './puppets.mjs';
 import { lieOf } from './poses.mjs';
@@ -792,6 +793,48 @@ window.visibility = (f) => {
   return o;
 };
 
+// ---- BACKGROUND COUNT (render.mjs --bg-count; CB 2026-12-12: "latar tidak boleh kosong, usahakan ada lebih dari 60 benda"): how many set objects are SEEN
+// behind the characters on frame f. An ID pass: every mesh (and every instance of an instanced mesh) is drawn in its own flat colour at a quarter of the
+// frame size, so only what is really visible counts (hidden behind a wall = not counted). An object counts when it covers at least minPx pixels of that
+// pass and its centre is farther from the lens than the nearest character in the frame (no character in the frame: every object counts). Cards, sprites,
+// particles and sky domes (BackSide) are left out; the ground counts as one.
+window.bgCount = async (f, minPx = 6) => {
+  await window.renderFrame(f, { captions: false }); f = Math.max(0, Math.min(R.end - 1, f));
+  const pl = R.places[R.cam[f].place] || Object.values(R.places)[0], cam = R.camera, rd = R.renderer, w = Math.max(1, Math.round(R.W / 4)), h = Math.max(1, Math.round(R.H / 4));
+  let near = Infinity; const v = new THREE.Vector3();
+  for (const cd of Object.values(R.cards)) { if (cd.mesh.parent !== pl.scene || !cd.mesh.visible) continue; cd.mesh.getWorldPosition(v); const p = v.clone().project(cam); if (p.z < 1 && Math.abs(p.x) <= 1 && Math.abs(p.y) <= 1) near = Math.min(near, v.distanceTo(cam.position)); }
+  if (!isFinite(near)) near = 0;
+  const L = R.bgc ||= { rt: null, mat: new THREE.ShaderMaterial({ uniforms: { base: { value: 0 } }, toneMapped: false,
+    vertexShader: 'uniform float base; varying float vid; void main(){ mat4 m = modelMatrix; vid = base;\n#ifdef USE_INSTANCING\n m = m * instanceMatrix; vid = base + float(gl_InstanceID);\n#endif\n gl_Position = projectionMatrix * viewMatrix * m * vec4(position, 1.); }',
+    fragmentShader: 'varying float vid; void main(){ float i = floor(vid + .5); gl_FragColor = vec4(mod(i, 256.) / 255., mod(floor(i / 256.), 256.) / 255., floor(i / 65536.) / 255., 1.); }' }) };
+  if (!L.rt || L.rt.width !== w || L.rt.height !== h) { if (L.rt) L.rt.dispose(); L.rt = new THREE.WebGLRenderTarget(w, h, { depthBuffer: true }); }
+  const objs = [], mats = [], hidden = []; let next = 1;
+  pl.scene.traverse(o => {
+    if (!o.visible) return;
+    if (o.isPoints || o.isSprite || o.isLine) { hidden.push(o); return; }
+    if (!o.isMesh) return;
+    const isCard = Object.values(R.cards).some(cd => cd.mesh === o), m0 = Array.isArray(o.material) ? o.material[0] : o.material;
+    if (isCard || (m0 && m0.side === THREE.BackSide) || o.userData.noExport) { hidden.push(o); return; }
+    const n = o.isInstancedMesh ? o.count : 1; objs.push({ o, base: next, n }); next += n;
+  });
+  for (const o of hidden) o.visible = false;
+  const bg = pl.scene.background, fog = pl.scene.fog; pl.scene.background = null; pl.scene.fog = null;
+  const mat = L.mat, own = []; for (const e of objs) { mats.push(e.o.material); const m = mat.clone(); m.uniforms.base.value = e.base; e.o.material = m; own.push(m); }
+  const cc = rd.getClearColor(new THREE.Color()), ca = rd.getClearAlpha(); rd.setClearColor(0x000000, 1); rd.setRenderTarget(L.rt); rd.clear(); rd.render(pl.scene, cam); rd.setRenderTarget(null); rd.setClearColor(cc, ca);
+  objs.forEach((e, i) => { e.o.material = mats[i]; }); own.forEach(m => m.dispose()); for (const o of hidden) o.visible = true; pl.scene.background = bg; pl.scene.fog = fog;
+  const px = new Uint8Array(w * h * 4); rd.readRenderTargetPixels(L.rt, 0, 0, w, h, px);
+  const hits = new Map(); for (let i = 0; i < px.length; i += 4) { const id = px[i] + px[i + 1] * 256 + px[i + 2] * 65536; if (id) hits.set(id, (hits.get(id) || 0) + 1); }
+  const seen = [], im = new THREE.Matrix4(), c = new THREE.Vector3();
+  for (const [id, n] of hits) {
+    if (n < minPx) continue; const e = objs.find(x => id >= x.base && id < x.base + x.n); if (!e) continue;
+    const g = e.o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); c.copy(g.boundingSphere.center);
+    if (e.o.isInstancedMesh) { e.o.getMatrixAt(id - e.base, im); c.applyMatrix4(im); } c.applyMatrix4(e.o.matrixWorld);
+    if (c.distanceTo(cam.position) > near) seen.push(e.o.name || e.o.type);
+  }
+  const kinds = {}; for (const k of seen) { const b = k.replace(/_\d+$/, ''); kinds[b] = (kinds[b] || 0) + 1; }
+  return { frame: f, objects: seen.length, kinds, subject_m: +near.toFixed(2) };
+};
+
 // ---- THE LOCK (render.mjs --export-lock): what the Blender look pass reads, so layout can never drift ----
 // Set -> .glb, exported as the three.js scene is (Y up). Blender's glTF importer turns (x, y, z) into (x, -z, y), which is exactly the
 // plan's (x, y, z): a prop at plan [1.5, 0.6, 2.62] sits at three [1.5, 2.62, -0.6] and lands in Blender at [1.5, 0.6, 2.62].
@@ -903,7 +946,9 @@ if (q.get('film')) (async () => {
 // film.json "post": false switches it off; "post": { dof, bloom, dust, vignette } (numbers, 0 = off) sets the film's strength;
 // places.<name>.post (same keys, plus dust_color) overrides per place. Camera focus = the camera's aim point (c.focus in m overrides).
 // ============================================================================================================
-const LOOK = { dof: 1, bloom: 1, dust: 1, vignette: 1 };
+// CB 2026-12-12: "hilangkan partikel debu dan efek blur pada latar": no dust motes and no background blur by default. A film may still ask for them
+// with film.json "post": { "dof": 1, "dust": 1 }; with post.dof 0 a camera station's own dof key is ignored too.
+const LOOK = { dof: 0, bloom: 1, dust: 0, vignette: 1 };
 function lookCfg(pl) { const fp = R.film.post; if (fp === false) return null; const P = { ...LOOK, ...(typeof fp === 'object' ? fp : {}) }; const name = Object.keys(R.places).find(k => R.places[k] === pl); const pp = name && R.film.places[name] && R.film.places[name].post; if (pp === false) return null; return { ...P, ...(pp || {}) }; }
 function initLook() {
   const W = R.W, H = R.H, mk = (w, h, o = {}) => new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, ...o });
@@ -984,6 +1029,6 @@ function renderLook(pl, f, t) {
   const bw = L.bright.width, bh = L.bright.height; L.q.material = L.blurMat;
   for (const [src, dst, dx, dy] of [[L.bright, L.bright2, 1.5 / bw, 0], [L.bright2, L.bright, 0, 1.5 / bh], [L.bright, L.bright2, 3.5 / bw, 0], [L.bright2, L.bright, 0, 3.5 / bh]]) { L.blurMat.uniforms.tC.value = src.texture; L.blurMat.uniforms.dir.value.set(dx, dy); rd.setRenderTarget(dst); rd.render(L.quad, L.cam); }
   const u = L.finalMat.uniforms; Object.assign(u.tC, { value: L.scene.texture }); u.tD.value = L.scene.depthTexture; u.tM.value = L.mask.texture; u.tB.value = L.bright.texture;
-  u.near.value = cam.near; u.far.value = cam.far; u.focus.value = focus; u.dof.value = c.dof ?? cfg.dof; u.bloom.value = cfg.bloom; u.vig.value = cfg.vignette;
+  u.near.value = cam.near; u.far.value = cam.far; u.focus.value = focus; u.dof.value = cfg.dof ? (c.dof ?? cfg.dof) : 0; u.bloom.value = cfg.bloom; u.vig.value = cfg.vignette;
   L.q.material = L.finalMat; rd.setRenderTarget(null); rd.render(L.quad, L.cam);
 }

@@ -54,7 +54,7 @@ Do not edit files owned by another department; write the request in your report 
 - FAR LEG TONE (CB 2026-11-15, CB_RULES section 4 LEGS AND ARMS): mark every film.json act whose scene has a visible light source (sun, lamp, fire) with `"lit": true`; only then is the far leg in side and 3/4 drawn one tone lighter. No light source or night: leave it out (or `"dark": true`), and both legs stay the same ink.
 - DYNAMIC LIGHTING (still to build): fire flicker, lightning flashes, explosions and moving lamps change the light on the set and the characters on their frame; moods in film.json must reach Blender (HANDOFF 0a open item 1).
 - Light direction and shadows stay CONSISTENT across every shot of one place and time: write the key direction per place in LOOK_BIBLE.md and check every shot of that place against it.
-- Depth of field only on close-ups, mild, and NEVER on a character (the world-only post pass keeps the cast sharp).
+- No depth of field on any shot (CB 2026-12-12: no background blur); the background stays as sharp as the cast.
 - One colour palette for the film (LOOK_BIBLE.md), so no shot looks like another production.
 
 ## Phone check (every department, CB 2026-11-11)

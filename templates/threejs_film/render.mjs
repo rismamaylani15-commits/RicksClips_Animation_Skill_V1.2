@@ -3,13 +3,14 @@
 //   node render.mjs <film.json> --animatic [--step 1]   the whole film -> out/animatic.mp4 (voice/voice.wav is muxed if it exists)
 //   node render.mjs <film.json> --frames 0,45,120       stills -> out/stills/f_#####.png
 //   node render.mjs <film.json> --visibility            out/plan/visibility.json (who / what is inside the frame, per frame)
+//   node render.mjs <film.json> --bg-count [--step 15] [--bg-min 60]   set objects SEEN behind the characters per frame -> out/plan/background.json; FAIL (exit 1) at 60 or fewer
 //   node render.mjs <film.json> --export-lock           out/lock/: sets/<place>.glb, cards/<who>/s####.png + index.json, lock.json (what the Blender look pass reads)
 //   node render.mjs <film.json> --serve [port]          watch it play in a browser, with sound
 // Options: --scale 0.5 (of film.size) · --card-px 2 (lock drawings, pixels per rig pixel) · --no-captions · --puppets <dir-or-file,...> (the character package; wins over film.json "puppet_pkg") · --tmp <dir>
 import http from 'http'; import fs from 'fs'; import path from 'path'; import os from 'os'; import { fileURLToPath } from 'url'; import { spawnSync } from 'child_process'; import { createRequire } from 'module'; import crypto from 'crypto'; import zlib from 'zlib';
 const KIT = path.dirname(fileURLToPath(import.meta.url)), require = createRequire(import.meta.url);
 const A = process.argv.slice(2), has = k => A.includes(k), val = (k, d) => { const i = A.indexOf(k); return i >= 0 && A[i + 1] && !A[i + 1].startsWith('--') ? A[i + 1] : d; };
-if (!A[0] || A[0].startsWith('--')) { console.log('usage: node render.mjs <film.json> --storyboard | --animatic | --frames a,b | --visibility | --export-lock | --overlay | --serve'); process.exit(1); }
+if (!A[0] || A[0].startsWith('--')) { console.log('usage: node render.mjs <film.json> --storyboard | --animatic | --frames a,b | --visibility | --bg-count | --export-lock | --overlay | --serve'); process.exit(1); }
 const FILM = path.resolve(A[0]), EP = path.dirname(FILM), film = JSON.parse(fs.readFileSync(FILM, 'utf8')), OUT = path.join(EP, 'out');
 if (!fs.existsSync(path.join(OUT, 'plan', 'camera_baked.json'))) { console.error('No out/plan/camera_baked.json. Run: python tools/film_plan.py check ' + A[0]); process.exit(1); }
 
@@ -77,6 +78,15 @@ if (has('--visibility')) {
   console.log('visibility ->', path.join(OUT, 'plan', 'visibility.json'));
 }
 
+if (has('--bg-count')) {   // CB 2026-12-12: the background is never empty, more than 60 objects seen behind the characters on every checked frame (film.js window.bgCount)
+  const step = +val('--step', 15), min = +val('--bg-min', 60), rows = []; for (let f = 0; f < info.frames; f += step) rows.push(await page.evaluate(f => window.bgCount(f), f));
+  const bad = rows.filter(r => r.objects <= min); fs.mkdirSync(path.join(OUT, 'plan'), { recursive: true }); fs.writeFileSync(path.join(OUT, 'plan', 'background.json'), JSON.stringify({ min, step, frames: rows }, null, 1));
+  const lo = rows.reduce((a, r) => r.objects < a.objects ? r : a, rows[0]);
+  console.log(`background objects: min ${lo.objects} (frame ${lo.frame}), median ${rows.map(r => r.objects).sort((a, b) => a - b)[rows.length >> 1]}, ${rows.length} frames checked every ${step}`);
+  for (const r of bad) console.log(`  FAIL frame ${r.frame}: ${r.objects} objects behind the characters (need more than ${min}): ` + Object.entries(r.kinds).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, n]) => k + ' ' + n).join(', '));
+  console.log(bad.length ? `BACKGROUND FAIL: ${bad.length} of ${rows.length} frames have ${min} or fewer objects` : `BACKGROUND PASS: every checked frame has more than ${min} objects`, '->', path.join(OUT, 'plan', 'background.json'));
+  if (bad.length) process.exitCode = 1;
+}
 if (has('--storyboard')) {
   const st = await page.evaluate(() => window.stations()), pd = path.join(OUT, 'storyboard_panels'); fs.rmSync(pd, { recursive: true, force: true }); fs.mkdirSync(pd, { recursive: true });
   const FR = { W: 'whole', M: 'medium', C: 'close', P: 'place', O: 'object' }, esc = s => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));

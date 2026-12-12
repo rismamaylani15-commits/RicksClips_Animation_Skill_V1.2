@@ -311,7 +311,7 @@ def _v2_ease(F, perf, at, f0, N, whip, far, up=None, subj=lambda ci: None):
 def _dof_mix(F, a, b, u):
     """station key dof (post-pass depth of field, 0 = off, 1 = about 13 px at 1920): blended between two stations along a travel; a station without the key counts as the film's post dof"""
     if a is None and b is None: return None
-    pd = F.get("post"); d0 = pd.get("dof", 1.0) if isinstance(pd, dict) else (0.0 if pd is False else 1.0)
+    pd = F.get("post"); d0 = pd.get("dof", 0.0) if isinstance(pd, dict) else 0.0   # CB 2026-12-12: no background blur unless post.dof asks
     a = d0 if a is None else a; b = d0 if b is None else b
     return a + (b - a) * u
 

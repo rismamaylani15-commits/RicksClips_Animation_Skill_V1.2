@@ -18,6 +18,9 @@ Numbers come from 193 frames of his 3 newest videos (`references/measure/gates_3
 
 `--style ink` keeps the old gates for older painted episodes only.
 
+## Background count (CB 2026-12-12)
+`node templates/threejs_film/render.mjs <film.json> --bg-count [--step 15] [--bg-min 60]` counts the set objects SEEN behind the characters on each checked frame (an ID pass at a quarter of the frame size: every mesh and every instance in its own colour, so hidden objects do not count; at least 6 pixels of that pass; centre farther from the lens than the nearest character in frame). PASS = more than 60 on every checked frame. Results with the kinds seen per frame: `out/plan/background.json`. Check at the film's real size: at `--scale 0.5` small objects drop out, so the count is lower (stricter).
+
 ## Look checks (tools/check_episode.py)
 | Check | Target |
 |---|---|
@@ -37,7 +40,7 @@ Standing checks by eye at every location: glints on metal and glass, reflections
 - **Ground:** carries a material and scatter: cobbles, turf and blades, mud and puddles, whatever belongs there.
 - **Props per location:** 30+ kinds and 600+ objects, in clusters of big, medium and small, never lines or grids. Use `scatter.cluster3`, `scatter.field` and `scatter.TALLY.report()`.
 - **Details:** 3 that only this place and time would have, plus 1-2 humour touches.
-- **Motion:** 2+ moving things per shot: smoke, flags, flicker, birds, leaves, dust, water.
+- **Motion:** 2+ moving things per shot: smoke, flags, flicker, birds, leaves, water (no dust motes, CB 2026-12-12).
 - **Hero objects:** real geometry and real materials at model detail (rivets, struts, wires, hinges, panel lines). No ink on the world.
 - **Characters:** the 2D vector puppets (`templates/vector2d_characters`, cast by name in `film.json`) as cards with costume detail. Ink only on characters, drawn in the card.
 - **Lights:** 2+ practical lights with glow on night and interior sets, plus a key that separates the hero from the background.

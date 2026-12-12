@@ -15,7 +15,7 @@ def setup_eevee(scene, samples=64, res=100, motion_blur=False):
 
 def camera(scene, loc, look_at, lens=20, focus=4.5, fstop=5.6):
     """f/5.6: f/2.8 blurred the foreground and failed edge density. Vertical sensor 24 mm: 9:16 sees only about 37 deg across at 20 mm, so stage in depth."""
-    d = bpy.data.cameras.new("Cam"); d.lens = lens; d.sensor_fit = "VERTICAL"; d.sensor_height = 24; d.clip_start = .1; d.clip_end = 20000; d.dof.use_dof = True; d.dof.focus_distance = focus; d.dof.aperture_fstop = fstop
+    d = bpy.data.cameras.new("Cam"); d.lens = lens; d.sensor_fit = "VERTICAL"; d.sensor_height = 24; d.clip_start = .1; d.clip_end = 20000; d.dof.use_dof = False  # CB 2026-12-12: no background blur; d.dof.focus_distance = focus; d.dof.aperture_fstop = fstop
     o = bpy.data.objects.new("Cam", d); scene.collection.objects.link(o); o.location = loc; o.rotation_euler = (Vector(look_at) - Vector(loc)).to_track_quat("-Z", "Y").to_euler(); scene.camera = o; bpy.context.view_layer.update(); return o
 
 def still(scene, path, frame=None):
