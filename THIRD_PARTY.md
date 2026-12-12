@@ -7,7 +7,7 @@ texture and 3D file in the zip comes from, and the one piece of third-party code
 
 | Files | Origin | Licence |
 |---|---|---|
-| `templates/threejs_film/vendor/three.module.js`, `GLTFExporter.js`, `TextureUtils.js` | three.js r165 (threejs.org) | MIT, notice in `templates/threejs_film/vendor/LICENSE_three.txt` |
+| `templates/threejs_film/vendor/three.module.js`, `GLTFExporter.js` | three.js r187 (threejs.org) | MIT, notice in `templates/threejs_film/vendor/LICENSE_three.txt` |
 
 Node packages are not shipped: `npm install` in `templates/threejs_film` fetches them under their own licences.
 
