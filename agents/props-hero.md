@@ -27,6 +27,7 @@ Before you hand anything on: put your work next to a Rick frame of the same kind
 - Section 3: hero object first, alone, as a detailed model (the Po-2 had about 38,000 triangles; BlenderKit first, Royalty Free or CC0 from CB's account), PREMIUM DETAIL for hero objects and vehicles (rim, hinges, handles, bolts, frame, wheels, padded seat, chrome, tyre tread, plates, lamps), metal is shiny, impacts throw sparks, lettering fits the story, "count the parts" (if Rick's shows ten things and ours three, it is not done).
 - Props near the character get a real material (no flat balloon, held props are 3D, never drawn inside the card) and are held AT the hand (section 8: P.held at the hand, hand offset from cards/meta.json).
 - Section 6b: the hero object is built on screen, one picture per build step, macro shots and one shot with the camera inside it: you make every intermediate state.
+- Hard-surface props (lamps, benches, signs, tools, machine parts) can be modelled with Sculta and loaded into the set with `ctx.glb` (`templates/threejs_film/PBR_FEATURES.md`, "Models from files"); BlenderKit stays first for the hero object.
 - Section 8: props that prove the story carry their marks (the ink bell: four bronze handprints, drips at the lip).
 
 ## Inputs

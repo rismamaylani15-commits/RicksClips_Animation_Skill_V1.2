@@ -101,3 +101,20 @@ Limits: the soft glow piles up where the channel runs toward the lens (a big lil
 ## Fix 2026-12-12 (walls and roads)
 
 Brick: mortar joints are measured in texels, so head and bed joints are the same width (head joints were about 9x wider). Stone: a split slab keeps the same joint width, and the edge noise is lower (joints had tapered into dark wedges). Plaster: fine trowel grain in the normal map, so the relief reads; cracks are short broken hairlines instead of closed contour loops. New kind `asphalt` for roads. Tile, cobble, wood, mud, bark and grass are unchanged (byte for byte).
+
+## Models from files: `ctx.glb` and Sculta (2026-12-12)
+
+`await ctx.glb(file, opts)` loads a `.glb` from the episode folder into the set (code: `glb.mjs`, loader: `vendor/GLTFLoader.js`, three.js r187). opts: `at` [x, y, z] plan metres, `rot` (degrees about the vertical), `scale`, `name`, `role` (default `metal` for metallic parts, else `prop`), `look` (`kit` = plain parts get the toon material and metallic parts `ctx.pbr.metal`, so the model matches the set; `raw` = keep the file's PBR materials). Every mesh casts and receives shadows and keeps the file's material name in `userData.mat`, so `--export-lock` hands it to the Blender look pass. A set that loads models makes `build` async (or returns a Promise); film.js waits for it.
+
+[Sculta](https://github.com/wrong-nebula/sculta) makes such props from a short script (watertight meshes, Z up, metres, `.glb` written Y up like the kit). It is GPL-3.0 and NOT shipped in this kit: run it with `npx -y sculta-3d` (Node 18+), or from a local copy with `node <sculta>/bin/sculta.mjs`. `sculta spec` prints the language. Always pass `--scene` so every named part is exported:
+
+```
+npx -y sculta-3d eval --strict --scene --out episodes/<name>/props/lamp.glb --render lamp.png <<'EOF'
+_iron = (0.12, 0.13, 0.16)
+base = cyl(0.22, 0.35, z0=0) | bevel(top_rim, 0.04) | mat("cast_iron", color=_iron, metallic=0.9, roughness=0.45)
+post = cyl(0.07, 3.2, z0=0.35) | mat("cast_iron", color=_iron, metallic=0.9, roughness=0.45)
+globe = sphere(0.16) | move(0.8, 0, 3.05) | mat("lamp_glass", color=(1.0, 0.92, 0.7), emissive=(1.0, 0.85, 0.5))
+EOF
+```
+
+Then in the set: `await ctx.glb('props/lamp.glb', { at: [2.2, 1.6, 0], rot: 90 });`. Model the prop standing on z = 0 (`z0=0`: Sculta centres a primitive on its origin otherwise). Use Sculta for hard-surface props (lamps, benches, signs, tools, machine parts, gears, pipes); characters stay 2D cards, and the hero object still follows section 3 (BlenderKit first).
