@@ -4,7 +4,8 @@
 //   ctx.relief(kind, colorHex, opts) asphalt | stone | brick | tile | cobble | plaster | wood | mud | bark | grass : toon light look + normal map + colour variation per stone / board
 //   ctx.sky.clouds(opts)             storm kinds painted per pixel on the dome (anvil deck, storm wall, rain curtains, scud), clear-day lit soft cloud layers; kinds dusk-storm | clear-day | rain-overcast | night-storm
 //   ctx.sky.flash(where, strength)   lights the storm clouds from inside around one direction / world point (a bolt); strength 0 = off
-//   ctx.trees.tree(opts)             cypress | olive | oak | blossom : bark trunk, 2-3 forks, 20-60 leaf clusters of many leaf cards with a light and a shade side
+//   ctx.trees.tree(opts)             cypress | olive | oak | blossom : bark trunk, 2-3 forks, 56-84 leaf clusters of many leaf cards with a light and a shade side, bending in the wind
+//   ctx.trees.grass(opts)            3D grass blades in clumps over an area, bending in the wind · ctx.trees.wind({ strength, dir }) the place's wind
 // Switched on by film.json "kit3d": true | { pbr, relief, sky, trees } (places.<name>.kit3d overrides per place; false = all off for that place).
 // With a feature OFF the same call returns what the old kit drew (the toon material, no clouds, a ball-and-stick tree), so one set renders both ways and
 // films that never name kit3d are untouched. Every pow / sqrt / normalize / division in the shaders here is guarded (a not-a-number pixel renders black on the GPU).
@@ -313,12 +314,43 @@ export function makeKit3d(THREE, scene, L, F, toon) {
     if (!used.cloudTick) { used.cloudTick = true; used.tick.push(t => { for (const m of used.clouds) if (m.uniforms.t) m.uniforms.t.value = t; }); }
     scene.add(g); return g; }
 
+  // ---- wind (CB 2026-12-12: "pohon dan rumput lebih lebat dan bergoyang saat tertiup angin") ----
+  // One wind for the place, done in the vertex shader of every tree (trunk, branches, leaves, their shadows) and every grass blade: gusts travel across
+  // the place as waves along the wind direction, a part bends with the square of its height, leaves flutter on their own, grass tips whip faster.
+  // ctx.trees.wind({ strength: 1, dir: 0 }) sets it for the place (strength 0 = still air, 2 = a storm; dir = plan degrees the wind blows toward, 0 = +x).
+  const windU = { uT: { value: 0 }, uW: { value: 1 }, uD: { value: new THREE.Vector2(1, 0) } };
+  const WIND_GLSL = `uniform float uT, uW, uBase, uH, uAmp, uFlut; uniform vec2 uD;
+vec3 windOff(vec3 p, vec3 io, float h) {
+  float ph = dot(p.xz, uD) * .22, gust = .55 + .45 * sin(uT * .9 - ph) * sin(uT * .37 - ph * .6 + 1.3);
+  float sway = .6 * sin(uT * 1.9 - ph * 1.3 + io.x * .4) + .4 * sin(uT * 3.1 - ph * 1.9 + io.z * .5);
+  float a = uW * uAmp * h * h * (gust * .75 + sway * .35);
+  vec3 o = vec3(uD.x, 0., uD.y) * a; o.y -= a * a * .35 / max(uH, .1);
+  float fl = uW * uFlut * h; o += fl * vec3(sin(uT * 7.3 + io.x * 3.1 + io.y * 1.7), .6 * sin(uT * 9.1 + io.z * 2.3), sin(uT * 6.7 + io.z * 2.9 + io.y * 1.1));
+  return o; }
+`;
+  const windProj = local => `vec4 wp = vec4(transformed, 1.); vec4 io4 = vec4(0., 0., 0., 1.);
+#ifdef USE_INSTANCING
+wp = instanceMatrix * wp; io4 = instanceMatrix * io4;
+#endif
+wp = modelMatrix * wp; io4 = modelMatrix * io4;
+float wh = ${local ? 'clamp(position.y, 0., 1.)' : 'clamp((wp.y - uBase) / max(uH, .1), 0., 1.)'};
+wp.xyz += windOff(wp.xyz, io4.xyz, wh);
+vec4 mvPosition = viewMatrix * wp;
+gl_Position = projectionMatrix * mvPosition;`;
+  function windify(mat, o) {                                   // o: { base (world y of the foot), H (height), amp (m at the top at strength 1), flut (m), local (grass: height from the blade's own 0..1) }
+    mat.onBeforeCompile = sh => { Object.assign(sh.uniforms, windU, { uBase: { value: o.base || 0 }, uH: { value: o.H || 1 }, uAmp: { value: o.amp }, uFlut: { value: o.flut || 0 } });
+      sh.vertexShader = WIND_GLSL + sh.vertexShader.replace('#include <project_vertex>', windProj(!!o.local)); };
+    mat.customProgramCacheKey = () => 'k3wind' + (o.local ? 'L' : 'W'); return mat; }
+  function windTick() { if (used.windTick) return; used.windTick = true; used.tick.push(t => { windU.uT.value = t; }); }
+  function wind(o = {}) { if (o.strength !== undefined) windU.uW.value = o.strength; if (o.dir !== undefined) { const a = o.dir * Math.PI / 180; windU.uD.value.set(Math.cos(a), -Math.sin(a)); } return { strength: windU.uW.value }; }
+
   // ---- trees ----
   const TREE = {
-    cypress: { h: 9, trunk: .12, r0: .22, leaf: '#2c4a2a', leaf2: '#3d5e33', clusters: 56, perCl: 70, leafSize: .26, crownW: 1.0 },
-    olive:   { h: 4.2, trunk: .38, r0: .2, leaf: '#7f9268', leaf2: '#a8b49a', clusters: 34, perCl: 70, leafSize: .26, crownW: 2.4 },
-    oak:     { h: 7, trunk: .38, r0: .34, leaf: '#4a6a30', leaf2: '#6f8f42', clusters: 48, perCl: 80, leafSize: .36, crownW: 3.4 },
-    blossom: { h: 4.5, trunk: .4, r0: .17, leaf: '#f4d6e2', leaf2: '#fff4f6', green: '#7a9a50', clusters: 36, perCl: 70, leafSize: .26, crownW: 2.3 },
+    // 2026-12-12 denser: about 1.6x the clusters and 1.4x the leaf cards of the 2026-11-15 trees (opts.clusters / perCl still override)
+    cypress: { h: 9, trunk: .12, r0: .22, leaf: '#2c4a2a', leaf2: '#3d5e33', clusters: 84, perCl: 96, leafSize: .28, crownW: 1.05 },
+    olive:   { h: 4.2, trunk: .38, r0: .2, leaf: '#7f9268', leaf2: '#a8b49a', clusters: 56, perCl: 96, leafSize: .28, crownW: 2.5 },
+    oak:     { h: 7, trunk: .38, r0: .34, leaf: '#4a6a30', leaf2: '#6f8f42', clusters: 78, perCl: 112, leafSize: .38, crownW: 3.6 },
+    blossom: { h: 4.5, trunk: .4, r0: .17, leaf: '#f4d6e2', leaf2: '#fff4f6', green: '#7a9a50', clusters: 58, perCl: 96, leafSize: .28, crownW: 2.4 },
   };
   function leafTex(kind) { const key = 'leaf|' + kind; if (cache.has(key)) return cache.get(key); const N = 128, cv = document.createElement('canvas'); cv.width = cv.height = N; const g = cv.getContext('2d'), R = rng(kind.length * 31);
     g.clearRect(0, 0, N, N); const sprig = kind === 'cypress' ? 9 : kind === 'blossom' ? 5 : 6;
@@ -351,16 +383,17 @@ export function makeKit3d(THREE, scene, L, F, toon) {
         for (let i = 0; i < n; i++) { const az = (i / n) * Math.PI * 2 + R() * 1.2, spread = kind === 'cypress' ? .18 : kind === 'oak' ? .75 : .6, nd = d.clone().multiplyScalar(1 - spread).add(new THREE.Vector3(Math.cos(az) * spread, .25 + R() * .3, Math.sin(az) * spread)).normalize();
           const e = o.clone().addScaledVector(nd, len * (.8 + .4 * R())); limbs.push(limb(o, e, r, r * .62, .5)); if (lvl < 2) grow(e, nd, len * .68, r * .62, lvl + 1); else tips.push(e); if (lvl >= 1) tips.push(o.clone().lerp(e, .6)); } };
       if (kind !== 'cypress') grow(p, up.clone().lerp(lean, .5).normalize(), (T.h * S - th) * .42, r * .8, 0); }
-    const bark = relief('bark', barkCol, { scale: .7, seed: 4 }); const trunk = mark(new THREE.Mesh(mergeGeos(limbs), bark), 'tree_trunk', 'wood'); g.add(trunk);
+    const Ht = T.h * S, base = g.position.y, wo = { base, H: Ht, amp: (opts.sway ?? 1) * .045 * Ht };   // the crown top moves about 4.5 % of the tree's height at strength 1
+    const b0 = relief('bark', barkCol, { scale: .7, seed: 4 }), bark = windify(F.relief ? b0 : b0.clone(), wo);   // relief off = the shared toon material: never patch that one const trunk = mark(new THREE.Mesh(mergeGeos(limbs), bark), 'tree_trunk', 'wood'); trunk.customDepthMaterial = windify(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }), wo); g.add(trunk);
     // leaf clusters: cypress = a dense spindle up the stem; the others = branch tips plus fill inside the crown hull
     const cls = [], crownR = T.crownW * S * .5;
     if (kind === 'cypress') { const H = T.h * S; for (let i = 0; i < T.clusters; i++) { const y = H * (.08 + .9 * (i + R()) / T.clusters), prof = Math.pow(Math.max(0, Math.sin(Math.PI * Math.pow(y / H, .8))), .7), rr = crownR * prof, a = R() * 6.283; cls.push({ c: new THREE.Vector3(Math.cos(a) * rr * .45, y, Math.sin(a) * rr * .45), r: rr * .75 + .12 * S }); } }
     else { const top = tips.reduce((m, p) => Math.max(m, p.y), 0), ctr = new THREE.Vector3(0, top - crownR * .55, 0);
       for (const p of tips) cls.push({ c: p, r: crownR * (.32 + .18 * R()) }); while (cls.length < T.clusters) { const d = new THREE.Vector3(R() * 2 - 1, (R() * 2 - 1) * .7, R() * 2 - 1); if (d.lengthSq() > 1) continue; cls.push({ c: ctr.clone().addScaledVector(d, crownR * .85), r: crownR * (.28 + .15 * R()) }); }
-      cls.splice(60); }
+      cls.splice(T.clusters); }
     const cards = cls.length * T.perCl, geo = new THREE.PlaneGeometry(T.leafSize * S * 1.6, T.leafSize * S * 1.6), lt = leafTex(kind);
-    const lm = new THREE.MeshToonMaterial({ color: '#ffffff', map: lt, alphaTest: .45, side: THREE.DoubleSide, gradientMap: reliefGrad });
-    const im = mark(new THREE.InstancedMesh(geo, lm, cards), 'tree_leaves', 'foliage'); im.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: lt, alphaTest: .45 });
+    const lo = { ...wo, flut: .035 * S * (opts.flutter ?? 1) }, lm = windify(new THREE.MeshToonMaterial({ color: '#ffffff', map: lt, alphaTest: .45, side: THREE.DoubleSide, gradientMap: reliefGrad }), lo);
+    const im = mark(new THREE.InstancedMesh(geo, lm, cards), 'tree_leaves', 'foliage'); im.customDepthMaterial = windify(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: lt, alphaTest: .45 }), lo);
     const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Z = new THREE.Vector3(0, 0, 1), col = new THREE.Color(), c1 = new THREE.Color(T.leaf), c2 = new THREE.Color(T.leaf2), cg = T.green ? new THREE.Color(T.green) : null, hull = new THREE.Vector3();
     cls.forEach(c => hull.add(c.c)); hull.multiplyScalar(1 / Math.max(1, cls.length)); let k = 0;
     for (const C of cls) for (let i = 0; i < T.perCl; i++) {
@@ -370,8 +403,29 @@ export function makeKit3d(THREE, scene, L, F, toon) {
       const inner = cl(rr / Math.max(C.r, 1e-3)) * .5 + cl(p.distanceTo(hull) / Math.max(crownR, .3)) * .5;   // deep inside the crown = darker (ambient occlusion)
       col.copy(c1).lerp(c2, R() * .6 + (kind === 'olive' && R() > .6 ? .4 : 0)); if (cg && R() < .3) col.copy(cg); col.multiplyScalar(.55 + .55 * inner); im.setColorAt(k, col); k++; }
     im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; g.add(im);
-    const sway = R() * 6.283; used.tick.push(t => { im.rotation.z = Math.sin(t * .9 + sway) * .012; im.rotation.x = Math.cos(t * .7 + sway) * .008; });   // wind micro motion
+    windTick();   // wind micro motion: in the shader (windify), trunk, branches, leaves and their shadows
     if (opts.parent !== false) (opts.parent || scene).add(g); return g; }
+
+  // ---- grass: 3D blades in clumps that bend in the wind (2026-12-12) ----
+  // ctx.trees.grass({ area: [x0, y0, x1, y1] plan metres, z (ground height, 0), density (blades per m2, 500), height (m, .35), color, color2, seed,
+  //                   avoid: [[x, y, r], ...] (paths, the actors' marks), clump (0..1, how patchy, .55) }) -> the InstancedMesh (added to the scene), null with kit3d trees off.
+  // Put ctx.relief('grass', ...) on the ground under it so the soil between the clumps reads too. Blades cast no shadow (cost) but receive them.
+  function bladeGeo() { const key = 'grassblade'; if (cache.has(key)) return cache.get(key); const segs = 4, P = [], C = [], I = [];
+    for (let i = 0; i <= segs; i++) { const v = i / segs, w = .5 * (1 - v * .92), bend = .22 * v * v, k = .5 + .5 * v; P.push(-w, v, bend, w, v, bend); C.push(k * .9, k, k * .85, k * .9, k, k * .85); if (i < segs) { const a = i * 2; I.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setIndex(I);
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(P.map((_, j) => j % 3 === 1 ? 1 : 0), 3)); g.userData.k3uvDone = true; cache.set(key, g); return g; }   // normals up: lit like the ground they grow on
+  function grass(o = {}) {
+    if (!F.trees) return null;
+    const [x0, y0, x1, y1] = o.area || [-5, -5, 5, 5], z = o.z ?? 0, dens = o.density ?? 500, H = o.height ?? .35, R = rng(o.seed ?? 11), avoid = o.avoid || [], clump = o.clump ?? .55;
+    const want = Math.min(250000, Math.round(Math.abs((x1 - x0) * (y1 - y0)) * dens)), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), c = new THREE.Color(), c1 = new THREE.Color(o.color || '#4f7a3a'), c2 = new THREE.Color(o.color2 || '#8aa84a'), mats = [], cols = [];
+    for (let k = 0; k < want * 2 && mats.length < want; k++) { const x = x0 + R() * (x1 - x0), y = y0 + R() * (y1 - y0), n = fbm(x / 6, y / 6, 64, 3, (o.seed ?? 11) + 2);
+      if (R() > 1 - clump + clump * sm(.35, .6, n) * 1.4) continue; if (avoid.some(([ax, ay, r]) => (x - ax) ** 2 + (y - ay) ** 2 < r * r)) continue;
+      const h = H * (.55 + .9 * R()) * (.7 + .5 * n), w = .035 + .03 * R(); Q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), R() * 6.283).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), (R() - .5) * .5));
+      M.compose(new THREE.Vector3(x, z, -y), Q, new THREE.Vector3(w, h, w * 2.2)); mats.push(M.clone()); cols.push(c.copy(c1).lerp(c2, R() * .7 + n * .3).multiplyScalar(.85 + .3 * R()).clone()); }
+    const mat = windify(new THREE.MeshToonMaterial({ color: '#ffffff', vertexColors: true, side: THREE.DoubleSide, gradientMap: reliefGrad }), { local: true, H: 1, amp: (o.sway ?? 1) * H * .45, flut: H * .06 });   // the tip of an average blade moves about 45 % of its height in a gust
+    const im = new THREE.InstancedMesh(bladeGeo(), mat, Math.max(1, mats.length)); mats.forEach((m, i) => { im.setMatrixAt(i, m); im.setColorAt(i, cols[i]); }); im.count = mats.length;
+    im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.name = 'grass_blades'; im.userData.role = 'foliage'; im.castShadow = false; im.receiveShadow = true; im.frustumCulled = false;
+    windTick(); (o.parent || scene).add(im); return im; }
 
   // ---- after the set is built: texel density UVs, the env map from the place's own sky ----
   function boxUV(mesh, scale) {
@@ -405,5 +459,5 @@ export function makeKit3d(THREE, scene, L, F, toon) {
   F.skyKind = undefined;
   const sky = { clouds: o => { F.skyKind = o && o.kind || 'dusk-storm'; return clouds(o); }, flash, kinds: Object.keys(SKY) };   // sky.flash(where, strength, { spread, slot }): see the storm fix note above
   const fx = makeFx(THREE, scene, L, used.tick);   // FX BOLT HOOK (vfx-artist 2026-11-15): always available (not gated by kit3d); adds nothing until a set calls fx.bolt()
-  return { fx, pbr: { metal, kinds: Object.keys(METAL), on: !!F.pbr }, relief: Object.assign(relief, { kinds: Object.keys(RELIEF), on: !!F.relief }), sky: Object.assign(sky, { on: !!F.sky }), trees: { tree, kinds: Object.keys(TREE), on: !!F.trees }, finish };
+  return { fx, pbr: { metal, kinds: Object.keys(METAL), on: !!F.pbr }, relief: Object.assign(relief, { kinds: Object.keys(RELIEF), on: !!F.relief }), sky: Object.assign(sky, { on: !!F.sky }), trees: { tree, grass, wind, kinds: Object.keys(TREE), on: !!F.trees }, finish };
 }
