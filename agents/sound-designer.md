@@ -50,4 +50,4 @@ Before you hand on, look at your frames scaled to phone size (360 px wide, capti
 - SOUND EFFECTS COME FROM CB'S LIBRARY (CB 2026-11-12 10:45Z: "The sound effects need to get from downlaods folder."): use real samples from <your SFX folder, set in templates/sound_kit/sound_config.json>, never synthetic stand-ins.
 
 ## Feature-film finish (CB 2026-11-13; CB_RULES sections 3, 6, 7)
-One melody per film: stated at the start, changed at the low point, back in full at the end on the payoff beat (composed in code or cut from library music). SFX from ALL SOUND EFFECTS first; synthesized only when the library has nothing, named in the sound sheet. Master to about -16 LUFS, true peak below -1 dBTP, measured.
+One melody per film: stated at the start, changed at the low point, back in full at the end on the payoff beat (composed in code or cut from library music). SFX from ALL SOUND EFFECTS first; synthesized only when the library has nothing, named in the sound sheet: earshot first (`"earshot": "<words>"` in cues.json "clips"), then templates/audio/sfx_gen.py. Master to about -16 LUFS, true peak below -1 dBTP, measured.
