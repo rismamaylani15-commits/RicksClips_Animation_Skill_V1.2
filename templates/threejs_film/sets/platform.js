@@ -26,7 +26,20 @@ export function build(THREE, scene, film, ctx) {
   box('far_wall', 'brick', 120, .3, 1.6, [0, 7.4, -1.1], '#b7ab98');
   const cols = ['#d9b08c', '#c9d6c2', '#e3c9a0', '#b9c4d6', '#d8a7a0'];
   for (let i = -9; i <= 9; i++) { const h = 4 + ((i * 7 + 13) % 5) * 1.3, x = i * 6.5 + ((i * 3) % 2); box('house', 'plaster', 5.2, 5, h, [x, 14 + (i % 3) * 2, -1.1], cols[(i + 9) % 5], { cast: false }); const roof = new THREE.Mesh(new THREE.ConeGeometry(4, 1.8, 4), toon('#8a4b3c')); roof.rotation.y = Math.PI / 4; roof.position.copy(B2T([x, 14 + (i % 3) * 2, h - .2])); add(roof, 'house_roof', 'roof', { cast: false }); }
-  for (let i = -6; i <= 6; i++) { const t = new THREE.Mesh(new THREE.SphereGeometry(1.5 + (i % 3) * .3, 10, 8), toon('#6f9a5a')); t.position.copy(B2T([i * 7.3 + 3, 9.5, 1.6])); add(t, 'tree_crown', 'foliage', { cast: false }); cyl('tree_trunk', 'wood', .16, 2.6, [i * 7.3 + 3, 9.5, -1.1], '#6a4a35'); }
+  // trees behind the far wall. kit3d trees on (film.json "kit3d": {"trees": true}): real leafy trees that bend in the wind, 3D grass, one breeze
+  const T3 = ctx.trees && ctx.trees.on, poles = []; for (let x = -59.5; x <= 60; x += 3.5) poles.push([x, 8.4, .3]);
+  if (T3) {
+    ctx.trees.wind({ strength: .9, dir: 15 });
+    for (let i = -6; i <= 6; i++) ctx.trees.tree({ kind: i % 2 ? 'blossom' : 'olive', at: [i * 7.3 + 3, 9.5, -1.1], height: 4.2 + (i % 3) * .4, seed: 40 + i });
+    for (let i = -8; i <= 8; i++) ctx.trees.tree({ kind: i % 3 ? 'oak' : 'cypress', at: [i * 7 + 1.5, 10.5, -1.1], height: 6.5 + (i * 5 % 3 + 3) % 3, seed: 70 + i });
+    const trunks = [...Array(13)].map((_, i) => [(i - 6) * 7.3 + 3, 9.5, .5]).concat([...Array(17)].map((_, i) => [(i - 8) * 7 + 1.5, 10.5, .6]));
+    ctx.trees.grass({ area: [-60, 6.15, 60, 7.25], z: -1.1, density: 380, height: .38, seed: 3 });              // the verge between the track bed and the far wall
+    ctx.trees.grass({ area: [-60, 7.6, 60, 13], z: -1.1, density: 110, height: .5, seed: 4, avoid: [...poles, ...trunks] });   // the meadow behind the wall, round poles and trunks
+    ctx.trees.grass({ area: [-30, 2.32, 30, 2.85], z: 0, density: 160, height: .22, clump: .85, color: '#5a7a3a', color2: '#a0a85a', seed: 5 });   // weeds in the platform edge, in front of the train: the grass the camera sees
+  } else {
+    for (let i = -6; i <= 6; i++) { const t = new THREE.Mesh(new THREE.SphereGeometry(1.5 + (i % 3) * .3, 10, 8), toon('#6f9a5a')); t.position.copy(B2T([i * 7.3 + 3, 9.5, 1.6])); add(t, 'tree_crown', 'foliage', { cast: false }); cyl('tree_trunk', 'wood', .16, 2.6, [i * 7.3 + 3, 9.5, -1.1], '#6a4a35'); }
+    for (let i = -8; i <= 8; i++) { const x = i * 7 + 1.5, z = 3.5 + (i * 5 % 3 + 3) % 3; cyl('tall_tree_trunk', 'wood', .2, z, [x, 10.5, -1.1], '#6a4a35'); flat('tall_tree_crown', 'foliage', new THREE.SphereGeometry(2 + (i % 2) * .4, 12, 8), '#5f8a4e', B2T([x, 10.5, z + 1.2])); }
+  }
   // platform dressing: lamps, benches, crates, a trunk, a sign. Kept off the camera arc and off the actors' marks.
   for (const x of [-7.5, -3.6, 4.6, 8.6]) { cyl('lamp_post', 'metal', .06, 3.2, [x, 1.7, 0], '#2b2d3a'); box('lamp_arm', 'metal', .5, .16, .05, [x, 1.5, 3.15], '#2b2d3a'); flat('lamp_globe', 'lamp', new THREE.SphereGeometry(.16, 12, 8), '#fff1c2', B2T([x, 1.3, 3.05])); }
   for (const x of [-5.4, 6.4]) { box('bench_seat', 'wood', 1.6, .45, .08, [x, 1.5, .42], '#7a5a3e'); box('bench_back', 'wood', 1.6, .08, .5, [x, 1.72, .5], '#7a5a3e'); for (const k of [-.7, .7]) box('bench_leg', 'metal', .08, .4, .42, [x + k, 1.5, 0], '#2b2d3a'); }
@@ -73,7 +86,6 @@ export function build(THREE, scene, film, ctx) {
   for (let x = -59.5; x < 60; x += 3.5) bunting(x, x + 3.5, 8.4, 5.5, .5, .25);
   { const m = new THREE.InstancedMesh(new THREE.ConeGeometry(.09, .22, 3).rotateX(Math.PI).translate(0, -.11, 0), new THREE.MeshToonMaterial({ color: '#ffffff' }), pen.length), o = new THREE.Object3D(), c = new THREE.Color();
     pen.forEach((p, i) => { o.position.copy(B2T(p.at)); o.rotation.set(0, i * .7, 0); o.updateMatrix(); m.setMatrixAt(i, o.matrix); m.setColorAt(i, c.set(p.c)); }); add(m, 'bunting_flag', 'cloth', { cast: false }); }
-  for (let i = -8; i <= 8; i++) { const x = i * 7 + 1.5, z = 3.5 + (i * 5 % 3 + 3) % 3; cyl('tall_tree_trunk', 'wood', .2, z, [x, 10.5, -1.1], '#6a4a35'); flat('tall_tree_crown', 'foliage', new THREE.SphereGeometry(2 + (i % 2) * .4, 12, 8), '#5f8a4e', B2T([x, 10.5, z + 1.2])); }
   // the post clock (hero prop): two faces, hands that the film can stop
   const cp = (film.props && film.props.clock && film.props.clock.pos) || [1.5, .6, 0], hands = [];
   cyl('clock_post', 'metal', .09, 2.1, cp, '#2b2d3a'); cyl('clock_foot', 'metal', .16, .14, cp, '#2b2d3a'); box('clock_neck', 'metal', .34, .34, .12, [cp[0], cp[1], 2.02], '#2b2d3a');

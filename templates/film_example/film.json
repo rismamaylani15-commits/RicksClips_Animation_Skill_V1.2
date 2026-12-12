@@ -32,7 +32,10 @@
   "platform": {
    "set": "platform",
    "light": "morning",
-   "backdrop": 5.5
+   "backdrop": 5.5,
+   "kit3d": {
+    "trees": true
+   }
   }
  },
  "props": {
