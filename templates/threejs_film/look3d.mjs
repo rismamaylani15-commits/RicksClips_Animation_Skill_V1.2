@@ -1,7 +1,7 @@
 // LOOK3D (kit 2026-11-15, CB on the lightning spear film: "iron speeer need metallic detail and the sky looks weired", "stomr bell made metallic gold.
 // even the floor looks to vector with no textuire. the trees also"). OPT-IN features for set modules, handed to build(THREE, scene, film, ctx) as
 //   ctx.pbr.metal(kind, opts)        iron | bronze | gold | brass | steel | wet : MeshPhysicalMaterial, env map from the place's own sky (PMREM), procedural normal + roughness
-//   ctx.relief(kind, colorHex, opts) stone | brick | tile | cobble | plaster | wood | mud | bark | grass : toon light look + normal map + colour variation per stone / board
+//   ctx.relief(kind, colorHex, opts) asphalt | stone | brick | tile | cobble | plaster | wood | mud | bark | grass : toon light look + normal map + colour variation per stone / board
 //   ctx.sky.clouds(opts)             storm kinds painted per pixel on the dome (anvil deck, storm wall, rain curtains, scud), clear-day lit soft cloud layers; kinds dusk-storm | clear-day | rain-overcast | night-storm
 //   ctx.sky.flash(where, strength)   lights the storm clouds from inside around one direction / world point (a bolt); strength 0 = off
 //   ctx.trees.tree(opts)             cypress | olive | oak | blossom : bark trunk, 2-3 forks, 20-60 leaf clusters of many leaf cards with a light and a shade side
@@ -44,11 +44,13 @@ function dataTex(THREE, bytes, N, srgb) { const t = new THREE.DataTexture(bytes,
 const RELIEF = {
   stone: { N: 512, str: 5, joint: .55, gen(u, v, s) {          // flagstones: rows of slabs of random length, bevelled, joints sunk
     const rows = 4, r = Math.floor(v * rows), fv = v * rows - r, off = h2(r, 0, s); let x = wrapI(u + off, 1) * 4, c = Math.floor(x), fx = x - c;
-    const cut = .35 + .3 * h2(c, r, s + 3); let id = c * 2; if (h2(c, r, s + 9) > .75) { if (fx > cut) { fx = (fx - cut) / (1 - cut); id++; } else fx = fx / cut; }
-    const e = Math.min(fx, 1 - fx, fv, 1 - fv) * 6 + (fbm(u, v, 8, 3, s) - .5) * .5, bev = sm(.02, .2, e), n = fbm(u, v, 6, 5, s + 11);
+    const cut = .35 + .3 * h2(c, r, s + 3); let id = c * 2, dx = Math.min(fx, 1 - fx); if (h2(c, r, s + 9) > .75) { dx = Math.min(dx, Math.abs(fx - cut)); if (fx > cut) id++; }   // 2026-12-12: joint from the slab's own edges (a split slab had a thinner joint); edge noise .5 -> .18 (joints tapered into dark wedges)
+    const e = Math.min(dx, fv, 1 - fv) * 6 + (fbm(u, v, 8, 3, s) - .5) * .18, bev = sm(.02, .2, e), n = fbm(u, v, 6, 5, s + 11);
     return { h: bev * (.75 + .25 * n), k: .82 + .3 * h2(id, r, s + 5) + (n - .5) * .35, m: 1 - sm(.0, .09, e) }; } },
   brick: { N: 512, str: 5, joint: 1.25, gen(u, v, s) {
-    const rows = 12, r = Math.floor(v * rows), fv = v * rows - r, x = wrapI(u + (r % 2) * .125, 1) * 4, c = Math.floor(x), fx = x - c, e = Math.min(fx / 3, (1 - fx) / 3, fv, 1 - fv) * 8, n = fbm(u, v, 16, 4, s);
+    // 2026-12-12: joint measured in texels (head joints were 9x wider than bed joints); mortar ~10 mm = 13 % of a course, edges a little uneven
+    const rows = 12, r = Math.floor(v * rows), fv = v * rows - r, x = wrapI(u + (r % 2) * .125, 1) * 4, c = Math.floor(x), fx = x - c, n = fbm(u, v, 16, 4, s);
+    const e = (Math.min(fx * 128, (1 - fx) * 128, fv * 512 / rows, (1 - fv) * 512 / rows) + (fbm(u, v, 32, 2, s + 2) - .5) * 1.6) / 9.3;
     return { h: sm(.05, .35, e) * (.8 + .2 * n), k: .78 + .38 * h2(c, r, s) + (n - .5) * .3, m: 1 - sm(.05, .3, e) }; } },
   tile: { N: 512, str: 4, joint: .7, gen(u, v, s) {
     const G = 6, x = u * G, y = v * G, c = Math.floor(x), r = Math.floor(y), fx = x - c, fy = y - r, e = Math.min(fx, 1 - fx, fy, 1 - fy) * 10, n = fbm(u, v, 12, 3, s);
@@ -57,8 +59,13 @@ const RELIEF = {
     const [f1, f2, id] = voro(u, v, 10, s, .55), e = f2 - f1, n = fbm(u, v, 10, 4, s + 3), dome = Math.sqrt(cl(e * 2.2)) * (.8 + .2 * cl(1 - f1 * 1.6));
     return { h: dome * (.85 + .15 * n), k: .74 + .45 * h2(id, 1, s) + (n - .5) * .3, m: 1 - sm(.03, .16, e) }; } },
   plaster: { N: 512, str: 2.2, joint: .72, gen(u, v, s) {
-    const n = fbm(u, v, 4, 6, s), b = fbm(u, v, 3, 3, s + 5), cr = Math.abs(fbm(u, v, 5, 4, s + 9) - .5);
-    return { h: n * .7 + b * .3 - (cr < .012 ? .3 : 0), k: .88 + (b - .5) * .35 + (n - .5) * .15, m: cr < .012 ? .7 : 0 }; } },
+    // 2026-12-12: fine trowel grain so the relief reads; cracks are short broken hairlines (ridged noise cut by a sparse mask), not closed contour loops
+    const n = fbm(u, v, 4, 6, s), b = fbm(u, v, 3, 3, s + 5), g = fbm(u, v, 96, 2, s + 13), crk = (1 - sm(.003, .009, Math.abs(fbm(u, v, 6, 5, s + 9) - .5))) * sm(.6, .68, fbm(u, v, 4, 2, s + 21));
+    return { h: n * .45 + b * .2 + g * .35 - crk * .35, k: .88 + (b - .5) * .35 + (n - .5) * .15 + (g - .5) * .08, m: crk * .75 }; } },
+  asphalt: { N: 512, str: 2.5, joint: .5, gen(u, v, s) {        // 2026-12-12 road: dense aggregate, worn binder, repair patches, a few tar-sealed cracks
+    const [f1, f2, id] = voro(u, v, 96, s, .9), st = sm(.0, .06, f2 - f1), ag = h2(id, 3, s), n = fbm(u, v, 8, 4, s + 1), pat = sm(.66, .68, fbm(u, v, 2, 3, s + 7));
+    const crk = (1 - sm(.002, .007, Math.abs(fbm(u, v, 4, 5, s + 9) - .5))) * sm(.58, .64, fbm(u, v, 3, 2, s + 15)) * (1 - pat);
+    return { h: st * (.5 + .5 * ag) * (1 - pat * .6) - crk * .4, k: .82 + (ag > .82 ? .45 : (ag - .5) * .25) * st + (n - .5) * .3 - pat * .14, m: Math.max(crk, (1 - st) * .35) }; } },
   wood: { N: 512, str: 4, joint: .35, gen(u, v, s) {           // planks along u: boards, grain, a knot now and then, dark gaps
     const B = 5, r = Math.floor(v * B), fv = v * B - r, L = Math.floor(wrapI(u + h2(r, 2, s), 1) * 2), fu = wrapI(u + h2(r, 2, s), 1) * 2 - L, e = Math.min(fv, 1 - fv, fu * 3, (1 - fu) * 3) * 12;
     const w = fbm(u, v, 4, 3, s + r), g = .5 + .5 * Math.sin((v * B * 22 + w * 9 + h2(r, L, s) * 6) * Math.PI), kx = fu - h2(r, L, s + 4), ky = fv - .5, knot = Math.exp(-(kx * kx * 120 + ky * ky * 30)) * (h2(r, L, s + 8) > .6 ? 1 : 0);
@@ -73,7 +80,7 @@ const RELIEF = {
     const c = fbm(u, v, 6, 4, s), bl = vn(u * 220, v * 60, 220, s + 3), bare = sm(.62, .7, fbm(u, v, 3, 3, s + 9));
     return { h: (c * .6 + bl * .4) * (1 - bare * .6), k: .78 + (c - .5) * .6 + (bl - .5) * .35, m: bare * .9 }; } },
 };
-const JOINT = { stone: '#5a5048', brick: '#cfc6b8', tile: '#bdb6aa', cobble: '#3e342c', plaster: '#8a8076', wood: '#2e2016', mud: '#3a2a1e', bark: '#2a1e16', grass: '#7a6248' };
+const JOINT = { asphalt: '#1c1c1e', stone: '#5a5048', brick: '#cfc6b8', tile: '#bdb6aa', cobble: '#3e342c', plaster: '#8a8076', wood: '#2e2016', mud: '#3a2a1e', bark: '#2a1e16', grass: '#7a6248' };
 
 // ---------- METAL presets ----------
 const METAL = {
@@ -114,7 +121,7 @@ export function makeKit3d(THREE, scene, L, F, toon) {
     // metres per texture repeat (texel density). REAL = real-world size (2026-11-15 fix: cobble 0.18 m, flag 0.5 m, brick 0.23 x 0.077 m, roof tile row 0.3 m).
     // opts.scale keeps its old numbers but is read as a MULTIPLIER of the old default (LEGACY), so a set that passed scale keeps its proportion and shrinks with
     // the new real size; scale 1.4 on a cobble = exactly the default. opts.size = absolute metres per repeat (wins).
-    const LEGACY = { cobble: 1.4, stone: 3.2, brick: 1.6, tile: 1.8, wood: 2.4, bark: 1.0, grass: 2.5, mud: 3, plaster: 3 }, REAL = { ...LEGACY, cobble: 1.8, stone: 2.0, brick: .92 }, lg = LEGACY[kind] || 2;
+    const LEGACY = { asphalt: 2, cobble: 1.4, stone: 3.2, brick: 1.6, tile: 1.8, wood: 2.4, bark: 1.0, grass: 2.5, mud: 3, plaster: 3 }, REAL = { ...LEGACY, cobble: 1.8, stone: 2.0, brick: .92 }, lg = LEGACY[kind] || 2;
     m.userData.k3scale = opts.size ?? (REAL[kind] || 2) * (opts.scale ?? lg) / lg;
     m.userData.k3kind = kind; used.relief.push(m); return m; }
 
