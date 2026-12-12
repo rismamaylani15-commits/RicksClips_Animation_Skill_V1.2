@@ -80,6 +80,6 @@ NOTICE, READ, ANTICIPATE, HOLD, STRIKE, IMPACT, REACT, SETTLE, DEAD STILL. Frame
 - `templates/motion_styles/moves/act_button_studio.mjs`: the new press, plus the old press as the kit plays it; `compare.mjs` renders old vs new with a spacing graph.
 - `templates/motion_styles/rig.mjs`: two small hooks (a face given as parts; head pop). Old moves draw exactly as before.
 - `tools/motion_gate/check_motion_ep.mjs` (copied into the film's moves/tools/): plays every move frame by frame. Library today: 195 styles, 481 moves: 40 on-twos frames, 60 linear runs, 103 creeping holds, 126 slow starts, 138 stops with no settle. The new press: 0 twos, 0 linear.
-- `templates/threejs_film/film.js`: `"tween": {"ease": "snap", "frames": 15, "face_frames": 0, "ones": true}` (all opt-in, so running episodes do not change).
+- `templates/threejs_film/film.js`: since 2026-12-12 the DEFAULT for a film without `tween` is `{"ease": "snap", "frames": 12, "face_frames": 0, "ones": true}` (the `snap` ease is Rick's SN table; before that date `snap` was missing from the kit and fell back to `out`). `"tween": false` keeps the old instant pose swap.
 - `tools/film_plan.py`: new motion gates (cuts on the word, face in-betweens, tween curve, moves on ones, idle sway).
 - Not done yet: re-timing the 195 library moves to the sequence (the check lists them; do the most used ones first: walk, idle, react, push, hammer, point); a NOTICE helper that the plan tool adds before every act; Blender look pass unchanged (it plays the same baked cards).

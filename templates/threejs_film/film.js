@@ -28,7 +28,11 @@ function T(word, n = 1) { const h = R.words.filter(w => w._k === String(word).to
 const fr = t => typeof t === 'number' ? Math.round(t) : Array.isArray(t) ? T(t[0], t[1] ?? 1) + (t[2] ?? 0) : Math.round(t.s * R.fps);   // same time rule as film_plan.fr
 // In-betweens: for N frames after a pose change the puppet is drawn part-way from the old pose to the new one.
 // film.json "tween": { "frames": 6, "ease": "out" | "inout" | "linear", "walk_frames": 8 }; frames 0 = snap (the old behaviour).
-const EASE = { out: u => 1 - Math.pow(1 - u, 3), inout: u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, linear: u => u, back: u => { const c = 1.70158; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); } };
+const EASE = { out: u => 1 - Math.pow(1 - u, 3), inout: u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, linear: u => u, back: u => { const c = 1.70158; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); },
+  snap: u => { const SN = [0, .05, .16, .31, .48, .66, .79, .88, .93, .96, .98, .99, 1], x = Math.min(12, Math.max(0, u * 12)), i = Math.min(11, Math.floor(x)); return SN[i] + (SN[i + 1] - SN[i]) * (x - i); } };   // Rick's measured press (STUDIO_MOTION 4, templates/pieces/motion_core.mjs SN)
+// CB 2026-12-12 "buat pergerakan karakter lebih realistis": the studio timing is the DEFAULT for a film without "tween" (STUDIO_MOTION.md): every pose change
+// eases on Rick's snap curve over 12 frames, drawn new on every frame (ones), faces change as a step. "tween": false keeps the old instant pose swap.
+const TWEEN_DEFAULT = { frames: 12, ease: 'snap', face_frames: 0, ones: true };
 // MOTION LIBRARY (2026-11-11, CB: "we have motion test before why you dont use"): a pose named "m:<library id>" (m:hammer/A, m:sleep/A, m:walk/B ...) is a MOVE from
 // templates/motion_styles. It is drawn new on every second frame; mt = seconds since that pose began. puppets.mjs draws it (moveDraw).
 // kit_patch CARD SCALE (animator fix round 6): film.json "card_scale": { who: [[f, sx, sy], ...] } eased (smoothstep) between keys, 1 outside the first/last key
@@ -296,13 +300,13 @@ function tweened0(who, f) {
   let lo = -1; for (let i = 0; i < C.length && C[i].f0 <= f; i++) lo = i; if (lo < 0) return { ...st, ...face };
   const walk = /^walk/.test(st.pose || ''), N = walk ? (T.walk_frames ?? T.frames) : T.frames, d = f - C[lo].f0; if (d >= N) return { ...st, ...face };
   const u = (EASE[walk ? 'inout' : T.ease || 'out'] || EASE.out)((d + 1) / (N + 1));
-  return { ...st, ...face, tw: C[lo].from, u: Math.round(u * 20) / 20 };
+  return { ...st, ...face, tw: C[lo].from, u: Math.round(u * (T.ones ? 100 : 20)) / (T.ones ? 100 : 20) };   // on ones: fine steps, so the slow tail of the snap never repeats a frame
 }
 function perfAt(runs, f) { let lo = 0, hi = runs.length - 1; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (runs[mid].f0 <= f) lo = mid; else hi = mid - 1; } return runs[lo].state; }
 const getJSON = async u => { const r = await fetch(u); if (!r.ok) throw new Error('cannot load ' + u); return r.json(); };
 
 window.setup = async (cfg) => {
-  const dir = cfg.film.replace(/[^/]*$/, ''), film = await getJSON(cfg.film);
+  const dir = cfg.film.replace(/[^/]*$/, ''), film = await getJSON(cfg.film); if (film.tween === undefined) film.tween = { ...TWEEN_DEFAULT }; else if (film.tween === false) film.tween = null;
   const [camB, perf] = await Promise.all([getJSON(dir + 'out/plan/camera_baked.json'), getJSON(dir + 'out/plan/performance_baked.json')]);
   const words = await getJSON(dir + (film.words || 'voice/words.json')).catch(() => []);
   words.forEach(w => w._k = w.w.replace(/^[ .,?!"';:-]+|[ .,?!"';:-]+$/g, '').toLowerCase());
