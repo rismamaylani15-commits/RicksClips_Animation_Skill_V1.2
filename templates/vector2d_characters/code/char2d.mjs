@@ -510,7 +510,9 @@ const KNEE = (a, k, b, r = side ? 48 : 34) => { const f = v => v.toFixed(1), u =
   const headParts = front.splice(hstart).join('').replace(/stroke-width="([\d.]+)"/g, (m, w) => `stroke-width="${(+w / Math.sqrt(K)).toFixed(2)}"`);
   const lieArt = S.liePose && S.liePose.art, headG = h => lieArt === 'feet' ? back.unshift(`<g transform="translate(0,${(R * K * 1.15).toFixed(1)})">${h}</g>`) : lieArt === 'head' ? front.push(`<g transform="translate(0,${(R * K * 1.25).toFixed(1)})">${h}</g>`) : front.push(h);   // lying seen from the feet: the head is farthest, behind the belly, only its top half shows; from the head end it is nearest and covers the chest
   // CB 2026-11-15 "x1.1 is good, please make as standard": the whole head group (outline, face, hair, hat) is 1.1x wider than tall; S.headW overrides per character
-  headG(`<g transform="translate(${(S.headDx || 0) + cx},${(S.headDy || 0) + hy}) scale(${(K * (S.headW ?? 1.1)).toFixed(4)},${K}) rotate(${(M ? M.rot || 0 : 0) + (S.headTilt || 0)}) scale(${M ? M.sx || 1 : 1},${M ? M.sy || 1 : 1}) translate(${-cx},${-hy})">${headParts}</g>`);
+  const headSvg = `<g transform="translate(${(S.headDx || 0) + cx},${(S.headDy || 0) + hy}) scale(${(K * (S.headW ?? 1.1)).toFixed(4)},${K}) rotate(${(M ? M.rot || 0 : 0) + (S.headTilt || 0)}) scale(${M ? M.sx || 1 : 1},${M ? M.sy || 1 : 1}) translate(${-cx},${-hy})">${headParts}</g>`;
+  // RIG SPLIT (2026-12-13, Rigby2D rigs): S.split = {} takes the head group out (S.split.head, with S.split.hy = its centre) and draws the rest without it
+  if (S.split) { S.split.head = headSvg; S.split.hx = (S.headDx || 0) + cx; S.split.hy = (S.headDy || 0) + hy; S.split.R = R * K; S.split.bodyTop = bodyTop; S.split.bodyBot = bodyBot; S.split.ground = ground; } else headG(headSvg);
 
   front.push(...afterHead);
   const shadow = S.liePose || S.lieFlat ? '' : `<ellipse cx="${cx + 12}" cy="${ground + (S.shadowDy || 0)}" rx="${side ? 80 : 105}" ry="16" fill="#2a1a1f" opacity=".18"/>`;   // lying: no standing foot shadow (the film lays its own floor shadow)
