@@ -103,7 +103,7 @@ def camera_segments(F, tv_fix=None):
                 tv = tv_fix.get((ti, nx["_at"]), tv); nx["_tv"] = tv; nx["_gap"] = gap
                 s["_depart"] = nx["_arrive"] - tv
             else: s["_depart"] = tk["_f1"] + 1
-        for j, s in enumerate(S): _rest_motion(s, S[j - 1] if j else None, takes[0]["_S"][0])
+        for j, s in enumerate(S): s["_fps"] = fps; _rest_motion(s, S[j - 1] if j else None, takes[0]["_S"][0])
     return takes
 
 def _rest_motion(s, prev, first):
@@ -116,7 +116,7 @@ def _rest_motion(s, prev, first):
     v = vsub(s["aim"], s["pos"]); d = max(0.3, vlen(v)); far = s["_far"]; want = REST_PX.get(s.get("framing", "W"), 1.4)
     own = "creep" in s or "drift" in s
     s["_creep"] = s["creep"] if "creep" in s else PUSH
-    if "drift" in s: s["_slide"] = vmul(s["drift"], 1.0 / FPS); s["_slide_aim"] = s.get("drift_aim", 0.0)
+    if "drift" in s: s["_slide"] = vmul(s["drift"], 1.0 / s.get("_fps", FPS)); s["_slide_aim"] = s.get("drift_aim", 0.0)
     elif own: s["_slide"] = [0.0, 0.0, 0.0]; s["_slide_aim"] = 0.0
     else:
         up = s.get("up") or [0, 0, 1]; r = vcross(v, up); r = vnorm(r) if vlen(r) > 1e-6 else [1.0, 0.0, 0.0]
@@ -127,7 +127,8 @@ def _rest_motion(s, prev, first):
         if s.get("_v2") and d < D2["truck_d"]:                                                             # camera v2: a close subject fills the frame, so an arc round it reads parked; truck so the subject itself drifts
             m = REST_PX2.get(s.get("framing", "W"), 1.4) * d / (SEEN * fpx); s["_slide_aim"] = 1.0
         elif s.get("_v2"): m *= REST_PX2.get(s.get("framing", "W"), 1.4) / want
-        s["_slide"] = vmul(r, m)
+        s["_slide"] = vmul(r, m * FPS / s.get("_fps", FPS))   # REST_PX is px per 30 fps frame: same speed per second at any fps
+    if s["_creep"]: s["_creep"] = 1 - (1 - s["_creep"]) ** (FPS / s.get("_fps", FPS))      # PUSH / creep are per 30 fps frame
     if s.get("ends"):                                                                                      # walk the rest backwards from its last frame
         k = max(0, s["_depart"] - s["_arrive"] - 1); c = s["_creep"]; dk = vmul(s["_slide"], k)
         a0 = vsub(s["aim"], vmul(dk, s["_slide_aim"])); p_push = vsub(s["pos"], dk)
@@ -264,7 +265,7 @@ def _segments_v2(F, tv_fix=None):
         S[R[-1]]["_depart"] = tk["_f1"] + 1
         for j in range(L):
             if S[j]["_pass"]: S[j]["_depart"] = S[j]["_arrive"]
-        for k, j in enumerate(R): _rest_motion(S[j], S[R[k - 1]] if k else None, takes[0]["_S"][0])
+        for k, j in enumerate(R): S[j]["_fps"] = fps; _rest_motion(S[j], S[R[k - 1]] if k else None, takes[0]["_S"][0])
     return takes
 
 def _v2_path(nx, chain, p0, a0, l0):
