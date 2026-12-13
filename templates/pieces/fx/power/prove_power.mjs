@@ -1,5 +1,5 @@
 // prove_power.mjs (vfx-artist 2026-11-16): numeric proof of the six power effects. Run from anywhere: node templates/pieces/fx/power/prove_power.mjs
-// With the kit's own three.js (templates/threejs_film/vendor, r165), for every effect, under the scene AND under a moved, turned, scaled parent:
+// With the kit's own three.js (templates/threejs_film/vendor, r187), for every effect, under the scene AND under a moved, turned, scaled parent:
 //   1. the module loads and the factory builds (no document, no canvas, no WebGL needed)
 //   2. update(t) for t = -0.5 .. 3.0 s every 1/30 s (106 frames) throws nothing and leaves no NaN / Infinity in any position, scale, turn,
 //      opacity, uniform, vertex position or vertex colour

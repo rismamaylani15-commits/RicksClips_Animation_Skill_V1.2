@@ -12,3 +12,4 @@ Thumbs.db
 *.webm
 *.wav
 *.mp3
+/templates/film_example/out/
