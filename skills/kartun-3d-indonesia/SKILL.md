@@ -13,14 +13,17 @@ Bicara ke user dalam Bahasa Indonesia, kalimat pendek. Jangan bertanya kalau jaw
 Skill ini memakai ulang kit RicksClips (`KIT` = folder yang berisi `templates/threejs_film/`; biasanya dua tingkat di atas folder skill ini, atau env `RICKS_KIT`). Pembuat gambar, pengecek rencana dan tokoh semuanya milik kit. Skill ini hanya menambah tiga hal:
 1. Naskah Indonesia (`references/pola_naskah.md`).
 2. Suara Indonesia dan waktu kata (`scripts/suara_id.py`).
-3. Musik dan SFX tanpa pustaka (`scripts/musik_sfx.py`).
+3. Musik tema + efek suara dan latar dari **earshot** (`scripts/musik_sfx.py`; github.com/Leonxlnx/earshot).
+
+Tokoh digerakkan **Rigby2D** (inti runtime-nya ada di `templates/rigby2d_core`; editornya github.com/jaisurya-dev-art/rigby2d): setiap pose, wajah, kedip dan bentuk mulut adalah animasi di rig `.rigby` tokoh itu.
 
 Pakai skill `cartoon-3d-short` (pipeline penuh dengan gerbang persetujuan, kru agen, Blender) hanya kalau user memintanya. Skill ini satu sesi, tanpa gerbang.
 
 ## Langkah 0: siapkan (sekali per mesin)
 ```bash
 KIT=/path/ke/RicksClips_Animation_Skill_V1.2
-pip install -q piper-tts faster-whisper scipy        # suara offline + waktu kata + sintesis bunyi
+pip install -q piper-tts faster-whisper scipy        # suara offline + waktu kata + musik
+pip install -q "earshot @ git+https://github.com/Leonxlnx/earshot"   # efek suara dari kode, CPU, tanpa model (nama earshot di PyPI milik proyek lain)
 export NODE_PATH=$(npm root -g)                      # playwright global (sudah ada di sesi cloud)
 EP=$KIT/episodes/<slug-cerita>; mkdir -p $EP/voice $EP/sets
 ```
@@ -67,11 +70,12 @@ Salin struktur dari `$KIT/templates/film_example/film.json`. Contoh itu bisa dij
   - Wajah ada di `FACES`, `char2d.mjs` (`smug`, `laugh`, `shocked`, `angry`, `nervousSmile`, `skeptical`, `proud`, ...).
   - Setiap act memberi `look` (nama tokoh, titik dunia, atau `"cam"`).
   - Ejekan = tokoh pengejek menghadap kamera dengan wajah `laugh`/`smug`, pada kata pertama kutipannya.
+  - **Mulut bergerak (lip-sync Rigby2D)**: act ejekan diberi `"say": [i0, i1]` (indeks kata pertama dan terakhir kutipan di words.json). Pengecek rencana lalu menulis bentuk mulut per 2 frame dari ejaan kata; ejaan Indonesia yang fonetis cocok dengan aturan huruf ini. Narasi tidak menggerakkan mulut siapa pun: narator tidak tampak, seperti di video contoh.
 - **`fx`, `kicks`, `moods`, `sound`**:
   - `fx`: 1-2 per 10 detik, pada kata aksi.
   - `kicks`: guncangan kamera, hanya pada pukulan atau tabrakan.
   - `moods`: perubahan warna pada kata emosi.
-  - `sound`: satu event per aksi. Nama event bahasa Inggris berisi kata kunci bunyi (`coin_drop`, `crowd_laugh`, `whoosh_jump`, `door_slam`, `footsteps`), supaya `musik_sfx.py` memilih bunyi yang pas.
+  - `sound`: satu event per aksi dan per efek. earshot membuat bunyinya dari `"desc"` (bahasa Inggris, mis. `"desc": "coins pouring onto a table"`) atau dari nama event (`coin_drop` → "coin drop"). Kalau `sound/cues.md` menulis "the pick is a guess", pilih salah satu id yang ditawarkannya dengan `"sound_id": "coin/flip"`, lalu jalankan musik_sfx.py lagi.
 
 ## Langkah 4: set 3D (`$EP/sets/<tempat>.js`)
 Tulis satu modul per tempat dengan pola `$KIT/templates/threejs_film/sets/platform.js`:
@@ -107,12 +111,20 @@ Perbaiki dulu sebelum render penuh. Render penuh mahal: ±1 detik per frame, jad
 ## Langkah 7: render + bunyi + gabung
 ```bash
 node $KIT/templates/threejs_film/render.mjs film.json --animatic --scale 1      # out/animatic.mp4 (jalankan di background)
-python $KIT/skills/kartun-3d-indonesia/scripts/musik_sfx.py $EP --balik <detik kata "Soalnya">
+python $KIT/skills/kartun-3d-indonesia/scripts/musik_sfx.py $EP --balik <detik kata "Soalnya"> --ambience "<suasana tempat utama, Inggris>"
 ffmpeg -y -i out/animatic.mp4 -i sound/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest $EP/<slug>_final.mp4
 ```
 Musik dan SFX bisa dikerjakan selagi render berjalan.
 
-Kalau `templates/sound_kit/sound_config.json` menunjuk ke folder pustaka suara yang ADA di mesin ini, pakai alur pustaka di `SOUND_AND_MUSIC.md` (bunyi asli lebih baik). `musik_sfx.py` adalah cadangan.
+Baca `sound/cues.md`: setiap bunyi tercatat dengan pilihan earshot. Ganti event yang ditandai "guess" atau "not understood" (lihat langkah 3), lalu jalankan lagi; bunyi lama disimpan di `sound/takes/`.
+
+Contoh `--ambience`: "busy cafe", "city street", "crowd murmur", "night crickets", "rain on a roof". Kalau `templates/sound_kit/sound_config.json` menunjuk ke pustaka suara yang ADA di mesin ini, alur pustaka di `SOUND_AND_MUSIC.md` boleh dipakai sebagai gantinya.
+
+## Menyetel tokoh di editor Rigby2D (opsional)
+Render menyimpan rig setiap tokoh di `$EP/rigby/<tokoh>.rigby`, berisi animasi `move/...`, `pose/...`, `face/...`, `mouth/<bentuk>` dan `blink/...`.
+- Rig itu bisa dibuka di editor Rigby2D (github.com/jaisurya-dev-art/rigby2d, aplikasi desktop atau web) untuk memperhalus pose, wajah atau gerak.
+- Animasi yang diubah di editor menang atas bawaan kit. Pasang `"rigby_locked": true` di film.json supaya render ulang tidak menimpanya.
+- Jangan ubah paket tokoh `templates/vector2d_characters/`: paket itu terkunci.
 
 ## Langkah 8: cek akhir dan laporan
 ```bash
@@ -126,5 +138,6 @@ Laporan ke user, singkat, dalam Bahasa Indonesia:
 - naskah lengkap;
 - daftar tokoh dan tempat;
 - mana fakta dan mana bumbu cerita;
-- sumber suara (Piper offline / VO user) dan sumber bunyi (sintetis / pustaka);
+- sumber suara (Piper offline / VO user) dan sumber bunyi (earshot / pustaka);
+- rig Rigby2D tiap tokoh: `$EP/rigby/<tokoh>.rigby`.
 - apa yang belum sempurna.

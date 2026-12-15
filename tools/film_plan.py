@@ -912,7 +912,7 @@ def write(F, R, cam, perf, sp):
     out = os.path.join(F["_dir"], "out", "plan"); os.makedirs(out, exist_ok=True)
     json.dump(dict(fps=F["fps"], size=F.get("size", [1080, 1920]), stations=stations_table(F, cam), frames=cam), open(os.path.join(out, "camera_baked.json"), "w"))
     json.dump(perf, open(os.path.join(out, "performance_baked.json"), "w"))
-    ev = sorted([dict(t=round(fr(F, s["at"]) / float(F["fps"]), 3), name=s["name"], gain=s.get("gain", 0)) for s in F.get("sound", [])], key=lambda e: e["t"])
+    ev = sorted([dict(t=round(fr(F, s["at"]) / float(F["fps"]), 3), name=s["name"], gain=s.get("gain", 0), **{k: s[k] for k in ("desc", "sound_id") if k in s}) for s in F.get("sound", [])], key=lambda e: e["t"])
     json.dump(ev, open(os.path.join(out, "sound_events.json"), "w"), indent=1)
     json.dump(dict(gates=R, speed=[round(s, 2) for s in sp]), open(os.path.join(out, "plan_report.json"), "w"))
     fails = sum(r["status"] == "FAIL" for r in R); warns = sum(r["status"] == "WARN" for r in R)

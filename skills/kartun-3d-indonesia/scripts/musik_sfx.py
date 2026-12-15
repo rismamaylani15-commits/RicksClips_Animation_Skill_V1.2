@@ -1,13 +1,14 @@
 """Musik + efek suara buatan kode (tanpa pustaka suara), dicampur di bawah narasi. Untuk sesi cloud atau PC tanpa pustaka.
 
-python musik_sfx.py <folder_film> [--durasi 62.5] [--balik 41.2] [--lufs -16]
+python musik_sfx.py <folder_film> [--durasi 62.5] [--balik 41.2] [--lufs -16] [--ambience "busy cafe"]
 
 Baca:  <folder_film>/voice/voice.wav, <folder_film>/out/plan/sound_events.json (dibuat film_plan.py check).
 Tulis: <folder_film>/sound/mix.wav (48 kHz stereo, panjang = durasi film), sound/cues.md (daftar bunyi + waktu).
 - Musik: SATU tema jenaka (pizzicato + kotak musik + pad), diulang; mulai --balik (detik kalimat "Soalnya..."/"Ternyata...")
   tema dimainkan lebih terang dengan glockenspiel; turun di bawah suara, naik di jeda.
-- Efek: tiap event dipetakan dari kata di namanya ke bunyi sintetis (whoosh, pukulan, denting, tawa, langkah, ...).
-Pakai pustaka suara asli (templates/sound_kit, SOUND_AND_MUSIC.md) bila ada; skrip ini cadangan.
+- Efek: tiap event dibuat earshot (github.com/Leonxlnx/earshot) dari namanya ("coin_drop" -> "coin drop") atau kunci "desc".
+- Latar: --ambience "busy cafe" (boleh berulang), loop mulus earshot sepanjang film, -12 dB.
+Semua bunyi dibuat kode di CPU (tanpa model, tanpa unduhan), bebas dipakai.
 """
 import argparse, json, os, pathlib, subprocess, sys
 
@@ -19,28 +20,20 @@ sys.path.insert(0, str(KIT / "templates/audio"))
 import numpy as np  # noqa: E402
 from dsp import SR, ns, rng, st, lp, fades  # noqa: E402
 import instruments as I  # noqa: E402
-import sfx_gen as X  # noqa: E402
+try:
+    import earshot  # noqa: F401,E402
+except ImportError:
+    sys.exit('earshot belum terpasang: pip install "earshot @ git+https://github.com/Leonxlnx/earshot"')
 
-# kata di nama event -> pembuat bunyi (mono atau stereo), urutan = prioritas
-SFX = [
-    (("whip", "swish", "whoosh", "fly", "jump", "fall", "swing", "zoom", "run", "throw", "dash"), lambda r: X.whoosh(0.55, r) * 0.6),
-    (("laugh", "crowd", "murmur", "talk", "tawa"), lambda r: X.babble(1.6, r, 170, 1.0) * 0.5 + X.babble(1.6, r, 230, 1.1) * 0.4),
-    (("cheer", "applause", "clap"), lambda r: X.applause(1.8, r) * 0.25),
-    (("coin", "money", "cash", "click", "tick", "clink", "glass", "key", "bell", "ding", "flash", "spark", "shine"), lambda r: X.clink(r) * 0.7),
-    (("hit", "crash", "slam", "bang", "punch", "stamp", "smash", "knock", "impact", "dig", "hammer", "break"), lambda r: X.hammer_hit(r) * 0.45),
-    (("step", "walk", "foot", "stomp"), lambda r: np.concatenate([X.stroll_step(r), X.stroll_step(r), X.stroll_step(r)]) * 0.5),
-    (("bird", "morning"), lambda r: X.bird_chirps(2.5, r) * 0.4),
-    (("wind", "breeze"), lambda r: X.breeze(2.5, r) * 0.5),
-    (("drop", "land", "thump", "sit", "push", "pop", "dust"), lambda r: X.push_thump(r) * 0.6),
-]
-
-
-def sfx_for(name, r):
-    n = name.lower()
-    for keys, make in SFX:
-        if any(k in n for k in keys):
-            return keys[0], make(r)
-    return "thump", X.push_thump(r) * 0.4
+def earshot_take(desc, f, **kw):
+    """satu bunyi dari earshot (Leonxlnx/earshot, dibuat kode di CPU): (array stereo 48 kHz, ringkasan pilihan earshot)"""
+    from earshot.make import make
+    import soundfile as sf
+    r = make(desc, str(f), **kw)
+    y, sr = sf.read(r["files"][0], always_2d=True)
+    if sr != SR:
+        sys.exit(f"earshot memberi {sr} Hz, bukan {SR}")
+    return y.T, r["summary"].replace("\n", " / ")
 
 
 def add(buf, x, t):
@@ -80,6 +73,7 @@ def main():
     ap.add_argument("--durasi", type=float)
     ap.add_argument("--balik", type=float, default=1e9, help="detik mulai bagian 'Soalnya...' (tema lebih terang)")
     ap.add_argument("--lufs", type=float, default=-16.0)
+    ap.add_argument("--ambience", action="append", default=[], help='latar suasana dalam kata-kata (Inggris), mis. "busy cafe"')
     a = ap.parse_args()
     d = pathlib.Path(a.film)
     voice_f = d / "voice/voice.wav"
@@ -100,11 +94,17 @@ def main():
     fx = np.zeros((2, n))
     ev = d / "out/plan/sound_events.json"
     lines = ["| detik | event | bunyi |", "|---|---|---|"]
+    takes = d / "sound/takes"
+    takes.mkdir(parents=True, exist_ok=True)
     for i, e in enumerate(json.load(open(ev)) if ev.exists() else []):
-        kind, x = sfx_for(e["name"], rng(100 + i))
-        add(fx, fades(x, 0.002, 0.05) * 10 ** (e.get("gain", 0) / 20), e["t"])
-        lines.append(f"| {e['t']:.2f} | {e['name']} | {kind} (sintetis) |")
-    fx *= 10 ** (-12 / 20) / (np.abs(fx).max() + 1e-9) if np.abs(fx).max() > 0 else 0
+        desc = e.get("desc") or e["name"].replace("_", " ")
+        x, why = earshot_take(desc, takes / f"{i:02d}_{e['name']}.wav", seed=i + 1, **({"sound": e["sound_id"]} if e.get("sound_id") else {}))
+        add(fx, fades(x, 0.002, 0.05) * 10 ** ((e.get("gain", 0) - 9) / 20), e["t"])   # earshot: -14..-18 LUFS per bunyi; -9 dB di bawah suara
+        lines.append(f"| {e['t']:.2f} | {e['name']} | {why} |")
+    for k, desc in enumerate(a.ambience):                                       # latar suasana: loop mulus sepanjang film
+        x, why = earshot_take(desc, takes / f"amb{k}.wav", dur=dur + 0.5)
+        add(fx, x * 10 ** (-12 / 20), 0.0)
+        lines.append(f"| 0.00-{dur:.2f} | ambience | {why} |")
 
     mix = st(voice) + m + fx
     out = d / "sound"
@@ -115,7 +115,7 @@ def main():
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-af", f"loudnorm=I={a.lufs}:TP=-1.0:LRA=7",
                     "-ar", str(SR), "-t", f"{dur:.3f}", str(out / "mix.wav")], check=True)
     raw.unlink()
-    (out / "cues.md").write_text("# Bunyi film (semua sintetis, dibuat kode)\n\n" + "\n".join(lines) + "\n", encoding="utf-8")
+    (out / "cues.md").write_text("# Bunyi film (musik: sintetis kit; efek dan latar: earshot). Pilihan guess = ganti nama/desc event\n\n" + "\n".join(lines) + "\n", encoding="utf-8")
     print(f"mix.wav {dur:.2f} s, {len(lines) - 2} efek, musik balik @ {a.balik if a.balik < 1e8 else '-'}")
 
 
