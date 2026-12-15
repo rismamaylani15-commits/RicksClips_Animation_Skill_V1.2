@@ -54,6 +54,8 @@ face(0); blink(1.62);
   for (const [t, y] of [[0, -6], [0.09, -16], [0.25, 8], [0.5, -6], [0.59, -16], [0.75, 8], [1.0, -6]]) tr('hip', t, 0, y, EIO);
   for (const [t, r] of [[0, -4], [0.25, -5.5], [0.5, -4], [0.75, -5.5], [1, -4]]) rot('hip', t, r, EIO);
   for (const [t, r] of [[0, 2], [0.5, -2], [1, 2]]) rot('chest', t, r, EIO);
+  // body bounce: the torso squashes a little as the weight lands, stretches through the passing pose
+  for (const [t, k] of [[0, 1], [0.09, 0.965], [0.25, 1.025], [0.5, 1], [0.59, 0.965], [0.75, 1.025], [1, 1]]) sc('chest', t, 2 - k, k, EIO);
   const headK = [[0, 1.5, EIO], [0.25, -2, EIO], [0.5, 1.5, EIO], [0.75, -2, EIO], [1, 1.5, EIO]]; follow(headK, 0.05, 1, (t, v, c) => rot('head', Math.min(t, T), v, c)); rot('head', 0, 1.5);
   follow([[0, 2, EIO], [0.25, -3, EIO], [0.5, 2, EIO], [0.75, -3, EIO], [1, 2, EIO]], 0.1, 1, (t, v, c) => rot('hat', Math.min(t, T), v, c)); rot('hat', 0, 2);
   // arms swing against the legs: the near arm (r) goes forward with the far leg (l)
@@ -76,6 +78,7 @@ face(0); blink(1.62);
   for (const [t, y] of [[0, -22], [0.05, -32], [0.16, 18], [0.3, -22], [0.35, -32], [0.46, 18], [0.6, -22]]) tr('hip', t, 0, y, EIO);
   for (const [t, r] of [[0, -13], [0.15, -15], [0.3, -13], [0.45, -15], [0.6, -13]]) rot('hip', t, r, EIO);
   for (const [t, r] of [[0, 4], [0.3, -4], [0.6, 4]]) rot('chest', t, r, EIO);
+  for (const [t, k] of [[0, 1], [0.05, 0.94], [0.16, 1.045], [0.3, 1], [0.35, 0.94], [0.46, 1.045], [0.6, 1]]) sc('chest', t, 2 - k, k, EIO);   // harder landings: deeper squash
   follow([[0, -3, EIO], [0.15, 2, EIO], [0.3, -3, EIO], [0.45, 2, EIO], [0.6, -3, EIO]], 0.04, 1, (t, v, c) => rot('head', Math.min(t, T), v, c)); rot('head', 0, -3);
   follow([[0, 5, EIO], [0.15, -4, EIO], [0.3, 5, EIO], [0.45, -4, EIO], [0.6, 5, EIO]], 0.07, 1, (t, v, c) => rot('hat', Math.min(t, T), v, c)); rot('hat', 0, 5);
   for (const [s, ph] of [['r', 0.3], ['l', 0]]) { const k = [[ph, 120, 230], [(ph + 0.3) % T, -60, 170]].sort((a, b) => a[0] - b[0]); for (const [t, dx, dy] of k) hand(s, t, dx, dy, EIO); hand(s, T, ...k[0].slice(1), EIO); }
