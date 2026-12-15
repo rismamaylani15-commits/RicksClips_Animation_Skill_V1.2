@@ -10,6 +10,7 @@ import { initPuppets, svgFor, stateKey, metrics, CARD, moveHands, moveFeet, pose
 import { lieOf } from './poses.mjs';
 import { lieLayout, placeLying } from './lie_cam.mjs';
 import { kit3dFlags, makeKit3d } from './look3d.mjs';
+import { makeDress, countDressing } from './dress3d.mjs';   // 2026-12-15: ctx.dress (props) + the dressing gate (60 things, 15 kinds per place)
 
 let MOTION = null;
 const B2T = p => new THREE.Vector3(p[0], p[2], -p[1]);          // plan is metres, Z up, Y forward (Blender) -> three is Y up, -Z forward
@@ -343,8 +344,11 @@ window.setup = async (cfg) => {
     const mod = await import((own ? dir : './') + 'sets/' + set + '.js');
     const k3 = makeKit3d(THREE, scene, L, kit3dFlags(film, pl), toonMat);   // kit 2026-11-15 (look3d.mjs, PBR_FEATURES.md): opt-in real metal, relief, sky, trees; film.json "kit3d" switches them on, off = the old toon picture
     const ctx = { THREE, B2T, film, place: pl, light: L, toon: toonMat, pbr: k3.pbr, relief: k3.relief, sky: k3.sky, trees: k3.trees, fx: k3.fx /* FX BOLT HOOK 2026-11-15: ctx.fx.bolt (fx_bolt.mjs) */ };
+    ctx.dress = makeDress(THREE, scene, B2T, toonMat, k3.relief, k3.pbr);
     baseLight(scene, L); const built = (await mod.build(THREE, scene, film, ctx)) || {};
     R.places[name] = { scene, L, set, update: k3.finish(renderer, built.update), anchors: built.anchors || {} };
+    // DRESSING GATE (CB_RULES 11i): no empty background. At least 60 things of 15 kinds in every place (film.json places.<name>.dressing_min = [things, kinds] for a place that must stay bare, with its reason in PICTURE_PLAN.md)
+    { const d = countDressing(scene), min = pl.dressing_min || film.dressing_min || [60, 15]; R.places[name].dressing = { ...d, min, ok: d.things >= min[0] && d.kinds >= min[1] }; }
     // lamps bloom (Rick: every lamp, headlight and lens glows): a soft additive halo on each lit lens or globe, depth-tested so things in front hide it
     scene.updateMatrixWorld(true); const lamps = []; scene.traverse(o => { if (o.isMesh && o.userData.role === 'lamp' && /lens|globe/.test(o.name) && !/halo/.test(o.name)) lamps.push(o); });
     for (const o of lamps) { o.geometry.computeBoundingSphere(); const r = o.geometry.boundingSphere.radius, sp = glowSprite('#' + o.material.color.getHexString(), .6); sp.scale.setScalar(r * 9); sp.position.set(0, 0, o.geometry.type === 'CircleGeometry' ? r * 1.2 : 0); o.add(sp); }
@@ -362,7 +366,7 @@ window.setup = async (cfg) => {
   }
   R.fx = (film.fx || []).map(e => ({ ...e, f: fr(e.at) })); R.moods = (film.moods || []).map(e => ({ ...e, f: fr(e.at) })); R.trans = (film.transitions || []).map(e => ({ ...e, f: fr(e.at) }));
   R.hl = (film.highlights || []).map(e => ({ ...e, f: fr(e.at), n: Math.max(2, Math.round((e.s ?? 1.2) * (film.fps || 30))) }));
-  return { frames: R.end, fps: R.fps, W, H, cast: Object.keys(R.cards), places: Object.keys(R.places) };
+  return { frames: R.end, fps: R.fps, W, H, cast: Object.keys(R.cards), places: Object.keys(R.places), dressing: Object.fromEntries(Object.entries(R.places).map(([k, p]) => [k, p.dressing])) };
 };
 
 function toonMat(color, opt = {}) {                                                  // 3-step toon shading shared by every set

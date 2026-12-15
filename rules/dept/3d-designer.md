@@ -160,3 +160,6 @@ Why: Rule No. 1 makes Rick the floor, and a floor alone makes a copy. The old st
 
 ### from 11a2. QUALITY TIERS: STANDARD, PREMIUM, ULTRA (CB 2026-11-16: "can se set quality bar. lik
 - armor 1.66 billion (63.5 s, the old pipeline with light, colour, effects and Blender rounds);
+
+### from 11i. THE WORLD AT RICK'S DETAIL: a measured detail gate and a dressing step, standard for 
+- TEXTURED SURFACES ONLY: every wall, floor, ground and roof takes a ctx.relief texture (never a plain toon colour once kit3d is on): stone, brick, tile, cobble, plaster, wood, concrete, paint, wallpaper, carpet, parquet, metalsheet, mud, grass, bark. Every relief texture is aged (large colour patches; walls get grime streaks running down; floors get dirt and specks), so no surface reads as a flat new colour.

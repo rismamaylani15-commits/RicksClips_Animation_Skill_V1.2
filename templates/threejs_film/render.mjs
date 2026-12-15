@@ -49,6 +49,10 @@ const browser = await chromium.launch(), page = await browser.newPage({ viewport
 page.on('console', m => { if ((m.type() === 'warning' || m.type() === 'error') && !/GL Driver Message/.test(m.text())) console.log('[page]', m.text()); }); page.on('pageerror', e => console.log('[page error]', e.message));
 await page.goto(`${BASE}/kit/film_page.html`);
 const info = await page.evaluate(c => window.setup(c), { film: '/ep/' + path.basename(FILM), W, H, captions: !has('--no-captions'), sheets: SHEETS, rigs: fs.existsSync(path.join(EP, 'rigby')) ? fs.readdirSync(path.join(EP, 'rigby')).filter(n => n.endsWith('.rigby')) : [], epSets: fs.existsSync(path.join(EP, 'sets')) ? fs.readdirSync(path.join(EP, 'sets')) : [] });
+// DRESSING GATE (CB_RULES 11i, 2026-12-15): every place holds at least 60 things of 15 kinds (no empty background). Report: out/plan/dressing.json
+const sparse = Object.entries(info.dressing || {}).filter(([, d]) => d && !d.ok);
+fs.mkdirSync(path.join(OUT, 'plan'), { recursive: true }); fs.writeFileSync(path.join(OUT, 'plan', 'dressing.json'), JSON.stringify(info.dressing || {}, null, 1));
+for (const [pl, d] of Object.entries(info.dressing || {})) if (d) console.log(`dressing: ${d.ok ? 'PASS' : 'FAIL'} ${pl}: ${d.things} things, ${d.kinds} kinds (min ${d.min[0]} / ${d.min[1]})${d.ok ? '' : ' -> add props: ctx.dress.scatter / ctx.dress.wall in sets/' + pl + '.js (templates/threejs_film/dress3d.mjs)'}`);
 const stage = page.locator('#stage');
 const shot = async (f, file) => { await page.evaluate(f => window.renderFrame(f), f); await stage.screenshot({ path: file }); };
 console.log(`film: ${info.frames} frames at ${info.fps} fps, ${W}x${H}, cast ${info.cast.join(', ')}`);
@@ -160,3 +164,4 @@ if (has('--export-lock')) {
     const f = path.join(EP, 'rigby', r.who + '.rigby'), tmp = f + '.tmp'; fs.writeFileSync(tmp, zip(files)); fs.renameSync(tmp, f);
     console.log(`rigby: ${path.relative(EP, f)} (${JSON.parse(r.json).animations.length} animations, ${r.seeded} seeded this render)`); } }
 await browser.close(); server.close();
+if (sparse.length && !has('--allow-sparse')) { console.error(`dressing gate FAIL: ${sparse.map(([p]) => p).join(', ')} (fewer than 60 things / 15 kinds). --allow-sparse renders a test anyway.`); process.exit(1); }

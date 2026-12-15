@@ -97,3 +97,17 @@ How each stretch uses it:
 
 Cost: one bolt = a few thousand vertices, 2 ribbon draw calls + sparks + 2-11 sprites; spark simulation is deterministic per frame (each frame renders alone) and costs well under 1 ms. The whole test frame draws in 16-17 ms (two bolts, kit3d on).
 Limits: the soft glow piles up where the channel runs toward the lens (a big lilac bloom around the strike, see STATE.md); DOF blurs a very far bolt (its depth is the sky's); additive ribbons draw over clouds that are nearer than the bolt (clouds write no depth).
+
+## 2026-12-15: aged textures, six more kinds, the dressing kit
+
+- `ctx.relief` kinds added: `concrete` (pores, form lines, a few hairline cracks), `paint` (roller stipple, chips showing the plaster), `wallpaper`
+  (stripes, diamond motif, seams), `carpet` (pile), `parquet` (basket weave), `metalsheet` (corrugated, rust). Every kind is now AGED in the
+  texture itself: large colour patches; walls (plaster, brick, concrete, paint, wallpaper, metalsheet) get grime streaks running down; floors
+  (stone, tile, cobble, wood, parquet, carpet) get dirt and specks. `mud` is now packed earth with a few pebbles (was large blobs); plaster and
+  concrete cracks sit in a few patches only.
+- `ctx.dress` (`dress3d.mjs`): 38 detailed props (crates, barrels, sacks, pots, bottles, books, chairs, tables, shelves, lamps, lanterns, buckets,
+  rocks, bushes, plants, signs, posters, frames, clocks, curtains, rugs, baskets, pipes, vents, wheels, fences, benches, bins, logs, hay bales,
+  cones, planks, tyres, umbrellas, ...). `scatter({ area, n, kinds, avoid, gap, seed, z })`, `wall({ from, to, n, kinds, face, z })`, `prop(kind, at, opts)`.
+  Materials come from the kit, so a prop is textured with kit3d on and toon with it off.
+- DRESSING GATE (CB_RULES 11i): `countDressing(scene)` after `build()`; every place needs 60 things of 15 kinds. `render.mjs` prints the
+  result, writes `out/plan/dressing.json`, exits 1 on a FAIL (`--allow-sparse` for tests). The demo set `sets/platform.js` shows the use.

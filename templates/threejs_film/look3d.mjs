@@ -1,7 +1,7 @@
 // LOOK3D (kit 2026-11-15, CB on the lightning spear film: "iron speeer need metallic detail and the sky looks weired", "stomr bell made metallic gold.
 // even the floor looks to vector with no textuire. the trees also"). OPT-IN features for set modules, handed to build(THREE, scene, film, ctx) as
 //   ctx.pbr.metal(kind, opts)        iron | bronze | gold | brass | steel | wet : MeshPhysicalMaterial, env map from the place's own sky (PMREM), procedural normal + roughness
-//   ctx.relief(kind, colorHex, opts) stone | brick | tile | cobble | plaster | wood | mud | bark | grass : toon light look + normal map + colour variation per stone / board
+//   ctx.relief(kind, colorHex, opts) stone | brick | tile | cobble | plaster | wood | mud | bark | grass | concrete | paint | wallpaper | carpet | parquet | metalsheet (aged: patches, wall grime, floor dirt) : toon light look + normal map + colour variation per stone / board
 //   ctx.sky.clouds(opts)             storm kinds painted per pixel on the dome (anvil deck, storm wall, rain curtains, scud), clear-day lit soft cloud layers; kinds dusk-storm | clear-day | rain-overcast | night-storm
 //   ctx.sky.flash(where, strength)   lights the storm clouds from inside around one direction / world point (a bolt); strength 0 = off
 //   ctx.trees.tree(opts)             cypress | olive | oak | blossom : bark trunk, 2-3 forks, 20-60 leaf clusters of many leaf cards with a light and a shade side
@@ -57,15 +57,16 @@ const RELIEF = {
     const [f1, f2, id] = voro(u, v, 10, s, .55), e = f2 - f1, n = fbm(u, v, 10, 4, s + 3), dome = Math.sqrt(cl(e * 2.2)) * (.8 + .2 * cl(1 - f1 * 1.6));
     return { h: dome * (.85 + .15 * n), k: .74 + .45 * h2(id, 1, s) + (n - .5) * .3, m: 1 - sm(.03, .16, e) }; } },
   plaster: { N: 512, str: 2.2, joint: .72, gen(u, v, s) {
-    const n = fbm(u, v, 4, 6, s), b = fbm(u, v, 3, 3, s + 5), cr = Math.abs(fbm(u, v, 5, 4, s + 9) - .5);
-    return { h: n * .7 + b * .3 - (cr < .012 ? .3 : 0), k: .88 + (b - .5) * .35 + (n - .5) * .15, m: cr < .012 ? .7 : 0 }; } },
+    const n = fbm(u, v, 4, 6, s), b = fbm(u, v, 3, 3, s + 5), cr = Math.abs(fbm(u, v, 5, 4, s + 9) - .5) < .009 && fbm(u, v, 2, 2, s + 13) > .6;   // 2026-12-15: hairline cracks in a few patches, not contour loops everywhere
+    return { h: n * .7 + b * .3 - (cr ? .3 : 0), k: .88 + (b - .5) * .35 + (n - .5) * .15, m: cr ? .7 : 0 }; } },
   wood: { N: 512, str: 4, joint: .35, gen(u, v, s) {           // planks along u: boards, grain, a knot now and then, dark gaps
     const B = 5, r = Math.floor(v * B), fv = v * B - r, L = Math.floor(wrapI(u + h2(r, 2, s), 1) * 2), fu = wrapI(u + h2(r, 2, s), 1) * 2 - L, e = Math.min(fv, 1 - fv, fu * 3, (1 - fu) * 3) * 12;
     const w = fbm(u, v, 4, 3, s + r), g = .5 + .5 * Math.sin((v * B * 22 + w * 9 + h2(r, L, s) * 6) * Math.PI), kx = fu - h2(r, L, s + 4), ky = fv - .5, knot = Math.exp(-(kx * kx * 120 + ky * ky * 30)) * (h2(r, L, s + 8) > .6 ? 1 : 0);
     return { h: sm(.05, .3, e) * (.85 + .1 * g) - knot * .2, k: .8 + .3 * h2(r, L, s + 1) + (g - .5) * .22 - knot * .3, m: 1 - sm(.05, .25, e) }; } },
-  mud: { N: 512, str: 3.5, joint: .6, gen(u, v, s) {
-    const n = fbm(u, v, 5, 6, s), p = fbm(u, v, 3, 3, s + 4), rut = Math.abs(Math.sin((v * 3 + fbm(u, v, 2, 2, s + 6) * .6) * Math.PI * 2));
-    const wet = sm(.58, .66, p); return { h: n * (1 - wet) * .9 - (1 - rut) * .15, k: .9 + (n - .5) * .5 - wet * .25, m: wet * .5 }; } },
+  mud: { N: 512, str: 3.5, joint: .6, gen(u, v, s) {           // packed earth: fine grain, small damp patches, pebbles and grit (2026-12-15: was big camouflage blobs)
+    const n = fbm(u, v, 8, 6, s), p = fbm(u, v, 6, 3, s + 4), rut = Math.abs(Math.sin((v * 3 + fbm(u, v, 2, 2, s + 6) * .6) * Math.PI * 2));
+    const [f1, f2, id] = voro(u, v, 18, s + 8, .9), peb = h2(id, 2, s) > .8 ? sm(.0, .2, f2 - f1) : 0, grit = sm(.9, .96, vn(u * 256, v * 256, 256, s + 9));   // pebbles = whole irregular cells, a few
+    const wet = sm(.62, .7, p); return { h: n * (1 - wet * .5) * .8 - (1 - rut) * .1 + peb * .5 + grit * .1, k: .92 + (n - .5) * .4 - wet * .08 + peb * (h2(id, 3, s) - .4) * .4 - grit * .2, m: wet * .2 }; } },
   bark: { N: 512, str: 6, joint: .45, gen(u, v, s) {           // vertical fissures (u around the trunk, v up it)
     const ridge = Math.abs(fbm(u, v * .25, 8, 4, s) - .5) * 2, f = sm(.02, .25, ridge), n = fbm(u, v, 16, 3, s + 2);
     return { h: f * (.7 + .3 * n), k: .8 + .35 * n, m: 1 - f }; } },
@@ -73,7 +74,41 @@ const RELIEF = {
     const c = fbm(u, v, 6, 4, s), bl = vn(u * 220, v * 60, 220, s + 3), bare = sm(.62, .7, fbm(u, v, 3, 3, s + 9));
     return { h: (c * .6 + bl * .4) * (1 - bare * .6), k: .78 + (c - .5) * .6 + (bl - .5) * .35, m: bare * .9 }; } },
 };
-const JOINT = { stone: '#5a5048', brick: '#cfc6b8', tile: '#bdb6aa', cobble: '#3e342c', plaster: '#8a8076', wood: '#2e2016', mud: '#3a2a1e', bark: '#2a1e16', grass: '#7a6248' };
+// 2026-12-15 (the skill owner: "Perbaiki tekstur dinding, lantai dan lain lain" = fix the wall, floor and other textures): six more kinds for
+// walls and floors, and every kind now carries age: large colour patches, grime streaks running down walls, dirt, scuffs and specks on floors.
+const fr = x => x - Math.floor(x);
+Object.assign(RELIEF, {
+  concrete: { N: 512, str: 2.6, joint: .6, gen(u, v, s) {     // cast concrete: soft clouds, pores, faint form-board lines, hairline cracks
+    const n = fbm(u, v, 8, 5, s), b = fbm(u, v, 3, 3, s + 5), pore = sm(.84, .9, vn(u * 128, v * 128, 128, s + 2)), line = 1 - sm(0, .012, Math.abs(fr(v * 4) - .5) - .488), cr = Math.abs(fbm(u, v, 5, 4, s + 9) - .5) < .006 && fbm(u, v, 2, 2, s + 13) > .62 ? 1 : 0;
+    return { h: .55 + n * .3 - pore * .35 - line * .15 - cr * .3, k: .9 + (b - .5) * .3 + (n - .5) * .18, m: pore * .5 + line * .25 + cr * .6 }; } },
+  paint: { N: 512, str: 1.6, joint: 1.1, gen(u, v, s) {        // painted wall: roller stipple, soft unevenness, chips showing the plaster under it
+    const st = vn(u * 96, v * 96, 96, s), n = fbm(u, v, 4, 3, s), chip = sm(.71, .735, fbm(u, v, 6, 5, s + 3));
+    return { h: .6 + st * .12 + n * .1 - chip * .25, k: .95 + (n - .5) * .12 + (st - .5) * .05, m: chip * .85 }; } },
+  wallpaper: { N: 512, str: 1.2, joint: .55, gen(u, v, s) {    // striped paper with a small diamond motif, seams between the strips
+    const x = u * 8, y = v * 8, sx = fr(x), dd = Math.abs(fr(x * 2) - .5) + Math.abs(fr(y * 2) - .5), motif = 1 - sm(.14, .17, dd), seam = 1 - sm(0, .02, Math.min(sx, 1 - sx)), n = fbm(u, v, 4, 3, s);
+    return { h: .5 + motif * .08 - seam * .3 + n * .05, k: (sx < .5 ? 1 : .9) + (n - .5) * .12, m: motif * .45 + seam * .5 }; } },
+  carpet: { N: 512, str: 2.4, joint: 1, gen(u, v, s) {          // pile: fine fibres over soft worn patches
+    const f = vn(u * 256, v * 256, 256, s), g = vn(u * 96, v * 96, 96, s + 4), n = fbm(u, v, 5, 3, s + 7);
+    return { h: f * .55 + g * .25 + n * .2, k: .82 + (f - .5) * .3 + (g - .5) * .12 + (n - .5) * .2, m: 0 }; } },
+  parquet: { N: 512, str: 3.5, joint: .4, gen(u, v, s) {       // basket-weave parquet: squares of three strips, the grain turning square by square
+    const G = 6, cx = u * G, cy = v * G, a = Math.floor(cx), b = Math.floor(cy), p = (a + b) & 1, fx = cx - a, fy = cy - b, t = p ? fy : fx, along = p ? fx : fy, st = Math.floor(t * 3), ft = t * 3 - st;
+    const e = Math.min(ft, 1 - ft, along * 3, (1 - along) * 3) * 10, w = fbm(u, v, 6, 3, s + st), g = .5 + .5 * Math.sin((along * 14 + w * 6 + h2(a * 3 + st, b, s) * 5) * Math.PI);
+    return { h: sm(.05, .3, e) * (.86 + .1 * g), k: .78 + .32 * h2(a * 3 + st, b, s + 1) + (g - .5) * .2, m: 1 - sm(.05, .25, e) }; } },
+  metalsheet: { N: 512, str: 4, joint: .9, gen(u, v, s) {      // corrugated sheet: ridges, rust in patches and running down from the top
+    const rg = .5 + .5 * Math.sin(u * 24 * Math.PI * 2), n = fbm(u, v, 4, 4, s), rust = sm(.58, .72, n * .7 + fbm(u, .5, 16, 3, s + 2) * .3 * (1 - v));
+    return { h: rg * .8 + n * .1, k: .88 + (rg - .5) * .16 + (n - .5) * .15, m: rust * .75 }; } },
+});
+const JOINT = { stone: '#5a5048', brick: '#cfc6b8', tile: '#bdb6aa', cobble: '#3e342c', plaster: '#8a8076', wood: '#2e2016', mud: '#3a2a1e', bark: '#2a1e16', grass: '#7a6248',
+  concrete: '#5e5a54', paint: '#c9bfae', wallpaper: '#7a5a4a', carpet: '#000000', parquet: '#3a2616', metalsheet: '#7a4626' };
+// AGE on every kind: big colour patches; walls get grime streaks running down; floors get dirt, scuffs and specks
+const WALLISH = new Set(['plaster', 'brick', 'concrete', 'paint', 'wallpaper', 'metalsheet']), FLOORISH = new Set(['stone', 'tile', 'cobble', 'wood', 'parquet', 'carpet']);
+function aged(kind, o, u, v, s) {
+  const macro = fbm(u, v, 2, 3, s + 77); let k = o.k * (.88 + .24 * macro), h = o.h;
+  if (WALLISH.has(kind)) { const streak = sm(.58, .8, fbm(u, .37, 12, 3, s + 51)) * sm(.35, .8, fbm(u, v, 2, 2, s + 53)); k *= 1 - .16 * streak; }
+  if (FLOORISH.has(kind)) { const dirt = sm(.56, .82, fbm(u, v, 3, 4, s + 61)), speck = sm(.94, .97, vn(u * 256, v * 256, 256, s + 63));
+    k *= (1 - .22 * dirt) * (1 - .35 * speck); h -= speck * .15; }
+  return { h, k, m: o.m };
+}
 
 // ---------- METAL presets ----------
 const METAL = {
@@ -104,7 +139,7 @@ export function makeKit3d(THREE, scene, L, F, toon) {
   function reliefMaps(kind, color, seed) {
     const key = 'relief|' + kind + '|' + color + '|' + seed; if (cache.has(key)) return cache.get(key);
     const P = RELIEF[kind] || RELIEF.stone, N = P.N, H = new Float32Array(N * N), C = new Uint8ClampedArray(N * N * 4), base = hexRGB(color), jn = hexRGB(JOINT[kind] || '#4a4038'), jo = base.map((b, i) => b * P.joint * .5 + jn[i] * .5);
-    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const o = P.gen(x / N, y / N, seed), i = y * N + x, k = cl(o.k, .3, 1.6), m = cl(o.m); H[i] = o.h; const ao = .72 + .28 * cl(o.h);   // cavities darker: the relief reads even where the light is flat
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const o = aged(kind, P.gen(x / N, y / N, seed), x / N, y / N, seed), i = y * N + x, k = cl(o.k, .3, 1.6), m = cl(o.m); H[i] = o.h; const ao = .72 + .28 * cl(o.h);   // cavities darker: the relief reads even where the light is flat
       for (let c = 0; c < 3; c++) C[i * 4 + c] = 255 * cl((base[c] * k * (1 - m) + jo[c] * m) * ao); C[i * 4 + 3] = 255; }
     const out = { map: dataTex(THREE, C, N, true), normal: dataTex(THREE, normalBytes(H, N, P.str), N, false) }; cache.set(key, out); return out; }
   function relief(kind, colorHex, opts = {}) {
@@ -114,7 +149,7 @@ export function makeKit3d(THREE, scene, L, F, toon) {
     // metres per texture repeat (texel density). REAL = real-world size (2026-11-15 fix: cobble 0.18 m, flag 0.5 m, brick 0.23 x 0.077 m, roof tile row 0.3 m).
     // opts.scale keeps its old numbers but is read as a MULTIPLIER of the old default (LEGACY), so a set that passed scale keeps its proportion and shrinks with
     // the new real size; scale 1.4 on a cobble = exactly the default. opts.size = absolute metres per repeat (wins).
-    const LEGACY = { cobble: 1.4, stone: 3.2, brick: 1.6, tile: 1.8, wood: 2.4, bark: 1.0, grass: 2.5, mud: 3, plaster: 3 }, REAL = { ...LEGACY, cobble: 1.8, stone: 2.0, brick: .92 }, lg = LEGACY[kind] || 2;
+    const LEGACY = { cobble: 1.4, stone: 3.2, brick: 1.6, tile: 1.8, wood: 2.4, bark: 1.0, grass: 2.5, mud: 3, plaster: 3, concrete: 3, paint: 2.5, wallpaper: 1.6, carpet: 1.2, parquet: 1.8, metalsheet: 1.6 }, REAL = { ...LEGACY, cobble: 1.8, stone: 2.0, brick: .92 }, lg = LEGACY[kind] || 2;
     m.userData.k3scale = opts.size ?? (REAL[kind] || 2) * (opts.scale ?? lg) / lg;
     m.userData.k3kind = kind; used.relief.push(m); return m; }
 

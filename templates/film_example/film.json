@@ -1,6 +1,7 @@
 {
  "title": "DEMO: The Station Master Who Stopped Every Clock (pipeline example, not a fact-checked story)",
  "fps": 30,
+ "kit3d": true,
  "size": [
   1080,
   1920

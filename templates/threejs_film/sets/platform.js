@@ -1,4 +1,5 @@
-// DEMO SET: a railway platform. Simple toon set for the storyboard / animatic stage (no textures, no final look).
+// DEMO SET: a railway platform. Textured surfaces (ctx.relief: flagstones, brick, plaster, sleepers, turf) and 60+ things of 15+ kinds
+// (ctx.dress, templates/threejs_film/dress3d.mjs) so it passes the DRESSING GATE (CB_RULES 11i): no empty background.
 // A set module exports build(THREE, scene, film, ctx) and may return { update(f, t), anchors: { name: [x, y, z] | f => [x, y, z] } }.
 // Coordinates are the plan's: metres, Z up, Y away from the opening camera. ctx.B2T converts, ctx.toon(colour) is the shared toon material.
 // Every mesh gets a NAME and a ROLE (ground, wood, metal, cloth, glass, stone, brick, plaster, roof, water, foliage, lamp), or an exact
@@ -6,16 +7,16 @@
 export function build(THREE, scene, film, ctx) {
   const { B2T, toon } = ctx, n = {};
   const add = (m, name, role, o = {}) => { n[name] = (n[name] || 0) + 1; m.name = n[name] > 1 ? `${name}_${String(n[name]).padStart(2, '0')}` : name; m.userData.role = role; if (o.mat) m.userData.mat = o.mat; m.castShadow = o.cast ?? true; m.receiveShadow = true; (o.parent || scene).add(m); return m; };
-  const box = (name, role, w, d, h, at, col, o = {}) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), toon(col)); m.position.copy(B2T([at[0], at[1], at[2] + h / 2])); if (o.rot) m.rotation.y = o.rot; return add(m, name, role, o); };
+  const box = (name, role, w, d, h, at, col, o = {}) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), o.relief ? ctx.relief(o.relief, col, { seed: o.seed ?? 1 }) : toon(col)); m.position.copy(B2T([at[0], at[1], at[2] + h / 2])); if (o.rot) m.rotation.y = o.rot; return add(m, name, role, o); };
   const cyl = (name, role, r, h, at, col, o = {}) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(o.r2 ?? r, r, h, o.seg ?? 16), toon(col)); m.position.copy(B2T([at[0], at[1], at[2] + h / 2])); return add(m, name, role, o); };
   const flat = (name, role, geo, col, at, o = {}) => { const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: col })); if (at) m.position.copy(at); return add(m, name, role, { cast: false, ...o }); };
   // ground far below, platform slab (top at z = 0), yellow safety line, track bed, rails, sleepers
-  box('ground_far', 'ground', 400, 400, .2, [0, 100, -1.3], '#9aa58a', { cast: false, mat: 'turf' });
-  box('platform_slab', 'stone', 120, 14, 1.1, [0, -4.2, -1.1], '#cfc6b4', { cast: false, mat: 'cobble' });
+  box('ground_far', 'ground', 400, 400, .2, [0, 100, -1.3], '#9aa58a', { cast: false, mat: 'turf', relief: 'grass' });
+  box('platform_slab', 'stone', 120, 14, 1.1, [0, -4.2, -1.1], '#cfc6b4', { cast: false, mat: 'cobble', relief: 'stone' });
   box('platform_safety_line', 'stone', 120, .22, .012, [0, 2.2, 0], '#e9c53a', { cast: false, mat: 'matte' }); box('platform_edge', 'stone', 120, .5, .1, [0, 2.6, -.1], '#a79d8c', { cast: false });
-  box('track_bed', 'ground', 120, 3.4, .25, [0, 4.4, -1.1], '#6f6a66', { cast: false, mat: 'gravel' });
+  box('track_bed', 'ground', 120, 3.4, .25, [0, 4.4, -1.1], '#6f6a66', { cast: false, mat: 'gravel', relief: 'cobble', seed: 3 });
   for (const y of [3.7, 5.1]) box('rail', 'metal', 120, .1, .14, [0, y, -.85], '#4a4a52', { mat: 'metal' });
-  for (let x = -40; x <= 40; x += 1.1) box('sleeper', 'wood', .28, 2.2, .1, [x, 4.4, -.86], '#7a5a3e', { cast: false });
+  for (let x = -40; x <= 40; x += 1.1) box('sleeper', 'wood', .28, 2.2, .1, [x, 4.4, -.86], '#7a5a3e', { cast: false, relief: 'wood' });
   // the train: a boxy engine and two carriages standing on the track
   const car = (x, len, col) => { box('carriage_body', 'metal', len, 2.3, 2.5, [x, 4.4, -.45], col); box('carriage_roof', 'metal', len + .1, 2.4, .25, [x, 4.4, 2.05], '#2c2f3a'); box('carriage_frame', 'metal', len, 2.34, .35, [x, 4.4, -.7], '#2a2a30');
     for (let k = -len / 2 + .9; k < len / 2 - .4; k += 1.5) box('carriage_window', 'glass', .9, .06, .8, [x + k, 3.22, .9], '#bfe3f2', { cast: false });
@@ -23,9 +24,9 @@ export function build(THREE, scene, film, ctx) {
   car(-9.4, 8.6, '#a8323a'); car(-.2, 8.6, '#a8323a');
   box('engine_body', 'metal', 6.2, 2.3, 2.1, [8, 4.4, -.45], '#2f4f3f'); cyl('engine_boiler', 'metal', .95, 4.4, [9.6, 4.4, .55], '#2f4f3f').rotation.z = Math.PI / 2; cyl('engine_chimney', 'metal', .28, 1.0, [10.9, 4.4, 2.0], '#22222a'); box('engine_cab', 'metal', 2.2, 2.4, 1.3, [5.9, 4.4, 1.65], '#3b6350'); box('engine_window', 'glass', .9, .06, .7, [5.9, 3.2, 2.0], '#bfe3f2', { cast: false });
   // far side: a low wall, houses and trees so every sweep of the camera has a background
-  box('far_wall', 'brick', 120, .3, 1.6, [0, 7.4, -1.1], '#b7ab98');
+  box('far_wall', 'brick', 120, .3, 1.6, [0, 7.4, -1.1], '#b7ab98', { relief: 'brick' });
   const cols = ['#d9b08c', '#c9d6c2', '#e3c9a0', '#b9c4d6', '#d8a7a0'];
-  for (let i = -9; i <= 9; i++) { const h = 4 + ((i * 7 + 13) % 5) * 1.3, x = i * 6.5 + ((i * 3) % 2); box('house', 'plaster', 5.2, 5, h, [x, 14 + (i % 3) * 2, -1.1], cols[(i + 9) % 5], { cast: false }); const roof = new THREE.Mesh(new THREE.ConeGeometry(4, 1.8, 4), toon('#8a4b3c')); roof.rotation.y = Math.PI / 4; roof.position.copy(B2T([x, 14 + (i % 3) * 2, h - .2])); add(roof, 'house_roof', 'roof', { cast: false }); }
+  for (let i = -9; i <= 9; i++) { const h = 4 + ((i * 7 + 13) % 5) * 1.3, x = i * 6.5 + ((i * 3) % 2); box('house', 'plaster', 5.2, 5, h, [x, 14 + (i % 3) * 2, -1.1], cols[(i + 9) % 5], { cast: false, relief: i % 2 ? 'plaster' : 'paint', seed: i + 20 }); const roof = new THREE.Mesh(new THREE.ConeGeometry(4, 1.8, 4), toon('#8a4b3c')); roof.rotation.y = Math.PI / 4; roof.position.copy(B2T([x, 14 + (i % 3) * 2, h - .2])); add(roof, 'house_roof', 'roof', { cast: false }); }
   for (let i = -6; i <= 6; i++) { const t = new THREE.Mesh(new THREE.SphereGeometry(1.5 + (i % 3) * .3, 10, 8), toon('#6f9a5a')); t.position.copy(B2T([i * 7.3 + 3, 9.5, 1.6])); add(t, 'tree_crown', 'foliage', { cast: false }); cyl('tree_trunk', 'wood', .16, 2.6, [i * 7.3 + 3, 9.5, -1.1], '#6a4a35'); }
   // platform dressing: lamps, benches, crates, a trunk, a sign. Kept off the camera arc and off the actors' marks.
   for (const x of [-7.5, -3.6, 4.6, 8.6]) { cyl('lamp_post', 'metal', .06, 3.2, [x, 1.7, 0], '#2b2d3a'); box('lamp_arm', 'metal', .5, .16, .05, [x, 1.5, 3.15], '#2b2d3a'); flat('lamp_globe', 'lamp', new THREE.SphereGeometry(.16, 12, 8), '#fff1c2', B2T([x, 1.3, 3.05])); }
@@ -33,6 +34,16 @@ export function build(THREE, scene, film, ctx) {
   box('crate', 'wood', .8, .6, .6, [3.3, 1.3, 0], '#b98a52', { rot: .3, mat: 'plywood' }); box('crate', 'wood', .6, .5, .5, [3.9, 1.0, 0], '#a87a45', { rot: -.2, mat: 'plywood' }); box('crate', 'wood', .55, .45, .45, [3.4, 1.3, .6], '#c79a62', { rot: .5, mat: 'plywood' });
   box('trunk', 'cloth', .9, .45, .5, [-3.3, 1.2, 0], '#5a3a2a', { rot: .15 }); cyl('milk_churn', 'metal', .3, .8, [-4.2, 1.9, 0], '#6d7b8a', { mat: 'metal' });
   cyl('sign_post', 'metal', .05, 2.5, [-6.6, 1.9, 0], '#2b2d3a'); box('sign_board', 'metal', 1.5, .06, .45, [-6.6, 1.88, 2.15], '#26356a');
+  // DRESSING (ctx.dress): the platform ends, the back of the platform and the yard behind the far wall, all clear of the actors' marks,
+  // the camera's path and the dressing above (avoid circles: x, y, radius in metres)
+  const keep = [[-2.5, 0, 2.6], [0, -.3, 2.6], [1.5, .6, 1.2], [0, -2, 2.4], ...[-7.5, -3.6, 4.6, 8.6].map(x => [x, 1.7, .7]), [-5.4, 1.5, 1.1], [6.4, 1.5, 1.1], [3.6, 1.2, .9], [-3.3, 1.2, .7], [-4.2, 1.9, .6], [-6.6, 1.9, .6]];
+  const D = ctx.dress, near = ['crate', 'barrel', 'sack', 'bucket', 'boxes', 'basket', 'toolbox', 'lantern', 'bin', 'flowerpot', 'cone', 'plant'];
+  // in shot: luggage and odds behind the actors, between them and the train (clear of their marks and the clock)
+  D.scatter({ area: [-4.4, 1.25, 3.4, 2.05], n: 7, kinds: ['sack', 'bucket', 'boxes', 'basket', 'lantern', 'crate', 'toolbox'], seed: 21, avoid: [[-2.55, -.05, 1.25], [-2, 0, 1.25], [-1.12, -.5, 1.25], [0, 0, 1.25], [1.5, .6, .8], [3.6, 1.2, .6], [-3.3, 1.2, .5]], gap: .7 });
+  D.scatter({ area: [-14, .5, -4.2, 2.2], n: 10, kinds: near, seed: 11, avoid: keep, gap: .8 });
+  D.scatter({ area: [4.2, .5, 14, 2.2], n: 10, kinds: near, seed: 12, avoid: keep, gap: .8 });
+  D.scatter({ area: [-12, -10, 12, -4.5], n: 14, kinds: ['bench', 'bin', 'plant', 'sign', 'mailbox', 'boxes', 'barrel', 'umbrella', 'lamp_post', 'flowerpot', 'stool', 'table'], seed: 13, avoid: keep, gap: 1.6 });
+  D.scatter({ area: [-30, 8.2, 30, 12.6], z: -1.1, n: 30, kinds: ['barrel', 'crate', 'haybale', 'logs', 'wheel', 'fence', 'bush', 'rock', 'planks', 'tire', 'boxes', 'sack', 'bucket', 'broom'], seed: 14, gap: 1.2 });
   // the post clock (hero prop): two faces, hands that the film can stop
   const cp = (film.props && film.props.clock && film.props.clock.pos) || [1.5, .6, 0], hands = [];
   cyl('clock_post', 'metal', .09, 2.1, cp, '#2b2d3a'); cyl('clock_foot', 'metal', .16, .14, cp, '#2b2d3a'); box('clock_neck', 'metal', .34, .34, .12, [cp[0], cp[1], 2.02], '#2b2d3a');
