@@ -109217,8 +109217,8 @@
  ],
  "characters": [
   {
-   "id": "garbo",
-   "rig": "../characters/garbo.rigby",
+   "id": "cowboy",
+   "rig": "../characters/cowboy.rigby",
    "anim": "idle",
    "pos": [
     -14,
@@ -109241,8 +109241,8 @@
    ]
   },
   {
-   "id": "townsfolk_-3",
-   "rig": "../characters/garbo.rigby",
+   "id": "sheriff_-3",
+   "rig": "../characters/sheriff.rigby",
    "anim": "idle",
    "pos": [
     -3,
@@ -109250,7 +109250,7 @@
     -6.9
    ],
    "dir": 180,
-   "height": 1.68,
+   "height": 1.75,
    "loop": true,
    "clips": [
     {
@@ -109265,8 +109265,8 @@
    ]
   },
   {
-   "id": "townsfolk_-1.8",
-   "rig": "../characters/garbo.rigby",
+   "id": "prospector_-1.8",
+   "rig": "../characters/prospector.rigby",
    "anim": "idle",
    "pos": [
     -1.8,
@@ -109274,7 +109274,7 @@
     -6.9
    ],
    "dir": 0,
-   "height": 1.82,
+   "height": 1.75,
    "loop": true,
    "clips": [
     {
@@ -109289,8 +109289,8 @@
    ]
   },
   {
-   "id": "townsfolk_6",
-   "rig": "../characters/garbo.rigby",
+   "id": "farmer_6",
+   "rig": "../characters/farmer.rigby",
    "anim": "idle",
    "pos": [
     6,
@@ -109313,8 +109313,8 @@
    ]
   },
   {
-   "id": "townsfolk_-8",
-   "rig": "../characters/garbo.rigby",
+   "id": "farmer_-8",
+   "rig": "../characters/farmer.rigby",
    "anim": "idle",
    "pos": [
     -8,
@@ -109322,7 +109322,7 @@
     6.6
    ],
    "dir": 0,
-   "height": 1.7149999999999999,
+   "height": 1.75,
    "loop": true,
    "clips": [
     {
@@ -109337,8 +109337,8 @@
    ]
   },
   {
-   "id": "garbo_bank",
-   "rig": "../characters/garbo.rigby",
+   "id": "cowboy_bank",
+   "rig": "../characters/cowboy.rigby",
    "anim": "idle",
    "pos": [
     78.6,
@@ -109358,6 +109358,30 @@
      "anim": "surprised",
      "at": 12.6,
      "loop": false
+    }
+   ],
+   "show": [
+    10.4,
+    99
+   ]
+  },
+  {
+   "id": "prospector_bank",
+   "rig": "../characters/prospector.rigby",
+   "anim": "idle",
+   "pos": [
+    77.9,
+    0,
+    -2
+   ],
+   "dir": 0,
+   "height": 1.75,
+   "loop": true,
+   "clips": [
+    {
+     "anim": "talk",
+     "at": 10.4,
+     "loop": true
     }
    ],
    "show": [
@@ -109452,7 +109476,7 @@
     "start": 6.2,
     "end": 10.4,
     "type": "follow",
-    "follow": "garbo",
+    "follow": "cowboy",
     "offset": [
      -1.4,
      1.7,

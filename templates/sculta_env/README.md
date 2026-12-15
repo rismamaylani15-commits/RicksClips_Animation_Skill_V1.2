@@ -82,5 +82,8 @@ Characters take `show: [from, to]`, so one rig can play in several places.
 - The card is lit by the same sun, sky and lamps, with a rim on the silhouette edge facing the sun. An invisible sun-facing copy casts the real silhouette shadow, and a soft contact shadow sits under the feet.
 - Cards live on layer 1. A cards pass draws them after GTAO and tests them against the set's depth, so the set's AO never prints on a character and objects in front still hide it. The depth prepass gives them exact silhouettes for haze and depth of field.
 
+## Characters from the skill cast
+`templates/cast_rigs/make.mjs <cast name>` turns any cast member of `vector2d_characters/code/sheets` into a Rigby2D rig in `characters/`. It writes the parts as layers (`cast_layers.mjs`), builds the side-view rig (`build_rig.mjs`), adds IK, and adds the nine moves (`anims.mjs`). Built: cowboy, sheriff, prospector, farmer (plus garbo). Cast members with a different body form (for example `knitgran`) do not fit this rig yet.
+
 ## Page API (for agents in a browser)
 `env/page.html?scene=/sculta_env/scenes/x.json&w=720&h=1280`. It exposes `window.ENV` (world, chars, cine, doc, builder, stats) and `window.renderAt(t, dt)`, which returns draw calls and triangles.
