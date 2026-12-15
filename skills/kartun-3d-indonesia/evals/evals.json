@@ -1,0 +1,17 @@
+{
+  "skill_name": "kartun-3d-indonesia",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Bikinin video kartun 3D kayak Ricks Clips tapi bahasa Indonesia, ceritanya tentang tahanan yang menggali terowongan dari selnya tapi malah tembus ke brankas bank di seberang penjara. Jadiin MP4 ya.",
+      "expected_output": "MP4 9:16 55-70 s, narasi Indonesia, subtitle per kata sesuai naskah, tokoh kartun di set 3D penuh, musik+SFX",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Saya mau video shorts animasi kartun cerita unik berbahasa Indonesia: seorang petani yang menjual es di musim dingin dan malah jadi kaya. Gaya seperti video kartun stikman kepala bulat dengan dunia 3D. Hasil akhir file mp4.",
+      "expected_output": "MP4 9:16 55-70 s, narasi Indonesia dengan pola kail-ejekan-Soalnya, subtitle Indonesia, tokoh petani dari kit",
+      "files": []
+    }
+  ]
+}
