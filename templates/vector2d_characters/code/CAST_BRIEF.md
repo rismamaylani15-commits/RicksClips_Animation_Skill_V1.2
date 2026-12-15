@@ -1,3 +1,5 @@
+> 2026-12-15: MEME FACES REMOVED. The face sets named below (MEMES, female, baby, elder, teen, villain, monster) no longer exist; a sheet's `face` is a kit face (char2d FACES, e.g. 'happy'), old names map through kit_faces.mjs LEGACY, and every face on screen is chosen by the character's Rigby2D rig (CB_RULES section 4). This brief is kept as history.
+
 You are drawing cartoon characters IN CODE (SVG via Node) for an animated-Shorts studio. The lead built the rig, a costume kit and the first sheet; you build TWO more sheets of 10 characters each, matching sheet 01's look exactly.
 
 WORKING DIR: /tmp/claude-0/-home-user/40db8a89-4bff-5cb5-bb46-8d1e3e72790d/scratchpad/nc/v2d   (run node from this dir)

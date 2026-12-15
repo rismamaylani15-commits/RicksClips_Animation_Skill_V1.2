@@ -14,7 +14,7 @@ function dash(t, ch) {
 function panic(t, ch) {
   const dir = 1, T = .2, c = cycle(t, { T, S: 150, duty: .4, dir, swing: u => ({ dx: .05 * sin(PI * u), lift: 210 * sin(PI * u) ** 1.3, toe: lerp(-30, 10, u) }) });
   const w = 2 * PI * t / .26;
-  const P = { view: 'side', dir, x: c.bx, rot: -6 * dir + 3 * sin(w), feet: c.feet, head: dir * (-10 + 6 * sin(w * .5)), face: 'scream',
+  const P = { view: 'side', dir, x: c.bx, rot: -6 * dir + 3 * sin(w), feet: c.feet, head: dir * (-10 + 6 * sin(w * .5)), face: 'k:shocked',
     hands: [{ f: 1.0 * sin(w), d: .05 + .3 * cos(w * 1.3), bow: .3 }, { f: -1.0 * sin(w + 1.6), d: 0 + .3 * cos(w * 1.3 + 1), bow: .3 }] };
   P.y = 0; const need = reachDrop(ch, P, 8); P.y = Math.max(need, 30 - 40 * sin(PI * c.p) ** 2);
   return { ...P, cam: c.bx + 120 };

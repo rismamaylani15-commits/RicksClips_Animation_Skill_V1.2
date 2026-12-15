@@ -34,14 +34,14 @@ node templates/threejs_film/render.mjs <dir>/film.json --frames all-84 --no-capt
 python tools/camsafe/turntable_sheet.py <dir> --tag after
 ```
 Flags: RIG_ERROR, VIEW_MISMATCH, FACE_BEHIND, LEGS_DISAGREE, SEAT_DRIFT, STEEP (warn > 62 deg down, fail > 75), LOW (warn > 40 deg up),
-FACE_HIDDEN (talks with only the back drawn), FLICKER (view changes again within 8 frames without a cut), MEME_SIDE (side view with a meme face:
-the face slides, it is not a profile). Each prints the least disruptive fix first (move the camera a little, then switch / add a drawing, then change the act).
+FACE_HIDDEN (talks with only the back drawn), FLICKER (view changes again within 8 frames without a cut). MEME_SIDE was removed with the meme faces on 2026-12-15.
+Each prints the least disruptive fix first (move the camera a little, then switch / add a drawing, then change the act).
 
 ## Proof (2026-11-16, cloud copy of the PC kit)
 - Turntable sandy (monopoly cast, thin): camsafe OFF 31 of 84 FAIL (VIEW_MISMATCH 24, LEGS_DISAGREE 15, SEAT_DRIFT 14); ON 84 of 84 PASS.
 - Continuous orbit, walking, 240 frames: 6 view changes, no flicker, 0 FAIL.
 - Presets with camsafe ON: monopoly otto (fat, long coat), towerguard, form:kid, form:standard, cast:jack 84/84 PASS; form:lady and cast:cowboy
-  12 MEME_SIDE warnings (their faces are meme faces); stationmaster RIG_ERROR on every move (he cannot play library moves at all: known old demo character).
+  stationmaster RIG_ERROR on every move (he cannot play library moves at all: known old demo character).
 - film_example rendered with the old and the new kit (seeded): 10 frames, 0 pixels differ. check_views PASS 5 characters x 6 views.
 - frame_checks seat rows on the sitting turntable: before WARN body_in_mesh 4 % (it did not catch the chair back across his chest), after 1 %.
 

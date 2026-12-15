@@ -1,7 +1,7 @@
-import * as char2d from './char2d.mjs'; import * as memes from './memes.mjs'; import * as memes2 from './memes2.mjs'; import * as memes3 from './memes3.mjs'; import * as bodies from './bodies.mjs'; import * as cast from './cast.mjs';
+import * as char2d from './char2d.mjs'; import * as memes from './memes.mjs'; import * as memes2 from './memes2.mjs'; import * as bodies from './bodies.mjs'; import * as cast from './cast.mjs';
 import { initPuppets, svgFor, CARD } from './puppets.mjs';
 import { createRequire } from 'module'; const require = createRequire(import.meta.url); const { chromium } = require('/opt/node-tools/node_modules/playwright');
-initPuppets({ char2d, memes, memes2, memes3, bodies, cast });
+initPuppets({ char2d, memes, memes2, bodies, cast });
 const poses = (process.argv[2] || 'stand,sit,kneel,crouch').split(','), out = process.argv[3] || 'out.png';
 const VW = ['front','34','side','back'], who = ['form:standard','form:dad'], rows = []; for (const w of who) rows.push(...[0].map(()=>[w]));
 const cw = 400, ch = 750; let h = '';

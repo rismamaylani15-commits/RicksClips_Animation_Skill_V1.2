@@ -490,9 +490,7 @@ const KNEE = (a, k, b, r = side ? 48 : 34) => { const f = v => v.toFixed(1), u =
   // head
   const hy = headY, hstart = front.length, HP = headPts(cx, hy, R, S.head || 'rick', dir < 0), hd = smooth(HP);
   if (S.hairBack) front.push(...S.hairBack({ ...ctx, cx, hy, R }));
-  const M = S.meme && view !== 'back' ? S.meme(cx, hy, { view, dir, turn }) : null;   // meme-level expression (memes.mjs)
-  if (M && M.under) front.push(...M.under);
-  front.push(path(hd, M && M.skin ? `url(#${M.skin})` : skinGrad(defs, cx, hy, R), 'none', 0));
+  front.push(path(hd, skinGrad(defs, cx, hy, R), 'none', 0));   // meme faces (S.meme) removed 2026-12-15: every face is a kit face
   if (S.faceShadow !== false) {   // CB 2026-11-11 22:15: 3D feel - a light grey shadow inside the head on the side away from the light (same side as the heavy ink)
     const hc = clip(defs, hd), fid = 'fs' + (GID++), ox = (INKL[0] * 30).toFixed(1), oy = (INKL[1] * 30 - 9).toFixed(1);
     defs.push(`<filter id="${fid}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>`);
@@ -501,16 +499,15 @@ const KNEE = (a, k, b, r = side ? 48 : 34) => { const f = v => v.toFixed(1), u =
   if (S.extraDefs) defs.push(S.extraDefs);
   const headInkAt = front.length;
   const fx = cx + turn * R * (side ? .4 : .5), ey = hy + (S.eyeY ?? -14);
-  if (M) front.push(`<g transform="translate(${(turn * R * (M.turned ? 0 : side ? .34 : .42)).toFixed(1)},${S.memeDy || 0}) translate(${cx},0) scale(${M.turned ? 1 : (1 - .22 * at).toFixed(3)},1) translate(${-cx},0)">${M.over.join('')}</g>`);
- else { const FK = S.faceK ?? (side ? 1.2 : 1.3), fcy = ey + 18, fxs = side ? fx - dir * 8 : fx;   // CB 2026-11-11: eyes, brows and mouth bigger (x1.3 around the face centre)
+  { const FK = S.faceK ?? (side ? 1.2 : 1.3), fcy = ey + 18, fxs = side ? fx - dir * 8 : fx;   // CB 2026-11-11: eyes, brows and mouth bigger (x1.3 around the face centre)
     front.push(`<g transform="translate(${fxs.toFixed(1)},${fcy.toFixed(1)}) scale(${FK}) translate(${(-fxs).toFixed(1)},${(-fcy).toFixed(1)})">${faceKit(S.face, fx, ey, turn, S.mouthY, view, { cx, hy }).join('')}</g>`); }   // views hook (2026-11-10): a drawn face slides to the facing side and narrows a little, like the rig's own face kit, so 3/4 and side read as turned
-  if (S.faceExtras) { const fe = S.faceExtras({ ...ctx, fx, ey, hy, R, cx }); front.push(M || !turn || !S.slideExtras ? fe.join('') : `<g transform="translate(${(turn * R * (side ? .34 : .42)).toFixed(1)},0) translate(${cx},0) scale(${(1 - .22 * at).toFixed(3)},1) translate(${-cx},0)">${fe.join('')}</g>`); }   // same slide as a drawn face, so muzzles, beards and glasses turn with the head
+  if (S.faceExtras) { const fe = S.faceExtras({ ...ctx, fx, ey, hy, R, cx }); front.push(!turn || !S.slideExtras ? fe.join('') : `<g transform="translate(${(turn * R * (side ? .34 : .42)).toFixed(1)},0) translate(${cx},0) scale(${(1 - .22 * at).toFixed(3)},1) translate(${-cx},0)">${fe.join('')}</g>`); }   // same slide as a drawn face, so muzzles, beards and glasses turn with the head
   if (S.hat) front.push(...S.hat({ ...ctx, cx, fx, hy, R }));
   front.splice(headInkAt, 0, inkRing(HP, LINE * 1.12 / K, { seed: 5, wob: 0, nib: .2, thin: .55, thick: 1.2, light: INKL, per: 32, extra: [-INKL[0] * .47, .9, .9] })   /* CB 2026-11-11 22:00: cleaner lines, no wobble */);   // CB 2026-11-11: thicker line under the face (chin)
   const headParts = front.splice(hstart).join('').replace(/stroke-width="([\d.]+)"/g, (m, w) => `stroke-width="${(+w / Math.sqrt(K)).toFixed(2)}"`);
   const lieArt = S.liePose && S.liePose.art, headG = h => lieArt === 'feet' ? back.unshift(`<g transform="translate(0,${(R * K * 1.15).toFixed(1)})">${h}</g>`) : lieArt === 'head' ? front.push(`<g transform="translate(0,${(R * K * 1.25).toFixed(1)})">${h}</g>`) : front.push(h);   // lying seen from the feet: the head is farthest, behind the belly, only its top half shows; from the head end it is nearest and covers the chest
   // CB 2026-11-15 "x1.1 is good, please make as standard": the whole head group (outline, face, hair, hat) is 1.1x wider than tall; S.headW overrides per character
-  headG(`<g transform="translate(${(S.headDx || 0) + cx},${(S.headDy || 0) + hy}) scale(${(K * (S.headW ?? 1.1)).toFixed(4)},${K}) rotate(${(M ? M.rot || 0 : 0) + (S.headTilt || 0)}) scale(${M ? M.sx || 1 : 1},${M ? M.sy || 1 : 1}) translate(${-cx},${-hy})">${headParts}</g>`);
+  headG(`<g transform="translate(${(S.headDx || 0) + cx},${(S.headDy || 0) + hy}) scale(${(K * (S.headW ?? 1.1)).toFixed(4)},${K}) rotate(${S.headTilt || 0}) translate(${-cx},${-hy})">${headParts}</g>`);
 
   front.push(...afterHead);
   const shadow = S.liePose || S.lieFlat ? '' : `<ellipse cx="${cx + 12}" cy="${ground + (S.shadowDy || 0)}" rx="${side ? 80 : 105}" ry="16" fill="#2a1a1f" opacity=".18"/>`;   // lying: no standing foot shadow (the film lays its own floor shadow)

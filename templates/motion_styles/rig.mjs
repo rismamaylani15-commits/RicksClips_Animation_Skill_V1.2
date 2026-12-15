@@ -5,8 +5,8 @@
 import * as C from '../vector2d_characters/code/char2d.mjs';
 import { heldSvg as heldGrip } from '../vector2d_characters/code/grips.mjs';
 import { formChar } from '../vector2d_characters/code/bodies.mjs';
-import { MEMES } from '../vector2d_characters/code/memes.mjs';
-import { BLINKS, memes2Defs } from '../vector2d_characters/code/memes2.mjs';
+import { memes2Defs } from '../vector2d_characters/code/memes2.mjs';
+import { kitName } from '../vector2d_characters/code/kit_faces.mjs';
 
 export const G = 1010;                       // world ground line (the rig's own ground)
 const f = v => (+v).toFixed(1);
@@ -53,7 +53,7 @@ function armCurve(sh, hand, L, bias, bow = .5) {
 //   view: front|34|side|back, dir: 1|-1, x, y (body offset; + = down), rot (deg, screen clockwise), pivot: [wx, wy] (world, default = hips),
 //   feet: [{x, lift, toe (deg, + = toe up), knee: +1|-1 (side view: +1 bends forward)}] (side view: [far, near]; front: [screen-left, screen-right]),
 //   hands: [{f, d} | {lx, ly} | null, ...] (side: [far, near]; f = forward along dir, d = down, in arm lengths from the shoulder; over: true = in front of the head),
-//   head: tilt deg, face: 'k:<kit face>' | '<meme name>', blink: 'half'|'closed'|null,
+//   head: tilt deg, face: 'k:<kit face>' (old meme names map to kit faces, kit_faces.mjs), blink: 'half'|'closed'|null,
 //   CB 2026-11-15 leg/arm rules (references/rick_pose_traces): in side and 3/4 the NEAR leg is drawn over the body, the FAR leg behind it, one tone
 //   lighter ONLY when the scene has a light source (lit: true); default, night or no light = both legs ink. legsBehind: true = old look (both behind). The far arm goes behind the body
 //   (farArmFront: true keeps it in front). feet[i].pts = exact leg points (world), feet[i].kneeAt = exact knee, feet[i].behind = this leg behind the body, feet[i].far = this leg is the far one (overrides its slot), feet[i].over = this leg over the body, feet[i].ink = this leg ink (not the far tone), feet[i].curve = pts are hip, knee, ankle, toe... drawn with a rounded knee; legW = leg line width.
@@ -63,11 +63,8 @@ export function drawPose(ch, P) {
   const S = formChar(ch.form, 0, view, dir); S.x = 0; S.view = view; S.dir = dir; S.noLegs = true;
   if (ch.coat) S.coat = ch.coat;
   // face
-  delete S.meme; S.face = { expr: 'standard' };
-  const face = P.face || 'k:standard';
-  if (P.blink && face === 'k:standard') S.meme = BLINKS[P.blink];
-  else if (face.startsWith('k:')) S.face = { expr: face.slice(2) };
-  else if (MEMES[face]) S.meme = MEMES[face];
+  delete S.meme; S.face = { expr: kitName(P.face) };
+  if (P.blink) S.face.eyes = P.blink === 'half' ? 'half' : 'closed';
   S.headTilt = P.head || 0; S.extraDefs = memes2Defs();
   // body transform (needed early: hands can be given in world coords {wx, wy})
   const x = P.x || 0, y = P.y || 0, rot = P.rot || 0, piv = P.pivot || [x, ch.hipY + y];

@@ -5,8 +5,8 @@
 import * as C from '../vector2d_characters/code/char2d.mjs';
 import { heldSvg as heldGrip } from '../vector2d_characters/code/grips.mjs';
 import { formChar } from '../vector2d_characters/code/bodies.mjs';
-import { MEMES } from '../vector2d_characters/code/memes.mjs';
-import { BLINKS, memes2Defs } from '../vector2d_characters/code/memes2.mjs';
+import { memes2Defs } from '../vector2d_characters/code/memes2.mjs';
+import { kitName } from '../vector2d_characters/code/kit_faces.mjs';
 import { buildChar } from '../vector2d_characters/code/castkit.mjs';
 import { applyLive, clothLag } from './cloth_live.mjs'; export { clothLag };
 // rig_cast.mjs = rig.mjs + cast costumes (ch.spec from a cast sheet). Draft wiring 2026-11-11 for stills; rig.mjs itself is unchanged.
@@ -60,20 +60,17 @@ function armCurve(sh, hand, L, bias, bow = .5) {
 //   view: front|34|side|back, dir: 1|-1, x, y (body offset; + = down), rot (deg, screen clockwise), pivot: [wx, wy] (world, default = hips),
 //   feet: [{x, lift, toe (deg, + = toe up), knee: +1|-1 (side view: +1 bends forward)}] (side view: [far, near]; front: [screen-left, screen-right]),
 //   hands: [{f, d} | {lx, ly} | null, ...] (side: [far, near]; f = forward along dir, d = down, in arm lengths from the shoulder; over: true = in front of the head),
-//   head: tilt deg, face: 'k:<kit face>' | '<meme name>', blink: 'half'|'closed'|null }
+//   head: tilt deg, face: 'k:<kit face>' (old meme names map to kit faces, kit_faces.mjs), blink: 'half'|'closed'|null }
 export function drawPose(ch, P) {
   const view = P.view || 'side', dir = P.dir || 1, side = view === 'side';
   const face = P.face || 'k:standard'; let S;
-  if (ch.spec) { const kit = face.startsWith('k:') || !MEMES[face]; S = buildChar({ ...ch.spec, face: kit ? 'standard' : face }, 0); S.x = 0; S.view = view; S.dir = dir; S.noLegs = true;
-    if (kit) S.face = { expr: face.startsWith('k:') ? face.slice(2) : 'standard' };
+  if (ch.spec) { S = buildChar(ch.spec, 0); S.x = 0; S.view = view; S.dir = dir; S.noLegs = true;
+    S.face = { expr: kitName(face) }; if (P.blink) S.face.eyes = P.blink === 'half' ? 'half' : 'closed';
     if (S.hat && side && !ch.spec.views) { const h0 = S.hat, dx = -dir * 16; S.hat = c => [`<g transform="translate(${dx},0)">${h0(c).join('')}</g>`]; }
     S.headTilt = P.head || 0; }
   else { S = formChar(ch.form, 0, view, dir); S.x = 0; S.view = view; S.dir = dir; S.noLegs = true;
   if (ch.coat) S.coat = ch.coat;
-  delete S.meme; S.face = { expr: 'standard' };
-  if (P.blink && face === 'k:standard') S.meme = BLINKS[P.blink];
-  else if (face.startsWith('k:')) S.face = { expr: face.slice(2) };
-  else if (MEMES[face]) S.meme = MEMES[face];
+  delete S.meme; S.face = { expr: kitName(face) }; if (P.blink) S.face.eyes = P.blink === 'half' ? 'half' : 'closed';
   S.headTilt = P.head || 0; S.extraDefs = memes2Defs(); }
   // body transform (needed early: hands can be given in world coords {wx, wy})
   const x = P.x || 0, y = P.y || 0, rot = P.rot || 0, piv = P.pivot || [x, ch.hipY + y];

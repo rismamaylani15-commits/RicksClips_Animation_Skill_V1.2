@@ -15,7 +15,7 @@ function feetUp(t) { const ch = pos(sin(t * 9)) * (t % 3 > 2 ? 1 : 0), wig = sin
   return seated({ x: -70, rot: -24, back: chair(-195, 40) + desk(), feet: [{ x: 250, lift: G - DT + 28, thigh: -28, mix: 1, toe: -70 + 8 * wig }, { x: 290, lift: G - DT + 28, thigh: -22, mix: 1, toe: -70 - 8 * wig }], hands: [{ f: -.5, d: .1, bow: .9 }, { f: .62, d: -.28 + .03 * ch, bow: .9 }], held: [{ hand: 1, svg: phone(20) }], head: 14 + 2 * ch, face: ch > .3 ? 'k:happy' : 'k:smirk' }); }
 // C ASLEEP ON THE JOB: face down on the desk, breathing, then jolts upright and pretends to work
 function asleep(t0) { const t = t0 % 6, up = track([[0, 0], [3.6, 0], [3.75, 1, 'out'], [5.2, 1], [5.9, 0, 'io']], t), br = sin(t * 2.2) * (1 - up);
-  return seated({ rot: 47 - 45 * up + 1.2 * br, back: chair() + desk() + paper(150, 2), hands: up > .5 ? [{ wx: 120, wy: DT - 22, bow: .5 }, { wx: 190 + 30 * sin(t * 30), wy: DT - 24, bow: .5 }] : [{ f: .25, d: .97 }, { wx: 160, wy: DT - 20, bow: .3 }], head: 20 * (1 - up), face: up > .5 ? 'awkward' : 'k:standard', blink: up > .5 ? null : 'closed' }); }
+  return seated({ rot: 47 - 45 * up + 1.2 * br, back: chair() + desk() + paper(150, 2), hands: up > .5 ? [{ wx: 120, wy: DT - 22, bow: .5 }, { wx: 190 + 30 * sin(t * 30), wy: DT - 24, bow: .5 }] : [{ f: .25, d: .97 }, { wx: 160, wy: DT - 20, bow: .3 }], head: 20 * (1 - up), face: up > .5 ? 'k:nervousSmile' : 'k:standard', blink: up > .5 ? null : 'closed' }); }
 export default { title: 'AT A DESK  ·  side view', dur: 6, styles: [
   { key: 'A', name: 'Stamp machine', blurb: 'bang, bang, bang, dead bored', pose: clerk },
   { key: 'B', name: 'Feet up', blurb: 'leans back, feet on the desk, scrolls the phone', pose: feetUp },
@@ -29,7 +29,7 @@ function clerkF(t) { const k = (t * 2.4) % 1, up = k < .7 ? sin(Math.PI * k / .7
 function slouchF(t) { const ch = pos(sin(t * 9)) * (t % 3 > 2 ? 1 : 0);
   return sitF({ x: -30, y: 230, rot: -12, front: deskF(), hands: [{ lx: -128, ly: 300, bow: .9, over: true }, { lx: 60, ly: 420 + 6 * ch, bow: .9 }], held: [{ hand: 1, svg: phone(-10) }], head: -10 + 2 * ch, face: ch > .3 ? 'k:happy' : 'k:smirk' }); }
 function asleepF(t0) { const t = t0 % 6, up = track([[0, 0], [3.6, 0], [3.75, 1, 'out'], [5.2, 1], [5.9, 0, 'io']], t), br = sin(t * 2.2) * (1 - up);
-  return sitF({ y: 190 + 128 * (1 - up) + 3 * br, front: deskF(paper(170, 2)), hands: up > .5 ? [{ wx: -110, wy: DT - 18, bow: .6 }, { wx: 100 + 30 * sin(t * 30), wy: DT - 20, bow: .6 }] : [{ f: .9, d: .25, bow: .3 }, { f: .9, d: .25, bow: .3 }], head: 78 * (1 - up), face: up > .5 ? 'awkward' : 'k:standard', blink: up > .5 ? null : 'closed' }); }
+  return sitF({ y: 190 + 128 * (1 - up) + 3 * br, front: deskF(paper(170, 2)), hands: up > .5 ? [{ wx: -110, wy: DT - 18, bow: .6 }, { wx: 100 + 30 * sin(t * 30), wy: DT - 20, bow: .6 }] : [{ f: .9, d: .25, bow: .3 }, { f: .9, d: .25, bow: .3 }], head: 78 * (1 - up), face: up > .5 ? 'k:nervousSmile' : 'k:standard', blink: up > .5 ? null : 'closed' }); }
 export const front = { title: 'AT A DESK  ·  front view', dur: 6, styles: [
   { key: 'A', name: 'Stamp machine', blurb: 'bang, bang, bang, dead bored', pose: clerkF },
   { key: 'B', name: 'Slouch and scroll', blurb: 'cheek on the fist, phone up, chuckles', pose: slouchF },

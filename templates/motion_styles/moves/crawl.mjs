@@ -22,7 +22,7 @@ const army = t => {
   P.feet = P.feet.map((f, i) => { const k = .5 + .5 * sin(2 * PI * t / 1.0 + i * PI); return { x: P.x - 330 + 60 * k, lift: 4, thigh: 168 - 40 * k, mix: 1, toe: -60 }; });
   return P;
 };
-const scramble = t => fours(t, { T: .14, S: 80, rot: 92, hipY: 806, shoulderX: 233, lift: 45, hlift: 70, bounce: 20, wig: 7, head: -64, face: 'terrified', shake: 2 });
+const scramble = t => fours(t, { T: .14, S: 80, rot: 92, hipY: 806, shoulderX: 233, lift: 45, hlift: 70, bounce: 20, wig: 7, head: -64, face: 'k:scared', shake: 2 });
 export default { title: 'CRAWL  ·  pick A, B or C', dur: 6, styles: [
   { key: 'A', name: 'Bouncy baby crawl', blurb: 'hands and knees, bum wiggles, happy', pose: baby },
   { key: 'B', name: 'Army belly crawl', blurb: 'flat on the floor, pulls with the arms', pose: army },

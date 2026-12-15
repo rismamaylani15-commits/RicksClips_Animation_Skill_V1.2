@@ -20,9 +20,9 @@ function climb(t, { T, face, head = 0, lean = 6, hug = 0, shake = 0, sag = 0, pa
 // A EAGER SCAMPER: zips up fast, head up, happy
 const eager = t => climb(t, { T: .2, face: 'k:happy', head: -14 });
 // B TERRIFIED: hugs the ladder, shaking, one slow rung at a time, freezes and looks down
-const scared = t => { const k = t % 2.4, frozen = k > 1.5; return climb(t, { T: .55, face: frozen ? 'terrified' : 'k:open', head: frozen ? 26 : -4, hug: 1, shake: frozen ? 3 : 1.5, pause: [2.4, .9] }); };
+const scared = t => { const k = t % 2.4, frozen = k > 1.5; return climb(t, { T: .55, face: frozen ? 'k:scared' : 'k:open', head: frozen ? 26 : -4, hug: 1, shake: frozen ? 3 : 1.5, pause: [2.4, .9] }); };
 // C EXHAUSTED: heavy slow pulls, the body sags down between rungs, straining
-const heavy = t => climb(t, { T: .8, face: 'strain', head: 6, lean: 12, sag: 46 });
+const heavy = t => climb(t, { T: .8, face: 'k:concentrate', head: 6, lean: 12, sag: 46 });
 export default { title: 'CLIMB A LADDER  ·  by feeling', dur: 6, styles: [
   { key: 'A', name: 'Eager scamper', blurb: 'zips up fast, head up, happy', pose: eager },
   { key: 'B', name: 'Terrified', blurb: 'hugs the ladder, shakes, looks down', pose: scared },
@@ -44,8 +44,8 @@ function climbB(t, { speed, face, head = 0, shake = 0, sag = 0, hug = 0, pause =
   return { view: 'back', dir: 1, x: sh, y, rot: sh * .5, feet, hands, head: head + sh, face, back: ladderB(hipY - 1500, G + 20), cam: 0, camY: hipY - 620 - 300, noShadow: up > 150 };
 }
 const eagerB = t => climbB(t, { speed: 520, face: 'k:happy' });
-const scaredB = t => { const k = t % 2.4, frozen = k > 1.5; return climbB(t, { speed: 190, face: 'terrified', head: frozen ? 14 * sin(t * 3) : 0, hug: 1, shake: frozen ? 3 : 1.5, pause: [2.4, .9] }); };
-const heavyB = t => climbB(t, { speed: 130, face: 'strain', head: 8, sag: 46 });
+const scaredB = t => { const k = t % 2.4, frozen = k > 1.5; return climbB(t, { speed: 190, face: 'k:scared', head: frozen ? 14 * sin(t * 3) : 0, hug: 1, shake: frozen ? 3 : 1.5, pause: [2.4, .9] }); };
+const heavyB = t => climbB(t, { speed: 130, face: 'k:concentrate', head: 8, sag: 46 });
 export const front = { title: 'CLIMB A LADDER  ·  from behind', dur: 6, styles: [
   { key: 'A', name: 'Eager scamper', blurb: 'zips up fast', pose: eagerB },
   { key: 'B', name: 'Terrified', blurb: 'shakes, freezes, head turns to look down', pose: scaredB },

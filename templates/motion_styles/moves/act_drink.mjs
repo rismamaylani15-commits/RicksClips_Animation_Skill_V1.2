@@ -13,7 +13,7 @@ function chug(t0, ch) { const t = t0 % 6, u = track([[0, 0], [.5, 1, 'out'], [3.
   P.y = reachDrop(ch, P); return { ...P, cam: 0 }; }
 // C TOO HOT: sips, freezes, then the mouth is on fire: mug held far away, other hand fans the tongue
 function hot(t0, ch) { const t = t0 % 6, u = track([[0, 0], [.9, 1, 'io'], [1.5, 1], [1.7, 0, 'out'], [6, 0]], t), burn = t > 1.7 && t < 5.2 ? 1 : 0, fan = burn * sin(t * 30), j = burn * sin(t * 26);
-  const P = { view: 'side', dir: 1, x: 3 * j, rot: -3 * u + 8 * burn, feet: [{ x: -30, lift: burn * 26 * Math.max(0, sin(t * 13)) }, { x: 26, lift: burn * 26 * Math.max(0, -sin(t * 13)) }], hands: [burn ? { f: .55, d: -.38 + .1 * fan, bow: .8, over: true } : { f: -.25, d: .6, bow: .9 }, burn ? { f: -.85, d: .1, bow: .2 } : { f: .62 - .12 * u, d: .2 - .52 * u, bow: .8, over: true }], held: [{ hand: 1, svg: mug(burn ? 25 : -38 * u, burn ? -1 : 1, '#f2c230') }], head: -8 * u + 6 * burn, face: burn ? 'scream' : t > 5.2 ? 'k:sad' : 'k:standard' };
+  const P = { view: 'side', dir: 1, x: 3 * j, rot: -3 * u + 8 * burn, feet: [{ x: -30, lift: burn * 26 * Math.max(0, sin(t * 13)) }, { x: 26, lift: burn * 26 * Math.max(0, -sin(t * 13)) }], hands: [burn ? { f: .55, d: -.38 + .1 * fan, bow: .8, over: true } : { f: -.25, d: .6, bow: .9 }, burn ? { f: -.85, d: .1, bow: .2 } : { f: .62 - .12 * u, d: .2 - .52 * u, bow: .8, over: true }], held: [{ hand: 1, svg: mug(burn ? 25 : -38 * u, burn ? -1 : 1, '#f2c230') }], head: -8 * u + 6 * burn, face: burn ? 'k:shocked' : t > 5.2 ? 'k:sad' : 'k:standard' };
   P.y = reachDrop(ch, P); return { ...P, cam: 0 }; }
 export default { title: 'DRINK  ·  side view', dur: 6, styles: [
   { key: 'A', name: 'Fancy sip', blurb: 'tiny sip, eyes closed, very pleased', pose: sip },
@@ -29,7 +29,7 @@ function chugF(t0, ch) { const t = t0 % 6, u = track([[0, 0], [.5, 1, 'out'], [3
   const P = { view: 'front', dir: 1, x: 0, y: 0, rot: 1.5 * g, feet: [{ x: -60 }, { x: 58 }], hands: [{ f: .5, d: .5, bow: 1 }, { lx: 150 - 110 * u, ly: 560 - 300 * u, bow: .9, over: u > .4 }], held: [{ hand: 1, svg: mug(-150 * u, 1, '#3f7fd6') }], head: 4 * g, face: u > .5 ? 'k:open' : t > 3.9 ? 'k:happy' : 'k:standard' };
   P.y = reachDrop(ch, P); return { ...P, cam: 0 }; }
 function hotF(t0, ch) { const t = t0 % 6, u = track([[0, 0], [.9, 1, 'io'], [1.5, 1], [1.7, 0, 'out'], [6, 0]], t), burn = t > 1.7 && t < 5.2 ? 1 : 0, fan = burn * sin(t * 30), j = burn * sin(t * 26);
-  const P = { view: 'front', dir: 1, x: 3 * j, rot: 0, feet: [{ x: -40, lift: burn * 26 * Math.max(0, sin(t * 13)) }, { x: 38, lift: burn * 26 * Math.max(0, -sin(t * 13)) }], hands: [burn ? { lx: -70, ly: 330 + 26 * fan, bow: .9, over: true } : { f: .3, d: .7, bow: 1 }, burn ? { f: .95, d: .15, bow: .2 } : up(u)], held: [{ hand: 1, svg: mug(burn ? 20 : -30 * u, 1, '#f2c230') }], head: 5 * j, face: burn ? 'scream' : t > 5.2 ? 'k:sad' : 'k:standard' };
+  const P = { view: 'front', dir: 1, x: 3 * j, rot: 0, feet: [{ x: -40, lift: burn * 26 * Math.max(0, sin(t * 13)) }, { x: 38, lift: burn * 26 * Math.max(0, -sin(t * 13)) }], hands: [burn ? { lx: -70, ly: 330 + 26 * fan, bow: .9, over: true } : { f: .3, d: .7, bow: 1 }, burn ? { f: .95, d: .15, bow: .2 } : up(u)], held: [{ hand: 1, svg: mug(burn ? 20 : -30 * u, 1, '#f2c230') }], head: 5 * j, face: burn ? 'k:shocked' : t > 5.2 ? 'k:sad' : 'k:standard' };
   P.y = reachDrop(ch, P); return { ...P, cam: 0 }; }
 export const front = { title: 'DRINK  ·  front view', dur: 6, styles: [
   { key: 'A', name: 'Fancy sip', blurb: 'tiny sip, eyes closed, very pleased', pose: sipF },

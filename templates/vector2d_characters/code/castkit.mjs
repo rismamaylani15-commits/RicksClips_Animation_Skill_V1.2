@@ -1,4 +1,4 @@
-// CAST KIT: build a character from a short spec on top of the LOCKED rig (char2d), body forms (bodies.mjs) and faces (memes, memes2).
+// CAST KIT: build a character from a short spec on top of the LOCKED rig (char2d), body forms (bodies.mjs) and kit faces (char2d FACES; hair layers in memes2).
 // A sheet module exports CAST = [spec x10]. Render: node castsheet.mjs <sheet.mjs>.
 //
 // spec = {
@@ -6,7 +6,8 @@
 //   form: 'standard' | 'chad' | 'bigboi' | 'noodle' | 'kid' | 'dad' | 'lady' | 'elder' | 'baby'   (locked body forms)
 //         | 'toddler' | 'teen' | 'teengirl' | 'brute' | 'ghost'   (v2 forms; ghost has no legs)
 //   coat: '#hex',                         main clothing colour (body fill, soft light-left gradient is automatic)
-//   face: 'standard' | memeName | ['female'|'baby'|'elder'|'meme'|'teen'|'villain'|'monster', name]      (locked faces; meme-level expressions)
+//   face: 'standard' | a kit face name (char2d FACES). Old meme names still read and map to the nearest kit face (kit_faces.mjs LEGACY).
+//         The face on screen is chosen per frame by the character's Rigby2D rig (templates/rigby_rig); meme faces were removed 2026-12-15.
 //   hair: null | 'bob' | 'granny' | 'gramps' | 'curl'   (optional hair layer from memes2; or draw your own in hat/headBack)
 //   head: 'rick' | 'potato' | 'bun' | 'egg' | object   (head shape; forms already set a default)
 //   hat(H)        -> svg[]  HEAD SPACE: centre H.cx,H.hy, radius 100 (the rig scales it x1.5, strokes are auto-thinned). Drawn over face.
@@ -24,10 +25,10 @@
 // STYLE RULES: ink #2a1a1f outlines (6-8 head space, 4-6 body), flat colours with ONE light-left gradient, white skin, ALL limbs = ink sticks.
 // Every character needs ONE giant silhouette signature (hat / hair / prop) readable as a black shape at 1/8 size.
 import { INK, drawCharacter, smooth, brush, shade, tint } from './char2d.mjs';
-import { MEMES, memeDefs, P, L, ell, f1, star4, star5, heart, drop } from './memes.mjs';
-import { FEMALE, BABY, ELDER, hairFor, memes2Defs } from './memes2.mjs';
+import { P, L, ell, f1, star4, star5, heart, drop } from './memes.mjs';
+import { hairFor, memes2Defs } from './memes2.mjs';
+import { kitName } from './kit_faces.mjs';
 import { FORMS, formChar, sizeChar } from './bodies.mjs';
-import { TEEN, VILLAIN, MONSTER, memes3Defs } from './memes3.mjs';
 import { longCloth } from './long_cloth.mjs';
 import { dress as dressOutfit } from './outfit_lib.mjs'; import './outfits_100.mjs'; import './outfits_200.mjs'; import './outfits_300.mjs'; import './outfits_400.mjs'; import './outfits_500.mjs';   // 500 outfit library (CB 2026-11-12 16:33: "apply to all profjects")
 export { INK, smooth, brush, shade, tint, P, L, ell, f1, star4, star5, heart, drop };
@@ -43,11 +44,6 @@ export const hl = (d, w = 6, op = .45) => `<path d="${d}" fill="none" stroke="#f
 export const pole = (x0, y0, x1, y1, col = WOOD, w = 12) => `<path d="M${f1(x0)},${f1(y0)} L${f1(x1)},${f1(y1)}" stroke="${INK}" stroke-width="${w + 7}" stroke-linecap="round"/><path d="M${f1(x0)},${f1(y0)} L${f1(x1)},${f1(y1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
 export const fist = (x, y, r = 15) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${INK}"/>`;
 
-const FACE = (f) => {
-  if (!f || f === 'standard') return null;
-  if (typeof f === 'string') return MEMES[f];
-  const [set, n] = f; return { meme: MEMES, female: FEMALE, baby: BABY, elder: ELDER, teen: TEEN, villain: VILLAIN, monster: MONSTER }[set][n];
-};
 
 export function buildChar(spec, x) {
   const F = FORMS[spec.form || 'standard'];
@@ -59,22 +55,13 @@ export function buildChar(spec, x) {
   const def = S.arms({ cx: x, view: 'front', dir: 1 }).front, parse = a => a.d.match(/M([-\d.]+),([-\d.]+)/).slice(1).map(Number);
   const B = { cx: x, top, bot, hy, K, R: 100 * K, ground: 1010, shL: parse(def[0]), shR: parse(def[1]), hdL: def[0].hand, hdR: def[1].hand, form: spec.form || 'standard' };
   B.arm = (side, hx, hy2, bow = 20) => { const [sx, sy] = side < 0 ? B.shL : B.shR; return { d: `M${sx},${sy} Q${(sx + hx) / 2 + side * bow},${(sy + hy2) / 2} ${hx},${hy2}`, hand: [hx, hy2] }; };
-  const fn = FACE(spec.face), hairKey = spec.hair, shape = S.head;
-  const H = { cx: x, hy, R: 100 };
-  // meme hook: face + optional hair + headBack + faceTop, all in head space
-  S.meme = (cx, hy2, v = {}) => {
-    const M = fn ? fn(cx, hy2) : { over: [], under: [] }, h = hairKey ? hairFor(hairKey, cx, hy2, shape) : { back: [], front: [] }, Hh = { cx, hy: hy2, R: 100, ...v };
-    return { ...M, under: [...(spec.headBack ? spec.headBack(Hh) : []), ...(M.under || []), ...h.back], over: [...h.front, ...M.over, ...(spec.faceTop ? spec.faceTop(Hh) : [])] };
-  };
-  S.extraDefs = memes3Defs();
-  if (!fn) {   // standard face: keep the rig's own faceKit; hair/headBack/faceTop go through hairBack/faceExtras
-    delete S.meme; S.face = { expr: 'standard' };
-    S.slideExtras = true;                                    // cast parts are drawn round cx: the rig slides them with the face (rig-native characters place their own parts with fx)
-    S.hairBack = ({ cx, hy: h2, view, dir, turn }) => [...(spec.headBack ? spec.headBack({ cx, hy: h2, R: 100, view, dir, turn }) : []), ...(hairKey ? hairFor(hairKey, cx, h2, shape).back : [])];
-    S.faceExtras = ({ cx, hy: h2, view, dir, turn }) => [...(hairKey ? hairFor(hairKey, cx, h2, shape).front : []), ...(spec.faceTop ? spec.faceTop({ cx, hy: h2, R: 100, view, dir, turn }) : [])];
-  }
-  if (spec.hat) S.hat = ({ cx, hy: h2, view, dir, turn }) => spec.hat({ cx, hy: h2, R: 100, view, dir, turn });
-  S.memeDy = 0;
+  const hairKey = spec.hair, shape = S.head;
+  // kit face (its own default expression) + hair / headBack / faceTop as layers round the head; the rig slides them with the face
+  S.face = { expr: kitName(spec.face) }; S.hairKey = hairKey;
+  S.extraDefs = memes2Defs();
+  S.slideExtras = true;                                      // cast parts are drawn round cx: the rig slides them with the face (rig-native characters place their own parts with fx)
+  S.hairBack = ({ cx, hy: h2, view, dir, turn }) => [...(spec.headBack ? spec.headBack({ cx, hy: h2, R: 100, view, dir, turn }) : []), ...(hairKey ? hairFor(hairKey, cx, h2, shape).back : [])];
+  S.faceExtras = ({ cx, hy: h2, view, dir, turn }) => [...(hairKey ? hairFor(hairKey, cx, h2, shape).front : []), ...(spec.faceTop ? spec.faceTop({ cx, hy: h2, R: 100, view, dir, turn }) : [])];
   const bodyB = ctx => ({ ...B, view: ctx.view, dir: ctx.dir, turn: ctx.turn, defs: ctx.defs, grad: (c, x0 = x - 150, x1 = x + 150) => ctx.clothGrad(ctx.defs, c, x0, x1) });
   { const base = S.details; S.details = ctx => [...(spec.keepFormDetails && base ? base(ctx) : []), ...(spec.details ? spec.details(bodyB(ctx)) : [])]; }
   if (spec.behind) S.behind = ctx => spec.behind(bodyB(ctx));

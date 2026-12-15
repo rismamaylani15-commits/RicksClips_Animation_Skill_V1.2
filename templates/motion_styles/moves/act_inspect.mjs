@@ -17,7 +17,7 @@ function nose(t, ch) { const c = cycle(t, { T: .3, S: 30, duty: .6, swing: u => 
   P.y = Math.max(reachDrop(ch, P), 120); return { ...P, back: prints(c.bx), cam: c.bx + 160 }; }
 // C PARANOID: stands stiff, lens up at the eye, snaps round to look the other way, sweating
 function paranoid(t0, ch) { const t = t0 % 6, dir = (t % 1.6) < .8 ? 1 : -1, k = (t % .8) / .8, snap = k < .12 ? 1 - k / .12 : 0;
-  const P = { view: 'side', dir, x: 0, rot: dir * (4 + 10 * snap), feet: [{ x: -22 }, { x: 22 }], hands: [{ f: .2, d: .8 }, { f: .5, d: -.5 + .03 * sin(t * 40), bow: .8, over: true }], held: [{ hand: 1, svg: lens(dir * 66, -52) }], head: dir * -4, face: 'awkward' };
+  const P = { view: 'side', dir, x: 0, rot: dir * (4 + 10 * snap), feet: [{ x: -22 }, { x: 22 }], hands: [{ f: .2, d: .8 }, { f: .5, d: -.5 + .03 * sin(t * 40), bow: .8, over: true }], held: [{ hand: 1, svg: lens(dir * 66, -52) }], head: dir * -4, face: 'k:nervousSmile' };
   P.y = Math.max(reachDrop(ch, P), 10 + 30 * snap); return { ...P, back: prints(0), cam: 0 }; }
 export default { title: 'INSPECT WITH A MAGNIFIER  ·  side view', dur: 6, styles: [
   { key: 'A', name: 'Detective creep', blurb: 'tiptoes, leans in, lens out, smug', pose: creep },
@@ -32,7 +32,7 @@ function floorF(t, ch) { const c = steps(t, { T: .3, lift: 18 }), sw = sin(t * 1
   const P = { view: 'front', dir: 1, x: 90 * sw, rot: 0, feet: c.feet.map((f, i) => ({ x: 90 * sw + [-80, 78][i], lift: f.lift, kneeK: 1.1 })), hands: [{ lx: -70, ly: 560, bow: .3 }, { lx: 40 + 30 * w, ly: 585, bow: .3 }], held: [{ hand: 1, svg: lens(10, 96, 60) }], head: 10 * sw, face: 'k:open' };
   P.y = Math.max(reachDrop(ch, P), 150); return { ...P, cam: 0 }; }
 function paranoidF(t0, ch) { const t = t0 % 6, s = (t % 1.6) < .8 ? 1 : -1, k = (t % .8) / .8, snap = k < .12 ? 1 - k / .12 : 0, sh = 2 * sin(t * 45);
-  const P = { view: 'front', dir: 1, x: sh, rot: 0, feet: [{ x: -30 }, { x: 28 }], hands: s > 0 ? [{ f: .2, d: .8 }, { lx: 150, ly: 300, bow: .9, over: true }] : [{ lx: -150, ly: 300, bow: .9, over: true }, { f: .2, d: .8 }], held: [{ hand: s > 0 ? 1 : 0, svg: lens(-s * 92, -92, 64) }], head: s * 10, face: 'awkward' };
+  const P = { view: 'front', dir: 1, x: sh, rot: 0, feet: [{ x: -30 }, { x: 28 }], hands: s > 0 ? [{ f: .2, d: .8 }, { lx: 150, ly: 300, bow: .9, over: true }] : [{ lx: -150, ly: 300, bow: .9, over: true }, { f: .2, d: .8 }], held: [{ hand: s > 0 ? 1 : 0, svg: lens(-s * 92, -92, 64) }], head: s * 10, face: 'k:nervousSmile' };
   P.y = Math.max(reachDrop(ch, P), 12 * snap); return { ...P, cam: 0 }; }
 export const front = { title: 'INSPECT WITH A MAGNIFIER  ·  front view', dur: 6, styles: [
   { key: 'A', name: 'Lens to the eye', blurb: 'sways in close, one eye behind the glass', pose: eyeF },

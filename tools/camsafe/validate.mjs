@@ -6,7 +6,6 @@
 // What it judges (our characters are flat cards that always face the lens and tip to it, so they are never thin or squashed; the faults left are these):
 //  RIG_ERROR       FAIL  the preset cannot play this move at all (the film page would stop on it)
 //  VIEW_MISMATCH   FAIL  the drawing is not the view the camera asked for (a move with no back drawing showed his face from behind)
-//  MEME_SIDE       WARN  a side view drawn with a meme face: char2d slides the front face to the edge, it is not a profile (the kit faces k:... turn)
 //  FACE_BEHIND     FAIL  the lens is behind him (150 deg or more round) but a face is drawn
 //  LEGS_DISAGREE   FAIL  3D legs (sit_chair, sit_floor) point one way, the drawn body another (8 deg allowed for the planner's 6 deg hysteresis)
 //  SEAT_DRIFT      FAIL  a seated card tips about its feet and its hips leave the seat by more than 6 cm (film.json "camsafe": true fixes it)
@@ -35,8 +34,6 @@ for (const r of rows) {
   if (!lie && !r.rig_error) {
     if (r.view_drawn !== r.view_want) add('FAIL', 'VIEW_MISMATCH', `asked ${VN[r.view_want]}, drew ${VN[r.view_drawn]} (${r.move || r.pose})`,
       r.view_want === 'side' ? `the move ${r.move} has no side drawing: add one to its module, or keep the camera under 68 deg round him` : `set film.json "camsafe": true (moves then draw the asked view)`);
-    if (r.view_drawn === 'side' && r.face_mode === 'meme') add('WARN', 'MEME_SIDE', `side view with a drawn meme face (${r.face || 'own face'}): the face slides to the edge, it is not a profile`,
-      `for a close side shot use a kit face (k:...) on this act, or keep the camera under 110 deg round him (3/4)`);
     if (r.facing_known && a >= 150 && (r.view_drawn === 'front' || r.view_drawn === '34') && r.look !== 'cam') add('FAIL', 'FACE_BEHIND', `lens ${Math.round(a)} deg round (behind him) but a face is drawn`, `give the act look_full (true back view), or move the camera in front of him`);
     if (r.legs3d && r.facing_known && r.view_drawn !== trueView(a, true) && r.view_drawn !== trueView(Math.max(0, a - 8), true) && r.view_drawn !== trueView(a + 8, true)) add('FAIL', 'LEGS_DISAGREE', `3D legs point where he faces (${Math.round(a)} deg) but the body is drawn ${VN[r.view_drawn]}`, `set film.json "camsafe": true (sitting with 3D legs then takes the true view)`);
     if (r.seat_drift > .06) add('FAIL', 'SEAT_DRIFT', `hips leave the seat by ${Math.round(r.seat_drift * 100)} cm when the card tips ${Math.round(r.tip)} deg`, `set film.json "camsafe": true (the card tips about its seat), or lower the camera`);

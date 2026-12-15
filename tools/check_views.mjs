@@ -1,7 +1,7 @@
 // check_views.mjs - guards the CHARACTER VIEW RULES (CB approved sheet v5 on 2026-11-10 03:32, "now is fully correct").
 // It draws the reference characters in the four views (front, 3/4, side, back) and compares every tile with the approved
 // picture in templates/vector2d_characters/views_golden/. Run it after ANY change to char2d.mjs, castkit.mjs, cast.mjs,
-// memes*.mjs, bodies.mjs, puppets.mjs or poses.mjs, and before a film is rendered.
+// kit_faces.mjs, memes*.mjs (hair), bodies.mjs, puppets.mjs, poses.mjs or templates/rigby_rig, and before a film is rendered.
 //
 //   node tools/check_views.mjs                  compare, exit 1 on any difference; writes views_golden/_last_run/ + _last_sheet.png
 //   node tools/check_views.mjs --update         re-make the approved pictures. ONLY after CB has approved the new sheet.
@@ -24,12 +24,14 @@ const os = await import('os'), TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'view
 for (const f of fs.readdirSync(PKG)) if (f.endsWith('.mjs')) fs.copyFileSync(path.join(PKG, f), path.join(TMP, f));
 for (const f of fs.readdirSync(path.join(PKG, 'sheets'))) if (f.endsWith('.mjs')) fs.copyFileSync(path.join(PKG, 'sheets', f), path.join(TMP, 'sheets', f));
 for (const f of ['puppets.mjs', 'poses.mjs']) fs.copyFileSync(path.join(KIT, f), path.join(TMP, f));
+for (const d of ['rigby2d_core', 'rigby_rig']) fs.cpSync(path.join(ROOT, 'templates', d), path.join(TMP, d), { recursive: true });   // every pose and face is read from a Rigby2D rig
 for (const c of chars) if (c.sheet) { const f = path.resolve(ROOT, c.sheet); if (fs.existsSync(f)) fs.copyFileSync(f, path.join(TMP, 'sheets', path.basename(f))); else c.missing = true; }
-const [char2d, memes, memes2, memes3, bodies, cast, castkit] = await Promise.all(['char2d', 'memes', 'memes2', 'memes3', 'bodies', 'cast', 'castkit'].map(n => imp(path.join(TMP, n + '.mjs'))));
+const [char2d, memes, memes2, bodies, cast, castkit, kitFaces] = await Promise.all(['char2d', 'memes', 'memes2', 'bodies', 'cast', 'castkit', 'kit_faces'].map(n => imp(path.join(TMP, n + '.mjs'))));
+const rigby = await imp(path.join(TMP, 'rigby_rig', 'rig.mjs'));
 const P = await imp(path.join(TMP, 'puppets.mjs'));
 const castIndex = {};
 for (const f of fs.readdirSync(path.join(TMP, 'sheets')).sort()) { const m = await imp(path.join(TMP, 'sheets', f)); for (const c of m.CAST || []) castIndex[c.name] ??= c; }
-P.initPuppets({ char2d, memes, memes2, memes3, bodies, cast, castkit, castIndex });
+P.initPuppets({ char2d, memes, memes2, bodies, cast, castkit, castIndex, kitFaces, rigby });
 
 let chromium; try { ({ chromium } = await import('playwright')); } catch { try { ({ chromium } = require(path.join(KIT, 'node_modules/playwright'))); } catch { ({ chromium } = require(process.env.PLAYWRIGHT_DIR || '/opt/node-tools/node_modules/playwright')); } }
 const browser = await chromium.launch(), page = await browser.newPage({ viewport: { width: 800, height: 1500 } });

@@ -15,7 +15,7 @@ function panic(t, ch) {
   const P = { view: 'front', dir: 1, x: 0, rot: 5 * sin(w * .5),
     feet: c.feet.map((f, i) => ({ x: FX[i], lift: f.lift, kneeK: .45 })),
     hands: [{ f: .7 + .3 * sin(w), d: -.2 + .5 * cos(w), bow: .3, over: true }, { f: .7 + .3 * sin(w + 2), d: -.2 + .5 * cos(w + 2), bow: .3, over: true }],
-    head: 8 * sin(w * .5), face: 'scream' };
+    head: 8 * sin(w * .5), face: 'k:shocked' };
   P.y = 0; P.y = Math.max(reachDrop(ch, P, 8), 30 - 40 * sin(PI * c.p) ** 2);
   return { ...P, cam: 0, toward: t * 600 };
 }

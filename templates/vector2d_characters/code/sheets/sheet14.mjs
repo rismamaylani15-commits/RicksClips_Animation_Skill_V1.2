@@ -1,4 +1,4 @@
-// SHEET 14 — VILLAINS (original archetypes; faces mostly from the VILLAIN set in faces_villain.mjs)
+// SHEET 14 — VILLAINS (original archetypes; kit faces; the old VILLAIN face names map in kit_faces.mjs LEGACY)
 import { INK, P, L, ell, f1, smooth, brush, GOLD, GOLDL, STEEL, WOOD, WOODD, CREAM, RED, BLACK, fillPts, poly, rect, circ, hl, pole, fist, cloud, bands } from '../castkit.mjs';
 export const TITLE = 'Cast sheet 14: Villains';
 

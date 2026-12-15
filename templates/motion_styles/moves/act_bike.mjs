@@ -24,9 +24,9 @@ function ride(t, { speed, lean, bob = 0, wob = 0, face, head = 0, stand = 0, sur
 // A HAPPY CRUISE: steady pedalling, head bobbing, big grin
 const cruise = t => ride(t, { speed: 420, lean: 16, bob: 6, face: 'k:happy', head: -10 + 4 * sin(t * 6) });
 // B PANIC WOBBLE: far too fast, the whole bike shakes, eyes wide, screaming
-const panic = t => ride(t, { speed: 900, lean: 10, wob: 5, face: 'terrified', head: -16 });
+const panic = t => ride(t, { speed: 900, lean: 10, wob: 5, face: 'k:scared', head: -16 });
 // C DEAD-TIRED UPHILL: standing on the pedals, each push is a fight, head hanging, about to give up
-const tired = t => ride(t, { speed: 130, lean: 26, stand: 1, surge: 1, face: 'strain', head: 6 });
+const tired = t => ride(t, { speed: 130, lean: 26, stand: 1, surge: 1, face: 'k:concentrate', head: 6 });
 export default { title: 'RIDE A BIKE  ·  by feeling', dur: 6, styles: [
   { key: 'A', name: 'Happy cruise', blurb: 'steady pedalling, head bobs, big grin', pose: cruise },
   { key: 'B', name: 'Panic wobble', blurb: 'too fast, the bike shakes, terrified', pose: panic },
@@ -42,8 +42,8 @@ function rideF(t, { speed, bob = 0, wob = 0, face, head = 0, stand = 0, sway = 0
     back: bikeF(by, steer * .6), cam: 0, camY: -260, toward: speed * t * .8, shadowW: 1.4 };
 }
 const cruiseF = t => rideF(t, { speed: 420, bob: 6, face: 'k:happy', head: 4 * sin(t * 6) });
-const panicF = t => rideF(t, { speed: 900, wob: 5, face: 'terrified' });
-const tiredF = t => rideF(t, { speed: 130, stand: 1, sway: 9, face: 'strain', head: 6 });
+const panicF = t => rideF(t, { speed: 900, wob: 5, face: 'k:scared' });
+const tiredF = t => rideF(t, { speed: 130, stand: 1, sway: 9, face: 'k:concentrate', head: 6 });
 export const front = { title: 'RIDE A BIKE  ·  front view', dur: 6, styles: [
   { key: 'A', name: 'Happy cruise', blurb: 'steady pedalling, head bobs, big grin', pose: cruiseF },
   { key: 'B', name: 'Panic wobble', blurb: 'too fast, the bike shakes, terrified', pose: panicF },

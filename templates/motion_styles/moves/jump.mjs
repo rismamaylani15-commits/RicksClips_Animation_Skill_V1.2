@@ -28,7 +28,7 @@ function startled(t0, ch) {
   const P = { view: 'front', dir: 1, x: 0, y: y + shiver, rot: 0,
     feet: air ? [{ x: -36 - 90 * spread, lift: -y - 30 * spread }, { x: 34 + 90 * spread, lift: -y - 30 * spread }] : [{ x: -36 }, { x: 34 }],
     hands: [{ f: .3 + .7 * spread, d: .95 - 1.35 * spread, bow: .2 }, { f: .3 + .7 * spread, d: .95 - 1.35 * spread, bow: .2 }],
-    head: 0, face: t < .7 ? 'k:standard' : t < 2.4 ? 'terrified' : 'k:open', blink: blinkAt(t, 3, .2) };
+    head: 0, face: t < .7 ? 'k:standard' : t < 2.4 ? 'k:scared' : 'k:open', blink: blinkAt(t, 3, .2) };
   if (!air) P.y = Math.max(P.y, reachDrop(ch, P));
   return { ...P, cam: 0, camY: -800, camH: 1950 };
 }

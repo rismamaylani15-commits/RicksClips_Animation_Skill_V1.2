@@ -39,7 +39,7 @@ function careful(t0) {
     feet: legs(m),
     hands: [{ f: .45 + .2 * (1 - reach), d: .75 - .1 * (1 - reach) }, { f: .2 - .85 * reach, d: .95 - .2 * reach }],
     head: track([[0, 0], [.5, 0], [1.0, -16], [2.0, -12], [2.6, 4], [3.25, 6], [3.7, 10], [4.4, 0]], t),
-    face: t < .5 ? 'k:standard' : t < 1.1 ? 'k:open' : t < 3.25 ? 'strain' : t < 4.2 ? 'k:happy' : 'k:standard', blink: blinkAt(t, 2.2, .2), cam: 0, camY: -200 };
+    face: t < .5 ? 'k:standard' : t < 1.1 ? 'k:open' : t < 3.25 ? 'k:concentrate' : t < 4.2 ? 'k:happy' : 'k:standard', blink: blinkAt(t, 2.2, .2), cam: 0, camY: -200 };
 }
 // C COOL SPRAWL: drops back onto the seat, leans way back on one hand, swings one leg over the other knee, hand behind the head.
 function sprawl(t0) {

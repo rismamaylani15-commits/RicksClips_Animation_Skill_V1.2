@@ -24,7 +24,7 @@ function careful(t0) {
   return { view: 'front', dir: 1, x: shake * .5, y, rot: 0, back: crate(),
     feet: FX.map(x => ({ x: x * 1.25, kneeK: .2 + .9 * knees })),
     hands: [{ f: .55, d: .75 }, { f: .55, d: .75 }], head: track([[0, 0], [.5, 0], [1.0, -6], [2.6, 4], [3.25, 6], [3.7, 8], [4.4, 0]], t),
-    face: t < .5 ? 'k:standard' : t < 1.1 ? 'k:open' : t < 3.25 ? 'strain' : t < 4.2 ? 'k:happy' : 'k:standard', blink: blinkAt(t, 2.2, .2), cam: 0, camY: -200 };
+    face: t < .5 ? 'k:standard' : t < 1.1 ? 'k:open' : t < 3.25 ? 'k:concentrate' : t < 4.2 ? 'k:happy' : 'k:standard', blink: blinkAt(t, 2.2, .2), cam: 0, camY: -200 };
 }
 const XL0 = [[31, 0], [52, 92], [62, 190], [84, 196]], XL1 = [[31, 0], [-36, 4], [-70, 100], [-98, 128]];   // LOCKED CB 2026-11-16 "just keep this" (v5)   // crossed: the knee rests ON the near knee, the shin hangs OUT past it (never across the near shin), the raised foot points 45 deg out and down (CB 2026-11-16)   // uncrossed / crossed leg, from the hip (hip y = seat), rig px
 const XLEG = (k, y) => XL0.map((p, i) => [p[0] + (XL1[i][0] - p[0]) * k, 610 + y + p[1] + (XL1[i][1] - p[1]) * k]);

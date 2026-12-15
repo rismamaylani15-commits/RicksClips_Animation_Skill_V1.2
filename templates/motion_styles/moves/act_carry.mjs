@@ -11,13 +11,13 @@ function easy(t, ch) {
 // B FAR TOO HEAVY: knees buckling, staggers left and right, box hanging low, straining
 function heavy(t, ch) {
   const tt = t + .5 * sin(t * 2.2) * .3, c = cycle(tt, { T: .62, S: 55, duty: .72, swing: u => ({ lift: 14 * sin(PI * u) }) });
-  const P = { view: 'side', dir: 1, x: c.bx, rot: -12 + 5 * sin(t * 3.1), feet: c.feet, hands: [{ f: .35, d: .95 }, { f: .4, d: .98, bow: .15 }], held: [{ hand: 1, svg: box(260, 230, 4 * sin(t * 3.1)) }], head: -8 + 3 * sin(t * 20), face: 'strain' };
+  const P = { view: 'side', dir: 1, x: c.bx, rot: -12 + 5 * sin(t * 3.1), feet: c.feet, hands: [{ f: .35, d: .95 }, { f: .4, d: .98, bow: .15 }], held: [{ hand: 1, svg: box(260, 230, 4 * sin(t * 3.1)) }], head: -8 + 3 * sin(t * 20), face: 'k:concentrate' };
   P.y = Math.max(reachDrop(ch, P), 75 + 12 * sin(t * 6)); return { ...P, cam: c.bx + 80 };
 }
 // C FRAGILE!: tiptoes with tiny steps, box held far out in front, staring at it, terrified to drop it
 function fragile(t, ch) {
   const c = cycle(t, { T: .2, S: 26, duty: .5, swing: u => ({ lift: 22 * sin(PI * u), toe: -30 }) });
-  const P = { view: 'side', dir: 1, x: c.bx, rot: -3, feet: c.feet.map(f => ({ ...f, lift: f.lift + 10, toe: -25 })), hands: [{ f: .9, d: .1 }, { f: .95, d: .12 + .02 * sin(t * 40), bow: .2 }], held: [{ hand: 1, svg: box(120, 110, 2 * sin(t * 40), '#7fc8e8') }], head: 10, face: 'awkward' };
+  const P = { view: 'side', dir: 1, x: c.bx, rot: -3, feet: c.feet.map(f => ({ ...f, lift: f.lift + 10, toe: -25 })), hands: [{ f: .9, d: .1 }, { f: .95, d: .12 + .02 * sin(t * 40), bow: .2 }], held: [{ hand: 1, svg: box(120, 110, 2 * sin(t * 40), '#7fc8e8') }], head: 10, face: 'k:nervousSmile' };
   P.y = Math.max(reachDrop(ch, P), 0); return { ...P, cam: c.bx + 80 };
 }
 export default { title: 'CARRY  ·  by feeling', dur: 6, styles: [
@@ -34,10 +34,10 @@ function easyF(t, ch) { const c = steps(t, { T: .42, lift: 80 }), b = sin(PI * c
   const P = { view: 'front', dir: 1, x: 0, rot: 3 * sin(2 * PI * c.stride), feet: c.feet.map((f, i) => ({ x: [-36, 34][i], lift: f.lift, kneeK: .35 })), hands: both(ch, w, 470), held: [{ hand: 1, svg: boxF(w, 150) }], head: 4 * sin(2 * PI * c.p), face: 'k:happy' };
   P.y = Math.max(reachDrop(ch, P), 60 - 55 * b); return { ...P, cam: 0, toward: t * 330 }; }
 function heavyF(t, ch) { const c = steps(t, { T: .62, duty: .7, lift: 16 }), rs = c.side ? 1 : -1, rock = 7 * rs * sin(PI * c.p), w = 290;
-  const P = { view: 'front', dir: 1, x: 14 * sin(t * 2.2), rot: rock, pivot: [rs * 60, 1003], feet: c.feet.map((f, i) => ({ x: 14 * sin(t * 2.2) + [-80, 78][i], lift: f.lift, kneeK: .9 })), hands: both(ch, w, 560), held: [{ hand: 1, svg: boxF(w, 230) }], head: -rock * .5 + 3 * sin(t * 20), face: 'strain' };
+  const P = { view: 'front', dir: 1, x: 14 * sin(t * 2.2), rot: rock, pivot: [rs * 60, 1003], feet: c.feet.map((f, i) => ({ x: 14 * sin(t * 2.2) + [-80, 78][i], lift: f.lift, kneeK: .9 })), hands: both(ch, w, 560), held: [{ hand: 1, svg: boxF(w, 230) }], head: -rock * .5 + 3 * sin(t * 20), face: 'k:concentrate' };
   P.y = Math.max(reachDrop(ch, P), 80 + 12 * sin(t * 6)); return { ...P, cam: 0, toward: t * 90 }; }
 function fragileF(t, ch) { const c = steps(t, { T: .2, duty: .5, lift: 22 }), w = 140, sh = 2 * sin(t * 40);
-  const P = { view: 'front', dir: 1, x: 0, rot: 0, feet: c.feet.map((f, i) => ({ x: [-30, 28][i], lift: f.lift + 10, toe: -25, kneeK: .2 })), hands: both(ch, w, 455 + sh), held: [{ hand: 1, svg: boxF(w, 110, '#7fc8e8') }], head: 6, face: 'awkward' };
+  const P = { view: 'front', dir: 1, x: 0, rot: 0, feet: c.feet.map((f, i) => ({ x: [-30, 28][i], lift: f.lift + 10, toe: -25, kneeK: .2 })), hands: both(ch, w, 455 + sh), held: [{ hand: 1, svg: boxF(w, 110, '#7fc8e8') }], head: 6, face: 'k:nervousSmile' };
   P.y = Math.max(reachDrop(ch, P), 0); return { ...P, cam: 0, toward: t * 70 }; }
 export const front = { title: 'CARRY  ·  front view', dur: 6, styles: [
   { key: 'A', name: 'Easy and proud', blurb: 'bouncy walk, box held high', pose: easyF },

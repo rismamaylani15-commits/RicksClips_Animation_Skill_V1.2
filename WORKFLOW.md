@@ -25,7 +25,7 @@ The main pipeline for every Ricks Clips style video, whatever the story, place, 
 11. **Sound** (runs beside steps 9 and 10), from the cue list the plan wrote.
 12. **Captions, QA, delivery.** MP4, 1080p preview, clean thumbnail, metadata, NOTES.md, OneDrive backup, lessons into `library/`.
 
-Characters are the 2D vector puppets (drawn in code, 4 views, meme-level faces, lip-sync mouths, blinks). The plan decides, per frame, what each one does; three.js and Blender show the same drawings.
+Characters are the 2D vector puppets (drawn in code, 4 views, kit faces, lip-sync mouths, blinks; every move and face played by the character's Rigby2D rig, CB_RULES section 4). The plan decides, per frame, what each one does; three.js and Blender show the same drawings.
 
 Building the whole world in Blender first (Stage A toon build, then Stage B materials) is still possible as the named option "full Blender world".
 

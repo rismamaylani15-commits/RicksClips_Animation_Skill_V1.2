@@ -32,8 +32,10 @@ for (const s of src) { const sd = path.join(s, 'sheets'); if (fs.existsSync(s) &
 { const MS = path.join(KIT, '..', 'motion_styles'); if (fs.existsSync(path.join(MS, 'library.mjs'))) { fs.mkdirSync(path.join(CACHE, 'motion', 'moves'), { recursive: true });
     for (const n of ['library.mjs', 'rig.mjs', 'cloth_live.mjs'].filter(n => fs.existsSync(path.join(MS, n)))) fs.writeFileSync(path.join(CACHE, 'motion', n), fs.readFileSync(path.join(MS, n), 'utf8').replaceAll("'../vector2d_characters/code/", "'../"));
     for (const n of fs.readdirSync(path.join(MS, 'moves')).filter(n => n.endsWith('.mjs'))) fs.copyFileSync(path.join(MS, 'moves', n), path.join(CACHE, 'motion', 'moves', n)); } }
+// RIGBY2D (2026-12-15): the Rigby2D runtime and the character rig module, served next to the character package (puppets.mjs needs both)
+for (const d of ['rigby2d_core', 'rigby_rig']) fs.cpSync(path.join(KIT, '..', d), path.join(CACHE, d), { recursive: true });
 const SHEETS = fs.existsSync(path.join(CACHE, 'sheets')) ? fs.readdirSync(path.join(CACHE, 'sheets')).sort() : [];
-for (const need of ['char2d', 'memes', 'memes2', 'bodies']) if (!fs.existsSync(path.join(CACHE, need + '.mjs'))) { console.error(`puppet package is missing ${need}.mjs (looked in ${src.join(', ')})`); process.exit(1); }
+for (const need of ['char2d', 'memes', 'memes2', 'bodies', 'kit_faces']) if (!fs.existsSync(path.join(CACHE, need + '.mjs'))) { console.error(`puppet package is missing ${need}.mjs (looked in ${src.join(', ')})`); process.exit(1); }
 
 // ---- tiny static server: /kit = this folder, /ep = the episode, /puppets = the cache
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.svg': 'image/svg+xml', '.css': 'text/css' };
@@ -72,7 +74,7 @@ if (!SOFT && !has('--no-guard')) await page.addInitScript(POW_GUARD.replace('__G
 if (has('--seed')) await page.addInitScript(`(() => { let a = ${+val('--seed', 1) >>> 0} || 1; Math.random = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; })()`);   // GPU: --seed N = the same 'random' dust and set scatter on every run, so two renders can be compared pixel by pixel
 page.on('console', m => { if ((m.type() === 'warning' || m.type() === 'error') && !/GL Driver Message/.test(m.text())) console.log('[page]', m.text()); }); page.on('pageerror', e => console.log('[page error]', e.message));
 await page.goto(`${BASE}/kit/film_page.html`);
-const info = await page.evaluate(c => window.setup(c), { film: '/ep/' + path.basename(FILM), W, H, captions: !has('--no-captions'), sheets: SHEETS, epSets: fs.existsSync(path.join(EP, 'sets')) ? fs.readdirSync(path.join(EP, 'sets')) : [] });
+const info = await page.evaluate(c => window.setup(c), { film: '/ep/' + path.basename(FILM), W, H, captions: !has('--no-captions'), sheets: SHEETS, rigs: fs.existsSync(path.join(EP, 'rigby')) ? fs.readdirSync(path.join(EP, 'rigby')).filter(n => n.endsWith('.rigby')) : [], epSets: fs.existsSync(path.join(EP, 'sets')) ? fs.readdirSync(path.join(EP, 'sets')) : [] });
 const stage = page.locator('#stage');
 // GPU: prove which device draws (the film's own WebGL context), and stop if the graphics card was asked for but the CPU answered
 const glInfo = await page.evaluate(() => { const c = document.querySelector('#stage canvas'), gl = c.getContext('webgl2') || c.getContext('webgl'), e = gl.getExtension('WEBGL_debug_renderer_info'); return { vendor: e ? gl.getParameter(e.UNMASKED_VENDOR_WEBGL) : gl.getParameter(gl.VENDOR), renderer: e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER), version: gl.getParameter(gl.VERSION), maxTex: gl.getParameter(gl.MAX_TEXTURE_SIZE), maxSamples: gl.getParameter(gl.MAX_SAMPLES), aa: gl.getContextAttributes().antialias }; });
@@ -190,4 +192,10 @@ if (has('--export-lock')) {
     places, cards, card_info, sha1: { 'camera_baked.json': sha('camera_baked.json'), 'performance_baked.json': sha('performance_baked.json') } }, null, 1));
   console.log('lock ->', LOCK);
 }
+// RIGBY2D: save every character's rig (moves, poses and faces this render played) as <episode>/rigby/<who>.rigby, a Rigby2D work file
+{ const { zip } = await import(path.join(KIT, '..', 'rigby2d_core', 'editor', 'zip.js')), rigs = await page.evaluate(() => window.rigbyExport ? window.rigbyExport() : []);
+  if (rigs.length) fs.mkdirSync(path.join(EP, 'rigby'), { recursive: true });
+  for (const r of rigs) { const files = [{ path: 'project.json', bytes: new TextEncoder().encode(r.json) }, ...Object.entries(r.images).map(([n, b64]) => ({ path: `images/${n}.png`, bytes: new Uint8Array(Buffer.from(b64, 'base64')) }))];
+    const f = path.join(EP, 'rigby', r.who + '.rigby'), tmp = f + '.tmp'; fs.writeFileSync(tmp, zip(files)); fs.renameSync(tmp, f);
+    console.log(`rigby: ${path.relative(EP, f)} (${JSON.parse(r.json).animations.length} animations, ${r.seeded} seeded this render)`); } }
 await browser.close(); server.close();

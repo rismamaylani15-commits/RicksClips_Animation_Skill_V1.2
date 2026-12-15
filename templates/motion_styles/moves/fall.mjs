@@ -19,7 +19,7 @@ function trip(t0, ch) {
   const feet = u < .42 ? [{ x: x0 + 40 }, { x: x0 - 30, lift: 160 * Math.min(1, u * 4) }] : [{ x: x - 300, lift: 260 * flip, kneeK: .3 }, { x: x - 330, lift: 330 * flip, kneeK: .3 }];
   return { view: 'side', dir: 1, x, y: hipY - 620, rot, feet,
     hands: [{ f: .2 + .8 * arms, d: .8 - 1.0 * arms }, { f: .3 + .8 * arms, d: .7 - 1.0 * arms }],
-    head: track([[0, 0], [.42, -10], [.6, -30]], u), face: u < .42 ? 'jawdrop' : 'deadInside', cam: 220, camH: 1800, camY: -500 };
+    head: track([[0, 0], [.42, -10], [.6, -30]], u), face: u < .42 ? 'k:shocked' : 'k:tired', cam: 220, camH: 1800, camY: -500 };
 }
 // B SLIP ON THE BACK: feet shoot out forward, he hangs in the air flat for a moment (cartoon), then slams down on his back.
 function slip(t0) {
@@ -32,7 +32,7 @@ function slip(t0) {
   const arms = track([[0, 0], [.85, 0], [1.0, 1, 'out'], [1.7, 1], [2.0, .2]], t);
   return { view: 'side', dir: 1, x: 0, y: hips, rot, feet,
     hands: [{ f: -.2 + .9 * arms, d: .9 - 1.5 * arms }, { f: .9 * arms, d: .9 - 1.6 * arms }],
-    head: track([[0, 0], [.8, 0], [1.0, 14], [1.8, 10], [2.2, 30]], t), face: t < .8 ? 'k:standard' : t < 1.75 ? 'jawdrop' : 'deadInside', blink: blinkAt(t), cam: -120 };
+    head: track([[0, 0], [.8, 0], [1.0, 14], [1.8, 10], [2.2, 30]], t), face: t < .8 ? 'k:standard' : t < 1.75 ? 'k:shocked' : 'k:tired', blink: blinkAt(t), cam: -120 };
 }
 // C TIMBER: wobbles... freezes stiff... and topples like a tree, straight as a plank, thud, small bounce.
 function timber(t0) {
@@ -45,7 +45,7 @@ function timber(t0) {
   const ank = [[-18 + sx, 1003], [18 + sx, 1003]].map(([ax, ay]) => { const a = rot * D, dx = ax - piv[0], dy = ay - piv[1]; return [piv[0] + dx * cos(a) - dy * sin(a), piv[1] + dx * sin(a) + dy * cos(a)]; });
   return { view: 'side', dir: 1, x: sx, y: 0, rot, pivot: piv, feet: ank.map(([x, y]) => ({ x, lift: 1003 - y, kneeK: .05, toe: -rot })),
     hands: [{ f: .02, d: .99, bow: .1 }, { f: .02, d: .99, bow: .1 }],
-    head: 0, face: t < 1.5 ? 'k:open' : 'deadInside', blink: t < 1.5 ? blinkAt(t) : null, cam: 400, camH: 1900, camY: -600 };
+    head: 0, face: t < 1.5 ? 'k:open' : 'k:tired', blink: t < 1.5 ? blinkAt(t) : null, cam: 400, camH: 1900, camY: -600 };
 }
 export default { title: 'FALL  ·  pick A, B or C', dur: loop, reps: 2, styles: [
   { key: 'A', name: 'Trip + faceplant', blurb: 'foot catches, flat on the face, legs flop', pose: trip },

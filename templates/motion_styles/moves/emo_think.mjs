@@ -4,7 +4,7 @@ const sin = Math.sin, PI = Math.PI;
 function chin(t0, ch) {
   const t = t0 % 5, idea = track([[0, 0], [3.2, 0], [3.35, 1, 'back'], [4.6, 1], [4.9, 0]], t), tap = Math.max(0, sin(2 * PI * t * 2)) * (1 - idea);
   const P = { view: '34', dir: 1, x: 0, y: -30 * idea, feet: [{ x: -30, lift: 30 * idea }, { x: 42, lift: 30 * idea + 4 * tap, toe: 22 * tap }],
-    hands: [{ f: .2, d: .6 }, idea > .5 ? { f: .3, d: -.95, over: true, bow: .2 } : { lx: 30, ly: 300 + 4 * sin(t * 12), over: true }], head: -8 * (1 - idea) + 3 * sin(t * 1.5), face: idea > .5 ? 'k:happy' : 'sus' };
+    hands: [{ f: .2, d: .6 }, idea > .5 ? { f: .3, d: -.95, over: true, bow: .2 } : { lx: 30, ly: 300 + 4 * sin(t * 12), over: true }], head: -8 * (1 - idea) + 3 * sin(t * 1.5), face: idea > .5 ? 'k:happy' : 'k:skeptical' };
   return { ...P, cam: 0, camY: -320 };
 }
 // B PACING: walks back and forth, hands behind the back, head down thinking, turns at each end

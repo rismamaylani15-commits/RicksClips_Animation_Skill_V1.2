@@ -37,7 +37,7 @@ A character is always shown as a full, unsquashed card in one of four drawn view
 ## The guard
 
 `node tools/check_views.mjs` draws the reference characters (stationmaster, inspector, lady, dad, Jack) in all four views and compares each tile with the approved pictures in `views_golden/`. It must say PASS:
-- after any change to `char2d.mjs`, `castkit.mjs`, `cast.mjs`, `memes*.mjs`, `bodies.mjs`, `templates/threejs_film/puppets.mjs` or `poses.mjs`;
+- after any change to `char2d.mjs`, `castkit.mjs`, `cast.mjs`, `kit_faces.mjs`, `memes*.mjs` (hair), `bodies.mjs`, `templates/rigby_rig/`, `templates/threejs_film/puppets.mjs` or `poses.mjs`;
 - before an animatic or a film is rendered.
 
 If it fails, undo the change that altered the view. If the change is wanted, show CB the new sheet (`views_golden/_last_sheet.png`) and run `node tools/check_views.mjs --update` only after his OK.
@@ -63,7 +63,7 @@ Approved sheet now: `views_golden/APPROVED_character_views_v6.png` (v5 kept for 
 7. **Feet angles**: front = both toes 45° down and outward (ankle lifted, toe tip on the ground). 3/4 = both toes 45° down, leaning to the facing side. Side = flat L feet forward (unchanged). Back = toes 45° outward and UP (pointing away from camera).
 8. **Arms**: side view elbow bends backward (the other way from before). Back view: the arms are in front of the body, so they are drawn BEHIND the body card; only the parts sticking out show.
 9. **Line weights**: arm and leg lines +2 px; fists +2 px radius. Body outline is a clean even line (no wobble), a little thicker at the bottom left. Head outline thicker under the chin.
-10. **Face**: drawn face parts (eyes, brows, mouth) are 30 % bigger (side view 20 % so the brow stays inside the head). Meme faces are not scaled.
+10. **Face**: drawn face parts (eyes, brows, mouth) are 30 % bigger (side view 20 % so the brow stays inside the head). Meme faces were removed on 2026-12-15: every face is a kit face.
 11. **Back of the outfit is its own design**, never a copy of the front. Hook: `S.backDetails` (used in the back view instead of `S.details`). Standard coat back = shoulder yoke, centre back seam, hem vent, no buttons. Other cast characters still need their own backDetails; add one whenever a character is shown from behind.
 12. Faces are plain white (no gradient on the skin), per CB's face rule of 2026-11-11.
 

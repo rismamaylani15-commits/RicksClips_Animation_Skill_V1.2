@@ -18,7 +18,7 @@ const shovel = v => (t, ch) => { const u = pos(sin(t * 16)), j = sin(t * 32), f 
   P.y = reachDrop(ch, P); return { ...P, cam: 0 }; };
 // C REGRET: one spoonful, freezes, the face says it all, bowl pushed far away
 const regret = v => (t0, ch) => { const t = t0 % 6, u = track([[0, 0], [.9, 1, 'io'], [1.5, 1], [1.9, 0, 'out'], [6, 0]], t), bad = t > 1.6 && t < 5.4 ? 1 : 0, sh = bad * 2 * sin(t * 36), f = F(v);
-  const P = base(v, { x: sh, rot: f ? 0 : -6 * bad, hands: [bad ? (f ? { f: .95, d: .2, bow: .2 } : { f: .97, d: .2, bow: .2 }) : bowlH(f), spoonH(f, u)], held: [{ hand: 0, svg: bowl }, { hand: 1, svg: spoon(f ? -20 * u : -40 * u) }], head: (f ? 8 : -8) * bad, face: bad ? 'terrified' : 'k:standard', blink: bad ? null : blinkAt(t) });
+  const P = base(v, { x: sh, rot: f ? 0 : -6 * bad, hands: [bad ? (f ? { f: .95, d: .2, bow: .2 } : { f: .97, d: .2, bow: .2 }) : bowlH(f), spoonH(f, u)], held: [{ hand: 0, svg: bowl }, { hand: 1, svg: spoon(f ? -20 * u : -40 * u) }], head: (f ? 8 : -8) * bad, face: bad ? 'k:scared' : 'k:standard', blink: bad ? null : blinkAt(t) });
   P.y = reachDrop(ch, P); return { ...P, cam: 0 }; };
 const mk = (v, label) => ({ title: `EAT  ·  ${label}`, dur: 6, styles: [
   { key: 'A', name: 'Dainty', blurb: 'tiny spoonfuls, eyes closed, mmm', pose: dainty(v) },

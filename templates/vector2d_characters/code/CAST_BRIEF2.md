@@ -1,3 +1,5 @@
+> 2026-12-15: MEME FACES REMOVED. The face sets named below (MEMES, female, baby, elder, teen, villain, monster) no longer exist; a sheet's `face` is a kit face (char2d FACES, e.g. 'happy'), old names map through kit_faces.mjs LEGACY, and every face on screen is chosen by the character's Rigby2D rig (CB_RULES section 4). This brief is kept as history.
+
 # Cast v2 brief (ages, villains, monsters)
 Read CAST_BRIEF.md FIRST: every rule there still applies (quality bar = sheet 01, one giant silhouette signature each, meme-level faces never repeated on a sheet, white skin, ink stick limbs, stay inside x = cx +/- 250, respect + no copyrighted characters, iterate with at least two review passes).
 Also look at a few finished v1 sheets (out/sheet03.png, out/sheet11.png) so you don't repeat a character that already exists. Already in the cast: zombie, mummy, vampire, witch, wizard, mad scientist, alien, robot butler, fairy, superhero, cyber hacker, ninja, pirate captain, outlaw, gangster, clown, jester, plague doctor.

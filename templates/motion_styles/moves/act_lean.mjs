@@ -13,7 +13,7 @@ function slide(t0, ch) { const t = t0 % 6, s = track([[0, 0], [.8, 0], [3.6, 1, 
   P.y = Math.max(reachDrop(ch, P), 330 * s); return { ...P, back: wall(), cam: 0 }; }
 // C TRYING TO LOOK CASUAL: leans, the feet slip, catches itself, pretends nothing happened
 function casual(t0, ch) { const t = t0 % 3, s = track([[0, 0], [1.5, 0], [1.62, 1, 'out'], [1.9, 1], [2.4, 0, 'io']], t);
-  const P = { view: 'side', dir: 1, x: -18 + 30 * s, rot: -15 - 12 * s, feet: [{ x: 96 + 90 * s, toe: -30 * s }, { x: 70 + 70 * s, toe: -30 * s }], hands: s > .3 ? [{ f: .7, d: .1, bow: .4 }, { f: .6, d: -.2, bow: .4 }] : crossed, head: 12 - 10 * s, face: s > .3 ? 'terrified' : 'awkward' };
+  const P = { view: 'side', dir: 1, x: -18 + 30 * s, rot: -15 - 12 * s, feet: [{ x: 96 + 90 * s, toe: -30 * s }, { x: 70 + 70 * s, toe: -30 * s }], hands: s > .3 ? [{ f: .7, d: .1, bow: .4 }, { f: .6, d: -.2, bow: .4 }] : crossed, head: 12 - 10 * s, face: s > .3 ? 'k:scared' : 'k:nervousSmile' };
   P.y = Math.max(reachDrop(ch, P), 120 * s); return { ...P, back: wall(), cam: 0 }; }
 export default { title: 'LEAN ON A WALL  ·  side view', dur: 6, styles: [
   { key: 'A', name: 'Cool', blurb: 'arms crossed, ankles crossed, slow nod', pose: cool },
@@ -30,7 +30,7 @@ function slideF(t0, ch) { const t = t0 % 6, s = track([[0, 0], [.8, 0], [3.6, 1,
   const P = { view: 'front', dir: 1, x: 20 + 16 * s, rot: -13 + 5 * s, feet: [{ x: 0, kneeK: 1 + s }, { x: 150, kneeK: 1 + s }], hands: s > .6 ? [{ f: .3, d: .9 }, { f: .3, d: .9 }] : crossF, head: 10 + 8 * s, face: s > .3 ? 'k:standard' : 'k:sad', blink: s > .8 ? 'closed' : s > .3 ? 'half' : null };
   P.y = Math.max(reachDrop(ch, P), 300 * s); return { ...P, back: postF(), cam: -40 }; }
 function casualF(t0, ch) { const t = t0 % 3, s = track([[0, 0], [1.5, 0], [1.62, 1, 'out'], [1.9, 1], [2.4, 0, 'io']], t);
-  const P = { view: 'front', dir: 1, x: 20 + 26 * s, rot: -13 - 12 * s, feet: [{ x: 100 + 90 * s }, { x: 66 + 110 * s }], hands: s > .3 ? [{ f: .5, d: -.2, bow: .4 }, { f: .9, d: -.1, bow: .4 }] : crossF, head: 10 - 8 * s, face: s > .3 ? 'terrified' : 'awkward' };
+  const P = { view: 'front', dir: 1, x: 20 + 26 * s, rot: -13 - 12 * s, feet: [{ x: 100 + 90 * s }, { x: 66 + 110 * s }], hands: s > .3 ? [{ f: .5, d: -.2, bow: .4 }, { f: .9, d: -.1, bow: .4 }] : crossF, head: 10 - 8 * s, face: s > .3 ? 'k:scared' : 'k:nervousSmile' };
   P.y = Math.max(reachDrop(ch, P), 110 * s); return { ...P, back: postF(), cam: -40 }; }
 export const front = { title: 'LEAN ON A WALL  ·  front view', dur: 6, styles: [
   { key: 'A', name: 'Cool', blurb: 'shoulder on the post, arms crossed', pose: coolF },

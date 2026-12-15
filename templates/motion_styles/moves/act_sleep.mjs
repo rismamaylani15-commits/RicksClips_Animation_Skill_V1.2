@@ -19,7 +19,7 @@ function restless(t0) { const t = t0 % 6, k = sin(2 * PI * t / 1.3) * (t % 2.6 <
     hands: [{ f: .1, d: .95 }, foot > .5 ? { f: .9, d: .3 + .1 * sin(t * 3), over: true } : { f: .15, d: .95 }], face: 'k:angry', blink: null, front: blanket({ kick: k, foot }) }); }
 // C SCARED OF THE DARK: blanket pulled right up to the eyes, shaking, peeks out, hides again
 function scared(t0) { const t = t0 % 5, hide = track([[0, 0], [1.6, 0], [1.75, 1, 'in'], [3.2, 1], [3.6, 0, 'io']], t), sh = 2.5 * sin(t * 45);
-  return lying({ x: 70 + sh, head: 76, face: 'terrified', front: blanket({ x0: -300 - 150 * hide, breath: sh * .3 }) }); }
+  return lying({ x: 70 + sh, head: 76, face: 'k:scared', front: blanket({ x0: -300 - 150 * hide, breath: sh * .3 }) }); }
 export default { title: 'SLEEP UNDER A BLANKET  ·  side view', dur: 6, styles: [
   { key: 'A', name: 'Peaceful', blurb: 'slow breathing, blanket rises and falls', pose: peace },
   { key: 'B', name: 'Restless', blurb: 'tosses, kicks, a foot pokes out and wiggles', pose: restless },
@@ -38,7 +38,7 @@ function peaceF(t) { const b = sin(2 * PI * t / 3.6); return lyingF({ head: 4 + 
 function restlessF(t0) { const t = t0 % 6, k = sin(2 * PI * t / 1.3) * (t % 2.6 < 1.3 ? 1 : .25), foot = track([[0, 0], [2.6, 0], [3.0, 1], [5.4, 1], [5.8, 0]], t);
   return lyingF({ x: 50 * k, rot: 4 * k, head: 22 * k, face: 'k:angry', hands: [null, foot > .5 ? { f: 1, d: -.1 + .1 * sin(t * 3), over: true } : null], front: blanketF({ lump: k, feet: foot > .5 ? t * 14 : 0 }) }); }
 function scaredF(t0) { const t = t0 % 5, hide = track([[0, 0], [1.6, 0], [1.75, 1, 'in'], [3.2, 1], [3.6, 0, 'io']], t), sh = 2.5 * sin(t * 45);
-  return lyingF({ x: sh, face: 'terrified', front: blanketF({ top: 250 - 230 * hide, breath: sh * .3, fists: 1 }) }); }
+  return lyingF({ x: sh, face: 'k:scared', front: blanketF({ top: 250 - 230 * hide, breath: sh * .3, fists: 1 }) }); }
 export const front = { title: 'SLEEP UNDER A BLANKET  ·  front view', dur: 6, styles: [
   { key: 'A', name: 'Peaceful', blurb: 'slow breathing, blanket rises and falls', pose: peaceF },
   { key: 'B', name: 'Restless', blurb: 'rolls about, arm flops out, feet pop out', pose: restlessF },

@@ -1,7 +1,8 @@
 // SHEET 13 — TEENS, PARENTS & GRANDPARENTS
 import { INK, P, L, ell, f1, smooth, brush, GOLD, GOLDL, STEEL, SILVER, WOOD, WOODD, CREAM, RED, BLACK, fillPts, poly, rect, circ, hl, pole, fist, cloud, star4, heart, drop } from '../castkit.mjs';
-import { headPts, inkRing } from '../char2d.mjs';
-import { BABY, BABY_HEAD } from '../memes2.mjs';
+import { headPts, inkRing, faceKit } from '../char2d.mjs';
+import { BABY_HEAD } from '../memes2.mjs';
+import '../kit_faces.mjs';
 export const TITLE = 'Cast sheet 13: Teens, parents & grandparents';
 
 // ---------- local helpers ----------
@@ -10,8 +11,9 @@ const NEON = '#39e07a', BRASS = '#e8b53a', BRASSD = '#b9822a', ORANGE = '#f39a2b
 const tubeD = (d, col, w = 14) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 8}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const txt = (x, y, s, size = 28, col = INK, rot = 0) => `<text x="${f1(x)}" y="${f1(y)}" font-family="Arial Black,Arial" font-weight="900" font-size="${size}" text-anchor="middle" fill="${col}" transform="rotate(${rot} ${f1(x)} ${f1(y)})">${s}</text>`;
 // mini head (baby in a carrier): k = scale vs a normal head
-const miniHead = (face, x, y, k, shape = BABY_HEAD) => { const M = face(x, y), HP = headPts(x, y, 100, shape);
-  return `<g transform="translate(${x},${y}) scale(${k}) rotate(${M.rot || 0}) translate(${-x},${-y})">${(M.under || []).join('')}<path d="${smooth(HP)}" fill="url(#${M.skin || 'sk'})"/>${inkRing(HP, 11, { seed: 3 })}${M.over.join('')}</g>`; };
+// a carried baby's head: kit face (meme faces removed 2026-12-15)
+const miniHead = (face, x, y, k, shape = BABY_HEAD) => { const HP = headPts(x, y, 100, shape);
+  return `<g transform="translate(${x},${y}) scale(${k}) translate(${-x},${-y})"><path d="${smooth(HP)}" fill="url(#sk)"/>${inkRing(HP, 11, { seed: 3 })}<g transform="translate(${x},${y + 4}) scale(1.3) translate(${-x},${-y - 4})">${faceKit(face, x, y - 14).join('')}</g></g>`; };
 // orange slice (smile wedge)
 const wedge = (x, y, r = 22, rot = 0) => `<g transform="rotate(${rot} ${x} ${y})">${P(`M${x - r},${y} A${r},${r} 0 0,0 ${x + r},${y} Z`, ORANGE, INK, 3.4)}${P(`M${x - r + 6},${y + 1} A${r - 6},${r - 6} 0 0,0 ${x + r - 6},${y + 1} Z`, '#ffd08a', 'none', 0)}${[-.6, 0, .6].map(a => L(`M${x},${y + 1} L${f1(x + Math.sin(a) * (r - 7))},${f1(y + Math.cos(a) * (r - 7))}`, 2, ORANGE)).join('')}</g>`;
 // pom-pom: a burst of ribbon strips
@@ -139,7 +141,7 @@ export const CAST = [
     arms: B => ({ front: [B.arm(-1, B.cx - 150, B.top + 220, 20), B.arm(1, B.cx + 132, B.top + 60, -50)] }),
     props: ({ cx, top }) => { const by = top + 92, o = [];
       o.push(P(`M${cx - 96},${by + 36} Q${cx},${by + 20} ${cx + 96},${by + 36} L${cx + 84},${by + 200} Q${cx},${by + 236} ${cx - 84},${by + 200} Z`, '#4f6b8f', INK, 6));
-      o.push(miniHead(BABY.giggle, cx, by - 8, .56), P(`M${cx - 96},${by + 36} Q${cx},${by + 20} ${cx + 96},${by + 36} L${cx + 92},${by + 80} Q${cx},${by + 64} ${cx - 92},${by + 80} Z`, '#4f6b8f', INK, 6), L(`M${cx - 70},${by + 120} Q${cx},${by + 136} ${cx + 70},${by + 120}`, 3.4, '#36506f'));
+      o.push(miniHead('laugh', cx, by - 8, .56), P(`M${cx - 96},${by + 36} Q${cx},${by + 20} ${cx + 96},${by + 36} L${cx + 92},${by + 80} Q${cx},${by + 64} ${cx - 92},${by + 80} Z`, '#4f6b8f', INK, 6), L(`M${cx - 70},${by + 120} Q${cx},${by + 136} ${cx + 70},${by + 120}`, 3.4, '#36506f'));
       o.push(...[-1, 1].map(s => P(`M${cx + s * 70},${by + 76} q${s * 24},40 ${s * 44},44`, 'none', INK, 9)), ...[-1, 1].map(s => fist(cx + s * 116, by + 120, 11)));
       o.push(rect(cx - 170, top + 196, 40, 60, '#e9f6ff', 5, 10), rect(cx - 166, top + 176, 32, 22, '#8fd3f4', 4, 6), P(`M${cx - 158},${top + 176} q8,-26 16,0 Z`, '#f3c58a', INK, 3.4), L(`M${cx - 164},${top + 224} l20,0 M${cx - 164},${top + 238} l20,0`, 2.4, '#a9cfe6'), fist(cx - 150, top + 220, 15));
       return o; },

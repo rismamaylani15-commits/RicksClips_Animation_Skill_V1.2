@@ -10,7 +10,7 @@ function shuffle(t, ch) {
 // B SOB ON THE CHAIR: sits, face in the hands, shoulders shake with each sob
 function sob(t) {
   const s = Math.max(0, sin(2 * PI * t / .9)) ** 2;
-  return seated({ rot: 14 + 3 * s, y: 190 - 6 * s, hands: [{ f: .6, d: -.15, bow: 1, over: true }, { f: .65, d: -.1, bow: 1, over: true }], head: 24 + 4 * s, face: 'wail' });
+  return seated({ rot: 14 + 3 * s, y: 190 - 6 * s, hands: [{ f: .6, d: -.15, bow: 1, over: true }, { f: .65, d: -.1, bow: 1, over: true }], head: 24 + 4 * s, face: 'k:crying' });
 }
 // C DRAMATIC SIGH: big breath in (rises), long sigh out, slumps lower and lower, then sinks to the floor
 function sigh(t0, ch) {

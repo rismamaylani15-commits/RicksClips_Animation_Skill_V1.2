@@ -24,7 +24,7 @@ Rick wins where the studio text and Rick disagree (CB Rule No. 1). Everything is
 | Strong poses and silhouettes | Lean in library poses, four locked views | Kit hand poses are often symmetric front poses | Every key pose: lean 8-15 deg toward the action, arms off the body, side or 3/4 view for actions. Check: the pose reads as a black silhouette. |
 | Arcs | Arms are curves | Hand paths are straight lines between poses | Hands travel on an `arc()` with 15-25 % bend. |
 | Character acting (think before acting) | Calm face, change on the word, blinks | No NOTICE beat; eyes do not look before the body moves | Every action starts with NOTICE: face step + head turns to the thing, then a read hold, then the move. |
-| Exaggeration | Meme faces, funny library styles | Timing is never exaggerated | Longer holds before the strike, shorter strikes, bigger leans. |
+| Exaggeration | Big kit faces (Rigby2D face animations), funny library styles | Timing is never exaggerated | Longer holds before the strike, shorter strikes, bigger leans. |
 | Slow in and slow out | Ease-out tween | Everything eased the same; nothing fast; library uses symmetric ease-in-out | Strikes `snap`; ease-in-out only for camera travels and slow drifts. Never linear. |
 | Staging and camera | Strong (measured camera rules, station rests, push-ins) | Camera does not react to hits | 3-4 f camera kick on big hits (amp 6-10 px), push-in on the hand for key actions (already a rule). |
 | Secondary action | Micro motion rule for the WORLD (wind, hit reactions) | Characters have none during a move | Secondary moves happen DURING and right after a move (hand settles, hat shakes, prop swings); never in a held pose. |

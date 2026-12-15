@@ -1,7 +1,7 @@
-import * as char2d from './char2d.mjs'; import * as memes from './memes.mjs'; import * as memes2 from './memes2.mjs'; import * as memes3 from './memes3.mjs'; import * as bodies from './bodies.mjs'; import * as cast from './cast.mjs';
+import * as char2d from './char2d.mjs'; import * as memes from './memes.mjs'; import * as memes2 from './memes2.mjs'; import * as bodies from './bodies.mjs'; import * as cast from './cast.mjs';
 import { initPuppets, svgFor } from './puppets.mjs';
 import { createRequire } from 'module'; const require = createRequire(import.meta.url); const { chromium } = require('/opt/node-tools/node_modules/playwright');
-initPuppets({ char2d, memes, memes2, memes3, bodies, cast });
+initPuppets({ char2d, memes, memes2, bodies, cast });
 const who = process.argv[2] || 'form:dad', view = process.argv[3] || 'front', face = process.argv[4] || 'standard', out = process.argv[5] || 'scene.png';
 const card = svgFor({ puppet: who }, { view, dir: 1, pose: 'sit_chair+cheer', face });
 const W = 1080, H = 1920, KS = 1.25, FEET = 1780, ox = 560 - 400 * KS, oy = FEET - 1440 * KS;

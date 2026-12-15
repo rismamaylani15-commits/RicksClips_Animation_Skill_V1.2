@@ -10,13 +10,13 @@ function still(t) {
 function impatient(t) {
   const tap = Math.max(0, sin(2 * PI * t * 2.6)), tick = Math.round(sin(2 * PI * t / 2) * 1.5) * 3;
   return { view: 'front', dir: 1, x: 0, y: 0, feet: [{ x: -36 }, { x: 40, lift: 6 * tap, toe: 26 * tap }],
-    hands: [{ lx: 46, ly: 470 }, { lx: -40, ly: 492 }], head: tick, face: t % 3 < 1.6 ? 'k:angry' : 'sideeye', cam: 0 };
+    hands: [{ lx: 46, ly: 470 }, { lx: -40, ly: 492 }], head: tick, face: t % 3 < 1.6 ? 'k:angry' : 'k:skeptical', cam: 0 };
 }
 // C BORED SWAY: hands behind the back, rocks heel to toe, looks around at the ceiling.
 function bored(t) {
   const r = 5 * sin(2 * PI * t / 1.6), back = r < 0;
   return { view: 'side', dir: 1, x: 3 * r, y: Math.abs(r) * 1.5, rot: r, feet: [{ x: -18, toe: back ? -r * 3 : 0 }, { x: 18, toe: back ? -r * 3 : 0 }],
-    hands: [{ f: -.35, d: .82 }, { f: -.3, d: .82 }], head: -6 + 4 * sin(2 * PI * t / 3.2), face: 'tired', cam: 0 };
+    hands: [{ f: -.35, d: .82 }, { f: -.3, d: .82 }], head: -6 + 4 * sin(2 * PI * t / 3.2), face: 'k:tired', cam: 0 };
 }
 export default { title: 'IDLE  ·  pick A, B or C', dur: loop, styles: [
   { key: 'A', name: 'Still hold', blurb: 'only breathing and a blink (like Rick)', pose: still },

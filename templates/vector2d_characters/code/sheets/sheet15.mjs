@@ -1,4 +1,4 @@
-// SHEET 15 — MONSTERS (original creatures; MONSTER face set from faces_monster.mjs)
+// SHEET 15 — MONSTERS (original creatures; kit faces; the old MONSTER face names map in kit_faces.mjs LEGACY)
 import { INK, P, L, ell, f1, smooth, brush, shade, tint, GOLD, GOLDL, STEEL, WOOD, WOODD, CREAM, RED, fillPts, poly, rect, circ, hl, pole, fist, cloud, star4 } from '../castkit.mjs';
 export const TITLE = 'Cast sheet 15: Monsters';
 

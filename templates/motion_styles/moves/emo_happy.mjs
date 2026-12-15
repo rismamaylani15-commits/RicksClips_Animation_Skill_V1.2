@@ -13,7 +13,7 @@ function dance(t, ch) {
 function joy(t, ch) {
   const k = (t % .7) / .7, air = k > .25 && k < .85, h = air ? -230 * sin(PI * (k - .25) / .6) : 0, crouch = k < .25 ? 50 * sin(PI * k / .25) : 0;
   const P = { view: 'front', dir: 1, x: 0, y: h + crouch, rot: 0, feet: [{ x: -36, lift: air ? -h + 40 : 0, kneeK: .5 }, { x: 34, lift: air ? -h + 40 : 0, kneeK: .5 }],
-    hands: [{ f: .45, d: air ? -.75 : .5, bow: .3, over: air }, { f: .45, d: air ? -.75 : .5, bow: .3, over: air }], head: air ? -6 : 4, face: air ? 'starstruck' : 'k:happy' };
+    hands: [{ f: .45, d: air ? -.75 : .5, bow: .3, over: air }, { f: .45, d: air ? -.75 : .5, bow: .3, over: air }], head: air ? -6 : 4, face: air ? 'k:excited' : 'k:happy' };
   if (!air) P.y = Math.max(P.y, reachDrop(ch, P)); return { ...P, cam: 0, camY: -500, camH: 1700 };
 }
 // C SKIP: skips along, hop-step on each foot, arms swinging high, happy

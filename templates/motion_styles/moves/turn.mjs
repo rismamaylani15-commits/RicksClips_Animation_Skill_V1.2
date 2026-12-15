@@ -11,7 +11,7 @@ function double(t0) {
   if (t < 1.15) return pose('front', 1, { face: 'k:standard' });
   if (t < 1.75) return pose('side', 1, { head: track([[1.15, 0], [1.4, -4], [1.75, 0]], t) });
   const u = t - 1.75, hop = track([[0, 0], [.08, -70, 'out'], [.25, 0, 'in'], [.32, 12, 'out'], [.4, 0]], u);
-  return pose('front', 1, { y: hop, lift: [-Math.min(0, hop), -Math.min(0, hop)], face: 'jawdrop', hands: [{ f: .7, d: .1, bow: .3 }, { f: .7, d: .1, bow: .3 }], head: track([[0, 0], [.08, -8], [.4, 4], [.8, 0]], u) });
+  return pose('front', 1, { y: hop, lift: [-Math.min(0, hop), -Math.min(0, hop)], face: 'k:shocked', hands: [{ f: .7, d: .1, bow: .3 }, { f: .7, d: .1, bow: .3 }], head: track([[0, 0], [.08, -8], [.4, 4], [.8, 0]], u) });
 }
 // B SPIN: spins round on the spot (front, side, back, side... 3 frames each, with a hop), then wobbles dizzy.
 function spin(t0) {
@@ -26,10 +26,10 @@ function spin(t0) {
 function sus(t0) {
   const t = t0 % loop;
   if (t < .7) return pose('front', 1, { blink: blinkAt(t) });
-  if (t < 1.5) return pose('front', 1, { face: 'sideeye' });
-  if (t < 2.4) return pose('34', 1, { face: 'sideeye', lift: [t < 1.65 ? 20 : 0, 0], head: 4 });
+  if (t < 1.5) return pose('front', 1, { face: 'k:skeptical' });
+  if (t < 2.4) return pose('34', 1, { face: 'k:skeptical', lift: [t < 1.65 ? 20 : 0, 0], head: 4 });
   const lean = track([[2.4, 0], [3.0, 8, 'io']], t);
-  return pose('side', 1, { face: 'sus', rot: lean, lift: [t < 2.55 ? 20 : 0, 0], head: track([[2.4, 0], [3.0, 10]], t), hands: [{ f: -.3, d: .8 }, { f: -.25, d: .8 }] });
+  return pose('side', 1, { face: 'k:skeptical', rot: lean, lift: [t < 2.55 ? 20 : 0, 0], head: track([[2.4, 0], [3.0, 10]], t), hands: [{ f: -.3, d: .8 }, { f: -.25, d: .8 }] });
 }
 export default { title: 'TURN AROUND  ·  pick A, B or C', dur: loop, reps: 2, styles: [
   { key: 'A', name: 'Double take', blurb: 'looks, looks away, SNAPS back, jaw drops', pose: double },

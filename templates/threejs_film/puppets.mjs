@@ -4,11 +4,10 @@
 import { applyPose } from './poses.mjs';
 export const CARD = { W: 800, H: 1500, CX: 400, GY: 1440 };      // card canvas in rig pixels; GY = the ground line (feet), kept explicit so cards stand on the floor
 let M = null;
-export function initPuppets(mods) { M = mods; }                  // { char2d, memes, memes2, memes3?, bodies, cast, castkit?, castIndex?, grips? (grips.mjs: hands closed round held things, 2026-11-12) }
+export function initPuppets(mods) {                              // { char2d, memes, memes2, bodies, cast, castkit?, castIndex?, grips?, kitFaces, rigby, rigFiles?, rigLocked? }
+  if (!mods.rigby || !mods.kitFaces) throw new Error('puppets.mjs: every character move and face goes through Rigby2D: initPuppets needs rigby (templates/rigby_rig/rig.mjs) and kitFaces (kit_faces.mjs)');
+  M = mods; RIGS.clear(); }
 
-// which face set and hair a body form uses. The forms carry hair INSIDE their default meme, so the adapter has to
-// re-attach it for every other face (rig hook wanted: forms export hair separately).
-const FORM_SET = { lady: ['FEMALE', 'bob', 'egg'], elder: ['ELDER', 'gramps', 'potato'], baby: ['BABY', 'curl', 'BABY_HEAD'] };
 const DROP_PROPS = { stationmaster: true };                      // its props() bakes an arm holding the watch; poses redraw arm + watch
 const warned = new Set(); const warn = m => { if (!warned.has(m)) { warned.add(m); console.warn('puppets.mjs: ' + m); } };
 
@@ -26,12 +25,6 @@ function baseS(entry, view, dir) {
   if (M.faceShadow === false || entry.face_shadow === false || (spec && spec.faceShadow === false)) S.faceShadow = false;
   return { S, form, name: p, spec };
 }
-function faceFn(setName, face) {
-  const more = M.memes3 ? [M.memes3.TEEN, M.memes3.VILLAIN, M.memes3.MONSTER] : [];
-  const order = setName ? [M.memes2[setName], M.memes.MEMES, M.memes2.FEMALE, M.memes2.ELDER, M.memes2.BABY, ...more] : [M.memes.MEMES, M.memes2.FEMALE, M.memes2.ELDER, M.memes2.BABY, ...more];
-  for (const set of order) if (set && set[face]) return set[face];
-  return null;
-}
 export const stateKey = (who, st) => (st.camsafe ? 'cs|' : '') + [who, st.view, st.dir, st.pose, st.face, st.mouth, st.blink, st.prop, st.hand, st.tw ? st.tw.pose + '>' + st.tw.prop + '>' + st.tw.hand + '>' + st.u : '', st.idle || '', st.mt ?? '', st.fw ? (st.fw.face || '') + '>' + st.fu : '', st.lie_art || '', st.tgt ? st.tgt.join(',') : '', st.pop || ''].join('|') + (st.h3 || st.hat ? '|h3:' + (st.h3 || '') + ':' + (st.hat ? ['R', 'L'].map(k => st.hat[k] ? st.hat[k].join(',') : '').join(';') : '') : '');   // fireworks kit_patch: hand target + head pop; kit 2026-11-13: a 3D held prop on this card (h3) and prop-driven fists (hat) are their own drawings, no h3 = the same key as before
 
 // character height in rig pixels (ground to top of the bare head), so a card can be sized in metres
@@ -45,16 +38,6 @@ export function metrics(entry) {
 
 // A cast character (castkit spec). Its sheet gives the hat, hair, beard, costume and held things; the film gives the face, mouth, blink and pose.
 // "standard" (or no face) = the character's own face from its sheet. With pose "stand" it keeps its own arms, so a sword or a staff stays in the hand it was drawn in.
-const SETS = () => ({ meme: M.memes.MEMES, female: M.memes2.FEMALE, baby: M.memes2.BABY, elder: M.memes2.ELDER, teen: M.memes3 && M.memes3.TEEN, villain: M.memes3 && M.memes3.VILLAIN, monster: M.memes3 && M.memes3.MONSTER });
-// KIT FACES (2026-11-10, CB: one standard face that changes smoothly with the narration): "k:angry", "k:smirk", ... are the rig's own
-// calm face family (char2d FACES). Their brows are numbers, so a change is in-betweened; eyes and mouth swap at the half-way frame.
-function kitFace(st) {
-  const F = { ...M.char2d.FACES, ...(M.epFaces || {}) }, n = st.face && st.face.startsWith('k:') ? st.face.slice(2) : null; if (!n || !F[n]) return null;   // kit_patch: film.json faces_ep = episode faces made of kit parts
-  const b = F[n], a = st.fw && st.fw.face && st.fw.face.startsWith('k:') ? F[st.fw.face.slice(2)] : st.fw && (!st.fw.face || st.fw.face === 'standard') ? F.standard : null, u = st.fu ?? 1;
-  if (!a || u >= 1) return M.epFaces && M.epFaces[n] ? { ...M.epFaces[n] } : { expr: n };
-  const L = (x, y) => x + (y - x) * u, src = u < .5 ? a : b, srcN = u < .5 ? (st.fw.face && st.fw.face.startsWith('k:') ? st.fw.face.slice(2) : 'standard') : n;
-  return { expr: srcN, brows: b.brows.map((e, i) => e.map((v, j) => L(a.brows[i][j], v))), lidTilt: L(a.lidTilt || 0, b.lidTilt || 0) };
-}
 // 3/4 (CB 2026-11-10 03:22): head, hair and body stay exactly as in the front view; only eyes, brows and mouth shift. The rig slides the whole
 // drawn-face layer, so hair that lives in that layer is wrapped in the inverse of that slide and stays where the front view has it.
 const unslide = (parts, cx, view, dir) => { if (view !== '34' || !parts.length) return parts; const t = M.char2d.VIEWS['34'] * dir, k = 1 - .22 * Math.abs(t), sl = t * 100 * .42;
@@ -120,7 +103,8 @@ function moveOf(entry, st) {
   const ch0 = chOf(entry), t = m[2] ? +m[3] : (st.mt || 0) + (m[3] ? +m[3] : 0), flipT = (st.dir || 1) === -1, ch = st.tgt ? { ...ch0, tgt: flipT ? [-st.tgt[0], st.tgt[1]] : st.tgt } : ch0; let P = sty.pose(t, ch);   /* kit_patch: ch.tgt = film.json hand_at, projected on the card (mirrored when the card is) */ const lag = M.motion.cloth && !m[2] ? M.motion.cloth.clothLag(u => sty.pose(u, ch), t, ch) : [0, 0]; /* LIVE CLOTH 2026-11-12: follow-through of long cloth and capes (a frozen pose has none) */ const extra = P.poses ? P : null; if (P.poses) P = P.poses[0];
   if (cs && P && !P.poses) P = camsafeView(P, want, mod);
   const view = P.view || 'side'; if (st.tgt && flipT && (view === 'front' || view === 'back')) { P = sty.pose(t, { ...ch0, tgt: st.tgt }); if (P.poses) P = P.poses[0]; }
-  return { P, ch, lag, dark: !!st.dark, lit: !!st.lit, pop: st.pop || 0, centre: CENTRE.test(e ? e.action : mn), props: !!m[4], back: (extra || P).back, front: (extra || P).front, mirror: (st.dir || 1) === -1 && view !== 'front' && view !== 'back' };
+  const P0 = P, rig = rigMove(entry, 'move/' + [id, want, st.dir || 1, cs ? 'cs' : '', st.tgt ? st.tgt.map(v => Math.round(v)).join(',') : ''].join('|'), t, P0, ch, st); P = rig.P;   // RIGBY2D: the body, arms, legs, head and view of this frame
+  return { P, ch, lag, dark: !!st.dark, lit: !!st.lit, pop: st.pop || 0, centre: CENTRE.test(e ? e.action : mn), props: !!m[4], back: (extra || P0).back, front: (extra || P0).front, mirror: rig.mirror };
 }
 // CAMERA-SAFE VIEW (2026-11-16, CB thread "Build camera-safe 2.5D character rig"; only with film.json "camsafe": true, so older films draw as before).
 // Most library moves have a side and a front drawing only. Before this, a move seen from BEHIND drew its side drawing (face, moustache and all: the
@@ -143,16 +127,11 @@ export function drawnView(entry, st) {
     const v = mv.P.view || 'side'; return { view: v, mirror: mv.mirror, move: id, legs3d: !!mod.legs3d, seat: mod.chair3d ? mod.chair3d.seat : mod.legs3d ? .04 : null, face: faceMode(entry, { ...st, view: v }) }; }
   return { view: st.view || 'front', mirror: (st.dir || 1) === -1 && st.view !== 'front' && st.view !== 'back', move: null, legs3d: false, seat: null, face: faceMode(entry, st) };
 }
-// which face the drawing uses: 'kit' (the rig's own face: a true 3/4 and a true profile), 'meme' (a drawn meme face: char2d only slides it sideways,
-// so in a SIDE view it is the front face pushed to the edge, never a profile), 'none' (back view). Same order of choices as svgFor / castSvg.
+// which face the drawing uses: 'kit' (a kit face from the Rigby2D rig: a true 3/4 and a true profile), 'none' (back view), 'own' (a cast spec with its own card drawer).
+// Meme faces were removed 2026-12-15, so 'meme' never comes back.
 function faceMode(entry, st) {
   const view = st.view || 'front'; if (view === 'back') return 'none'; if (customCard(entry)) return 'own';
-  const p = entry.puppet || '', spec = p.startsWith('cast:') && M.castIndex ? M.castIndex[p.slice(5)] : null;
-  if (st.mouth && M.memes2.VISEMES[st.mouth]) return 'meme';
-  if (kitFace(st)) return 'kit';
-  if (st.face && st.face !== 'standard') return 'meme';
-  if (spec) { const own = spec.face; return !own || own === 'standard' ? 'kit' : 'meme'; }
-  return p.startsWith('form:') && FORM_SET[p.slice(5)] ? 'meme' : 'kit';
+  return 'kit';
 }
 function moveArms(P, ch, xo) {
   const view = P.view || 'side', dir = P.dir || 1, side = view === 'side', x = (P.x || 0) - xo, y = P.y || 0, rot = P.rot || 0, piv = P.pivot ? [P.pivot[0] - xo, P.pivot[1]] : [x, ch.hipY + y];
@@ -171,17 +150,91 @@ function moveArms(P, ch, xo) {
     const dd = Math.min(d, L), off = Math.max(.10 * L, Math.sqrt(Math.max(0, (L / 2) ** 2 - (dd / 2) ** 2)) * 1.25) * bow * 2;
     let nx = -dy / d, ny = dx / d; if (nx * bias[0] + ny * bias[1] < 0) { nx = -nx; ny = -ny; }
     const sag = Math.min(.22 * dd, Math.max(.06 * dd, off * .5)), hh = sag / .75, ddx = hand[0] - sh[0], ddy = hand[1] - sh[1];   // CB 2026-11-16: one slight smooth curve, never a triangle (was a quadratic whose tip read as a V)
-    return { d: `M${f(sh[0] + cx)},${f(sh[1])} C${f(sh[0] + ddx / 3 + nx * hh + cx)},${f(sh[1] + ddy / 3 + ny * hh)} ${f(sh[0] + ddx * 2 / 3 + nx * hh + cx)},${f(sh[1] + ddy * 2 / 3 + ny * hh)} ${f(hand[0] + cx)},${f(hand[1])}`, hand: [+f(hand[0] + cx), +f(hand[1])], world: toW(hand), over: !!(h && h.over), behind: !!(h && h.behind), sh: [sh[0] + cx, sh[1]] };
+    return { d: `M${f(sh[0] + cx)},${f(sh[1])} C${f(sh[0] + ddx / 3 + nx * hh + cx)},${f(sh[1] + ddy / 3 + ny * hh)} ${f(sh[0] + ddx * 2 / 3 + nx * hh + cx)},${f(sh[1] + ddy * 2 / 3 + ny * hh)} ${f(hand[0] + cx)},${f(hand[1])}`, hand: [+f(hand[0] + cx), +f(hand[1])], world: toW(hand), over: !!(h && h.over), behind: !!(h && h.behind), sh: [sh[0] + cx, sh[1]], loc: { s: sh, e: mid3(sh, [sh[0] + ddx / 3 + nx * hh, sh[1] + ddy / 3 + ny * hh], [sh[0] + ddx * 2 / 3 + nx * hh, sh[1] + ddy * 2 / 3 + ny * hh], hand), h: hand } };
   });
   if (P.arms) { H.length = 0; P.arms.forEach(a => { const s0 = toLocal(a.s), c0 = toLocal(a.c), h0 = toLocal(a.h);   // CB 2026-11-15: editor arms (shoulder, curve control, hand; world)
-    H.push({ d: `M${f(s0[0] + cx)},${f(s0[1])} Q${f(c0[0] + cx)},${f(c0[1])} ${f(h0[0] + cx)},${f(h0[1])}`, hand: [+f(h0[0] + cx), +f(h0[1])], world: toW(h0), over: a.over ?? !a.behind, behind: !!a.behind }); }); }
+    H.push({ d: `M${f(s0[0] + cx)},${f(s0[1])} Q${f(c0[0] + cx)},${f(c0[1])} ${f(h0[0] + cx)},${f(h0[1])}`, hand: [+f(h0[0] + cx), +f(h0[1])], world: toW(h0), over: a.over ?? !a.behind, behind: !!a.behind, loc: { s: s0, e: [(s0[0] + 2 * c0[0] + h0[0]) / 4, (s0[1] + 2 * c0[1] + h0[1]) / 4], h: h0 } }); }); }
   return { H, x, y, rot, piv, toW, side, dir, view };
+}
+// ---- RIGBY2D (2026-12-15, CB: every movement and every facial expression of a character goes through Rigby2D, no exceptions).
+// Each film character has one Rigby2D rig (templates/rigby_rig/rig.mjs; saved by render.mjs as <episode>/rigby/<who>.rigby).
+// Every frame reads the rig: moves, plain poses, faces, lip-sync mouths and blinks are its animations, played by the Rigby2D runtime.
+// What the rig lacks is seeded once from the motion library, the pose table or the kit face table, then read back from the rig.
+// film.json "rigby_locked": true (or a list of animation names) = never add keys to those animations (keep an editor edit exactly as it is).
+const RIGS = new Map();
+function rigOf(entry) {
+  const who = entry._who || entry.puppet || 'form:standard'; let rp = RIGS.get(who); if (rp) return rp;
+  const R = M.rigby, json = M.rigFiles && M.rigFiles[who];
+  let ch = {}; try { ch = chOf(entry); } catch (e) { }   // body numbers for the rest pose; a sheet drawn without arms (own drawer) keeps the defaults
+  const sk = json ? R.loadRig(json) : R.createRig(who, CARD, { ...ch, ground: MG });
+  rp = new R.RigPlayer(sk); rp.who = who; RIGS.set(who, rp); return rp;
+}
+const locked = name => M.rigLocked === true || (Array.isArray(M.rigLocked) && M.rigLocked.includes(name));
+const mayWrite = (rp, name, t) => !rp.has(name, t) && !(locked(name) && rp.anim(name));
+export function rigbyRigs() { return [...RIGS.values()].map(rp => ({ who: rp.who, seeded: rp.seeded, json: M.rigby.saveRig(rp.sk) })); }
+const MSPACE = { CX: 0, GY: MG };                                // move-world space of the library (ground line MG), stored in the rig with y up
+const mid3 = (s, c1, c2, h) => [(s[0] + 3 * c1[0] + 3 * c2[0] + h[0]) / 8, (s[1] + 3 * c1[1] + 3 * c2[1] + h[1]) / 8];
+// one leg of a move in world points (hip, knee, ankle, toe), as moveDraw draws it (CB 2026-11-15 leg rules)
+function legGeo(P, ch, i, ft, xo = 0) {
+  const view = P.view || 'side', dir = P.dir || 1, side = view === 'side', x = (P.x || 0) - xo, y = P.y || 0, rot = P.rot || 0, piv = P.pivot ? [P.pivot[0] - xo, P.pivot[1]] : [x, ch.hipY + y], toW = p => rotP([p[0] + x, p[1] + y], rot, piv);
+  const hipW = ch.hipW ?? 13, HIPW = hipW * 2.4, spreadD = HIPW - hipW, hp = toW(side ? (i ? [10 * dir, ch.hipY] : [-12 * dir, ch.hipY]) : [i ? HIPW : -HIPW, ch.hipY]);
+  if (ft.pts) { const pts = ft.pts.map(q => [q[0] - xo, q[1]]); return [pts[0], pts[1] || pts[0], pts[2] || pts[pts.length - 1], pts[3] || pts[2] || pts[pts.length - 1]]; }
+  let Aa = [ft.x - xo + (side ? 0 : (i ? 1 : -1) * spreadD), MG - 7 - (ft.lift || 0)], dx = Aa[0] - hp[0], dy = Aa[1] - hp[1], d = Math.hypot(dx, dy) || 1; const L = ch.legL * (ft.len || 1);
+  if (d > L) { Aa = [hp[0] + dx * L / d, hp[1] + dy * L / d]; dx = Aa[0] - hp[0]; dy = Aa[1] - hp[1]; d = L; }
+  const sd = side ? dir : (i ? 1 : -1), kd = side ? dir * (ft.knee || 1) : sd * (ft.knee || 1);
+  let nx = -dy / d, ny = dx / d; if (nx * kd < 0) { nx = -nx; ny = -ny; }
+  const off = Math.max(7, Math.sqrt(Math.max(0, (L / 2) ** 2 - (d / 2) ** 2)) * (ft.kneeK ?? 1)); let K = ft.kneeAt ? [ft.kneeAt[0] - xo, ft.kneeAt[1]] : [(hp[0] + Aa[0]) / 2 + nx * off, (hp[1] + Aa[1]) / 2 + ny * off];
+  if (ft.thigh != null) { const a = ft.thigh * Math.PI / 180, kd2 = side ? dir : sd, K2 = [hp[0] + kd2 * L / 2 * Math.cos(a), hp[1] + L / 2 * Math.sin(a)], vx = Aa[0] - K2[0], vy = Aa[1] - K2[1], vl = Math.hypot(vx, vy) || 1, A2 = [K2[0] + vx / vl * L / 2, K2[1] + vy / vl * L / 2], mx = ft.mix ?? 1, L2 = (p, q) => p + (q - p) * mx;
+    K = [L2(K[0], K2[0]), L2(K[1], K2[1])]; Aa = [L2(Aa[0], A2[0]), L2(Aa[1], A2[1])]; }
+  const fdir = side ? dir : view === '34' ? (sd === dir ? dir : sd * .6) : sd, fl = side ? 44 : view === '34' && sd === dir ? 40 : 28, ta = (ft.toe ?? (side ? 0 : -25)) * Math.PI / 180;
+  return [hp, K, Aa, [Aa[0] + fdir * fl * Math.cos(ta), Aa[1] - fl * Math.sin(ta)]];
+}
+// a library pose P -> rig geometry (move-world px): arms in the body frame, legs in the world, and the layer each limb is drawn on
+function seedGeo(P, ch, st) {
+  const A = moveArms(P, ch, 0), { view, dir, side } = A, farIdx = side ? 0 : view === '34' ? (dir === 1 ? 1 : 0) : -1, legFarIdx = side ? 1 : view === '34' ? (dir === 1 ? 1 : 0) : -1;
+  const behind = A.H.some(a => a.behind) ? A.H.filter(a => a.behind) : farIdx >= 0 && A.H[farIdx] && !A.H[farIdx].over && !P.farArmFront ? [A.H[farIdx]] : [];
+  const arms = A.H.map(a => ({ s: a.loc.s, e: a.loc.e, h: a.loc.h, layer: behind.includes(a) ? 'behind' : a.over ? 'over' : 'front' }));
+  const legs = (P.feet || []).map((ft, i) => { const far = (ft.far ?? i === legFarIdx) && !ft.ink && legFarIdx >= 0, over = !!(ft.over || (legFarIdx >= 0 && !far && !P.legsBehind && !ft.behind));
+    return { pts: legGeo(P, ch, i, ft), layer: (over ? 'front' : 'back') + (far ? '_far' : '') }; });
+  return { view, dir, mirror: (st.dir || 1) === -1 && view !== 'front' && view !== 'back', piv: P.pivot || [P.x || 0, ch.hipY + (P.y || 0)], rot: P.rot || 0, t: [P.x || 0, P.y || 0], head: P.head || 0, arms, legs };
+}
+// rig geometry -> the pose the drawing reads (editor arms and exact legs; held things, props and cloth data stay from the library pose)
+function pFromGeo(P0, g) {
+  const toW = p => rotP([p[0] + g.t[0], p[1] + g.t[1]], g.rot, g.piv);
+  const arms = g.arms.map(a => ({ s: toW(a.s), c: toW([2 * a.e[0] - (a.s[0] + a.h[0]) / 2, 2 * a.e[1] - (a.s[1] + a.h[1]) / 2]), h: toW(a.h), over: a.layer === 'over', behind: a.layer === 'behind' }));
+  const feet = g.legs.map((l, i) => { const f0 = (P0.feet || [])[i] || {}, A = l.pts[2];
+    return { pts: l.pts, curve: true, x: A[0], lift: Math.max(0, MG - 7 - A[1]), far: l.layer.endsWith('_far'), over: l.layer.startsWith('front'), behind: !l.layer.startsWith('front'), pinned0: !!f0.pts, seated0: f0.thigh != null && (f0.mix ?? 1) > .5 }; });
+  return { ...P0, view: g.view, dir: g.dir, x: g.t[0], y: g.t[1], rot: g.rot, pivot: g.piv, head: g.head, arms, feet, farArmFront: true, legsBehind: false, hands: g.arms.map(() => null) };
+}
+function rigMove(entry, name, t, P, ch, st) {
+  const rp = rigOf(entry);
+  if (mayWrite(rp, name, t)) M.rigby.writeMove(rp, name, t, MSPACE, seedGeo(P, ch, st));
+  const g = M.rigby.readMove(rp, name, t, MSPACE);
+  return { P: pFromGeo(P, g), mirror: g.mirror };
+}
+// a plain pose: the key holds everything that changes its numbers (not the face)
+const poseKey = st => 'pose/' + [st.pose || 'stand', st.view || 'front', st.dir || 1, st.prop || '', st.hand || '', st.grip ? JSON.stringify(st.grip) : '', st.tw ? [st.tw.pose, st.tw.prop, st.tw.hand, st.u].join('>') : '', st.idle || '', st.hat ? JSON.stringify(st.hat) : '', st.lie_art || ''].join('|');
+function poseEnv(entry, st, env) {
+  const name = poseKey(st);
+  return { ...env, rig: q => { const rp = rigOf(entry); if (mayWrite(rp, name, 0)) M.rigby.writePose(rp, name, CARD, q); return M.rigby.readPose(rp, name, CARD); } };
+}
+// the face of this frame, all from the rig: the face it blends from (st.fw, st.fu), the face, then the lip-sync mouth and the blink on top
+function rigFace(entry, st, ownFace) {
+  const own = (ownFace && ownFace.expr) || 'standard', ownF = ownFace && typeof ownFace === 'object' ? ownFace : null;   // the character's own face (its sheet can hide the mouth under a moustache, ...)
+  const rp = rigOf(entry), F = { ...M.char2d.FACES, ...(M.epFaces || {}) }, K = M.kitFaces, nm = f => { const n = String(f || '').replace(/^k:/, ''); return !f || f === 'standard' || f === 'own' ? own : F[n] ? n : K.kitName(f); };
+  if (st.face && !K.isKnownFace(st.face) && !(M.epFaces && M.epFaces[String(st.face).replace(/^k:/, '')])) warn('unknown face "' + st.face + '", using standard');
+  const face = name => { const a = 'face/' + name; if (mayWrite(rp, a, 0)) M.rigby.writeFace(rp, a, { ...(F[name] || F.standard), ...(name === own && ownF ? ownF : {}), expr: name }); return a; };
+  const list = [], cur = nm(st.face), u = st.fu ?? 1;
+  if (st.fw && u < 1) list.push([face(nm(st.fw.face)), 0, 1], [face(cur), 0, u]); else list.push([face(cur), 0, 1]);
+  if (st.mouth) { const a = 'mouth/' + st.mouth; if (K.VISEME_NAMES.includes(st.mouth)) { if (mayWrite(rp, a, 0)) M.rigby.writePart(rp, a, 'mouth', 'mouth:v_' + st.mouth); list.push([a, 0, 1]); } else warn('unknown mouth "' + st.mouth + '"'); }
+  if (st.blink) { const a = 'blink/' + (st.blink === 'half' ? 'half' : 'closed'); if (mayWrite(rp, a, 0)) M.rigby.writePart(rp, a, 'eyes', 'eyes:' + (st.blink === 'half' ? 'half' : 'closed')); list.push([a, 0, 1]); }
+  return M.rigby.readFace(rp, list, F);
 }
 // hands of a move in CARD pixels (after lean and mirror) + the angle the move holds its tool at: the film's 3D held prop follows these (ep_kit "hand")
 // kit 2026-11-16 (frame_checks "slide"): the move's feet in CARD pixels, with their lift (0 = the foot is down on this frame). Data only.
 export function moveFeet(entry, st) {
   const mv = moveOf(entry, st); if (!mv || !mv.P.feet) return null; const xo = mv.centre ? (mv.P.x || 0) : 0;
-  return mv.P.feet.map(ft => ({ x: mv.mirror ? CARD.CX - (ft.x - xo) : CARD.CX + (ft.x - xo), lift: ft.lift || 0, pinned: !!ft.pts, seated: ft.thigh != null && (ft.mix ?? 1) > .5 }));   // seated: the move bends this leg on a seat (rig.mjs ft.thigh)
+  return mv.P.feet.map(ft => ({ x: mv.mirror ? CARD.CX - (ft.x - xo) : CARD.CX + (ft.x - xo), lift: ft.lift || 0, pinned: ft.pinned0 ?? !!ft.pts, seated: ft.seated0 ?? (ft.thigh != null && (ft.mix ?? 1) > .5) }));   // seated: the move bends this leg on a seat (rig.mjs ft.thigh)
 }
 export function moveHands(entry, st) {
   const mv = moveOf(entry, st); if (!mv) return null; const xo = mv.centre ? (mv.P.x || 0) : 0, A = moveArms(mv.P, mv.ch, xo), oy = CARD.GY - MG;
@@ -194,7 +247,7 @@ export function moveHands(entry, st) {
 export function poseHands(entry, st) {
   if (customCard(entry) || /^m:/.test(st.pose || '')) return null;
   const view = st.view || 'front', dir = st.dir || 1, { S, name } = baseS(entry, view, dir), K = S.headK ?? 1.5, hy = (S.bodyTop ?? 333) - 100 * K * .78;
-  const pose = applyPose(S, { ...st, view, dir }, { INK: M.char2d.INK, headK: K, hy, dropProps: !!DROP_PROPS[name], grip: M.grips && M.grips.grip }); if (!pose.hands) return null;
+  const pose = applyPose(S, { ...st, view, dir }, poseEnv(entry, { ...st, view, dir }, { INK: M.char2d.INK, headK: K, hy, dropProps: !!DROP_PROPS[name], grip: M.grips && M.grips.grip })); if (!pose.hands) return null;
   const tf = q => { const a = [q[0], q[1] + (S.dy || 0)], b = pose.rot ? rotP(a, pose.rot, [CARD.CX, CARD.GY]) : a; return [b[0], b[1] + (pose.dy || 0)]; };
   return { hands: { R: tf(pose.hands.R), L: tf(pose.hands.L) }, sh: { R: tf(pose.sh.R), L: tf(pose.sh.L) }, far: pose.far, gdir: pose.gdir, handR: pose.handR, view, dir };
 }
@@ -211,24 +264,14 @@ function moveDraw(S, mv) {
   S.arms = () => ({ back: behindArms[0], front: frontArms.filter(a => !a.over) });
   S.over = () => [...overs.map(armSvg), ...heldSvg.filter(h => h.over).map(h => h.s)];
   S.props = () => heldSvg.filter(h => !h.over).map(h => h.s);
-  const HIPW = (S.hipW ?? 13) * 2.4, spreadD = HIPW - (S.hipW ?? 13);   // CB 2026-11-15 (Rick, gold mine): front / 3/4 / back hips 2.4x wider, feet out by the same amount
-  const hipLocal = side ? [[-12 * dir, ch.hipY], [10 * dir, ch.hipY]] : [[-HIPW, ch.hipY], [HIPW, ch.hipY]], hips = hipLocal.map(toW);
   // CB 2026-11-15: "when he looks to the right side, the left leg is the one at the front, the right leg behind the body": side = feet[0] (the rear hip) is the NEAR leg,
-  // feet[1] the far one; 3/4 facing right = the screen-left leg near (mirrored facing left). Arms keep farIdx.
+  // feet[1] the far one; 3/4 facing right = the screen-left leg near (mirrored facing left). Arms keep farIdx. Leg points: legGeo (the rig's legs arrive as exact points).
   const legFarIdx = side ? 1 : view === '34' ? (dir === 1 ? 1 : 0) : -1;
   const LEG = P.legW ?? S.legW ?? 17, legs = [], legsF = [], legsW = [], FAR = '#544656';   // FAR: the far leg one tone lighter when lit (Rick: near ~7 %, far ~19 % lightness)
   (P.feet || []).forEach((ft, i) => {
-    const hp = hips[i]; let Aa = [ft.x - xo + (side ? 0 : (i ? 1 : -1) * spreadD), MG - 7 - (ft.lift || 0)], dx = Aa[0] - hp[0], dy = Aa[1] - hp[1], d = Math.hypot(dx, dy) || 1; const L = ch.legL * (ft.len || 1);
-    if (d > L) { Aa = [hp[0] + dx * L / d, hp[1] + dy * L / d]; dx = Aa[0] - hp[0]; dy = Aa[1] - hp[1]; d = L; }
-    const sd = side ? dir : (i ? 1 : -1), kd = side ? dir * (ft.knee || 1) : sd * (ft.knee || 1);
-    let nx = -dy / d, ny = dx / d; if (nx * kd < 0) { nx = -nx; ny = -ny; }
-    const off = Math.max(7, Math.sqrt(Math.max(0, (L / 2) ** 2 - (d / 2) ** 2)) * (ft.kneeK ?? 1)); let K = ft.kneeAt ? [ft.kneeAt[0] - xo, ft.kneeAt[1]] : [(hp[0] + Aa[0]) / 2 + nx * off, (hp[1] + Aa[1]) / 2 + ny * off];   // ft.kneeAt: exact knee (world)
-    if (ft.thigh != null) { const a = ft.thigh * Math.PI / 180, kd2 = side ? dir : sd, K2 = [hp[0] + kd2 * L / 2 * Math.cos(a), hp[1] + L / 2 * Math.sin(a)], vx = Aa[0] - K2[0], vy = Aa[1] - K2[1], vl = Math.hypot(vx, vy) || 1, A2 = [K2[0] + vx / vl * L / 2, K2[1] + vy / vl * L / 2], mx = ft.mix ?? 1, L2 = (p, q) => p + (q - p) * mx;
-      K = [L2(K[0], K2[0]), L2(K[1], K2[1])]; Aa = [L2(Aa[0], A2[0]), L2(Aa[1], A2[1])]; }
-    const fdir = side ? dir : view === '34' ? (sd === dir ? dir : sd * .6) : sd, fl = side ? 44 : view === '34' && sd === dir ? 40 : 28, ta = (ft.toe ?? (side ? 0 : -25)) * Math.PI / 180, toe = [Aa[0] + fdir * fl * Math.cos(ta), Aa[1] - fl * Math.sin(ta)];
-    const pts = ft.pts ? ft.pts.map(q => [q[0] - xo, q[1]]) : null;   // ft.pts: the whole leg as exact world points (CB's editor legs)
-    legsW.push(pts ? { H: pts[0], K: pts[1] || pts[0], A: pts[2] || pts[pts.length - 1] } : { H: hp, K, A: Aa });
-    const line = pts ? (ft.curve ? C.smooth(pts.slice(0, 3), false, .55) + pts.slice(3).map(q => ` L${f(q[0])},${f(q[1])}`).join('') : 'M' + pts.map(q => `${f(q[0])},${f(q[1])}`).join(' L')) : C.smooth([hp, K, Aa], false, .55) + ` L${f(toe[0])},${f(toe[1])}`, join = pts && !ft.curve ? 'round' : 'miter';
+    const pts = ft.pts ? ft.pts.map(q => [q[0] - xo, q[1]]) : legGeo(P, ch, i, ft, xo), curve = ft.pts ? !!ft.curve : true;
+    legsW.push({ H: pts[0], K: pts[1] || pts[0], A: pts[2] || pts[pts.length - 1] });
+    const line = curve ? C.smooth(pts.slice(0, 3), false, .55) + pts.slice(3).map(q => ` L${f(q[0])},${f(q[1])}`).join('') : 'M' + pts.map(q => `${f(q[0])},${f(q[1])}`).join(' L'), join = curve ? 'miter' : 'round';
     // CB 2026-11-15: side and 3/4 = the NEAR leg OVER the body, the FAR leg behind it, lighter when lit, ink when dark (P.dark or film.json act "dark")
     const far = ft.far ?? i === legFarIdx, overBody = !S.skirt && (ft.over || (legFarIdx >= 0 && !far && !P.legsBehind && !ft.behind)), col = legFarIdx < 0 || ft.ink ? C.INK : far && (P.lit || mv.lit) && !(P.dark || mv.dark) ? FAR : C.INK;   // CB 2026-11-15: lighter far leg ONLY with a light source (move P.lit or film.json act "lit": true)
     (overBody ? legsF : legs).push(`<path d="${line}" fill="none" stroke="${col}" stroke-width="${LEG}" stroke-linecap="round" stroke-linejoin="${join}" stroke-miterlimit="4"/>`);
@@ -240,65 +283,44 @@ function moveDraw(S, mv) {
   const inner = `${mv.props && mv.back ? `<g transform="${W2C} ${shiftX}">${mv.back}</g>` : ''}<g transform="${W2C}">${legs.join('')}</g><g transform="rotate(${f(rot)},${f(piv[0] + cx)},${f(piv[1] + oy)}) translate(${f(x)},${f(y)})">${extraBack.length ? `<g transform="translate(0,${f(oy)})">${extraBack.map(armSvg).join('')}</g>` : ''}${body}${P.arms && view === 'back' ? `<g transform="translate(0,${f(oy)})">${H.filter(a => a.over && !a.behind).map(armSvg).join('')}</g>` : ''}</g><g transform="${W2C}">${legsF.join('')}</g>${mv.props && mv.front ? `<g transform="${W2C} ${shiftX}">${mv.front}</g>` : ''}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${CARD.W}" height="${CARD.H}" viewBox="0 0 ${CARD.W} ${CARD.H}"><defs>${r.defs}</defs>${mv.mirror ? `<g transform="translate(${2 * cx},0) scale(-1,1)">${inner}</g>` : inner}</svg>`;
 }
+// A cast character (castkit spec). Its sheet gives the hat, hair, beard, costume and held things; the rig gives the face, mouth, blink and pose.
+// "standard" (or no face) = the character's own kit face from its sheet. With pose "stand" it keeps its own arms, so a sword or a staff stays in the hand it was drawn in.
 function castSvg(entry, st, S, spec, name) {
-  const own = spec.face, ownSet = Array.isArray(own) ? own[0] : null, woman = ownSet === 'female' || spec.hair === 'bob' || spec.form === 'lady', B = M.memes2.BLINKS;
-  const ownFn = !own || own === 'standard' ? null : typeof own === 'string' ? M.memes.MEMES[own] : (SETS()[own[0]] || {})[own[1]];
-  let fn = null;
-  if (st.mouth && M.memes2.VISEMES[st.mouth]) fn = M.memes2.VISEMES[st.mouth];
-  else if (st.blink && (!st.face || st.face === 'standard') && !ownFn) fn = B[woman ? (st.blink === 'half' ? 'womanHalf' : 'womanClosed') : st.blink];
-  else if (kitFace(st)) { fn = null; S.face = kitFace(st); if (st.blink) S.face = { ...S.face, eyes: 'closed' };   // CB 2026-11-11: calm faces blink when nothing happens
-    if (S.meme) { const shape = S.head, V = c => ({ cx: c.cx, hy: c.hy, R: 100, view: c.view, dir: c.dir, turn: c.turn }); delete S.meme; S.slideExtras = true;       /* a sheet with its own drawn face: the calm kit face replaces it, hair, beard and hat stay */
-      const tv = spec.hair && st.view === 'side', th = tv ? turnedHair(spec.hair, shape, st.view, st.dir || 1) : null;
-      S.hairBack = c => [...(spec.headBack ? spec.headBack(V(c)) : []), ...(spec.hair && !tv ? M.memes2.hairFor(spec.hair, c.cx, c.hy, shape).back : [])];
-      S.faceExtras = c => [...(tv ? th(c) : spec.hair ? unslide(M.memes2.hairFor(spec.hair, c.cx, c.hy, shape).front, c.cx, st.view, st.dir || 1) : []), ...(spec.faceTop ? spec.faceTop(V(c)) : [])]; } }
-  else if (st.face && st.face !== 'standard') { fn = (ownSet && SETS()[ownSet] && SETS()[ownSet][st.face]) || faceFn(null, st.face); if (!fn) { warn('unknown face "' + st.face + '" for ' + name + ', using its own face'); fn = ownFn; } }
-  else fn = ownFn;
-  if (st.view === 'back') fn = null;                           // from behind there is no face: keep the sheet's own back-of-head layers (hair, mane, hat)
-  if (fn) {                                                     // same layering as castkit.buildChar: headBack, face, hair, faceTop (the hat is its own layer)
-    delete S.face; delete S.hairBack; delete S.faceExtras; const shape = S.head;
-    const tv = spec.hair && st.view === 'side'; if (tv) S.faceExtras = turnedHair(spec.hair, shape, st.view, st.dir || 1);
-    S.meme = (cx, hy, v = {}) => { const m = fn(cx, hy), h = spec.hair && !tv ? M.memes2.hairFor(spec.hair, cx, hy, shape) : { back: [], front: [] }, H = { cx, hy, R: 100, ...v }; return { ...m, under: [...(spec.headBack ? spec.headBack(H) : []), ...(m.under || []), ...h.back], over: [...unslide(h.front, cx, st.view, st.dir || 1), ...(m.over || []), ...(spec.faceTop ? spec.faceTop(H) : [])] }; };
-  }
+  S.face = rigFace(entry, st, S.face);
+  const shape = S.head, V = c => ({ cx: c.cx, hy: c.hy, R: 100, view: c.view, dir: c.dir, turn: c.turn }), tv = spec.hair && st.view === 'side', th = tv ? turnedHair(spec.hair, shape, st.view, st.dir || 1) : null;
+  S.slideExtras = true;
+  S.hairBack = c => [...(spec.headBack ? spec.headBack(V(c)) : []), ...(spec.hair && !tv ? M.memes2.hairFor(spec.hair, c.cx, c.hy, shape).back : [])];
+  S.faceExtras = c => [...(tv ? th(c) : spec.hair ? unslide(M.memes2.hairFor(spec.hair, c.cx, c.hy, shape).front, c.cx, st.view, st.dir || 1) : []), ...(spec.faceTop ? spec.faceTop(V(c)) : [])];
   if (st.view === 'back' && !spec.views) {                     // a sheet that is not view-aware: hair covers the head, face parts sit under it
-    const shape = S.head, hb = S.hairBack, V = c => ({ cx: c.cx, hy: c.hy, R: 100, view: 'back', dir: c.dir, turn: 0 });
-    delete S.meme; S.face = { expr: 'standard' };
-    S.hairBack = c => [...(spec.faceTop ? spec.faceTop(V(c)) : []), ...(spec.headBack ? spec.headBack(V(c)) : []), ...(spec.hair ? M.memes2.hairFor(spec.hair, c.cx, c.hy, shape).back : [])];
+    const V2 = c => ({ cx: c.cx, hy: c.hy, R: 100, view: 'back', dir: c.dir, turn: 0 });
+    S.face = { expr: 'standard' };
+    S.hairBack = c => [...(spec.faceTop ? spec.faceTop(V2(c)) : []), ...(spec.headBack ? spec.headBack(V2(c)) : []), ...(spec.hair ? M.memes2.hairFor(spec.hair, c.cx, c.hy, shape).back : [])];
     S.faceExtras = spec.hair ? backHair(spec.hair, shape) : () => [];
     S.details = S.behind || (() => []);                       // chest details are hidden; what hangs on the back (cape, pack) is also drawn across the body
   }
   if (!spec.views && S.hat && st.view === 'side') { const h0 = S.hat, dx = -(st.dir || 1) * 16; S.hat = c => [`<g transform="translate(${dx},0)">${h0(c).join('')}</g>`]; }   // a hat that is not view-aware sits a little back on a turned head
   if (st._mv) return moveDraw(S, st._mv);
   const K = S.headK ?? 1.5, hy = (S.bodyTop ?? 333) - 100 * K * .78, ownArms = S.arms, ownProps = S.props, pose0 = !st.pose || st.pose === 'stand' || st.pose === 'own';
-  const pose = applyPose(S, st, { INK: M.char2d.INK, headK: K, hy, dropProps: false, grip: M.grips && M.grips.grip });
+  const pose = applyPose(S, st, poseEnv(entry, st, { INK: M.char2d.INK, headK: K, hy, dropProps: false, grip: M.grips && M.grips.grip }));
   if (pose0 && !st.prop) { S.arms = ownArms; S.props = ownProps; }
   const r = M.char2d.drawCharacter(S), body = r.body.replace(/<ellipse [^>]*opacity="\.18"\/>/, '');
   const over = pose.over.length && !(pose0 && !st.prop) ? `<g transform="translate(0,${S.dy})">${pose.over.join('')}</g>` : '';
   const tf = pose.rot || pose.dy ? ` transform="translate(0,${pose.dy}) rotate(${pose.rot},${CARD.CX},${CARD.GY})"` : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${CARD.W}" height="${CARD.H}" viewBox="0 0 ${CARD.W} ${CARD.H}"><defs>${r.defs}</defs><g${tf}>${pose.under && pose.under.length ? `<g transform="translate(0,${S.dy || 0})">${pose.under.join('')}</g>` : ''}${body}${over}</g></svg>`;
 }
-
 export function svgFor(entry, st) {
   { const cc = customCard(entry); if (cc) return cc.card.svg(st, CARD); }
   { const mv = moveOf(entry, st); if (mv) st = { ...st, view: mv.P.view || 'side', dir: mv.P.dir || 1, tw: undefined, _mv: mv }; }
-  const view = st.view || 'front', dir = st.dir || 1, { S, form, name, spec } = baseS(entry, view, dir), B = M.memes2.BLINKS, set = form && FORM_SET[form];
+  const view = st.view || 'front', dir = st.dir || 1, { S, name, spec } = baseS(entry, view, dir);
   if (spec) return castSvg(entry, st, S, spec, name);
-  const woman = set && set[0] === 'FEMALE';
-  let fn = null;
-  if (st.mouth && M.memes2.VISEMES[st.mouth]) fn = M.memes2.VISEMES[st.mouth];                     // talking: the mouth shape replaces the face
-  else if (st.blink && (!st.face || st.face === 'standard')) fn = B[woman ? (st.blink === 'half' ? 'womanHalf' : 'womanClosed') : st.blink];
-  else if (kitFace(st) && !set) { fn = null; S.face = kitFace(st); }
-  else if (st.face && st.face !== 'standard') { fn = faceFn(set && set[0], st.face); if (!fn) warn('unknown face "' + st.face + '" for ' + name + ', using standard'); }
-  // (a blink on a meme face keeps the meme face: 4 frames, and the rig has no lids for those faces yet)
-  if (!fn && set) fn = B[woman ? 'womanOpen' : 'open'];                                            // standard face on a form that needs its hair re-attached
-  const turnedV = view === 'side';   // CB 2026-11-10 03:29: 3/4 = head, hair and body exactly as the front view for everyone (women too); only eyes, brows and mouth shift. Hair turns in the side view only.
-  if (fn && set) { const f0 = fn, shape = set[2] === 'BABY_HEAD' ? M.memes2.BABY_HEAD : set[2]; fn = (cx, hy) => { const m = f0(cx, hy), h = M.memes2.hairFor(set[1], cx, hy, shape); return turnedV ? { ...m, under: [...(m.under || [])], over: [...m.over] } : { ...m, under: [...(m.under || []), ...h.back], over: [...unslide(h.front, cx, view, dir), ...m.over] }; };
-    if (turnedV) S.faceExtras = turnedHair(set[1], shape, view, dir); }
-  if (fn) S.meme = fn; else { delete S.meme; if (!S.face) S.face = { expr: 'standard' }; }
-  if (view === 'back' && set) { const shape = set[2] === 'BABY_HEAD' ? M.memes2.BABY_HEAD : set[2]; delete S.meme; S.face = { expr: 'standard' }; S.hairBack = q => M.memes2.hairFor(set[1], q.cx, q.hy, shape).back; S.faceExtras = backHair(set[1], shape); }
+  S.face = rigFace(entry, st, S.face);
+  const key = S.hairKey, shape = S.head;                       // a body form with its own hair (lady, elder, baby): turned in the side view, over the head from behind
+  if (key && view === 'side') S.faceExtras = turnedHair(key, shape, view, dir);
+  if (key && view === 'back') { S.face = { expr: 'standard' }; S.hairBack = q => M.memes2.hairFor(key, q.cx, q.hy, shape).back; S.faceExtras = backHair(key, shape); }
   S.extraDefs = M.memes2.memes2Defs();
   if (st._mv) return moveDraw(S, st._mv);
   const K = S.headK ?? 1.5, hy = (S.bodyTop ?? 333) - 100 * K * .78;
-  const pose = applyPose(S, st, { INK: M.char2d.INK, headK: K, hy, dropProps: !!DROP_PROPS[name], grip: M.grips && M.grips.grip });
+  const pose = applyPose(S, st, poseEnv(entry, st, { INK: M.char2d.INK, headK: K, hy, dropProps: !!DROP_PROPS[name], grip: M.grips && M.grips.grip }));
   const r = M.char2d.drawCharacter(S);
   const body = r.body.replace(/<ellipse [^>]*opacity="\.18"\/>/, '');                             // the rig's flat floor shadow: the 3D scene casts a real one
   const over = pose.over.length ? `<g transform="translate(0,${S.dy})">${pose.over.join('')}</g>` : '';

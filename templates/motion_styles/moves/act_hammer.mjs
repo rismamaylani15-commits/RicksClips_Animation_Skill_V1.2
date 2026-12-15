@@ -23,17 +23,17 @@ function proud(t0, ch) {
 function frenzy(t0, ch) {
   const t = t0 % 6, u = (t * 6) % 1, ww = u < .5 ? 1 - u / .5 * .7 : .3 + .7 * ((u - .5) / .5) ** 2, s = swing(ww), hit = u > .92 || u < .06;
   return base(ch, { view: 'side', dir: 1, x: 4 * sin(t * 40), y: hit ? 14 : 0, rot: s.rot + 6, feet: [{ x: -50 }, { x: 46 }], hands: [{ f: .6, d: .2 + .2 * sin(t * 38), bow: .8 }, s.hand], held: [{ hand: 1, svg: hammer(s.ang), wrap: s.ang - 90 }],
-    head: 6 + 4 * sin(t * 38), face: 'rage', back: post(Math.min(1, t / 1.2), hit ? 7 : 0), cam: 120, camY: -260 });
+    head: 6 + 4 * sin(t * 38), face: 'k:furious', back: post(Math.min(1, t / 1.2), hit ? 7 : 0), cam: 120, camY: -260 });
 }
 // C HITS THE THUMB: holds the nail, careful wind-up... WHACK on the thumb. Freezes. Then hops about shaking the hand, wailing.
 function thumb(t0, ch) {
   const t = t0 % 6;
   if (t < 1.6) { const u = t / 1.6, ww = u < .8 ? 1 - Math.sin(PI / 2 * u / .8) : ((u - .8) / .2) ** 2, s = swing(ww);
     return base(ch, { view: 'side', dir: 1, x: 0, rot: s.rot, feet: [{ x: -40 }, { x: 40 }], hands: [{ wx: PX - 50, wy: PT - 20, bow: .4 }, s.hand], held: [{ hand: 1, svg: hammer(s.ang), wrap: s.ang - 90 }], head: s.rot * .4, face: 'k:standard', blink: blinkAt(t), back: post(0, 0), cam: 120, camY: -260 }); }
-  if (t < 2.3) return base(ch, { view: 'side', dir: 1, x: 0, rot: 8, feet: [{ x: -40 }, { x: 40 }], hands: [{ wx: PX - 50, wy: PT - 20, bow: .4 }, swing(1).hand], held: [{ hand: 1, svg: hammer(90) }], head: 3, face: t < 1.9 ? 'k:open' : 'jawdrop', back: post(0, t < 1.7 ? 7 : 0, 14), cam: 120, camY: -260 });
+  if (t < 2.3) return base(ch, { view: 'side', dir: 1, x: 0, rot: 8, feet: [{ x: -40 }, { x: 40 }], hands: [{ wx: PX - 50, wy: PT - 20, bow: .4 }, swing(1).hand], held: [{ hand: 1, svg: hammer(90) }], head: 3, face: t < 1.9 ? 'k:open' : 'k:shocked', back: post(0, t < 1.7 ? 7 : 0, 14), cam: 120, camY: -260 });
   const u = t - 2.3, hop = Math.abs(sin(PI * u / .35)), h = -70 * hop;
   return { view: 'front', dir: 1, x: -60 + 50 * sin(u * 2.2), y: h, rot: 6 * sin(u * 9), feet: [{ x: -96 + 50 * sin(u * 2.2), lift: -h }, { x: -26 + 50 * sin(u * 2.2), lift: -h + 110, kneeK: .7 }],
-    hands: [{ f: .7, d: -.2 + .25 * sin(u * 30), bow: .3 }, { f: .5, d: .5 }], head: 8 * sin(u * 9), face: 'wail', back: post(0, 0, 14), cam: 120, camY: -260 };
+    hands: [{ f: .7, d: -.2 + .25 * sin(u * 30), bow: .3 }, { f: .5, d: .5 }], head: 8 * sin(u * 9), face: 'k:crying', back: post(0, 0, 14), cam: 120, camY: -260 };
 }
 export default { title: 'HAMMER  ·  by feeling', dur: 6, styles: [
   { key: 'A', name: 'Proud craftsman', blurb: 'big clean hits, nail goes in, proud nod', pose: proud },
@@ -50,13 +50,13 @@ function proudF(t0, ch) { const t = t0 % 6, k = Math.min(2.999, t / 1.4), n = Ma
   const nod = track([[0, 0], [4.3, 0], [4.6, 8], [4.9, 0], [5.2, 8], [5.5, 0]], t);
   return hamF(ch, { rot: hitting ? 3 - 6 * ww : 0, hands: [{ f: .3, d: .85 }, s.hand], held: [{ hand: 1, svg: hammer(s.ang), wrap: s.ang - 90 }], head: nod, face: hitting ? 'k:standard' : 'proud', blink: blinkAt(t), front: postF(sunk, hitting && u > .72 && u < .8 ? 5 : 0) }); }
 function frenzyF(t0, ch) { const t = t0 % 6, u = (t * 6) % 1, ww = u < .5 ? 1 - u / .5 * .7 : .3 + .7 * ((u - .5) / .5) ** 2, s = swingF(ww, 1), hit = u > .92 || u < .06;
-  return hamF(ch, { x: 3 * sin(t * 40), y: hit ? 12 : 0, hands: [{ f: .6, d: .3 + .2 * sin(t * 38), bow: .8 }, s.hand], held: [{ hand: 1, svg: hammer(s.ang), wrap: s.ang - 90 }], head: 4 * sin(t * 38), face: 'rage', front: postF(Math.min(1, t / 1.2), hit ? 6 : 0) }); }
+  return hamF(ch, { x: 3 * sin(t * 40), y: hit ? 12 : 0, hands: [{ f: .6, d: .3 + .2 * sin(t * 38), bow: .8 }, s.hand], held: [{ hand: 1, svg: hammer(s.ang), wrap: s.ang - 90 }], head: 4 * sin(t * 38), face: 'k:furious', front: postF(Math.min(1, t / 1.2), hit ? 6 : 0) }); }
 function thumbF(t0, ch) { const t = t0 % 6, hold = { wx: -44, wy: PTF - 26, bow: .5 };
   if (t < 1.6) { const u = t / 1.6, ww = u < .8 ? 1 - Math.sin(PI / 2 * u / .8) : ((u - .8) / .2) ** 2, s = swingF(ww);
     return hamF(ch, { hands: [hold, s.hand], held: [{ hand: 1, svg: hammer(s.ang), wrap: s.ang - 90 }], face: 'k:standard', blink: blinkAt(t), front: postF(0) }); }
-  if (t < 2.3) return hamF(ch, { hands: [hold, swingF(1).hand], held: [{ hand: 1, svg: hammer(swingF(1).ang) }], head: 3, face: t < 1.9 ? 'k:open' : 'jawdrop', front: postF(0, t < 1.7 ? 6 : 0, 14) });
+  if (t < 2.3) return hamF(ch, { hands: [hold, swingF(1).hand], held: [{ hand: 1, svg: hammer(swingF(1).ang) }], head: 3, face: t < 1.9 ? 'k:open' : 'k:shocked', front: postF(0, t < 1.7 ? 6 : 0, 14) });
   const u = t - 2.3, hop = Math.abs(sin(PI * u / .35)), h = -70 * hop, dx = -230 + 40 * sin(u * 2.2);
-  return { view: 'front', dir: 1, x: dx, y: h, rot: 6 * sin(u * 9), feet: [{ x: dx - 36, lift: -h }, { x: dx + 34, lift: -h + 110, kneeK: .7 }], hands: [{ f: .7, d: -.2 + .25 * sin(u * 30), bow: .3 }, { f: .5, d: .5 }], head: 8 * sin(u * 9), face: 'wail', front: postF(0, 0, 14), cam: -100, camY: -260 }; }
+  return { view: 'front', dir: 1, x: dx, y: h, rot: 6 * sin(u * 9), feet: [{ x: dx - 36, lift: -h }, { x: dx + 34, lift: -h + 110, kneeK: .7 }], hands: [{ f: .7, d: -.2 + .25 * sin(u * 30), bow: .3 }, { f: .5, d: .5 }], head: 8 * sin(u * 9), face: 'k:crying', front: postF(0, 0, 14), cam: -100, camY: -260 }; }
 export const front = { title: 'HAMMER  ·  front view', dur: 6, styles: [
   { key: 'A', name: 'Proud craftsman', blurb: 'big clean hits, nail goes in, proud nod', pose: proudF },
   { key: 'B', name: 'Angry frenzy', blurb: 'six hits a second, will not stop', pose: frenzyF },

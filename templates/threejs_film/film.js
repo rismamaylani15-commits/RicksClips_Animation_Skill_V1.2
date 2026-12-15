@@ -6,7 +6,7 @@
 //   window.stations()                every station with its START / END frame, for the storyboard
 //   window.visibility(f)             projected centre + height of every character and named prop
 import * as THREE from './vendor/three.module.js';
-import { initPuppets, svgFor, stateKey, metrics, CARD, moveHands, moveFeet, poseHands, drawnView } from './puppets.mjs';
+import { initPuppets, svgFor, stateKey, metrics, CARD, moveHands, moveFeet, poseHands, drawnView, rigbyRigs } from './puppets.mjs';
 import { lieOf } from './poses.mjs';
 import { lieLayout, placeLying } from './lie_cam.mjs';
 import { kit3dFlags, makeKit3d } from './look3d.mjs';
@@ -305,14 +305,18 @@ window.setup = async (cfg) => {
   const words = await getJSON(dir + (film.words || 'voice/words.json')).catch(() => []);
   words.forEach(w => w._k = w.w.replace(/^[ .,?!"';:-]+|[ .,?!"';:-]+$/g, '').toLowerCase());
   const pk = cfg.puppets || '/puppets/', imp = n => import(pk + n + '.mjs');
-  const [char2d, memes, memes2, bodies, cast] = await Promise.all([imp('char2d'), imp('memes'), imp('memes2'), imp('bodies'), imp('cast').catch(() => ({}))]);
+  const [char2d, memes, memes2, bodies, cast, kitFaces] = await Promise.all([imp('char2d'), imp('memes'), imp('memes2'), imp('bodies'), imp('cast').catch(() => ({})), imp('kit_faces')]);
+  // RIGBY2D (2026-12-15): every character move and face is played by the character's Rigby2D rig; <episode>/rigby/<who>.rigby when it exists (an editor edit), else made now
+  const rigby = await import(pk + 'rigby_rig/rig.mjs'), { unzip } = await import(pk + 'rigby2d_core/editor/zip.js'), rigFiles = {};
+  for (const [who, entry] of Object.entries(film.cast || {})) { entry._who = who;
+    const r = (cfg.rigs || []).includes(who + '.rigby') ? await fetch(dir + 'rigby/' + encodeURIComponent(who) + '.rigby').catch(() => null) : null;   // render.mjs lists the rigs the episode has
+    if (r && r.ok) { const files = unzip(new Uint8Array(await r.arrayBuffer())), pj = files.get('project.json'); if (pj) rigFiles[who] = new TextDecoder().decode(pj); } }
   // the cast (150 characters on sheets): loaded only when film.json names one, as "cast:<name>" or "cast:sheet04/<name>" when two sheets share a name
-  const castIndex = {}; let castkit = null, memes3 = null;
+  const castIndex = {}; let castkit = null;
   if (Object.values(film.cast || {}).some(c => (c.puppet || '').startsWith('cast:'))) {
     castkit = await imp('castkit').catch(e => (console.warn('film.js: castkit.mjs missing from the puppet package: ' + e.message), null));
     for (const sh of (castkit ? cfg.sheets || [] : [])) { const m = await import(pk + 'sheets/' + sh).catch(e => (console.warn('film.js: ' + sh + ' did not load: ' + e.message), null)); for (const spec of (m && m.CAST) || []) { castIndex[sh.replace('.mjs', '') + '/' + spec.name] = spec; castIndex[spec.name] ??= spec; } }
   }
-  memes3 = await imp('memes3').catch(() => null);
   const grips = await imp('grips').catch(() => (console.warn('film.js: grips.mjs missing from the puppet package (hands closed round held things)'), null));
   let motion = null;
   { const used = new Set(); for (const runs of Object.values(perf)) for (const r of (Array.isArray(runs) ? runs : [])) if (/^m:/.test((r.state || {}).pose || '')) used.add(r.state.pose);
@@ -321,7 +325,7 @@ window.setup = async (cfg) => {
         for (const p of used) { const id = /^m:([^@+]+)/.exec(p)[1], e = lib.LIB.find(x => x.id === id), mn = (e ? e.module : id.slice(0, id.lastIndexOf('/'))).split('#')[0]; want.add(mn); want.add(mn + '_front'); }
         for (const mn of want) { const m = await import(pk + 'motion/moves/' + mn + '.mjs').catch(() => null); if (m) motion.mods[mn] = m; else if (!/_front$/.test(mn)) console.warn('film.js: move module not found: ' + mn); } } } }
   MOTION = motion;   // 2026-11-16: floor-sit 3D legs read the move module (legs3d)
-  initPuppets({ char2d, memes, memes2, memes3, bodies, cast, castkit, castIndex, motion, grips, epFaces: film.faces_ep || null, held3d: (film.held3d || []).map(h => h.obj), faceShadow: film.face_shadow });   // kit_patch: episode faces; face_shadow false = no drawn face shadow on any card (CB 2026-11-15)
+  initPuppets({ char2d, memes, memes2, bodies, cast, castkit, castIndex, motion, grips, kitFaces, rigby, rigFiles, rigLocked: film.rigby_locked || false, epFaces: film.faces_ep || null, held3d: (film.held3d || []).map(h => h.obj), faceShadow: film.face_shadow });   // kit_patch: episode faces; face_shadow false = no drawn face shadow on any card (CB 2026-11-15)
 
   const W = cfg.W || 540, H = cfg.H || 960, stage = document.getElementById('stage'); stage.innerHTML = ''; stage.style.width = W + 'px'; stage.style.height = H + 'px';
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setPixelRatio(1); renderer.setSize(W, H);
@@ -986,3 +990,16 @@ function renderLook(pl, f, t) {
   u.near.value = cam.near; u.far.value = cam.far; u.focus.value = focus; u.dof.value = c.dof ?? cfg.dof; u.bloom.value = cfg.bloom; u.vig.value = cfg.vignette;
   L.q.material = L.finalMat; rd.setRenderTarget(null); rd.render(L.quad, L.cam);
 }
+
+// RIGBY2D (2026-12-15): the rigs this render played (render.mjs saves them as <episode>/rigby/<who>.rigby). Every image the rig shows in the
+// Rigby2D editor is rasterized here from its SVG source (the editor redraws vector images sharp; exports and runtimes read the PNG).
+window.rigbyExport = async () => {
+  const out = [];
+  for (const r of rigbyRigs()) { const doc = JSON.parse(r.json), images = {};
+    for (const im of doc.images || []) { if (!im.vector) continue;
+      const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(im.vector); await img.decode().catch(() => null);
+      const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.width)); c.height = Math.max(1, Math.round(im.height)); try { c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); } catch (e) {}
+      images[im.name] = c.toDataURL('image/png').split(',')[1]; }
+    out.push({ who: r.who, seeded: r.seeded, json: r.json, images }); }
+  return out;
+};
