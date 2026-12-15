@@ -32,6 +32,51 @@ EXT.eye.half = ({ ex, ey, s, k, look }) => { const ly = ey + 2, pr = 7.6 * k;
 // one more kit face, from kit parts only: a calm tired look with no effect (the default of the tired / dead-inside body forms)
 FACES.tired = { eyes: 'lidHalf', brows: [[-3, -2, 1], [-3, -2, 1]], mouth: 'flat' };
 
+// REFERENCE FACES (CB 2026-12-15, "pergantian ekspresi masih seperti meme"): the studied reference acts with SMALL faces. Small eyes
+// (lid, half lid, dot, round), thin brows that carry most of the change, small mouths, and no stickers round the head (no vein, red
+// marks, steam, sweat drops, sparkles, shock lines). Every kit face name is kept; only its parts are calmed. Tears and blush stay.
+Object.assign(FACES, {
+  standard: { eyes: 'lid', brows: [[0, 1, 1], [3, -1, 4]], mouth: 'lens' },
+  open: { eyes: 'oval', brows: [[3, 0, 3], [4, -1, 4]], mouth: 'lens' },
+  smirk: { eyes: 'lid', brows: [[-1, 2, 1], [6, -2, 5]], mouth: 'smirk' },
+  happy: { eyes: 'happy', brows: [[6, -2, 5], [7, -2, 5]], mouth: 'smile' },
+  angry: { eyes: 'lidHalf', brows: [[-4, 8, 0], [-4, 8, 0]], mouth: 'frown' },
+  sad: { eyes: 'oval', brows: [[5, -8, 2], [5, -8, 2]], mouth: 'frown' },
+  surprised: { eyes: 'wide', brows: [[12, -1, 6], [12, -1, 6]], mouth: 'o' },
+  smug: { eyes: 'lidHalf', brows: [[-2, 2, 1], [9, -3, 6]], mouth: 'smirk' },
+  laugh: { eyes: 'happy', brows: [[7, -2, 5], [7, -2, 5]], mouth: 'grin' },
+  cheer: { eyes: 'happy', brows: [[8, -2, 5], [8, -2, 5]], mouth: 'grin' },
+  excited: { eyes: 'wide', brows: [[10, -2, 6], [10, -2, 6]], mouth: 'smile' },
+  shy: { eyes: 'happy', brows: [[3, -4, 3], [3, -4, 3]], mouth: 'smileSmall', fx: ['blush'] },
+  love: { eyes: 'closed', brows: [[4, -3, 4], [4, -3, 4]], mouth: 'smileSmall', fx: ['blush'] },
+  shocked: { eyes: 'wide', brows: [[14, -2, 7], [14, -2, 7]], mouth: 'o' },
+  scared: { eyes: 'wide', brows: [[9, -7, 3], [9, -7, 3]], mouth: 'wavy', wavyW: 14 },
+  worried: { eyes: 'oval', brows: [[7, -8, 2], [7, -8, 2]], mouth: 'wavy', wavyW: 14 },
+  nervous: { eyes: 'dot', brows: [[5, -6, 2], [5, -6, 2]], mouth: 'flat' },
+  crying: { eyes: 'closed', brows: [[5, -9, 2], [5, -9, 2]], mouth: 'frown', fx: ['tears'] },
+  teary: { eyes: 'tearful', brows: [[6, -8, 2], [6, -8, 2]], mouth: 'frown' },
+  furious: { eyes: 'lidHalf', brows: [[-6, 10, -1, 1.1], [-6, 10, -1, 1.1]], mouth: 'frown' },
+  annoyed: { eyes: 'lidHalf', brows: [[-4, 5, 0], [-3, 5, 0]], mouth: 'flat' },
+  frustrated: { eyes: 'lidHalf', brows: [[0, 7, 0], [0, 7, 0]], mouth: 'wavy', wavyW: 14 },
+  skeptical: { eyes: ['lidHalf', 'lid'], brows: [[-4, 4, 0], [10, -3, 6]], mouth: 'smirk' },
+  confused: { eyes: ['lid', 'oval'], brows: [[8, -4, 5], [-2, 5, 0]], mouth: 'flat' },
+  evil: { eyes: 'lidHalf', brows: [[-4, 9, -2], [-4, 9, -2]], mouth: 'smirk' },
+  dizzy: { eyes: 'closed', brows: [[2, -3, 2], [2, -3, 2]], mouth: 'flat' },
+  sleepy: { eyes: 'closed', brows: [[-2, 0, 1], [-2, 0, 1]], mouth: 'flat' },
+  wink: { eyes: ['happy', 'lid'], brows: [[4, -2, 4], [8, -2, 5]], mouth: 'smirk' },
+  think: { eyes: 'lookSide', brows: [[-2, 3, 1], [8, -3, 6]], mouth: 'flat' },
+  concentrate: { eyes: ['squint', 'lid'], brows: [[-4, 6, 0], [-1, 5, 1]], mouth: 'pressed' },
+  aim: { eyes: ['shut', 'lid'], brows: [[-5, 5, -1], [2, 3, 2]], mouth: 'pressed' },
+  holdBreath: { eyes: 'oval', brows: [[5, -3, 4], [6, -3, 4]], mouth: 'pressed' },
+  browUp: { eyes: ['lidHalf', 'lid'], brows: [[-4, 4, 0], [12, -3, 7]], mouth: 'flat' },
+  frozenTongue: { eyes: 'wide', brows: [[10, -2, 6], [11, -2, 6]], mouth: 'o' },
+  glanceCam: { eyes: 'lookSide', brows: [[4, -4, 2], [5, -4, 2]], mouth: 'flat' },
+  nervousSmile: { eyes: 'dot', brows: [[6, -7, 2], [6, -7, 2]], mouth: 'smileSmall' },
+  proud: { eyes: 'happy', brows: [[6, -2, 5], [8, -2, 6]], mouth: 'smile' },
+  slyWink: { eyes: ['happy', 'lidHalf'], brows: [[-2, 3, 1], [10, -3, 6]], mouth: 'smirk' },
+  tired: { eyes: 'lidHalf', brows: [[-3, -2, 1], [-3, -2, 1]], mouth: 'flat' },
+});
+
 // old meme face name -> kit face (sets: MEMES, female, baby, elder, teen, villain, monster). A name that is already a kit face stays.
 export const LEGACY = {
   troll: 'smug', bruh: 'annoyed', jawdrop: 'shocked', wail: 'crying', hysterical: 'laugh', rage: 'furious', disgust: 'skeptical', terrified: 'scared',

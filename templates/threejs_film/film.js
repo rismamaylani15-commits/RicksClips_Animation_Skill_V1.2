@@ -52,12 +52,17 @@ function tweenedB(who, f) {
   // kit_patch FACE-CHANGE ACCENT (reference study 2026-12-15): on every face change the head snaps to a new tilt in 2-3 f with a small
   // overshoot and HOLDS it till the next change, the head dips a few px, and the body leans 1-2 deg two frames later, then settles.
   // film.json "tween": { "accent": 0 } turns it off; a number scales it.
-  const AK = (R.film.tween || {}).accent ?? 1; if (FC && FC.length && AK) {
+  const AK = (R.film.tween || {}).accent ?? 1; if (AK) { const FC2 = FC || [];
     const ease = d => d <= 0 ? 0 : d >= 7 ? 1 : [0, .55, 1.12, 1.18, 1.08, .98, .99][d];   // fast out, overshoot, settle
     let tilt = 0, dip = 0, lean = 0;
-    FC.forEach((c, i) => { const d = f - c.f0; if (d < 0) return; const T = (i % 2 ? -1 : 1) * (4 + (c.f0 * 7) % 3);   // 4-6 deg, alternating side
+    FC2.forEach((c, i) => { const d = f - c.f0; if (d < 0) return; const T = (i % 2 ? -1 : 1) * (4 + (c.f0 * 7) % 3);   // 4-6 deg, alternating side
       tilt += (T - tilt) * ease(d); if (d < 8) dip = 7 * Math.sin(Math.PI * d / 8); const dl = d - 2; lean = dl <= 0 ? 0 : dl < 10 ? 2 * Math.sin(Math.PI * Math.min(dl, 5) / 10) * (dl < 5 ? 1 : 1 - (dl - 5) / 10) : 1; });
+    // LIFE (reference): the head never stops; a slow drift of 2-3 deg and a breathing lean under every pose, a phase per character
+    const ph = [...who].reduce((h, ch) => h + ch.charCodeAt(0), 0);
+    tilt += 2.2 * Math.sin(f / 15.4 + ph) + 1.1 * Math.sin(f / 8.4 + ph * 1.7); lean += .6 * Math.sin(f / 20.8 + ph * .6);
     out.fa = [tilt, dip, lean].map(v => Math.round(v * AK * 2) / 2).join(',');
+    // the new face lands inside a quick blink (half, shut, half), so the swap reads as a thought, not a sticker change
+    const lc = FC2.filter(c => c.f0 <= f).pop(), bd = lc ? f - lc.f0 : -1; if (bd >= 0 && bd < 3 && !out.blink) out.blink = bd === 1 ? 'closed' : 'half';
   }
   return out;
 }
