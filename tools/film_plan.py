@@ -210,7 +210,7 @@ def _near(F, perf, c, f):
     far = c.get("backdrop") or 12.0; d = vlen(vsub(c["aim"], c["pos"])) if c.get("subject") else far
     for who, runs in (perf or {}).items():
         st = perf_at(runs, max(0, f))
-        if not st.get("visible", True): continue
+        if not st.get("visible", True) or (st.get("place") and st["place"] != c.get("place")): continue   # a character in another place is not in this picture
         H = F["cast"][who].get("height", 1.7); P = st["pos"]; p = project(c, [P[0], P[1], P[2] + 0.55 * H])
         if p and -0.1 <= p[0] <= 1.1 and -0.1 <= p[1] <= 1.1: d = min(d, p[2])
     return max(0.5, min(d, far))
@@ -473,7 +473,7 @@ def bake_performance(F):
         mine = [a for a in acts if a["who"] == who]
         if not mine: continue
         f0 = fr(F, mine[0]["at"]) if mine[0].get("enter") else 0
-        st = dict(view="front", dir=1, pose="stand", face="standard", prop=None, hand=None, pos=list(mine[0].get("pos", [0, 0, 0])), visible=True, look=None, look_full=False, walk_pose=None, cling=None)
+        st = dict(view="front", dir=1, pose="stand", face="standard", prop=None, hand=None, pos=list(mine[0].get("pos", [0, 0, 0])), visible=True, look=None, look_full=False, walk_pose=None, cling=None, place=None)
         frames = [None] * end; talk = [False] * end; punch = [False] * end; swaps = []
         keys = []                                                                # (frame, field changes)
         for a in mine:
@@ -483,9 +483,10 @@ def bake_performance(F):
             if "face" in a:
                 keys.append((tf, dict(face=a["face"])))
                 if not first: swaps.append(tf)
-            body = {k: a[k] for k in ("view", "dir", "pose", "prop", "hand", "visible", "look", "look_full", "walk_pose", "cling") if k in a}
+            body = {k: a[k] for k in ("view", "dir", "pose", "prop", "hand", "visible", "look", "look_full", "walk_pose", "cling", "place") if k in a}
+            if "place" in a and "pos" in a: body["pos"] = list(a["pos"])          # a new place: the character is simply there (no walk across a cut)
             if body: keys.append((tf + (1 if "face" in a and not first else 0), body))   # the body follows one frame later
-            if "pos" in a and not first: keys.append((tf + 1, dict(_move=(list(a["pos"]), a.get("walk", False), int(round(a.get("move_s", 0.5) * fps)), bool(a.get("linear"))))))
+            if "pos" in a and not first and "place" not in a: keys.append((tf + 1, dict(_move=(list(a["pos"]), a.get("walk", False), int(round(a.get("move_s", 0.5) * fps)), bool(a.get("linear"))))))
             if a.get("exit"): keys.append((tf, dict(visible=False)))
             if "say" in a:                                                       # quoted line: [first word index, last word index] in words.json
                 i0, i1 = a["say"]
@@ -507,6 +508,7 @@ def bake_performance(F):
                     if walk: dur = max(dur, int(dist / info.get("walk_speed", 1.1) * fps))
                     move = (f, max(1, dur), list(st["pos"]), to, walk, lin)
                 if "_mouth" in ch: mouth = ch.pop("_mouth")
+                if "place" in ch and "pos" in ch: move = None                                               # arrived in a new place: no move carries over
                 st.update(ch)
             if talk[f] and mouth is None: mouth = frames[f - 1]["mouth"] if f and frames[f - 1] and frames[f - 1]["mouth"] else "rest"
             pos = st["pos"]; step = None
@@ -516,7 +518,7 @@ def bake_performance(F):
                 else:
                     pos = vlerp(a_, b_, u if (walk or lin) else fast_in(u)); step = int((f - m0) / (fps * 0.27)) % 2 if walk else None    # walk: a step every ~8 f (Rick stride 1.07 head widths)
             frames[f] = dict(view=st["view"], dir=st["dir"], pose=st["pose"] if step is None else "%s%d" % (st.get("walk_pose") or "walk", step), face=st["face"], mouth=mouth if talk[f] else None,
-                             blink=None, prop=st["prop"], hand=st["hand"], pos=[round(v, 4) for v in pos], visible=st["visible"] and f >= f0)
+                             blink=None, prop=st["prop"], hand=st["hand"], pos=[round(v, 4) for v in pos], visible=st["visible"] and f >= f0, place=st.get("place"))
             walking = bool(move and move[4] and F.get("auto_view"))
             look = list(move[3]) if walking else st.get("look")                                              # a walker faces where it walks to
             if look is not None:
@@ -654,7 +656,7 @@ def pierced(F, cam, perf):
         f = c["f"]; C = c["pos"]
         for who, runs in perf.items():
             st = perf_at(runs, f)
-            if not st.get("visible", True): continue
+            if not st.get("visible", True) or (st.get("place") and st["place"] != c.get("place")): continue
             info = F["cast"][who]; H = info.get("height", 1.7); hw = info.get("body_halfwidth", 0.2 * H if info.get("heads_tall", 3) > 2.4 else 0.34 * H); P = st["pos"]
             if "hang" in str(st.get("pose", "")) or "reach" in str(st.get("pose", "")) or "hold_up" in str(st.get("pose", "")): top = H * 1.25
             else: top = H
@@ -754,7 +756,7 @@ def check(F, cam=None, perf=None):
         best = None
         for who in perf:
             st = perf_at(perf[who], i)
-            if not st["visible"] or st["view"] == "back": continue
+            if not st["visible"] or st["view"] == "back" or (st.get("place") and st["place"] != c.get("place")): continue
             hc, hw, hh, H = head_box(F, who, st); p = project(c, hc)
             if not p: continue
             w = hw / p[2] * (0.5 / math.tan(math.radians(c["fov_v"]) / 2)) * PXH / PXW; h_ = w * PXW / PXH * hh / hw

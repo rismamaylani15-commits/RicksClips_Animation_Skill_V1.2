@@ -54,7 +54,7 @@ const sparse = Object.entries(info.dressing || {}).filter(([, d]) => d && !d.ok)
 fs.mkdirSync(path.join(OUT, 'plan'), { recursive: true }); fs.writeFileSync(path.join(OUT, 'plan', 'dressing.json'), JSON.stringify(info.dressing || {}, null, 1));
 for (const [pl, d] of Object.entries(info.dressing || {})) if (d) console.log(`dressing: ${d.ok ? 'PASS' : 'FAIL'} ${pl}: ${d.things} things, ${d.kinds} kinds (min ${d.min[0]} / ${d.min[1]})${d.ok ? '' : ' -> add props: ctx.dress.scatter / ctx.dress.wall in sets/' + pl + '.js (templates/threejs_film/dress3d.mjs)'}`);
 const stage = page.locator('#stage');
-const shot = async (f, file) => { await page.evaluate(f => window.renderFrame(f), f); await stage.screenshot({ path: file }); };
+const shot = async (f, file) => { await page.evaluate(f => window.renderFrame(f), f); await stage.screenshot({ path: file, ...(file.endsWith('.jpg') ? { type: 'jpeg', quality: 95 } : {}) }); };   // animatic frames are jpeg q95: a full HD minute as png is about 5 GB of temp disk
 console.log(`film: ${info.frames} frames at ${info.fps} fps, ${W}x${H}, cast ${info.cast.join(', ')}`);
 
 if (has('--frames')) {
@@ -105,9 +105,9 @@ if (has('--storyboard')) {
 if (has('--animatic')) {
   const step = +val('--step', 1), tmp = path.join(val('--tmp', process.env.FILM_TMP || os.tmpdir()), 'film_frames_' + process.pid); fs.mkdirSync(tmp, { recursive: true });   // frames go to a temp folder, never into the project
   const t0 = Date.now(); let n = 0;
-  for (let f = 0; f < info.frames; f += step) { await shot(f, path.join(tmp, `f_${String(n++).padStart(5, '0')}.png`)); if (n % 60 === 0) console.log(`  ${f}/${info.frames}  ${((Date.now() - t0) / n).toFixed(0)} ms/frame`); }
+  for (let f = 0; f < info.frames; f += step) { await shot(f, path.join(tmp, `f_${String(n++).padStart(5, '0')}.jpg`)); if (n % 60 === 0) console.log(`  ${f}/${info.frames}  ${((Date.now() - t0) / n).toFixed(0)} ms/frame`); }
   const voice = ['voice/voice.wav', 'voice/voice.mp3'].map(v => path.join(EP, v)).find(fs.existsSync), mp4 = path.join(OUT, 'animatic.mp4');
-  const args = ['-y', '-v', 'error', '-framerate', String(info.fps / step), '-i', path.join(tmp, 'f_%05d.png'), ...(voice ? ['-i', voice, '-map', '0:v:0', '-map', '1:a:0', '-c:a', 'aac', '-af', 'apad', '-shortest']   /* kit 2026-11-13 (fireworks test): apad pads the voice with silence so -shortest ends on the LAST VIDEO frame; a 20.13 s voice cut a 21.2 s film */ : []), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-r', String(info.fps), mp4];
+  const args = ['-y', '-v', 'error', '-framerate', String(info.fps / step), '-i', path.join(tmp, 'f_%05d.jpg'), ...(voice ? ['-i', voice, '-map', '0:v:0', '-map', '1:a:0', '-c:a', 'aac', '-af', 'apad', '-shortest']   /* kit 2026-11-13 (fireworks test): apad pads the voice with silence so -shortest ends on the LAST VIDEO frame; a 20.13 s voice cut a 21.2 s film */ : []), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-r', String(info.fps), mp4];
   const r = spawnSync('ffmpeg', args, { stdio: 'inherit' }); fs.rmSync(tmp, { recursive: true, force: true });
   console.log(r.status === 0 ? `animatic -> ${mp4}  (${n} frames, ${((Date.now() - t0) / n).toFixed(0)} ms/frame${voice ? ', with voice' : ', silent: no voice/voice.wav'})` : 'ffmpeg failed');
 }

@@ -62,6 +62,7 @@ export function buildChar(spec, x) {
   S.slideExtras = true;                                      // cast parts are drawn round cx: the rig slides them with the face (rig-native characters place their own parts with fx)
   S.hairBack = ({ cx, hy: h2, view, dir, turn }) => [...(spec.headBack ? spec.headBack({ cx, hy: h2, R: 100, view, dir, turn }) : []), ...(hairKey ? hairFor(hairKey, cx, h2, shape).back : [])];
   S.faceExtras = ({ cx, hy: h2, view, dir, turn }) => [...(hairKey ? hairFor(hairKey, cx, h2, shape).front : []), ...(spec.faceTop ? spec.faceTop({ cx, hy: h2, R: 100, view, dir, turn }) : [])];
+  if (spec.hat) S.hat = ({ cx, hy: h2, view, dir, turn }) => spec.hat({ cx, hy: h2, R: 100, view, dir, turn });
   const bodyB = ctx => ({ ...B, view: ctx.view, dir: ctx.dir, turn: ctx.turn, defs: ctx.defs, grad: (c, x0 = x - 150, x1 = x + 150) => ctx.clothGrad(ctx.defs, c, x0, x1) });
   { const base = S.details; S.details = ctx => [...(spec.keepFormDetails && base ? base(ctx) : []), ...(spec.details ? spec.details(bodyB(ctx)) : [])]; }
   if (spec.behind) S.behind = ctx => spec.behind(bodyB(ctx));
