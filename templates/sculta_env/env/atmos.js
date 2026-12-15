@@ -18,11 +18,12 @@ export class DepthPrepass {
     this.rt = rt(); this.cardRt = rt(); this.mat = new THREE.MeshBasicMaterial({ colorWrite: false });
     CARD_DEPTH.tSceneDepth.value = this.rt.depthTexture; CARD_DEPTH.uRes.value.set(w, h);
   }
-  render(renderer, scene, camera, hide) {
+  render(renderer, scene, camera, hide, cards = []) {
     const prev = { rt: renderer.getRenderTarget(), mask: camera.layers.mask };
     hide.forEach(o => (o.userData._v = o.visible, o.visible = false));
     scene.overrideMaterial = this.mat; renderer.setRenderTarget(this.rt); renderer.clear(); renderer.render(scene, camera); scene.overrideMaterial = null;
-    camera.layers.set(CARD_LAYER); renderer.setRenderTarget(this.cardRt); renderer.clear(); renderer.render(scene, camera);
+    // cards draw with depthTest off (that also stops depth writes): switch it on while writing their depth
+    cards.forEach(c => (c.material.depthTest = true)); camera.layers.set(CARD_LAYER); renderer.setRenderTarget(this.cardRt); renderer.clear(); renderer.render(scene, camera); cards.forEach(c => (c.material.depthTest = false));
     camera.layers.mask = prev.mask; hide.forEach(o => (o.visible = o.userData._v)); renderer.setRenderTarget(prev.rt);
   }
 }

@@ -2,7 +2,7 @@
 // swaps for faces and visemes); the pose is drawn into a canvas that textures a card standing in the world.
 // What keeps it from reading as a sticker:
 // - perspective: the card is a world object, height in metres, feet on the floor; it turns toward the camera (around Y only)
-// - light: lit by the same sun, sky HDR and lamps (MeshStandardMaterial), plus a rim on the silhouette edge facing the sun
+// - light: lit by the same sun, sky and lamps, diffuse only (no specular, no reflections, no rim: flat ink-and-paint look)
 // - shadows: a second, invisible card turned toward the sun casts the real silhouette shadow; a soft contact shadow under
 //   the feet grounds it where the sun shadow is thin
 // - motion: the animation's root motion moves the card along `dir`, so planted feet stay planted on the floor
@@ -37,19 +37,15 @@ export class RigbyCard {
     this.tex = new THREE.CanvasTexture(this.canvas); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.anisotropy = 4;
     // card geometry: rig origin (root, on the floor) is the group origin
     const geo = new THREE.PlaneGeometry(bw * this.mpu, bh * this.mpu); geo.translate((this.bounds[0] + bw / 2) * this.mpu, (this.bounds[1] + bh / 2) * this.mpu, 0);
-    this.mat = new THREE.MeshStandardMaterial({ map: this.tex, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.85, metalness: 0, envMapIntensity: 1.2, depthTest: false });
-    this.rim = { dir: { value: new THREE.Vector2(1, 0) }, color: { value: new THREE.Color(1, 0.95, 0.85) }, amount: { value: 0.0 } };
+    this.mat = new THREE.MeshStandardMaterial({ map: this.tex, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 1, metalness: 0, depthTest: false });
     this.mat.onBeforeCompile = (sh) => {
-      Object.assign(sh.uniforms, { uRimDir: this.rim.dir, uRimColor: this.rim.color, uRim: this.rim.amount }, CARD_DEPTH);
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec2 uRimDir; uniform vec3 uRimColor; uniform float uRim; uniform sampler2D tSceneDepth; uniform vec2 uRes;')
+      Object.assign(sh.uniforms, CARD_DEPTH);
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tSceneDepth; uniform vec2 uRes;')
         // hidden behind the set? (the card is drawn with no depth buffer, after AO)
         .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n if (gl_FragCoord.z > texture2D(tSceneDepth, gl_FragCoord.xy / uRes).x + 0.00001) discard;')
-        .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-          // rim: this pixel is opaque and its neighbour toward the sun is empty -> the silhouette edge the sun grazes
-          { vec2 px_ = 1.0 / vec2(textureSize(map, 0)); float o_ = texture2D(map, vMapUv + uRimDir * px_ * 7.0).a;
-            totalEmissiveRadiance += uRimColor * uRim * diffuseColor.a * (1.0 - o_); }`);
+        .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n reflectedLight.directSpecular = vec3(0.0); reflectedLight.indirectSpecular = vec3(0.0);');   // no shine on a drawn character
     };
-    this.mat.customProgramCacheKey = () => 'rigbyRim';
+    this.mat.customProgramCacheKey = () => 'rigbyMatte';
     this.card = new THREE.Mesh(geo, this.mat); this.card.receiveShadow = false; this.card.layers.set(CARD_LAYER);   // drawn by the cards pass, after AO
     // shadow caster: same picture, faces the sun, writes only into the shadow map
     this.caster = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
@@ -76,7 +72,7 @@ export class RigbyCard {
   travel(c, lt) { const d = c.a.duration, per = this.rootX(c.a, d) - this.rootX(c.a, 0);
     if (!c.loop) return this.rootX(c.a, Math.min(lt, d)) - this.rootX(c.a, 0);
     return Math.floor(lt / d) * per + this.rootX(c.a, lt % d) - this.rootX(c.a, 0); }
-  // pose at t, draw, place in the world, face the camera, light the rim from the sun
+  // pose at t, draw, place in the world, face the camera
   update(t, dt, camera, sunDir) {
     const sh = this.spec.show; this.group.visible = !sh || (t >= sh[0] && t < sh[1]); if (!this.group.visible) return;   // show: [from, to] seconds
     const { c, lt, dist } = this.clipAt(t), at = c.loop ? lt % c.a.duration : Math.min(lt, c.a.duration);
@@ -93,8 +89,6 @@ export class RigbyCard {
     const right = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw)), flip = this.dirV.dot(right) < -0.05 ? -1 : 1;
     this.card.rotation.set(0, yaw, 0); this.card.scale.x = flip;
     // shadow card faces the sun horizontally so its shadow is the full silhouette
-    if (sunDir) { this.caster.rotation.set(0, Math.atan2(sunDir.x, sunDir.z), 0); this.caster.scale.x = flip;
-      // rim direction in card texture space: sun's side relative to the card's right axis, a little from above
-      const sx = sunDir.dot(right) * flip; this.rim.dir.value.set(Math.sign(sx) || 1, -Math.max(0.2, sunDir.y)).normalize(); this.rim.amount.value = 0.35 * Math.min(1, Math.abs(sx) + 0.3); }
+    if (sunDir) { this.caster.rotation.set(0, Math.atan2(sunDir.x, sunDir.z), 0); this.caster.scale.x = flip; }
   }
 }
