@@ -56,6 +56,8 @@ function blinkAt(p, t) {
   return b.kind === 'double' ? one(d) || (d >= 6 ? one(d - 6) : null) : one(d);
 }
 
+// the frames where a blink starts (for the head bounce in film.js)
+export function blinkStarts(who, fps = 30) { const p = plan(who); return p.bf ||= p.blinks.flatMap(b => b.kind === 'double' ? [b.t, b.t + .2] : [b.t]).map(t => Math.round(t * fps)); }
 export function micro(who, f, fps = 30) {
   const p = plan(who), t = f / fps, s = p.s, [gx0, gy0] = gazeAt(p, t), [hx, hy] = headFollow(p, t);
   const gx = gx0 + .35 * vnoise(t * 3.1, s + 7), gy = gy0 + .3 * vnoise(t * 2.7, s + 8);   // fixational drift: tiny, never still

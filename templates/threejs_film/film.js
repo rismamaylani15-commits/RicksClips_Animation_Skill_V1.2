@@ -10,7 +10,7 @@ import { initPuppets, svgFor, stateKey, metrics, CARD, moveHands, moveFeet, pose
 import { lieOf } from './poses.mjs';
 import { lieLayout, placeLying } from './lie_cam.mjs';
 import { kit3dFlags, makeKit3d } from './look3d.mjs';
-import { micro } from './micro.mjs';   // 2026-12-15 phase 1 micro animation: eyes, brows, head drift and blinks
+import { micro, blinkStarts } from './micro.mjs';   // 2026-12-15 phase 1 micro animation: eyes, brows, head drift and blinks
 import { makeDress, countDressing } from './dress3d.mjs';   // 2026-12-15: ctx.dress (props) + the dressing gate (60 things, 15 kinds per place)
 
 let MOTION = null;
@@ -47,9 +47,14 @@ function tweenedB(who, f) {
   const T = R.film.tween || {}, out = { ...st, tw: undefined, u: undefined, idle: undefined, mt: T.ones ? (f - f0) / R.fps : Math.round((f - f0) / R.fps * 15) / 15 };   // kit_patch: "ones" = a new pose every frame (STUDIO_MOTION rule 1)
   // kit_patch HANDS END ON THINGS: film.json "hand_at": [{ who, f0, f1, at: [x, y, z] plan metres }] -> st.tgt = that point on this frame's card, in move-rig px
   const ha = (R.film.hand_at || []).find(h => h.who === who && f >= fr(h.f0) && f <= fr(h.f1)); if (ha) out.tgt = handTarget(who, f, out.pos, ha.at);
-  // kit_patch HEAD WOBBLE: on every face change the head size BOUNCES (CB_RULES s5; reference 2026-12-15): grows, shrinks under, settles,
-  // a damped spring over 12 f, peaks about +9 %, -3.5 %, +1.3 % with the default tween.pop .12. tween.pop 0 turns it off.
-  const FC = (R.faceCh || {})[who]; if (FC && (R.film.tween || {}).pop !== 0) for (let i = FC.length - 1; i >= 0; i--) { const d = f - FC[i].f0; if (d < 0) continue; if (d < 12) out.pop = Math.round(((R.film.tween || {}).pop ?? .12) * Math.exp(-d / 4) * Math.sin(Math.PI * (d + 1) / 4) * 100) / 100; break; }
+  // kit_patch HEAD BOUNCE (CB 2026-12-15 "kepala membesar dan mengecil seperti bola yang memantul"): on every face change AND every
+  // blink the head acts like a bouncing ball: a quick squash (wider, shorter), a stretch (taller, narrower), then a damped size bounce
+  // to rest in about 12 f. st.pop = 'sx,sy' head scale offsets. tween.pop scales it (default 1; a blink bounces at 0.6), 0 turns it off.
+  const FC = (R.faceCh || {})[who], PK = (R.film.tween || {}).pop ?? 1; if (PK) {
+    const ev = [...(FC || []).map(c => [c.f0, 1]), ...blinkStarts(who, R.fps).map(b => [b, .6])].filter(e => e[0] <= f && f - e[0] < 12).sort((a, b) => b[0] - a[0])[0];
+    if (ev) { const d = f - ev[0], k = ev[1] * Math.min(PK, 3), size = .08 * Math.exp(-d / 4) * Math.sin(Math.PI * (d + 1) / 4), sq = .11 * Math.exp(-d / 3) * Math.cos(Math.PI * d / 3);
+      out.pop = [(size + sq) * k, (size - sq) * k].map(v => Math.round(v * 100) / 100).join(','); }
+  }
   // kit_patch FACE-CHANGE ACCENT (reference study 2026-12-15): on every face change the head snaps to a new tilt in 2-3 f with a small
   // overshoot and HOLDS it till the next change, the head dips a few px, and the body leans 1-2 deg two frames later, then settles.
   // film.json "tween": { "accent": 0 } turns it off; a number scales it.

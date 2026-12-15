@@ -104,7 +104,7 @@ function moveOf(entry, st) {
   if (cs && P && !P.poses) P = camsafeView(P, want, mod);
   const view = P.view || 'side'; if (st.tgt && flipT && (view === 'front' || view === 'back')) { P = sty.pose(t, { ...ch0, tgt: st.tgt }); if (P.poses) P = P.poses[0]; }
   const P0 = P, rig = rigMove(entry, 'move/' + [id, want, st.dir || 1, cs ? 'cs' : '', st.tgt ? st.tgt.map(v => Math.round(v)).join(',') : ''].join('|'), t, P0, ch, st); P = rig.P;   // RIGBY2D: the body, arms, legs, head and view of this frame
-  return { P, ch, lag, dark: !!st.dark, lit: !!st.lit, pop: st.pop || 0, fa: (st.fa || '0,0,0').split(',').map(Number), centre: CENTRE.test(e ? e.action : mn), props: !!m[4], back: (extra || P0).back, front: (extra || P0).front, mirror: rig.mirror };
+  return { P, ch, lag, dark: !!st.dark, lit: !!st.lit, pop: (st.pop || '0,0').split(',').map(Number), fa: (st.fa || '0,0,0').split(',').map(Number), centre: CENTRE.test(e ? e.action : mn), props: !!m[4], back: (extra || P0).back, front: (extra || P0).front, mirror: rig.mirror };
 }
 // CAMERA-SAFE VIEW (2026-11-16, CB thread "Build camera-safe 2.5D character rig"; only with film.json "camsafe": true, so older films draw as before).
 // Most library moves have a side and a front drawing only. Before this, a move seen from BEHIND drew its side drawing (face, moustache and all: the
@@ -258,7 +258,7 @@ export function poseHands(entry, st) {
 }
 function moveDraw(S, mv) {
   const C = M.char2d, { P, ch } = mv, xo = mv.centre ? (P.x || 0) : 0, A = moveArms(P, ch, xo), { H, x, y, rot, piv, toW, side, dir, view } = A, cx = CARD.CX, oy = CARD.GY - MG, f = v => (+v + 0).toFixed(1);
-  S.view = view; S.dir = dir; S.noLegs = true; S.legPose = null; S.dy = oy; S.headTilt = (P.head || 0) + mv.fa[0]; S.headDy = (S.headDy || 0) + mv.fa[1]; if (mv.pop) S.headK = (S.headK ?? 1.5) * (1 + mv.pop);   // kit_patch: HEAD WOBBLE, a quick head-size pop on a face change (CB_RULES s5)
+  S.view = view; S.dir = dir; S.noLegs = true; S.legPose = null; S.dy = oy; S.headTilt = (P.head || 0) + mv.fa[0]; S.headDy = (S.headDy || 0) + mv.fa[1]; if (mv.pop[0] || mv.pop[1]) { S.headW = (S.headW ?? 1.1) * (1 + mv.pop[0]) / (1 + mv.pop[1]); S.headK = (S.headK ?? 1.5) * (1 + mv.pop[1]); }   // kit_patch: HEAD WOBBLE, a quick head-size pop on a face change (CB_RULES s5)
   const armW = S.armW ?? (S.legW ?? 17) + 2, handR = (S.handR ?? 15) + 11, armSvg = a => `<path d="${a.d}" fill="none" stroke="${C.INK}" stroke-width="${armW}" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${a.hand[0]}" cy="${a.hand[1]}" r="${handR}" fill="${C.INK}"/>`;
   const heldSvg = mv.props ? (P.held || []).map(h => h.obj && (M.held3d || []).includes(h.obj) ? { ...h, svg: () => '' } : h).map(h => ({ over: H[h.hand].over, s: M.grips && M.grips.heldSvg ? M.grips.heldSvg(h, H, S.handR ?? 15, C.INK) : h.svg(H[h.hand].hand[0], H[h.hand].hand[1]) })) : [];   // grips.mjs: held.wrap / held.grip close the fist round the tool
   // CB 2026-11-15 (references/rick_pose_traces): the limb AWAY from the lens = index farIdx (side 0; 3/4 the screen side behind the facing). The far arm goes
@@ -307,6 +307,7 @@ function castSvg(entry, st, S, spec, name) {
   if (st._mv) return moveDraw(S, st._mv);
   const K = S.headK ?? 1.5, hy = (S.bodyTop ?? 333) - 100 * K * .78, ownArms = S.arms, ownProps = S.props, pose0 = !st.pose || st.pose === 'stand' || st.pose === 'own';
   const fa = (st.fa || '0,0,0').split(',').map(Number); S.headTilt = (S.headTilt || 0) + fa[0]; S.headDy = (S.headDy || 0) + fa[1];   // FACE-CHANGE ACCENT (film.js)
+  { const pp = (st.pop || '0,0').split(',').map(Number); if (pp[0] || pp[1]) { S.headW = (S.headW ?? 1.1) * (1 + pp[0]) / (1 + pp[1]); S.headK = (S.headK ?? 1.5) * (1 + pp[1]); } }   // HEAD BOUNCE (film.js)
   const pose = applyPose(S, st, poseEnv(entry, st, { INK: M.char2d.INK, headK: K, hy, dropProps: false, grip: M.grips && M.grips.grip }));
   if (fa[2]) { pose.rot = (pose.rot || 0) + fa[2] * (st.dir || 1); pose.dy = pose.dy || 0; }
   if (pose0 && !st.prop) { S.arms = ownArms; S.props = ownProps; }
@@ -328,6 +329,7 @@ export function svgFor(entry, st) {
   if (st._mv) return moveDraw(S, st._mv);
   const K = S.headK ?? 1.5, hy = (S.bodyTop ?? 333) - 100 * K * .78;
   const fa = (st.fa || '0,0,0').split(',').map(Number); S.headTilt = (S.headTilt || 0) + fa[0]; S.headDy = (S.headDy || 0) + fa[1];   // FACE-CHANGE ACCENT (film.js)
+  { const pp = (st.pop || '0,0').split(',').map(Number); if (pp[0] || pp[1]) { S.headW = (S.headW ?? 1.1) * (1 + pp[0]) / (1 + pp[1]); S.headK = (S.headK ?? 1.5) * (1 + pp[1]); } }   // HEAD BOUNCE (film.js)
   const pose = applyPose(S, st, poseEnv(entry, st, { INK: M.char2d.INK, headK: K, hy, dropProps: !!DROP_PROPS[name], grip: M.grips && M.grips.grip }));
   if (fa[2]) { pose.rot = (pose.rot || 0) + fa[2] * (st.dir || 1); pose.dy = pose.dy || 0; }
   const r = M.char2d.drawCharacter(S);
