@@ -12,3 +12,5 @@ Thumbs.db
 *.webm
 *.wav
 *.mp3
+/templates/sculta_env/out/
+/templates/sculta_env/assets/glb/.*

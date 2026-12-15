@@ -1,0 +1,4 @@
+# Table lamp 0.45 m: base, stem, fabric shade
+base = cyl(0.09, 0.03, segs=32, z0=0) | mat("brass", color=(0.85, 0.66, 0.30), metallic=1, roughness=0.3)
+stem = cyl(0.012, 0.28, segs=16, z0=0.03) | mat("brass", color=(0.85, 0.66, 0.30), metallic=1, roughness=0.3)
+shade = cone(0.15, 0.09, 0.17, segs=32, z0=0.28) | shell(0.006, open_top=true) | mat("shade", color=(0.96, 0.88, 0.70), roughness=0.9, emissive=(0.35, 0.28, 0.14), double_sided=true)

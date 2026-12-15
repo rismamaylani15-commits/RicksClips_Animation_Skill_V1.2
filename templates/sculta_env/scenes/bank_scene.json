@@ -1,0 +1,1263 @@
+{
+ "version": 1,
+ "name": "bank_scene",
+ "look": {
+  "sky": [
+   "#c8bca4",
+   "#f1e7d2"
+  ],
+  "sun": {
+   "elevation": 38,
+   "azimuth": 25,
+   "color": "#ffe8c8",
+   "intensity": 2.4
+  },
+  "hdrIntensity": 0.7,
+  "fog": [
+   "#d8c8a8",
+   0.008
+  ],
+  "exposure": 1,
+  "grade": "warm",
+  "room": true,
+  "preset": "interior"
+ },
+ "objects": [
+  {
+   "id": "floor_tile_1",
+   "asset": "floor_tile",
+   "pos": [
+    -4,
+    0,
+    -2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "floor_tile_2",
+   "asset": "floor_tile",
+   "pos": [
+    -4,
+    0,
+    2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "floor_tile_3",
+   "asset": "floor_tile",
+   "pos": [
+    0,
+    0,
+    -2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "floor_tile_4",
+   "asset": "floor_tile",
+   "pos": [
+    0,
+    0,
+    2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "floor_tile_5",
+   "asset": "floor_tile",
+   "pos": [
+    4,
+    0,
+    -2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "floor_tile_6",
+   "asset": "floor_tile",
+   "pos": [
+    4,
+    0,
+    2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "wall_window_7",
+   "asset": "wall_window",
+   "pos": [
+    -4,
+    0,
+    -4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "plaster": {
+     "color": "#e0d4bc"
+    }
+   }
+  },
+  {
+   "id": "wall_8",
+   "asset": "wall",
+   "pos": [
+    0,
+    0,
+    -4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "plaster": {
+     "color": "#e0d4bc"
+    }
+   }
+  },
+  {
+   "id": "wall_9",
+   "asset": "wall",
+   "pos": [
+    4,
+    0,
+    -4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "plaster": {
+     "color": "#e0d4bc"
+    }
+   }
+  },
+  {
+   "id": "window_10",
+   "asset": "window",
+   "pos": [
+    -4,
+    0.9,
+    -4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "wall_11",
+   "asset": "wall",
+   "pos": [
+    -6,
+    0,
+    -2
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "plaster": {
+     "color": "#e0d4bc"
+    }
+   }
+  },
+  {
+   "id": "wall_12",
+   "asset": "wall",
+   "pos": [
+    6,
+    0,
+    -2
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "plaster": {
+     "color": "#e0d4bc"
+    }
+   }
+  },
+  {
+   "id": "wall_13",
+   "asset": "wall",
+   "pos": [
+    -6,
+    0,
+    2
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "plaster": {
+     "color": "#e0d4bc"
+    }
+   }
+  },
+  {
+   "id": "wall_14",
+   "asset": "wall",
+   "pos": [
+    6,
+    0,
+    2
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "plaster": {
+     "color": "#e0d4bc"
+    }
+   }
+  },
+  {
+   "id": "floor_wood_15",
+   "asset": "floor_wood",
+   "pos": [
+    -4,
+    3.03,
+    -2
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "material": {
+    "*": {
+     "color": "#e9e4da",
+     "roughness": 0.85,
+     "detail": "plaster"
+    }
+   },
+   "layer": "back",
+   "castShadow": false
+  },
+  {
+   "id": "floor_wood_16",
+   "asset": "floor_wood",
+   "pos": [
+    -4,
+    3.03,
+    2
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "material": {
+    "*": {
+     "color": "#e9e4da",
+     "roughness": 0.85,
+     "detail": "plaster"
+    }
+   },
+   "layer": "back",
+   "castShadow": false
+  },
+  {
+   "id": "floor_wood_17",
+   "asset": "floor_wood",
+   "pos": [
+    0,
+    3.03,
+    -2
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "material": {
+    "*": {
+     "color": "#e9e4da",
+     "roughness": 0.85,
+     "detail": "plaster"
+    }
+   },
+   "layer": "back",
+   "castShadow": false
+  },
+  {
+   "id": "floor_wood_18",
+   "asset": "floor_wood",
+   "pos": [
+    0,
+    3.03,
+    2
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "material": {
+    "*": {
+     "color": "#e9e4da",
+     "roughness": 0.85,
+     "detail": "plaster"
+    }
+   },
+   "layer": "back",
+   "castShadow": false
+  },
+  {
+   "id": "floor_wood_19",
+   "asset": "floor_wood",
+   "pos": [
+    4,
+    3.03,
+    -2
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "material": {
+    "*": {
+     "color": "#e9e4da",
+     "roughness": 0.85,
+     "detail": "plaster"
+    }
+   },
+   "layer": "back",
+   "castShadow": false
+  },
+  {
+   "id": "floor_wood_20",
+   "asset": "floor_wood",
+   "pos": [
+    4,
+    3.03,
+    2
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "material": {
+    "*": {
+     "color": "#e9e4da",
+     "roughness": 0.85,
+     "detail": "plaster"
+    }
+   },
+   "layer": "back",
+   "castShadow": false
+  },
+  {
+   "id": "safe_21",
+   "asset": "safe",
+   "pos": [
+    3,
+    0,
+    -3.72
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "safe_22",
+   "asset": "safe",
+   "pos": [
+    0.6,
+    0,
+    -3.72
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "counter_23",
+   "asset": "counter",
+   "pos": [
+    -2.6,
+    0,
+    -1.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "counter_24",
+   "asset": "counter",
+   "pos": [
+    0.5,
+    0,
+    -1.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "computer_25",
+   "asset": "computer",
+   "pos": [
+    -3.6,
+    1.1,
+    -0.95
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "office_chair_26",
+   "asset": "office_chair",
+   "pos": [
+    -3.6,
+    0,
+    -2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "computer_27",
+   "asset": "computer",
+   "pos": [
+    -2.6,
+    1.1,
+    -0.95
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "office_chair_28",
+   "asset": "office_chair",
+   "pos": [
+    -2.6,
+    0,
+    -2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "computer_29",
+   "asset": "computer",
+   "pos": [
+    -1.6,
+    1.1,
+    -0.95
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "office_chair_30",
+   "asset": "office_chair",
+   "pos": [
+    -1.6,
+    0,
+    -2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "computer_31",
+   "asset": "computer",
+   "pos": [
+    -0.5,
+    1.1,
+    -0.95
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "office_chair_32",
+   "asset": "office_chair",
+   "pos": [
+    -0.5,
+    0,
+    -2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "computer_33",
+   "asset": "computer",
+   "pos": [
+    0.5,
+    1.1,
+    -0.95
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "office_chair_34",
+   "asset": "office_chair",
+   "pos": [
+    0.5,
+    0,
+    -2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "computer_35",
+   "asset": "computer",
+   "pos": [
+    1.5,
+    1.1,
+    -0.95
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "office_chair_36",
+   "asset": "office_chair",
+   "pos": [
+    1.5,
+    0,
+    -2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "filing_cabinet_37",
+   "asset": "filing_cabinet",
+   "pos": [
+    -5.2,
+    0,
+    -3.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "filing_cabinet_38",
+   "asset": "filing_cabinet",
+   "pos": [
+    -4.7,
+    0,
+    -3.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "filing_cabinet_39",
+   "asset": "filing_cabinet",
+   "pos": [
+    -4.2,
+    0,
+    -3.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "office_desk_40",
+   "asset": "office_desk",
+   "pos": [
+    4.4,
+    0,
+    0.4
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "office_chair_41",
+   "asset": "office_chair",
+   "pos": [
+    3.7,
+    0,
+    0.4
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "computer_42",
+   "asset": "computer",
+   "pos": [
+    4.35,
+    0.75,
+    0.4
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "bench_43",
+   "asset": "bench",
+   "pos": [
+    -5.4,
+    0,
+    -0.4
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "bench_44",
+   "asset": "bench",
+   "pos": [
+    -5.4,
+    0,
+    1.6
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "plant_45",
+   "asset": "plant",
+   "pos": [
+    -5.4,
+    0,
+    3.3
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.4,
+    1.4,
+    1.4
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "plant_46",
+   "asset": "plant",
+   "pos": [
+    5.4,
+    0,
+    3.3
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.4,
+    1.4,
+    1.4
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "water_cooler_47",
+   "asset": "water_cooler",
+   "pos": [
+    5.4,
+    0,
+    -1.6
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "ceiling_lamp_48",
+   "asset": "ceiling_lamp",
+   "pos": [
+    -4,
+    3,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "ceiling_lamp_49",
+   "asset": "ceiling_lamp",
+   "pos": [
+    -1.33,
+    3,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "ceiling_lamp_50",
+   "asset": "ceiling_lamp",
+   "pos": [
+    1.34,
+    3,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "ceiling_lamp_51",
+   "asset": "ceiling_lamp",
+   "pos": [
+    4.01,
+    3,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "painting_52",
+   "asset": "painting",
+   "pos": [
+    -3.5,
+    2.1,
+    -3.92
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.3,
+    1.3,
+    1.3
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "rug_53",
+   "asset": "rug",
+   "pos": [
+    -1,
+    0,
+    2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.6,
+    1,
+    1.4
+   ],
+   "layer": "mid"
+  }
+ ],
+ "characters": [
+  {
+   "id": "garbo",
+   "rig": "../characters/garbo.rigby",
+   "anim": "idle",
+   "pos": [
+    -4.2,
+    0,
+    0.6
+   ],
+   "dir": 0,
+   "height": 1.75,
+   "loop": true,
+   "clips": [
+    {
+     "anim": "walk",
+     "at": 0,
+     "loop": true
+    },
+    {
+     "anim": "idle",
+     "at": 3.6,
+     "loop": true
+    },
+    {
+     "anim": "surprised",
+     "at": 4.6,
+     "loop": false
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "shots": [
+   {
+    "start": 0,
+    "end": 4.2,
+    "type": "dolly",
+    "from": {
+     "pos": [
+      -2.6,
+      1.5,
+      6.2
+     ],
+     "target": [
+      -3.2,
+      1.1,
+      0.4
+     ],
+     "fov": 42
+    },
+    "to": {
+     "pos": [
+      -1.6,
+      1.45,
+      4.6
+     ],
+     "target": [
+      -2.2,
+      1.1,
+      0.4
+     ],
+     "fov": 38
+    }
+   },
+   {
+    "start": 4.2,
+    "end": 7,
+    "type": "pan",
+    "blend": 0.8,
+    "from": {
+     "pos": [
+      -1,
+      1.5,
+      4.4
+     ],
+     "target": [
+      -2.2,
+      1.1,
+      0.4
+     ],
+     "fov": 38
+    },
+    "to": {
+     "pos": [
+      -1,
+      1.5,
+      4.4
+     ],
+     "target": [
+      1.6,
+      1.3,
+      -3.2
+     ],
+     "fov": 38
+    }
+   }
+  ]
+ }
+}

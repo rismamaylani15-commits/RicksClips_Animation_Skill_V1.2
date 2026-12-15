@@ -1,0 +1,4 @@
+# Gable roof 6 m wide, 8 m deep, ridge 2.2 m, with eave boards (sits on top of walls)
+roof = extrude2d([(-3.4, 0), (3.4, 0), (0, 2.3)], -4.3, 4.3) | rot(90, 0, 0) | cut(extrude2d([(-3.0, -0.01), (3.0, -0.01), (0, 2.0)], -4.0, 4.0) | rot(90, 0, 0)) | mat("roof_tile", color=(0.56, 0.20, 0.14), roughness=0.75)
+gable = extrude2d([(-3.0, 0), (3.0, 0), (0, 2.0)], -0.08, 0.08) | rot(90, 0, 0) | move(0, -3.95, 0) | add(extrude2d([(-3.0, 0), (3.0, 0), (0, 2.0)], -0.08, 0.08) | rot(90, 0, 0) | move(0, 3.95, 0)) | mat("plaster", color=(0.86, 0.82, 0.74), roughness=0.9)
+eave = box(6.9, 8.7, 0.12, z0=-0.12) | cut(box(6.0, 8.0, 0.5, z0=-0.3)) | mat("frame", color=(0.92, 0.90, 0.84), roughness=0.5)

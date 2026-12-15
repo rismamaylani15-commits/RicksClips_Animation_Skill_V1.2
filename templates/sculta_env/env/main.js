@@ -1,0 +1,19 @@
+// Page entry: page.html?scene=/sculta_env/scenes/bank.json&w=720&h=1280
+// Exposes window.ENV (world, characters, camera, builder) and window.renderAt(t, dt) for render.mjs and agents.
+import * as THREE from 'three';
+import { SceneBuilder } from './builder.js';
+import { World } from './world.js';
+import { CineCamera } from './camera.js';
+import { RigbyCard } from './rigby_card.js';
+window.addEventListener('error', e => (window.ERRORS ||= []).push(String(e.message)));
+window.addEventListener('unhandledrejection', e => (window.ERRORS ||= []).push(String(e.reason && e.reason.stack || e.reason)));
+const q = new URLSearchParams(location.search), W = +q.get('w') || 720, H = +q.get('h') || 1280, sceneUrl = new URL(q.get('scene'), location.href);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setPixelRatio(1); renderer.setSize(W, H); document.body.appendChild(renderer.domElement);
+const catalog = await (await fetch('../assets/catalog.json')).json(), doc = await (await fetch(sceneUrl)).json();
+const world = await new World(renderer, { size: [W, H] }).build(doc, catalog);
+const chars = await Promise.all((doc.characters || []).map(c => RigbyCard.load(new URL(c.rig, sceneUrl).href, c)));
+for (const c of chars) { world.scene.add(c.group); world.aoHidden.push(c.card, c.caster); }
+const cine = new CineCamera(world.camera, doc.camera.shots, id => chars.find(c => c.spec.id === id) || null);
+window.renderAt = (t, dt = 1 / 24) => { for (const c of chars) c.update(t, dt, world.camera, world.sunDir); cine.update(t, dt); return world.render(); };
+window.ENV = { THREE, world, chars, cine, doc, catalog, builder: SceneBuilder.load(catalog, doc), stats: world.stats };
+window.DURATION = cine.duration(); window.READY = true;

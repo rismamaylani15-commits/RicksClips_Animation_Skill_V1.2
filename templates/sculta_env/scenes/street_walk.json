@@ -1,0 +1,1232 @@
+{
+ "version": 1,
+ "name": "street_walk",
+ "look": {
+  "sky": [
+   "#47507a",
+   "#f29a5c"
+  ],
+  "sun": {
+   "elevation": 7,
+   "azimuth": -60,
+   "color": "#ffae6e",
+   "intensity": 2.6
+  },
+  "hdrIntensity": 0.6,
+  "fog": [
+   "#b08070",
+   0.011
+  ],
+  "exposure": 1.1,
+  "grade": "warm",
+  "preset": "dusk"
+ },
+ "objects": [
+  {
+   "id": "ground_paving_1",
+   "asset": "ground_paving",
+   "pos": [
+    -20,
+    -0.01,
+    -20
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "ground_paving_2",
+   "asset": "ground_paving",
+   "pos": [
+    20,
+    -0.01,
+    -20
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "road_3",
+   "asset": "road",
+   "pos": [
+    -14,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "road_4",
+   "asset": "road",
+   "pos": [
+    -10,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "road_5",
+   "asset": "road",
+   "pos": [
+    -6,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "road_6",
+   "asset": "road",
+   "pos": [
+    -2,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "road_7",
+   "asset": "road",
+   "pos": [
+    2,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "road_8",
+   "asset": "road",
+   "pos": [
+    6,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "road_9",
+   "asset": "road",
+   "pos": [
+    10,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "road_10",
+   "asset": "road",
+   "pos": [
+    14,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "sidewalk_11",
+   "asset": "sidewalk",
+   "pos": [
+    -14,
+    0,
+    -5.25
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "sidewalk_12",
+   "asset": "sidewalk",
+   "pos": [
+    -10,
+    0,
+    -5.25
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "sidewalk_13",
+   "asset": "sidewalk",
+   "pos": [
+    -6,
+    0,
+    -5.25
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "sidewalk_14",
+   "asset": "sidewalk",
+   "pos": [
+    -2,
+    0,
+    -5.25
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "sidewalk_15",
+   "asset": "sidewalk",
+   "pos": [
+    2,
+    0,
+    -5.25
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "sidewalk_16",
+   "asset": "sidewalk",
+   "pos": [
+    6,
+    0,
+    -5.25
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "sidewalk_17",
+   "asset": "sidewalk",
+   "pos": [
+    10,
+    0,
+    -5.25
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "sidewalk_18",
+   "asset": "sidewalk",
+   "pos": [
+    14,
+    0,
+    -5.25
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "sidewalk_19",
+   "asset": "sidewalk",
+   "pos": [
+    -14,
+    0,
+    5.25
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "sidewalk_20",
+   "asset": "sidewalk",
+   "pos": [
+    -10,
+    0,
+    5.25
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "sidewalk_21",
+   "asset": "sidewalk",
+   "pos": [
+    -6,
+    0,
+    5.25
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "sidewalk_22",
+   "asset": "sidewalk",
+   "pos": [
+    -2,
+    0,
+    5.25
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "sidewalk_23",
+   "asset": "sidewalk",
+   "pos": [
+    2,
+    0,
+    5.25
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "sidewalk_24",
+   "asset": "sidewalk",
+   "pos": [
+    6,
+    0,
+    5.25
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "sidewalk_25",
+   "asset": "sidewalk",
+   "pos": [
+    10,
+    0,
+    5.25
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "sidewalk_26",
+   "asset": "sidewalk",
+   "pos": [
+    14,
+    0,
+    5.25
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "building_27",
+   "asset": "building",
+   "pos": [
+    -14,
+    0,
+    -10
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "building_28",
+   "asset": "building",
+   "pos": [
+    -5.4,
+    0,
+    -10
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "building_29",
+   "asset": "building",
+   "pos": [
+    3.2,
+    0,
+    -10
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "building_30",
+   "asset": "building",
+   "pos": [
+    11.8,
+    0,
+    -10
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "building_31",
+   "asset": "building",
+   "pos": [
+    -9.7,
+    0,
+    -19
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1.3,
+    1
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "building_32",
+   "asset": "building",
+   "pos": [
+    -1.1,
+    0,
+    -19
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1.3,
+    1
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "building_33",
+   "asset": "building",
+   "pos": [
+    7.5,
+    0,
+    -19
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1.3,
+    1
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "lamp_post_34",
+   "asset": "lamp_post",
+   "pos": [
+    -12,
+    0,
+    -4.4
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "lamp_post_35",
+   "asset": "lamp_post",
+   "pos": [
+    -4,
+    0,
+    -4.4
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "lamp_post_36",
+   "asset": "lamp_post",
+   "pos": [
+    4,
+    0,
+    -4.4
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "lamp_post_37",
+   "asset": "lamp_post",
+   "pos": [
+    12,
+    0,
+    -4.4
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "lamp_post_38",
+   "asset": "lamp_post",
+   "pos": [
+    -8,
+    0,
+    4.4
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "lamp_post_39",
+   "asset": "lamp_post",
+   "pos": [
+    0,
+    0,
+    4.4
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "lamp_post_40",
+   "asset": "lamp_post",
+   "pos": [
+    8,
+    0,
+    4.4
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "tree_41",
+   "asset": "tree",
+   "pos": [
+    -16,
+    0,
+    -5.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "tree_42",
+   "asset": "tree",
+   "pos": [
+    -8,
+    0,
+    -5.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "tree_43",
+   "asset": "tree",
+   "pos": [
+    0,
+    0,
+    -5.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "tree_44",
+   "asset": "tree",
+   "pos": [
+    8,
+    0,
+    -5.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "tree_45",
+   "asset": "tree",
+   "pos": [
+    16,
+    0,
+    -5.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "bench_46",
+   "asset": "bench",
+   "pos": [
+    -2,
+    0,
+    -5.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "bench_47",
+   "asset": "bench",
+   "pos": [
+    6,
+    0,
+    -5.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "trash_bin_48",
+   "asset": "trash_bin",
+   "pos": [
+    -0.6,
+    0,
+    -5.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "hydrant_49",
+   "asset": "hydrant",
+   "pos": [
+    2.2,
+    0,
+    4.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "trash_bin_50",
+   "asset": "trash_bin",
+   "pos": [
+    -4.4,
+    0,
+    4.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "car_51",
+   "asset": "car",
+   "pos": [
+    10,
+    0,
+    -1.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "car_52",
+   "asset": "car",
+   "pos": [
+    7,
+    0,
+    2
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid",
+   "material": {
+    "car_paint": {
+     "color": "#2d5f8a"
+    }
+   }
+  },
+  {
+   "id": "crate_53",
+   "asset": "crate",
+   "pos": [
+    10.5,
+    0,
+    -6.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "crate_54",
+   "asset": "crate",
+   "pos": [
+    11.2,
+    0,
+    -6.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "crate_55",
+   "asset": "crate",
+   "pos": [
+    11.9,
+    0,
+    -6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "plant_56",
+   "asset": "plant",
+   "pos": [
+    -1,
+    0.15,
+    -6.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.3,
+    1.3,
+    1.3
+   ],
+   "layer": "mid"
+  }
+ ],
+ "characters": [
+  {
+   "id": "garbo",
+   "rig": "../characters/garbo.rigby",
+   "anim": "idle",
+   "pos": [
+    -6,
+    0.15,
+    -5
+   ],
+   "dir": 0,
+   "height": 1.75,
+   "loop": true,
+   "clips": [
+    {
+     "anim": "walk",
+     "at": 0,
+     "loop": true
+    },
+    {
+     "anim": "idle",
+     "at": 5,
+     "loop": true
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "shots": [
+   {
+    "start": 0,
+    "end": 5,
+    "type": "follow",
+    "follow": "garbo",
+    "offset": [
+     -1.2,
+     1.35,
+     6.5
+    ],
+    "look": [
+     0,
+     1.05,
+     0
+    ],
+    "lead": 0.5,
+    "fov": 36
+   },
+   {
+    "start": 5,
+    "end": 8,
+    "type": "dolly",
+    "blend": 1.2,
+    "from": {
+     "pos": [
+      -3,
+      1.5,
+      5
+     ],
+     "target": [
+      -3.3,
+      1.2,
+      -5
+     ],
+     "fov": 40
+    },
+    "to": {
+     "pos": [
+      -3.5,
+      1.4,
+      3.6
+     ],
+     "target": [
+      -3.4,
+      1.15,
+      -5
+     ],
+     "fov": 36
+    }
+   }
+  ]
+ }
+}

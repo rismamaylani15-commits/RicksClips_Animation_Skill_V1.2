@@ -1,0 +1,5 @@
+# Potted plant 0.9 m
+pot = cone(0.17, 0.22, 0.3, segs=32, z0=0) | shell(0.015, open_top=true) | mat("terracotta", color=(0.72, 0.38, 0.24), roughness=0.85)
+soil = cyl(0.205, 0.02, segs=32, z0=0.25) | mat("soil", color=(0.24, 0.16, 0.10), roughness=1.0)
+stem = cyl(0.015, 0.35, segs=10, z0=0.25) | mat("stem", color=(0.30, 0.42, 0.18), roughness=0.8)
+leaves = sphere(0.2, segs=16, rings=10, at=(0, 0, 0.66)) | add(sphere(0.16, segs=16, rings=10, at=(0.13, 0.05, 0.55))) | add(sphere(0.15, segs=16, rings=10, at=(-0.12, -0.06, 0.58))) | add(sphere(0.13, segs=16, rings=10, at=(0.02, 0.14, 0.78))) | mat("leaf", color=(0.24, 0.48, 0.20), roughness=0.85)

@@ -1,0 +1,6 @@
+# Small car 3.8 x 1.7 x 1.45 m, front at +X
+body = box(3.8, 1.7, 0.6, z0=0.3) | bevel(all, 0.12, segs=3) | mat("car_paint", color=(0.62, 0.10, 0.10), metallic=0.6, roughness=0.3)
+cabin = loft([(0.9, [(-1.2, -0.75), (0.6, -0.75), (0.6, 0.75), (-1.2, 0.75)]), (1.42, [(-0.95, -0.62), (0.2, -0.62), (0.2, 0.62), (-0.95, 0.62)])]) | mat("car_glass", color=(0.14, 0.18, 0.22), metallic=0.3, roughness=0.1)
+wheels = cyl(0.32, 0.22, segs=28, axis=y, at=[(-1.2, -0.8, 0.32), (1.2, -0.8, 0.32), (-1.2, 0.8, 0.32), (1.2, 0.8, 0.32)]) | mat("tyre", color=(0.08, 0.08, 0.08), roughness=0.9)
+hubs = cyl(0.17, 0.24, segs=20, axis=y, at=[(-1.2, -0.8, 0.32), (1.2, -0.8, 0.32), (-1.2, 0.8, 0.32), (1.2, 0.8, 0.32)]) | mat("chrome", color=(0.80, 0.80, 0.82), metallic=1, roughness=0.2)
+lights = box(0.05, 0.3, 0.12, at=[(1.9, -0.55, 0.65), (1.9, 0.55, 0.65)]) | mat("headlight", color=(1.0, 0.95, 0.8), roughness=0.2, emissive=(0.6, 0.55, 0.4))

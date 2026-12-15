@@ -1,0 +1,5 @@
+# Window with frame, cross bars, glass and sill, fits wall_window (1.2 x 1.1 m)
+frame = box(1.2, 0.18, 1.1, z0=0) | cut(box(1.08, 0.4, 0.98, z0=0.06)) | mat("frame", color=(0.92, 0.90, 0.84), roughness=0.5)
+bars = box(0.04, 0.05, 0.98, z0=0.06) | add(box(1.08, 0.05, 0.04, z0=0.53)) | mat("frame", color=(0.92, 0.90, 0.84), roughness=0.5)
+glass = box(1.08, 0.012, 0.98, z0=0.06, at=(0, 0.03, 0)) | mat("glass", color=(0.70, 0.82, 0.90, 0.25), roughness=0.05, alpha=0.25)
+sill = box(1.36, 0.28, 0.05, z0=-0.05, at=(0, -0.06, 0)) | bevel(top_rim, 0.01) | mat("stone_sill", color=(0.78, 0.76, 0.72), roughness=0.7)

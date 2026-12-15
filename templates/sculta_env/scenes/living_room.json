@@ -1,0 +1,664 @@
+{
+ "version": 1,
+ "name": "living_room",
+ "look": {
+  "sky": [
+   "#c9c2b4",
+   "#efe6d6"
+  ],
+  "sun": {
+   "elevation": 38,
+   "azimuth": 25,
+   "color": "#ffe8c8",
+   "intensity": 2.4
+  },
+  "hdrIntensity": 0.7,
+  "fog": [
+   "#d8cdbb",
+   0.004
+  ],
+  "exposure": 1,
+  "grade": "warm",
+  "room": true,
+  "preset": "interior"
+ },
+ "objects": [
+  {
+   "id": "floor_wood_1",
+   "asset": "floor_wood",
+   "pos": [
+    -2,
+    0,
+    -2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "floor_wood_2",
+   "asset": "floor_wood",
+   "pos": [
+    -2,
+    0,
+    2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "floor_wood_3",
+   "asset": "floor_wood",
+   "pos": [
+    2,
+    0,
+    -2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "floor_wood_4",
+   "asset": "floor_wood",
+   "pos": [
+    2,
+    0,
+    2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "wall_window_5",
+   "asset": "wall_window",
+   "pos": [
+    -2,
+    0,
+    -4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "plaster": {
+     "color": "#e2d3bb"
+    }
+   }
+  },
+  {
+   "id": "wall_window_6",
+   "asset": "wall_window",
+   "pos": [
+    2,
+    0,
+    -4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "plaster": {
+     "color": "#e2d3bb"
+    }
+   }
+  },
+  {
+   "id": "window_7",
+   "asset": "window",
+   "pos": [
+    -2,
+    0.9,
+    -4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "window_8",
+   "asset": "window",
+   "pos": [
+    2,
+    0.9,
+    -4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "wall_9",
+   "asset": "wall",
+   "pos": [
+    -4,
+    0,
+    -2
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "plaster": {
+     "color": "#e2d3bb"
+    }
+   }
+  },
+  {
+   "id": "wall_10",
+   "asset": "wall",
+   "pos": [
+    4,
+    0,
+    -2
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "plaster": {
+     "color": "#e2d3bb"
+    }
+   }
+  },
+  {
+   "id": "wall_11",
+   "asset": "wall",
+   "pos": [
+    -4,
+    0,
+    2
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "plaster": {
+     "color": "#e2d3bb"
+    }
+   }
+  },
+  {
+   "id": "wall_12",
+   "asset": "wall",
+   "pos": [
+    4,
+    0,
+    2
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "plaster": {
+     "color": "#e2d3bb"
+    }
+   }
+  },
+  {
+   "id": "floor_wood_13",
+   "asset": "floor_wood",
+   "pos": [
+    -2,
+    3.03,
+    -2
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "material": {
+    "*": {
+     "color": "#e9e4da",
+     "roughness": 0.85,
+     "detail": "plaster"
+    }
+   },
+   "layer": "back",
+   "castShadow": false
+  },
+  {
+   "id": "floor_wood_14",
+   "asset": "floor_wood",
+   "pos": [
+    -2,
+    3.03,
+    2
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "material": {
+    "*": {
+     "color": "#e9e4da",
+     "roughness": 0.85,
+     "detail": "plaster"
+    }
+   },
+   "layer": "back",
+   "castShadow": false
+  },
+  {
+   "id": "floor_wood_15",
+   "asset": "floor_wood",
+   "pos": [
+    2,
+    3.03,
+    -2
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "material": {
+    "*": {
+     "color": "#e9e4da",
+     "roughness": 0.85,
+     "detail": "plaster"
+    }
+   },
+   "layer": "back",
+   "castShadow": false
+  },
+  {
+   "id": "floor_wood_16",
+   "asset": "floor_wood",
+   "pos": [
+    2,
+    3.03,
+    2
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "material": {
+    "*": {
+     "color": "#e9e4da",
+     "roughness": 0.85,
+     "detail": "plaster"
+    }
+   },
+   "layer": "back",
+   "castShadow": false
+  },
+  {
+   "id": "sofa_17",
+   "asset": "sofa",
+   "pos": [
+    0,
+    0,
+    -2.9
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "rug_18",
+   "asset": "rug",
+   "pos": [
+    0,
+    0,
+    -1.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "table_19",
+   "asset": "table",
+   "pos": [
+    0,
+    0,
+    -1.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.8,
+    0.6,
+    0.8
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "bookshelf_20",
+   "asset": "bookshelf",
+   "pos": [
+    -3.75,
+    0,
+    -2.6
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "bookshelf_21",
+   "asset": "bookshelf",
+   "pos": [
+    -3.75,
+    0,
+    -1.6
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "plant_22",
+   "asset": "plant",
+   "pos": [
+    3.3,
+    0,
+    -3.3
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "desk_lamp_23",
+   "asset": "desk_lamp",
+   "pos": [
+    0.3,
+    0.45,
+    -1.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "painting_24",
+   "asset": "painting",
+   "pos": [
+    0,
+    2.1,
+    -3.92
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.4,
+    1.4,
+    1.4
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "ceiling_lamp_25",
+   "asset": "ceiling_lamp",
+   "pos": [
+    0,
+    3,
+    -1.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "chair_26",
+   "asset": "chair",
+   "pos": [
+    2.2,
+    0,
+    -0.8
+   ],
+   "rot": [
+    0,
+    -110,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "plant_27",
+   "asset": "plant",
+   "pos": [
+    -3.2,
+    0,
+    3.3
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.3,
+    1.3,
+    1.3
+   ],
+   "layer": "fore"
+  }
+ ],
+ "characters": [],
+ "camera": {
+  "shots": [
+   {
+    "start": 0,
+    "end": 6,
+    "type": "pan",
+    "from": {
+     "pos": [
+      0,
+      1.5,
+      5.5
+     ],
+     "target": [
+      -1.5,
+      1,
+      -2.5
+     ],
+     "fov": 40
+    },
+    "to": {
+     "pos": [
+      0,
+      1.5,
+      5.5
+     ],
+     "target": [
+      1.2,
+      1,
+      -2.5
+     ],
+     "fov": 40
+    }
+   }
+  ]
+ }
+}

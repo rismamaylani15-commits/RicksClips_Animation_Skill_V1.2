@@ -1,0 +1,4 @@
+# Rug 2.4 x 1.6 m with a border
+rug = box(2.4, 1.6, 0.012, z0=0) | mat("rug_red", color=(0.55, 0.16, 0.14), roughness=1.0)
+inner = box(2.0, 1.2, 0.004, z0=0.012) | mat("rug_cream", color=(0.86, 0.78, 0.60), roughness=1.0)
+centre = box(1.6, 0.8, 0.004, z0=0.016) | mat("rug_blue", color=(0.20, 0.28, 0.45), roughness=1.0)

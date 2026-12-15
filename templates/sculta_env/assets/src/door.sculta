@@ -1,0 +1,4 @@
+# Panel door with frame, fits wall_door (1 x 2.1 m)
+frame = box(1.0, 0.18, 2.1, z0=0) | cut(box(0.88, 0.4, 2.04, z0=-0.1)) | mat("frame", color=(0.92, 0.90, 0.84), roughness=0.5)
+leaf = box(0.86, 0.05, 2.02, z0=0.01) | cut(box(0.3, 0.06, 0.7, z0=1.15, at=[(-0.2, -0.03, 0), (0.2, -0.03, 0)])) | cut(box(0.3, 0.06, 0.8, z0=0.2, at=[(-0.2, -0.03, 0), (0.2, -0.03, 0)])) | mat("door_wood", color=(0.50, 0.30, 0.18), roughness=0.55)
+knob = sphere(0.035, segs=16, rings=10, at=[(0.34, -0.07, 1.0), (0.34, 0.07, 1.0)]) | add(cyl(0.012, 0.18, axis=y, at=(0.34, 0, 1.0))) | mat("brass", color=(0.85, 0.66, 0.30), metallic=1, roughness=0.3)

@@ -1,0 +1,809 @@
+{
+ "version": 1,
+ "name": "catalog_test",
+ "look": {
+  "sky": [
+   "#9ec7ee",
+   "#eef3f6"
+  ],
+  "sun": {
+   "elevation": 52,
+   "azimuth": 35,
+   "color": "#fff4e0",
+   "intensity": 3.2
+  },
+  "hdrIntensity": 1,
+  "fog": [
+   "#cfdbe4",
+   0.006
+  ],
+  "exposure": 1,
+  "grade": "neutral",
+  "preset": "day"
+ },
+ "objects": [
+  {
+   "id": "ground_paving_1",
+   "asset": "ground_paving",
+   "pos": [
+    0,
+    -0.01,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_desk_lamp",
+   "asset": "desk_lamp",
+   "pos": [
+    -8.85,
+    0,
+    6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_nightstand",
+   "asset": "nightstand",
+   "pos": [
+    -7.67,
+    0,
+    6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_computer",
+   "asset": "computer",
+   "pos": [
+    -6.335,
+    0,
+    6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_crate",
+   "asset": "crate",
+   "pos": [
+    -4.92,
+    0,
+    6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_hydrant",
+   "asset": "hydrant",
+   "pos": [
+    -3.63,
+    0,
+    6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_trash_bin",
+   "asset": "trash_bin",
+   "pos": [
+    -2.37,
+    0,
+    6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_painting",
+   "asset": "painting",
+   "pos": [
+    -0.84,
+    0.4,
+    6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_plant",
+   "asset": "plant",
+   "pos": [
+    0.69,
+    0,
+    6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_chair",
+   "asset": "chair",
+   "pos": [
+    2,
+    0,
+    6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_ceiling_lamp",
+   "asset": "ceiling_lamp",
+   "pos": [
+    3.28,
+    1,
+    6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_office_chair",
+   "asset": "office_chair",
+   "pos": [
+    4.62,
+    0,
+    6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_table",
+   "asset": "table",
+   "pos": [
+    6.31,
+    0,
+    6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_filing_cabinet",
+   "asset": "filing_cabinet",
+   "pos": [
+    7.94,
+    0,
+    6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_window",
+   "asset": "window",
+   "pos": [
+    -8.32,
+    0,
+    4.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_water_cooler",
+   "asset": "water_cooler",
+   "pos": [
+    -6.68,
+    0,
+    4.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_bench",
+   "asset": "bench",
+   "pos": [
+    -4.92,
+    0,
+    4.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_office_desk",
+   "asset": "office_desk",
+   "pos": [
+    -2.52,
+    0,
+    4.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_stairs",
+   "asset": "stairs",
+   "pos": [
+    -0.42,
+    0,
+    4.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_bookshelf",
+   "asset": "bookshelf",
+   "pos": [
+    1.33,
+    0,
+    4.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_sofa",
+   "asset": "sofa",
+   "pos": [
+    3.58,
+    0,
+    4.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_wardrobe",
+   "asset": "wardrobe",
+   "pos": [
+    5.98,
+    0,
+    4.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_door",
+   "asset": "door",
+   "pos": [
+    7.88,
+    0,
+    4.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_bed",
+   "asset": "bed",
+   "pos": [
+    -8.15,
+    0,
+    1.22
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_rug",
+   "asset": "rug",
+   "pos": [
+    -5.3,
+    0,
+    1.22
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_safe",
+   "asset": "safe",
+   "pos": [
+    -2.2,
+    0,
+    1.22
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_counter",
+   "asset": "counter",
+   "pos": [
+    1.25,
+    0,
+    1.22
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_car",
+   "asset": "car",
+   "pos": [
+    5.51,
+    0,
+    1.22
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_floor_tile",
+   "asset": "floor_tile",
+   "pos": [
+    -7,
+    0,
+    -2.13
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_floor_wood",
+   "asset": "floor_wood",
+   "pos": [
+    -2.2,
+    0,
+    -2.13
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_sidewalk",
+   "asset": "sidewalk",
+   "pos": [
+    1.85,
+    0,
+    -2.13
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_wall",
+   "asset": "wall",
+   "pos": [
+    5.9,
+    0,
+    -2.13
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_wall_door",
+   "asset": "wall_door",
+   "pos": [
+    -7,
+    0,
+    -7.33
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_wall_window",
+   "asset": "wall_window",
+   "pos": [
+    -2.2,
+    0,
+    -7.33
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_lamp_post",
+   "asset": "lamp_post",
+   "pos": [
+    1.15,
+    0,
+    -7.33
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_tree",
+   "asset": "tree",
+   "pos": [
+    4.3,
+    0,
+    -7.33
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_treehouse",
+   "asset": "treehouse",
+   "pos": [
+    -7,
+    0,
+    -11.31
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_road",
+   "asset": "road",
+   "pos": [
+    -0.2,
+    0,
+    -11.31
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_roof",
+   "asset": "roof",
+   "pos": [
+    -5.55,
+    0,
+    -16.51
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "test_building",
+   "asset": "building",
+   "pos": [
+    2.9,
+    0,
+    -16.51
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  }
+ ],
+ "characters": [],
+ "camera": {
+  "shots": [
+   {
+    "start": 0,
+    "end": 4,
+    "type": "static",
+    "from": {
+     "pos": [
+      0,
+      16,
+      22
+     ],
+     "target": [
+      0,
+      0,
+      -6
+     ],
+     "fov": 50
+    }
+   }
+  ]
+ }
+}

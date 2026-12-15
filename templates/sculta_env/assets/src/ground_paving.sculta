@@ -1,0 +1,2 @@
+# Paved town ground 40 x 40 m, 10 cm thick, top at z = 0 (for behind and between buildings)
+ground = box(40, 40, 0.1, z0=-0.1) | mat("concrete", color=(0.52, 0.50, 0.47), roughness=0.9)

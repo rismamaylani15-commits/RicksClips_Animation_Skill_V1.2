@@ -1,0 +1,37 @@
+// Render a Sculta environment scene to a video, a still or a contact sheet (headless Chromium + WebGL).
+//   node render.mjs scenes/street.json --out out/street.mp4 [--size 720x1280] [--fps 24] [--dur 6]
+//   node render.mjs scenes/bank.json --still 2.5 --out out/bank.png
+// Prints build stats (objects, instanced, LODs, draw calls, triangles, ms per frame) and any page errors.
+import fs from 'fs'; import path from 'path'; import http from 'http'; import { spawn } from 'child_process'; import { chromium } from 'playwright';
+const HERE = path.dirname(new URL(import.meta.url).pathname), ROOT = path.resolve(HERE, '..');   // serves templates/: sculta_env + rigby2d_core
+const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf('--' + k); return i < 0 ? d : args[i + 1]; };
+const scene = args[0]; if (!scene || !fs.existsSync(scene)) { console.log('usage: node render.mjs <scene.json> --out <file.mp4|.png> [--size WxH] [--fps 24] [--dur s] [--still t]'); process.exit(2); }
+const [W, H] = opt('size', '720x1280').split('x').map(Number), fps = +opt('fps', 24), still = opt('still'), out = path.resolve(opt('out', still !== undefined ? 'out/still.png' : 'out/scene.mp4'));
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary', '.png': 'image/png', '.hdr': 'application/octet-stream', '.rigby': 'application/octet-stream' };
+const server = http.createServer((req, res) => {
+  const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+  if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(res);
+}).listen(0, '127.0.0.1');
+await new Promise(r => server.on('listening', r));
+const url = `http://127.0.0.1:${server.address().port}/sculta_env/env/page.html?scene=${encodeURIComponent('/' + path.relative(ROOT, path.resolve(scene)).split(path.sep).join('/'))}&w=${W}&h=${H}`;
+// --gpu: use the machine's graphics card (on a PC with a GPU); default is the software WebGL that runs anywhere
+const browser = await chromium.launch({ args: args.includes('--gpu') ? ['--ignore-gpu-blocklist', '--enable-gpu'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const page = await browser.newPage({ viewport: { width: W, height: H } }); const logs = [];
+page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') logs.push(m.text()); }); page.on('pageerror', e => logs.push(String(e)));
+await page.goto(url); try { await page.waitForFunction(() => window.READY || window.ERRORS, null, { timeout: 180000 }); } catch { logs.push('timeout waiting for the scene'); }
+const errs = await page.evaluate(() => window.ERRORS || []); if (errs.length || !(await page.evaluate(() => window.READY))) { console.log('SCENE FAILED\n' + [...errs, ...logs].join('\n')); await browser.close(); server.close(); process.exit(1); }
+const stats = await page.evaluate(() => window.ENV.stats), dur = +opt('dur', await page.evaluate(() => window.DURATION));
+fs.mkdirSync(path.dirname(out), { recursive: true }); const canvas = await page.$('canvas'), t0 = Date.now(); let fr = {};
+if (still !== undefined) {   // warm the follow/spring state up to the still's time, then shoot it
+  for (let t = 0; t < +still; t += 1 / fps) await page.evaluate(([t, dt]) => window.ENV.cine.update(t, dt), [t, 1 / fps]);
+  fr = await page.evaluate(([t, dt]) => window.renderAt(t, dt), [+still, 1 / fps]); await canvas.screenshot({ path: out });
+} else {
+  const n = Math.round(dur * fps), ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', out]);
+  for (let f = 0; f < n; f++) { fr = await page.evaluate(([t, dt]) => window.renderAt(t, dt), [f / fps, 1 / fps]); ff.stdin.write(await canvas.screenshot()); if (f % 24 === 0) process.stdout.write(`\r${f}/${n}`); }
+  ff.stdin.end(); await new Promise(r => ff.on('close', r)); process.stdout.write('\r');
+}
+const ms = Math.round((Date.now() - t0) / (still !== undefined ? 1 : Math.max(1, Math.round(dur * fps))));
+console.log(JSON.stringify({ out: path.relative(process.cwd(), out), ...stats, drawCalls: fr.calls, triangles: fr.triangles, msPerFrame: ms }));
+if (logs.length) console.log('page warnings:\n' + [...new Set(logs)].slice(0, 10).join('\n'));
+await browser.close(); server.close();

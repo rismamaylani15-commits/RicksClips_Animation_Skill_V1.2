@@ -1,0 +1,6 @@
+# Desktop computer: monitor, stand, keyboard, mouse (sits on a desk top at z = 0)
+screen = box(0.56, 0.04, 0.34, z0=0.13) | bevel(outer_rim, 0.01) | mat("plastic_black", color=(0.08, 0.08, 0.09), roughness=0.4)
+display = box(0.52, 0.004, 0.3, z0=0.15, at=(0, -0.021, 0)) | mat("display", color=(0.10, 0.20, 0.30), roughness=0.1, emissive=(0.12, 0.28, 0.42))
+stand = box(0.06, 0.04, 0.13, z0=0.0, at=(0, 0.03, 0)) | add(box(0.22, 0.16, 0.015, z0=0, at=(0, 0.03, 0))) | mat("plastic_grey", color=(0.25, 0.25, 0.27), roughness=0.5)
+keyboard = box(0.44, 0.14, 0.02, z0=0, at=(0, -0.22, 0)) | bevel(top_rim, 0.004) | mat("plastic_grey", color=(0.25, 0.25, 0.27), roughness=0.5)
+mouse = sphere(0.035, segs=16, rings=8, at=(0.3, -0.22, 0.0)) | scale(0.8, 1.3, 0.5) | move(0.06, -0.066, 0.008) | mat("plastic_black", color=(0.08, 0.08, 0.09), roughness=0.4)

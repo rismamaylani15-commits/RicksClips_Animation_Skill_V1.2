@@ -1,0 +1,6 @@
+# Three-seat sofa 2.0 x 0.9 m (back at +Y)
+base = box(2.0, 0.9, 0.42, z0=0.08) | bevel(top_rim, 0.03, segs=2) | mat("fabric_green", color=(0.26, 0.40, 0.34), roughness=0.95)
+back = box(2.0, 0.22, 0.5, z0=0.45, at=(0, 0.34, 0)) | bevel(top_rim, 0.06, segs=3) | mat("fabric_green", color=(0.26, 0.40, 0.34), roughness=0.95)
+arms = box(0.2, 0.9, 0.24, z0=0.45, at=[(-0.9, 0, 0), (0.9, 0, 0)]) | bevel(top_rim, 0.06, segs=3) | mat("fabric_green", color=(0.26, 0.40, 0.34), roughness=0.95)
+cushions = box(0.52, 0.62, 0.12, z0=0.5, at=[(-0.54, -0.1, 0), (0, -0.1, 0), (0.54, -0.1, 0)]) | bevel(top_rim, 0.04, segs=3) | mat("fabric_light", color=(0.34, 0.50, 0.42), roughness=0.95)
+feet = cyl(0.03, 0.08, segs=12, z0=0, at=[(-0.92,-0.38,0), (0.92,-0.38,0), (-0.92,0.38,0), (0.92,0.38,0)]) | mat("oak_dark", color=(0.40, 0.26, 0.14), roughness=0.7)

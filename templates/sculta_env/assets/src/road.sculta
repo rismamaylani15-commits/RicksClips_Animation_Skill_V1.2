@@ -1,0 +1,4 @@
+# Asphalt road segment 8 m wide, 4 m long, with dashed centre line and edge lines
+asphalt = box(8, 4, 0.05, z0=-0.05) | mat("asphalt", color=(0.20, 0.20, 0.21), roughness=0.92)
+dash = box(0.15, 1.5, 0.004, z0=0, at=[(0, -1.0, 0), (0, 1.0, 0)]) | mat("paint_white", color=(0.92, 0.90, 0.84), roughness=0.6)
+edges = box(0.12, 4, 0.004, z0=0, at=[(-3.7, 0, 0), (3.7, 0, 0)]) | mat("paint_white", color=(0.92, 0.90, 0.84), roughness=0.6)

@@ -1,0 +1,4 @@
+# Meja kayu 1.2 x 0.7 x 0.75 m
+top = box(1.2, 0.7, 0.04, z0=0.71) | bevel(top_rim, 0.01) | mat("oak", color=(0.62, 0.42, 0.24), roughness=0.6)
+legs = box(0.05, 0.05, 0.71, z0=0, at=[(-0.54,-0.29,0), (0.54,-0.29,0), (-0.54,0.29,0), (0.54,0.29,0)]) | mat("oak_dark", color=(0.45, 0.29, 0.16), roughness=0.7)
+apron = box(1.1, 0.6, 0.08, z0=0.63) | cut(box(1.06, 0.56, 0.2, z0=0.6)) | mat("oak_dark", color=(0.45, 0.29, 0.16), roughness=0.7)

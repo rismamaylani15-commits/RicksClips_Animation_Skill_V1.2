@@ -1,0 +1,7 @@
+# Swivel office chair, seat 0.48 m (backrest at +Y)
+star = [box(0.3, 0.04, 0.03, z0=0.06, rot=(0, 0, i*72), at=(0.15*cos(i*72*pi/180), 0.15*sin(i*72*pi/180), 0)) for i in range(5)] | mat("plastic_black", color=(0.08, 0.08, 0.09), roughness=0.4)
+casters = sphere(0.03, segs=12, rings=8, at=[(0.29*cos(i*72*pi/180), 0.29*sin(i*72*pi/180), 0.03) for i in range(5)]) | mat("plastic_black", color=(0.08, 0.08, 0.09), roughness=0.4)
+column = cyl(0.025, 0.36, segs=16, z0=0.08) | mat("chrome", color=(0.85, 0.85, 0.87), metallic=1, roughness=0.15)
+seat = box(0.48, 0.46, 0.07, z0=0.44) | bevel(top_rim, 0.025, segs=2) | mat("fabric_charcoal", color=(0.18, 0.19, 0.21), roughness=0.95)
+back = box(0.44, 0.06, 0.5, z0=0.58, at=(0, 0.24, 0)) | bevel(all, 0.025, segs=2) | mat("fabric_charcoal", color=(0.18, 0.19, 0.21), roughness=0.95)
+spine = box(0.05, 0.03, 0.2, z0=0.44, at=(0, 0.23, 0)) | mat("plastic_black", color=(0.08, 0.08, 0.09), roughness=0.4)

@@ -1,0 +1,10 @@
+{
+  "name": "sculta-env",
+  "private": true,
+  "type": "module",
+  "description": "Cinematic three.js environments from the Sculta asset library, with Rigby2D characters",
+  "dependencies": {
+    "playwright": "1.63.0",
+    "three": "0.187.0"
+  }
+}

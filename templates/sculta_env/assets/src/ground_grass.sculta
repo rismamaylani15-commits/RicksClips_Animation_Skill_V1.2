@@ -1,0 +1,3 @@
+# Grass ground 40 x 40 m, 10 cm thick, top at z = 0, with a few soft mounds
+ground = box(40, 40, 0.1, z0=-0.1) | mat("grass", color=(0.30, 0.46, 0.20), roughness=0.95)
+mounds = sphere(1.0, segs=24, rings=8, at=[(-12, 9, -0.75), (14, 12, -0.8), (-16, -10, -0.82), (9, -15, -0.78)]) | scale(3.0, 2.2, 1.0) | mat("grass", color=(0.30, 0.46, 0.20), roughness=0.95)

@@ -1,0 +1,2 @@
+# Straight stair, 1 m wide, 6 steps of 0.18 m
+steps = [box(1.0, 0.28, 0.18*(i+1), z0=0, at=(0, -0.7 + i*0.28, 0)) for i in range(6)] | mat("oak", color=(0.55, 0.37, 0.21), roughness=0.65)

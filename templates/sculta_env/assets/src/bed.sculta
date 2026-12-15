@@ -1,0 +1,7 @@
+# Double bed 1.6 x 2.1 m with headboard, mattress, duvet and two pillows (head at +Y)
+frame = box(1.66, 2.1, 0.3, z0=0.12) | bevel(top_rim, 0.01) | mat("oak", color=(0.55, 0.37, 0.21), roughness=0.65)
+legs = box(0.07, 0.07, 0.12, z0=0, at=[(-0.76,-0.98,0), (0.76,-0.98,0), (-0.76,0.98,0), (0.76,0.98,0)]) | mat("oak_dark", color=(0.40, 0.26, 0.14), roughness=0.7)
+headboard = box(1.7, 0.07, 1.05, z0=0, at=(0, 1.07, 0)) | bevel(top_rim, 0.02, segs=2) | mat("oak_dark", color=(0.40, 0.26, 0.14), roughness=0.7)
+mattress = box(1.58, 2.0, 0.2, z0=0.42) | bevel(top_rim, 0.04, segs=3) | mat("linen", color=(0.94, 0.93, 0.90), roughness=0.95)
+duvet = box(1.64, 1.35, 0.1, z0=0.6, at=(0, -0.36, 0)) | bevel(top_rim, 0.045, segs=3) | mat("duvet", color=(0.36, 0.52, 0.66), roughness=0.95)
+pillows = box(0.62, 0.38, 0.14, z0=0.62, at=[(-0.38, 0.75, 0), (0.38, 0.75, 0)]) | bevel(all, 0.05, segs=3) | mat("linen", color=(0.94, 0.93, 0.90), roughness=0.95)

@@ -1,0 +1,1051 @@
+{
+ "units": "m",
+ "up": "Y (Sculta Z-up converted by the GLB export)",
+ "front": "+Z in three.js (-Y in Sculta)",
+ "assets": {
+  "bed": {
+   "file": "bed.glb",
+   "lod1": null,
+   "source": "src/bed.sculta",
+   "note": "Double bed 1.6 x 2.1 m with headboard, mattress, duvet and two pillows (head at +Y)",
+   "tags": [
+    "bedroom",
+    "furniture"
+   ],
+   "parts": [
+    "duvet",
+    "frame",
+    "headboard",
+    "legs",
+    "mattress",
+    "pillows"
+   ],
+   "faces": 136,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    1.7,
+    1.05,
+    2.15
+   ],
+   "floorY": 0
+  },
+  "bench": {
+   "file": "bench.glb",
+   "lod1": null,
+   "source": "src/bench.sculta",
+   "note": "Park bench 1.6 m: iron sides, wooden slats",
+   "tags": [
+    "street",
+    "park",
+    "seat"
+   ],
+   "parts": [
+    "sides",
+    "slats"
+   ],
+   "faces": 152,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    1.6,
+    0.84,
+    0.56
+   ],
+   "floorY": 0
+  },
+  "bookshelf": {
+   "file": "bookshelf.glb",
+   "lod1": null,
+   "source": "src/bookshelf.sculta",
+   "note": "Rak buku 0.9 x 0.3 x 1.8 m, 4 tingkat, berisi buku",
+   "tags": [
+    "furniture",
+    "storage",
+    "books",
+    "office"
+   ],
+   "parts": [
+    "books_blue",
+    "books_green",
+    "books_red",
+    "frame",
+    "shelves"
+   ],
+   "faces": 244,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    0.9,
+    1.8,
+    0.3
+   ],
+   "floorY": 0
+  },
+  "building": {
+   "file": "building.glb",
+   "lod1": null,
+   "source": "src/building.sculta",
+   "note": "Three-storey town building 8 x 6 x 9.6 m, windows on the front (-Y), door at ground floor, cornice",
+   "tags": [
+    "street",
+    "building",
+    "exterior"
+   ],
+   "parts": [
+    "bands",
+    "body",
+    "cornice",
+    "door",
+    "frames",
+    "recess"
+   ],
+   "faces": 158,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    8.4,
+    9.95,
+    6.4
+   ],
+   "floorY": 0
+  },
+  "car": {
+   "file": "car.glb",
+   "lod1": null,
+   "source": "src/car.sculta",
+   "note": "Small car 3.8 x 1.7 x 1.45 m, front at +X",
+   "tags": [
+    "street",
+    "vehicle"
+   ],
+   "parts": [
+    "body",
+    "cabin",
+    "hubs",
+    "lights",
+    "wheels"
+   ],
+   "faces": 272,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    3.82,
+    1.42,
+    1.84
+   ],
+   "floorY": 0
+  },
+  "ceiling_lamp": {
+   "file": "ceiling_lamp.glb",
+   "lod1": "ceiling_lamp_lod1.glb",
+   "source": "src/ceiling_lamp.sculta",
+   "note": "Hanging pendant lamp, 1 m drop (origin at the ceiling)",
+   "tags": [
+    "light",
+    "lamp",
+    "ceiling"
+   ],
+   "parts": [
+    "bulb",
+    "cord",
+    "shade"
+   ],
+   "faces": 268,
+   "lod1Faces": 194,
+   "watertight": true,
+   "size": [
+    0.5,
+    1.01,
+    0.5
+   ],
+   "floorY": -1.01
+  },
+  "chair": {
+   "file": "chair.glb",
+   "lod1": null,
+   "source": "src/chair.sculta",
+   "note": "Kursi kayu, dudukan 0.45 m",
+   "tags": [
+    "furniture",
+    "seat"
+   ],
+   "parts": [
+    "back",
+    "legs",
+    "posts",
+    "rails",
+    "seat"
+   ],
+   "faces": 76,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    0.46,
+    0.94,
+    0.46
+   ],
+   "floorY": 0
+  },
+  "computer": {
+   "file": "computer.glb",
+   "lod1": null,
+   "source": "src/computer.sculta",
+   "note": "Desktop computer: monitor, stand, keyboard, mouse (sits on a desk top at z = 0)",
+   "tags": [
+    "office",
+    "bank",
+    "tech",
+    "desk-top"
+   ],
+   "parts": [
+    "display",
+    "keyboard",
+    "mouse",
+    "screen",
+    "stand"
+   ],
+   "faces": 198,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    0.61,
+    0.48,
+    0.51
+   ],
+   "floorY": -0.01
+  },
+  "counter": {
+   "file": "counter.glb",
+   "lod1": null,
+   "source": "src/counter.sculta",
+   "note": "Bank teller counter 3 x 0.8 x 1.1 m with glass screen (customer side -Y)",
+   "tags": [
+    "bank",
+    "counter",
+    "teller"
+   ],
+   "parts": [
+    "body",
+    "panels",
+    "posts",
+    "screen",
+    "top"
+   ],
+   "faces": 122,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    3.1,
+    1.7,
+    0.9
+   ],
+   "floorY": 0
+  },
+  "crate": {
+   "file": "crate.glb",
+   "lod1": null,
+   "source": "src/crate.sculta",
+   "note": "Wooden crate 0.6 m",
+   "tags": [
+    "clutter",
+    "storage",
+    "street"
+   ],
+   "parts": [
+    "box_",
+    "slats"
+   ],
+   "faces": 18,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    0.62,
+    0.6,
+    0.62
+   ],
+   "floorY": 0
+  },
+  "desk_lamp": {
+   "file": "desk_lamp.glb",
+   "lod1": null,
+   "source": "src/desk_lamp.sculta",
+   "note": "Table lamp 0.45 m: base, stem, fabric shade",
+   "tags": [
+    "light",
+    "lamp",
+    "decor"
+   ],
+   "parts": [
+    "base",
+    "shade",
+    "stem"
+   ],
+   "faces": 150,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    0.3,
+    0.45,
+    0.3
+   ],
+   "floorY": 0
+  },
+  "door": {
+   "file": "door.glb",
+   "lod1": "door_lod1.glb",
+   "source": "src/door.sculta",
+   "note": "Panel door with frame, fits wall_door (1 x 2.1 m)",
+   "tags": [
+    "architecture",
+    "door"
+   ],
+   "parts": [
+    "frame",
+    "knob",
+    "leaf"
+   ],
+   "faces": 816,
+   "lod1Faces": 318,
+   "watertight": true,
+   "size": [
+    1,
+    2.1,
+    0.22
+   ],
+   "floorY": 0
+  },
+  "filing_cabinet": {
+   "file": "filing_cabinet.glb",
+   "lod1": null,
+   "source": "src/filing_cabinet.sculta",
+   "note": "Four-drawer filing cabinet 0.47 x 0.62 x 1.32 m",
+   "tags": [
+    "office",
+    "bank",
+    "storage"
+   ],
+   "parts": [
+    "body",
+    "drawers",
+    "labels",
+    "pulls"
+   ],
+   "faces": 82,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    0.46,
+    1.32,
+    0.66
+   ],
+   "floorY": 0
+  },
+  "floor_tile": {
+   "file": "floor_tile.glb",
+   "lod1": null,
+   "source": "src/floor_tile.sculta",
+   "note": "Tiled floor 4 x 4 m, 0.5 m tiles with grout",
+   "tags": [
+    "architecture",
+    "floor",
+    "tile",
+    "bank",
+    "office",
+    "kitchen"
+   ],
+   "parts": [
+    "grout",
+    "tiles"
+   ],
+   "faces": 390,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    4,
+    0.03,
+    4
+   ],
+   "floorY": -0.03
+  },
+  "floor_wood": {
+   "file": "floor_wood.glb",
+   "lod1": null,
+   "source": "src/floor_wood.sculta",
+   "note": "Wooden plank floor 4 x 4 m, 3 cm thick, 20 planks",
+   "tags": [
+    "architecture",
+    "floor",
+    "wood"
+   ],
+   "parts": [
+    "planks"
+   ],
+   "faces": 120,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    4,
+    0.03,
+    4
+   ],
+   "floorY": -0.03
+  },
+  "hydrant": {
+   "file": "hydrant.glb",
+   "lod1": "hydrant_lod1.glb",
+   "source": "src/hydrant.sculta",
+   "note": "Fire hydrant 0.75 m",
+   "tags": [
+    "street",
+    "clutter"
+   ],
+   "parts": [
+    "base",
+    "body",
+    "cap"
+   ],
+   "faces": 588,
+   "lod1Faces": 182,
+   "watertight": true,
+   "size": [
+    0.36,
+    0.76,
+    0.32
+   ],
+   "floorY": 0
+  },
+  "lamp_post": {
+   "file": "lamp_post.glb",
+   "lod1": "lamp_post_lod1.glb",
+   "source": "src/lamp_post.sculta",
+   "note": "Street lamp 4.2 m: base, pole, arm, lantern head (lights toward +X)",
+   "tags": [
+    "street",
+    "light"
+   ],
+   "parts": [
+    "arm",
+    "base",
+    "bulb",
+    "head",
+    "pole"
+   ],
+   "faces": 264,
+   "lod1Faces": 190,
+   "watertight": true,
+   "size": [
+    1.1,
+    4.2,
+    0.44
+   ],
+   "floorY": 0
+  },
+  "nightstand": {
+   "file": "nightstand.glb",
+   "lod1": null,
+   "source": "src/nightstand.sculta",
+   "note": "Bedside table 0.45 x 0.4 x 0.55 m with one drawer",
+   "tags": [
+    "bedroom",
+    "furniture"
+   ],
+   "parts": [
+    "body",
+    "drawer",
+    "knob",
+    "legs"
+   ],
+   "faces": 136,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    0.46,
+    0.55,
+    0.44
+   ],
+   "floorY": 0
+  },
+  "office_chair": {
+   "file": "office_chair.glb",
+   "lod1": "office_chair_lod1.glb",
+   "source": "src/office_chair.sculta",
+   "note": "Swivel office chair, seat 0.48 m (backrest at +Y)",
+   "tags": [
+    "office",
+    "bank",
+    "furniture",
+    "seat"
+   ],
+   "parts": [
+    "back",
+    "casters",
+    "column",
+    "seat",
+    "spine",
+    "star"
+   ],
+   "faces": 698,
+   "lod1Faces": 362,
+   "watertight": true,
+   "size": [
+    0.58,
+    1.08,
+    0.62
+   ],
+   "floorY": 0
+  },
+  "office_desk": {
+   "file": "office_desk.glb",
+   "lod1": null,
+   "source": "src/office_desk.sculta",
+   "note": "Office desk 1.6 x 0.8 x 0.75 m with a drawer pedestal (user side -Y)",
+   "tags": [
+    "office",
+    "bank",
+    "furniture",
+    "desk"
+   ],
+   "parts": [
+    "drawers",
+    "legs",
+    "modesty",
+    "pedestal",
+    "pulls",
+    "top"
+   ],
+   "faces": 64,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    1.6,
+    0.75,
+    0.8
+   ],
+   "floorY": 0
+  },
+  "painting": {
+   "file": "painting.glb",
+   "lod1": null,
+   "source": "src/painting.sculta",
+   "note": "Framed picture 0.9 x 0.65 m for a wall (back at y = 0, faces -Y), hang its centre at the height wanted",
+   "tags": [
+    "decor",
+    "wall"
+   ],
+   "parts": [
+    "canvas",
+    "frame",
+    "hill"
+   ],
+   "faces": 54,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    0.9,
+    0.66,
+    0.04
+   ],
+   "floorY": -0.33
+  },
+  "plant": {
+   "file": "plant.glb",
+   "lod1": "plant_lod1.glb",
+   "source": "src/plant.sculta",
+   "note": "Potted plant 0.9 m",
+   "tags": [
+    "decor",
+    "plant"
+   ],
+   "parts": [
+    "leaves",
+    "pot",
+    "soil",
+    "stem"
+   ],
+   "faces": 1124,
+   "lod1Faces": 438,
+   "watertight": true,
+   "size": [
+    0.56,
+    0.91,
+    0.49
+   ],
+   "floorY": 0
+  },
+  "road": {
+   "file": "road.glb",
+   "lod1": null,
+   "source": "src/road.sculta",
+   "note": "Asphalt road segment 8 m wide, 4 m long, with dashed centre line and edge lines",
+   "tags": [
+    "street",
+    "road",
+    "asphalt"
+   ],
+   "parts": [
+    "asphalt",
+    "dash",
+    "edges"
+   ],
+   "faces": 30,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    8,
+    0.05,
+    4
+   ],
+   "floorY": -0.05
+  },
+  "roof": {
+   "file": "roof.glb",
+   "lod1": null,
+   "source": "src/roof.sculta",
+   "note": "Gable roof 6 m wide, 8 m deep, ridge 2.2 m, with eave boards (sits on top of walls)",
+   "tags": [
+    "architecture",
+    "roof",
+    "house"
+   ],
+   "parts": [
+    "eave",
+    "gable",
+    "roof"
+   ],
+   "faces": 62,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    6.9,
+    2.42,
+    8.7
+   ],
+   "floorY": -0.12
+  },
+  "rug": {
+   "file": "rug.glb",
+   "lod1": null,
+   "source": "src/rug.sculta",
+   "note": "Rug 2.4 x 1.6 m with a border",
+   "tags": [
+    "decor",
+    "floor"
+   ],
+   "parts": [
+    "centre",
+    "inner",
+    "rug"
+   ],
+   "faces": 18,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    2.4,
+    0.02,
+    1.6
+   ],
+   "floorY": 0
+  },
+  "safe": {
+   "file": "safe.glb",
+   "lod1": null,
+   "source": "src/safe.sculta",
+   "note": "Vault door in its frame 2.2 x 0.5 x 2.4 m (round door faces -Y)",
+   "tags": [
+    "bank",
+    "vault"
+   ],
+   "parts": [
+    "bolts",
+    "dial",
+    "door",
+    "frame",
+    "wheel"
+   ],
+   "faces": 2574,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    2.2,
+    2.4,
+    0.58
+   ],
+   "floorY": 0
+  },
+  "sidewalk": {
+   "file": "sidewalk.glb",
+   "lod1": null,
+   "source": "src/sidewalk.sculta",
+   "note": "Sidewalk segment 2.5 m wide, 4 m long, 15 cm curb at -X (road side)",
+   "tags": [
+    "street",
+    "sidewalk"
+   ],
+   "parts": [
+    "curb",
+    "slab"
+   ],
+   "faces": 50,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    2.5,
+    0.16,
+    4
+   ],
+   "floorY": 0
+  },
+  "sofa": {
+   "file": "sofa.glb",
+   "lod1": null,
+   "source": "src/sofa.sculta",
+   "note": "Three-seat sofa 2.0 x 0.9 m (back at +Y)",
+   "tags": [
+    "living",
+    "furniture",
+    "seat"
+   ],
+   "parts": [
+    "arms",
+    "back",
+    "base",
+    "cushions",
+    "feet"
+   ],
+   "faces": 138,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    2,
+    0.95,
+    0.9
+   ],
+   "floorY": 0
+  },
+  "stairs": {
+   "file": "stairs.glb",
+   "lod1": null,
+   "source": "src/stairs.sculta",
+   "note": "Straight stair, 1 m wide, 6 steps of 0.18 m",
+   "tags": [
+    "architecture",
+    "stairs"
+   ],
+   "parts": [
+    "steps"
+   ],
+   "faces": 72,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    1,
+    1.08,
+    1.68
+   ],
+   "floorY": 0
+  },
+  "table": {
+   "file": "table.glb",
+   "lod1": null,
+   "source": "src/table.sculta",
+   "note": "Meja kayu 1.2 x 0.7 x 0.75 m",
+   "tags": [
+    "furniture",
+    "table"
+   ],
+   "parts": [
+    "apron",
+    "legs",
+    "top"
+   ],
+   "faces": 66,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    1.2,
+    0.75,
+    0.7
+   ],
+   "floorY": 0
+  },
+  "trash_bin": {
+   "file": "trash_bin.glb",
+   "lod1": null,
+   "source": "src/trash_bin.sculta",
+   "note": "Street bin 0.9 m with lid band",
+   "tags": [
+    "street",
+    "clutter"
+   ],
+   "parts": [
+    "band",
+    "bin"
+   ],
+   "faces": 1276,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    0.56,
+    0.86,
+    0.56
+   ],
+   "floorY": 0
+  },
+  "tree": {
+   "file": "tree.glb",
+   "lod1": "tree_lod1.glb",
+   "source": "src/tree.sculta",
+   "note": "Street tree 5 m: trunk and layered crown",
+   "tags": [
+    "street",
+    "park",
+    "nature"
+   ],
+   "parts": [
+    "crown",
+    "trunk"
+   ],
+   "faces": 1178,
+   "lod1Faces": 454,
+   "watertight": true,
+   "size": [
+    3.6,
+    5.2,
+    2.78
+   ],
+   "floorY": 0
+  },
+  "treehouse": {
+   "file": "treehouse.glb",
+   "lod1": "treehouse_lod1.glb",
+   "source": "src/treehouse.sculta",
+   "note": "Rumah pohon: batang 3.2 m, lantai di 2.4 m",
+   "tags": [
+    "outdoor",
+    "tree",
+    "house"
+   ],
+   "parts": [
+    "beams",
+    "branches",
+    "cabin",
+    "deck",
+    "ladder",
+    "leaves",
+    "rail",
+    "roof",
+    "trunk"
+   ],
+   "faces": 1938,
+   "lod1Faces": 1010,
+   "watertight": true,
+   "size": [
+    4,
+    6.2,
+    3.27
+   ],
+   "floorY": 0
+  },
+  "wall": {
+   "file": "wall.glb",
+   "lod1": null,
+   "source": "src/wall.sculta",
+   "note": "Plaster wall 4 x 0.15 x 3 m with skirting board",
+   "tags": [
+    "architecture",
+    "wall",
+    "interior",
+    "exterior"
+   ],
+   "parts": [
+    "skirting",
+    "wall"
+   ],
+   "faces": 12,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    4,
+    3,
+    0.18
+   ],
+   "floorY": 0
+  },
+  "wall_door": {
+   "file": "wall_door.glb",
+   "lod1": null,
+   "source": "src/wall_door.sculta",
+   "note": "Wall 4 x 0.15 x 3 m with a door opening 1 x 2.1 m",
+   "tags": [
+    "architecture",
+    "wall",
+    "door",
+    "opening"
+   ],
+   "parts": [
+    "skirting",
+    "wall"
+   ],
+   "faces": 40,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    4,
+    3,
+    0.18
+   ],
+   "floorY": 0
+  },
+  "wall_window": {
+   "file": "wall_window.glb",
+   "lod1": null,
+   "source": "src/wall_window.sculta",
+   "note": "Wall 4 x 0.15 x 3 m with a window opening 1.2 x 1.1 m, sill at 0.9 m",
+   "tags": [
+    "architecture",
+    "wall",
+    "window",
+    "opening"
+   ],
+   "parts": [
+    "skirting",
+    "wall"
+   ],
+   "faces": 38,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    4,
+    3,
+    0.18
+   ],
+   "floorY": 0
+  },
+  "wardrobe": {
+   "file": "wardrobe.glb",
+   "lod1": null,
+   "source": "src/wardrobe.sculta",
+   "note": "Two-door wardrobe 1.2 x 0.6 x 2.0 m",
+   "tags": [
+    "bedroom",
+    "furniture",
+    "storage"
+   ],
+   "parts": [
+    "body",
+    "doors",
+    "handles",
+    "plinth"
+   ],
+   "faces": 40,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    1.2,
+    2,
+    0.66
+   ],
+   "floorY": 0
+  },
+  "water_cooler": {
+   "file": "water_cooler.glb",
+   "lod1": "water_cooler_lod1.glb",
+   "source": "src/water_cooler.sculta",
+   "note": "Water cooler 1.3 m with blue bottle",
+   "tags": [
+    "office",
+    "clutter"
+   ],
+   "parts": [
+    "body",
+    "bottle",
+    "taps"
+   ],
+   "faces": 214,
+   "lod1Faces": 82,
+   "watertight": true,
+   "size": [
+    0.32,
+    1.37,
+    0.36
+   ],
+   "floorY": 0
+  },
+  "window": {
+   "file": "window.glb",
+   "lod1": null,
+   "source": "src/window.sculta",
+   "note": "Window with frame, cross bars, glass and sill, fits wall_window (1.2 x 1.1 m)",
+   "tags": [
+    "architecture",
+    "window",
+    "glass"
+   ],
+   "parts": [
+    "bars",
+    "frame",
+    "glass",
+    "sill"
+   ],
+   "faces": 100,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    1.36,
+    1.15,
+    0.29
+   ],
+   "floorY": -0.05
+  },
+  "ground_grass": {
+   "file": "ground_grass.glb",
+   "lod1": "ground_grass_lod1.glb",
+   "source": "src/ground_grass.sculta",
+   "note": "Grass ground 40 x 40 m, 10 cm thick, top at z = 0, with a few soft mounds",
+   "tags": [
+    "ground",
+    "outdoor",
+    "nature",
+    "grass"
+   ],
+   "parts": [
+    "ground",
+    "mounds"
+   ],
+   "faces": 774,
+   "lod1Faces": 408,
+   "watertight": true,
+   "size": [
+    96,
+    2.07,
+    63.8
+   ],
+   "floorY": -1.82
+  },
+  "ground_paving": {
+   "file": "ground_paving.glb",
+   "lod1": null,
+   "source": "src/ground_paving.sculta",
+   "note": "Paved town ground 40 x 40 m, 10 cm thick, top at z = 0 (for behind and between buildings)",
+   "tags": [
+    "ground",
+    "outdoor",
+    "street",
+    "town"
+   ],
+   "parts": [
+    "ground"
+   ],
+   "faces": 6,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    40,
+    0.1,
+    40
+   ],
+   "floorY": -0.1
+  }
+ }
+}
