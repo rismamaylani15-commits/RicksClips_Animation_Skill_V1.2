@@ -48,6 +48,16 @@ function tweenedB(who, f) {
   const ha = (R.film.hand_at || []).find(h => h.who === who && f >= fr(h.f0) && f <= fr(h.f1)); if (ha) out.tgt = handTarget(who, f, out.pos, ha.at);
   // kit_patch HEAD WOBBLE: a 5 f head-size pop (peak +7 %) on every face change (CB_RULES s5)
   const FC = (R.faceCh || {})[who]; if (FC && (R.film.tween || {}).pop !== 0) for (const c of FC) { const d = f - c.f0; if (d >= 0 && d < 5) { out.pop = Math.round(((R.film.tween || {}).pop ?? .07) * Math.sin(Math.PI * (d + 1) / 6) * 100) / 100; break; } }
+  // kit_patch FACE-CHANGE ACCENT (reference study 2026-12-15): on every face change the head snaps to a new tilt in 2-3 f with a small
+  // overshoot and HOLDS it till the next change, the head dips a few px, and the body leans 1-2 deg two frames later, then settles.
+  // film.json "tween": { "accent": 0 } turns it off; a number scales it.
+  const AK = (R.film.tween || {}).accent ?? 1; if (FC && FC.length && AK) {
+    const ease = d => d <= 0 ? 0 : d >= 7 ? 1 : [0, .55, 1.12, 1.18, 1.08, .98, .99][d];   // fast out, overshoot, settle
+    let tilt = 0, dip = 0, lean = 0;
+    FC.forEach((c, i) => { const d = f - c.f0; if (d < 0) return; const T = (i % 2 ? -1 : 1) * (4 + (c.f0 * 7) % 3);   // 4-6 deg, alternating side
+      tilt += (T - tilt) * ease(d); if (d < 8) dip = 7 * Math.sin(Math.PI * d / 8); const dl = d - 2; lean = dl <= 0 ? 0 : dl < 10 ? 2 * Math.sin(Math.PI * Math.min(dl, 5) / 10) * (dl < 5 ? 1 : 1 - (dl - 5) / 10) : 1; });
+    out.fa = [tilt, dip, lean].map(v => Math.round(v * AK * 2) / 2).join(',');
+  }
   return out;
 }
 function handTarget(who, f, posP, at) {

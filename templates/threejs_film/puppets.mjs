@@ -25,7 +25,7 @@ function baseS(entry, view, dir) {
   if (M.faceShadow === false || entry.face_shadow === false || (spec && spec.faceShadow === false)) S.faceShadow = false;
   return { S, form, name: p, spec };
 }
-export const stateKey = (who, st) => (st.camsafe ? 'cs|' : '') + [who, st.view, st.dir, st.pose, st.face, st.mouth, st.blink, st.prop, st.hand, st.tw ? st.tw.pose + '>' + st.tw.prop + '>' + st.tw.hand + '>' + st.u : '', st.idle || '', st.mt ?? '', st.fw ? (st.fw.face || '') + '>' + st.fu : '', st.lie_art || '', st.tgt ? st.tgt.join(',') : '', st.pop || ''].join('|') + (st.h3 || st.hat ? '|h3:' + (st.h3 || '') + ':' + (st.hat ? ['R', 'L'].map(k => st.hat[k] ? st.hat[k].join(',') : '').join(';') : '') : '');   // fireworks kit_patch: hand target + head pop; kit 2026-11-13: a 3D held prop on this card (h3) and prop-driven fists (hat) are their own drawings, no h3 = the same key as before
+export const stateKey = (who, st) => (st.camsafe ? 'cs|' : '') + [who, st.view, st.dir, st.pose, st.face, st.mouth, st.blink, st.prop, st.hand, st.tw ? st.tw.pose + '>' + st.tw.prop + '>' + st.tw.hand + '>' + st.u : '', st.idle || '', st.mt ?? '', st.fw ? (st.fw.face || '') + '>' + st.fu : '', st.lie_art || '', st.tgt ? st.tgt.join(',') : '', st.pop || '', st.fa || ''].join('|') + (st.h3 || st.hat ? '|h3:' + (st.h3 || '') + ':' + (st.hat ? ['R', 'L'].map(k => st.hat[k] ? st.hat[k].join(',') : '').join(';') : '') : '');   // fireworks kit_patch: hand target + head pop; kit 2026-11-13: a 3D held prop on this card (h3) and prop-driven fists (hat) are their own drawings, no h3 = the same key as before
 
 // character height in rig pixels (ground to top of the bare head), so a card can be sized in metres
 const customCard = entry => { const p = entry.puppet || ''; const sp = p.startsWith('cast:') && M.castIndex && M.castIndex[p.slice(5)]; return sp && sp.card ? sp : null; };   // kit_patch (character-artist 2026-11-13): a cast spec with its own card drawer (the cat: a new body form, spec.card = { svg(st, CARD), metrics })
@@ -104,7 +104,7 @@ function moveOf(entry, st) {
   if (cs && P && !P.poses) P = camsafeView(P, want, mod);
   const view = P.view || 'side'; if (st.tgt && flipT && (view === 'front' || view === 'back')) { P = sty.pose(t, { ...ch0, tgt: st.tgt }); if (P.poses) P = P.poses[0]; }
   const P0 = P, rig = rigMove(entry, 'move/' + [id, want, st.dir || 1, cs ? 'cs' : '', st.tgt ? st.tgt.map(v => Math.round(v)).join(',') : ''].join('|'), t, P0, ch, st); P = rig.P;   // RIGBY2D: the body, arms, legs, head and view of this frame
-  return { P, ch, lag, dark: !!st.dark, lit: !!st.lit, pop: st.pop || 0, centre: CENTRE.test(e ? e.action : mn), props: !!m[4], back: (extra || P0).back, front: (extra || P0).front, mirror: rig.mirror };
+  return { P, ch, lag, dark: !!st.dark, lit: !!st.lit, pop: st.pop || 0, fa: (st.fa || '0,0,0').split(',').map(Number), centre: CENTRE.test(e ? e.action : mn), props: !!m[4], back: (extra || P0).back, front: (extra || P0).front, mirror: rig.mirror };
 }
 // CAMERA-SAFE VIEW (2026-11-16, CB thread "Build camera-safe 2.5D character rig"; only with film.json "camsafe": true, so older films draw as before).
 // Most library moves have a side and a front drawing only. Before this, a move seen from BEHIND drew its side drawing (face, moustache and all: the
@@ -253,7 +253,7 @@ export function poseHands(entry, st) {
 }
 function moveDraw(S, mv) {
   const C = M.char2d, { P, ch } = mv, xo = mv.centre ? (P.x || 0) : 0, A = moveArms(P, ch, xo), { H, x, y, rot, piv, toW, side, dir, view } = A, cx = CARD.CX, oy = CARD.GY - MG, f = v => (+v + 0).toFixed(1);
-  S.view = view; S.dir = dir; S.noLegs = true; S.legPose = null; S.dy = oy; S.headTilt = P.head || 0; if (mv.pop) S.headK = (S.headK ?? 1.5) * (1 + mv.pop);   // kit_patch: HEAD WOBBLE, a quick head-size pop on a face change (CB_RULES s5)
+  S.view = view; S.dir = dir; S.noLegs = true; S.legPose = null; S.dy = oy; S.headTilt = (P.head || 0) + mv.fa[0]; S.headDy = (S.headDy || 0) + mv.fa[1]; if (mv.pop) S.headK = (S.headK ?? 1.5) * (1 + mv.pop);   // kit_patch: HEAD WOBBLE, a quick head-size pop on a face change (CB_RULES s5)
   const armW = S.armW ?? (S.legW ?? 17) + 2, handR = (S.handR ?? 15) + 11, armSvg = a => `<path d="${a.d}" fill="none" stroke="${C.INK}" stroke-width="${armW}" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${a.hand[0]}" cy="${a.hand[1]}" r="${handR}" fill="${C.INK}"/>`;
   const heldSvg = mv.props ? (P.held || []).map(h => h.obj && (M.held3d || []).includes(h.obj) ? { ...h, svg: () => '' } : h).map(h => ({ over: H[h.hand].over, s: M.grips && M.grips.heldSvg ? M.grips.heldSvg(h, H, S.handR ?? 15, C.INK) : h.svg(H[h.hand].hand[0], H[h.hand].hand[1]) })) : [];   // grips.mjs: held.wrap / held.grip close the fist round the tool
   // CB 2026-11-15 (references/rick_pose_traces): the limb AWAY from the lens = index farIdx (side 0; 3/4 the screen side behind the facing). The far arm goes
@@ -280,7 +280,7 @@ function moveDraw(S, mv) {
   if (M.motion.cloth) { const toLocal = w => { const q = rotP(w, -rot, piv); return [q[0] - x, q[1] - y]; }; legsW.legL = ch.legL; M.motion.cloth.applyLive(S, legsW, toLocal, rot, MG, mv.lag || [0, 0], cx); }
   const r = C.drawCharacter(S), body = r.body.replace(/<ellipse [^>]*opacity="\.18"\/>/, '');
   const W2C = `translate(${cx},${oy})`, shiftX = xo ? `translate(${-xo},0)` : '';
-  const inner = `${mv.props && mv.back ? `<g transform="${W2C} ${shiftX}">${mv.back}</g>` : ''}<g transform="${W2C}">${legs.join('')}</g><g transform="rotate(${f(rot)},${f(piv[0] + cx)},${f(piv[1] + oy)}) translate(${f(x)},${f(y)})">${extraBack.length ? `<g transform="translate(0,${f(oy)})">${extraBack.map(armSvg).join('')}</g>` : ''}${body}${P.arms && view === 'back' ? `<g transform="translate(0,${f(oy)})">${H.filter(a => a.over && !a.behind).map(armSvg).join('')}</g>` : ''}</g><g transform="${W2C}">${legsF.join('')}</g>${mv.props && mv.front ? `<g transform="${W2C} ${shiftX}">${mv.front}</g>` : ''}`;
+  const inner = `${mv.props && mv.back ? `<g transform="${W2C} ${shiftX}">${mv.back}</g>` : ''}<g transform="${W2C}">${legs.join('')}</g><g transform="rotate(${f(rot + mv.fa[2])},${f(piv[0] + cx)},${f(piv[1] + oy)}) translate(${f(x)},${f(y)})">${extraBack.length ? `<g transform="translate(0,${f(oy)})">${extraBack.map(armSvg).join('')}</g>` : ''}${body}${P.arms && view === 'back' ? `<g transform="translate(0,${f(oy)})">${H.filter(a => a.over && !a.behind).map(armSvg).join('')}</g>` : ''}</g><g transform="${W2C}">${legsF.join('')}</g>${mv.props && mv.front ? `<g transform="${W2C} ${shiftX}">${mv.front}</g>` : ''}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${CARD.W}" height="${CARD.H}" viewBox="0 0 ${CARD.W} ${CARD.H}"><defs>${r.defs}</defs>${mv.mirror ? `<g transform="translate(${2 * cx},0) scale(-1,1)">${inner}</g>` : inner}</svg>`;
 }
 // A cast character (castkit spec). Its sheet gives the hat, hair, beard, costume and held things; the rig gives the face, mouth, blink and pose.
@@ -301,7 +301,9 @@ function castSvg(entry, st, S, spec, name) {
   if (!spec.views && S.hat && st.view === 'side') { const h0 = S.hat, dx = -(st.dir || 1) * 16; S.hat = c => [`<g transform="translate(${dx},0)">${h0(c).join('')}</g>`]; }   // a hat that is not view-aware sits a little back on a turned head
   if (st._mv) return moveDraw(S, st._mv);
   const K = S.headK ?? 1.5, hy = (S.bodyTop ?? 333) - 100 * K * .78, ownArms = S.arms, ownProps = S.props, pose0 = !st.pose || st.pose === 'stand' || st.pose === 'own';
+  const fa = (st.fa || '0,0,0').split(',').map(Number); S.headTilt = (S.headTilt || 0) + fa[0]; S.headDy = (S.headDy || 0) + fa[1];   // FACE-CHANGE ACCENT (film.js)
   const pose = applyPose(S, st, poseEnv(entry, st, { INK: M.char2d.INK, headK: K, hy, dropProps: false, grip: M.grips && M.grips.grip }));
+  if (fa[2]) { pose.rot = (pose.rot || 0) + fa[2] * (st.dir || 1); pose.dy = pose.dy || 0; }
   if (pose0 && !st.prop) { S.arms = ownArms; S.props = ownProps; }
   const r = M.char2d.drawCharacter(S), body = r.body.replace(/<ellipse [^>]*opacity="\.18"\/>/, '');
   const over = pose.over.length && !(pose0 && !st.prop) ? `<g transform="translate(0,${S.dy})">${pose.over.join('')}</g>` : '';
@@ -320,7 +322,9 @@ export function svgFor(entry, st) {
   S.extraDefs = M.memes2.memes2Defs();
   if (st._mv) return moveDraw(S, st._mv);
   const K = S.headK ?? 1.5, hy = (S.bodyTop ?? 333) - 100 * K * .78;
+  const fa = (st.fa || '0,0,0').split(',').map(Number); S.headTilt = (S.headTilt || 0) + fa[0]; S.headDy = (S.headDy || 0) + fa[1];   // FACE-CHANGE ACCENT (film.js)
   const pose = applyPose(S, st, poseEnv(entry, st, { INK: M.char2d.INK, headK: K, hy, dropProps: !!DROP_PROPS[name], grip: M.grips && M.grips.grip }));
+  if (fa[2]) { pose.rot = (pose.rot || 0) + fa[2] * (st.dir || 1); pose.dy = pose.dy || 0; }
   const r = M.char2d.drawCharacter(S);
   const body = r.body.replace(/<ellipse [^>]*opacity="\.18"\/>/, '');                             // the rig's flat floor shadow: the 3D scene casts a real one
   const over = pose.over.length ? `<g transform="translate(0,${S.dy})">${pose.over.join('')}</g>` : '';
