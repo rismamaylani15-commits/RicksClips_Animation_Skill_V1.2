@@ -28,7 +28,6 @@
    "shafts": 0.5,
    "dof": 3.5
   },
-  "dust": 1,
   "preset": "interior"
  },
  "objects": [

@@ -28,7 +28,6 @@
    "shafts": 0.6,
    "dof": 3
   },
-  "dust": 0.7,
   "preset": "morning"
  },
  "objects": [

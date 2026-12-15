@@ -6,7 +6,7 @@ import * as THREE from 'three';
 
 export const SHARED = { uTime: { value: 0 }, uWet: { value: 0 }, uWind: { value: 1 }, uNight: { value: 0 } };   // one set of uniforms for every material
 const SET_BY_NAME = [
-  [/glass_dark/, 'window'], [/glass|bottle/, 'glass'], [/leaf/, 'leaf'], [/bulb|headlight|display/, 'none'], [/brick/, 'brick'],
+  [/grass_blade/, 'blade'], [/glass_dark/, 'window'], [/glass|bottle/, 'glass'], [/leaf/, 'leaf'], [/bulb|headlight|display/, 'none'], [/brick/, 'brick'],
   [/plank/, 'wood_floor'], [/bark/, 'bark'], [/oak|wood|walnut|slat|crate|laminate|skirting/, 'wood'],
   [/dirt/, 'dirt'], [/siding/, 'plaster'],
   [/asphalt/, 'asphalt'], [/marble/, 'marble'], [/ceramic/, 'ceramic'], [/roof_tile/, 'roof_tile'], [/grass/, 'grass'],
@@ -54,24 +54,24 @@ export class MaterialLibrary {
     } else {
       m = src.clone(); m.name = src.name;
       if (set !== 'none' && this.sets[set]) this.addSurface(m, set);
-      else if (set === 'leaf') this.addWind(m);
+      else if (set === 'leaf' || set === 'blade') this.addWind(m, set === 'blade' ? 0.45 : 4.0);
     }
     if (!override) this.made.set(key, m); return m;
   }
-  addWind(m) {
+  addWind(m, height = 4.0) {   // height: metres over which the sway grows from root to tip
     m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, SHARED);
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uTime, uWind;\n' + NOISE)
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uTime, uWind;\n#define HGT_ ' + height.toFixed(2) + '\n' + NOISE)
         .replace('#include <begin_vertex>', `#include <begin_vertex>
           { vec3 o_ = modelMatrix[3].xyz;
             #ifdef USE_INSTANCING
               o_ += instanceMatrix[3].xyz;
             #endif
             // leaves sway: a slow gust over the crown plus a fast flutter, stronger at the top of the crown
-            float hgt_ = clamp(position.y / 4.0, 0.0, 1.5), gust_ = vnoise(vec3(o_.xz * 0.15 + uTime * 0.25, 0.0)) * 2.0 - 0.6;
+            float hgt_ = clamp(position.y / HGT_, 0.0, 1.5), gust_ = vnoise(vec3(o_.xz * 0.15 + uTime * 0.25, 0.0)) * 2.0 - 0.6;
             transformed.x += (sin(uTime * 1.3 + o_.x) * 0.05 + gust_ * 0.09) * hgt_ * uWind;
             transformed.z += cos(uTime * 1.1 + o_.z) * 0.04 * hgt_ * uWind;
             transformed += normal * sin(uTime * 7.0 + dot(position, vec3(13.0, 7.0, 11.0))) * 0.012 * uWind; }`); };
-    m.customProgramCacheKey = () => 'wind';
+    m.customProgramCacheKey = () => 'wind' + height;
   }
   addSurface(m, set) {
     const info = this.sets[set], alb = this.texture(set, 'albedo'), nrm = this.texture(set, 'normal'), orm = this.texture(set, 'orm');

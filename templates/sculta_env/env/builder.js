@@ -23,7 +23,7 @@ export const LOOKS = {   // light, weather and atmosphere per time of day; world
   day:      { sky: ['#7fb0e6', '#e6eef5'], sun: { elevation: 52, azimuth: 35, color: '#fff4e0', intensity: 3.2 }, fog: ['#c9d8e6', 0.006], exposure: 1.0, grade: 'neutral',
               weather: { clouds: 0.38 }, atmos: { mist: 0.25, height: 0.1, shafts: 0.25, dof: 2.5 } },
   morning:  { sky: ['#8fb2d8', '#f4d6b6'], sun: { elevation: 16, azimuth: 70, color: '#ffd29a', intensity: 2.8 }, fog: ['#e6d3bf', 0.01], exposure: 1.05, grade: 'warm',
-              weather: { clouds: 0.45, cloudColor: '#f4e2d0' }, atmos: { mist: 0.9, height: 0.22, shafts: 0.6, dof: 3 }, dust: 0.7 },
+              weather: { clouds: 0.45, cloudColor: '#f4e2d0' }, atmos: { mist: 0.9, height: 0.22, shafts: 0.6, dof: 3 } },
   dusk:     { sky: ['#3d4a78', '#f09458'], sun: { elevation: 7, azimuth: -60, color: '#ffa260', intensity: 2.6 }, fog: ['#b07a68', 0.011], exposure: 1.1, grade: 'warm',
               weather: { clouds: 0.55, cloudColor: '#f2a882', cloudDark: 0.45 }, atmos: { mist: 0.6, height: 0.15, shafts: 0.7, dof: 3 } },
   night:    { sky: ['#070d1c', '#1c2944'], sun: { elevation: 40, azimuth: 120, color: '#8fa6d8', intensity: 0.6 }, fog: ['#141c2e', 0.016], exposure: 1.25, grade: 'cool',
@@ -32,9 +32,9 @@ export const LOOKS = {   // light, weather and atmosphere per time of day; world
               weather: { clouds: 0.95, cloudColor: '#c9cccf', cloudDark: 0.6, wet: 0.5, wind: 1.6 }, atmos: { mist: 0.8, height: 0.15, shafts: 0, dof: 2.5 } },
   // toon: the cartoon storybook look (ink outlines, saturated warm grade, flat two-tone clouds in a deep blue sky)
   toon:     { sky: ['#2d7ad6', '#bfe2fa'], sun: { elevation: 38, azimuth: 40, color: '#fff0d4', intensity: 3.6 }, fog: ['#cfe6f6', 0.004], exposure: 1.05, grade: 'toon',
-              weather: { clouds: 0.56, cloudColor: '#ffffff', toon: true }, atmos: { mist: 0.05, height: 0.2, shafts: 0.15, dof: 1, ink: 1 } },
+              weather: { clouds: 0.46, cloudColor: '#ffffff', toon: true }, atmos: { mist: 0.05, height: 0.2, shafts: 0.15, dof: 0.6, ink: 1 } },
   interior: { sky: ['#9fb6cc', '#efe6d6'], sun: { elevation: 34, azimuth: 25, color: '#ffe8c8', intensity: 2.6 }, fog: ['#d8cdbb', 0.004], exposure: 1.0, grade: 'warm', room: true,
-              weather: { clouds: 0.3 }, atmos: { mist: 0.1, height: 0.3, shafts: 0.5, dof: 3.5 }, dust: 1 },
+              weather: { clouds: 0.3 }, atmos: { mist: 0.1, height: 0.3, shafts: 0.5, dof: 3.5 } },
 };
 
 const r3 = (v) => v.map(x => +(+x).toFixed(4));
@@ -69,6 +69,13 @@ export class SceneBuilder {
   remove(id) { const n = this.doc.objects.length; this.doc.objects = this.doc.objects.filter(x => x.id !== id); this.doc.characters = this.doc.characters.filter(x => x.id !== id); return n !== this.doc.objects.length; }
   // build a second set somewhere else in the same scene: b.withOffset([80, 0, 0], () => b.recipe('bank', { keepLook: true }))
   withOffset(off, fn) { const prev = this._off; this._off = off; try { fn(); } finally { this._off = prev; } return this; }
+  // field: many copies jittered over a rect, no spacing check (grass, flowers); seeded, random turn and size
+  field(asset, count, [x0, z0, x1, z1], { seed = 1, y = 0, scaleJitter = 0.3, layer = 'mid', skip } = {}) {
+    let s = seed >>> 0 || 1; const rnd = () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) + 0x9e3779b9 >>> 0) / 4294967296); const ids = [];
+    for (let i = 0; i < count; i++) { const x = x0 + (x1 - x0) * rnd(), z = z0 + (z1 - z0) * rnd(), r = rnd() * 360, k = 1 + (rnd() - 0.5) * 2 * scaleJitter;
+      if (skip && skip(x, z)) continue; ids.push(this.place(asset, { pos: [x, y, z], rot: r, scale: k, layer })); }
+    return ids;
+  }
   row(asset, from, step, count, opts = {}) { return Array.from({ length: count }, (_, k) => this.place(asset, { ...opts, pos: from.map((v, i) => v + step[i] * k) })); }
   // scatter: seeded, keeps a minimum gap, inside [x0,z0,x1,z1]
   scatter(asset, count, [x0, z0, x1, z1], { seed = 1, minGap = 0.8, rotJitter = 180, scaleJitter = 0.15, y = 0, ...opts } = {}) {
@@ -189,7 +196,6 @@ RECIPES.street = Object.assign((b, { time } = {}) => {
   b.place('car', { pos: [2.5, 0, -3.0], layer: 'mid' }); b.place('car', { pos: [-9, 0, 3.0], rot: 180, layer: 'mid' }); b.setMaterial(b.doc.objects.at(-1).id, 'car_paint', { color: '#2d5f8a' });
   b.place('car', { pos: [13, 0, -3.0], layer: 'back' }); b.setMaterial(b.doc.objects.at(-1).id, 'car_paint', { color: '#d8c9a0' });
   b.row('crate', [10.5, 0.15, -6.3], [0.7, 0, 0.1], 3, { layer: 'mid' }); b.place('plant', { pos: [-1.0, 0.15, -6.3], scale: 1.3, layer: 'mid' }); b.place('plant', { pos: [1.4, 0.15, -6.3], scale: 1.3, layer: 'mid' });
-  b.effect({ type: 'steam', pos: [-1.5, 0, 1.6] });
   if (time === 'night') b.effect({ type: 'flicker', pos: [2, 4, 4.4], seed: 3 });
 }, { camera: { start: 0, end: 6, type: 'dolly', from: { pos: [-15, 1.6, 1.4], target: [6, 3.4, -0.6], fov: 46 }, to: { pos: [-11.5, 1.55, 1.0], target: [7, 3.2, -0.9], fov: 44 } } });
 
@@ -214,7 +220,7 @@ RECIPES.house = Object.assign((b, { time } = {}) => {
 RECIPES.frontier = Object.assign((b, { time } = {}) => {
   b.setLook(time || 'toon'); b.doc.name = b.doc.name === 'scene' ? 'frontier' : b.doc.name;
   // an old main street: dirt road along X, raised boardwalks, false-front stores both sides, poles and wires, bunting across
-  b.row('ground_grass', [-40, -0.02, -40], [40, 0, 0], 3, { layer: 'back' }); b.row('ground_grass', [-40, -0.02, 40], [40, 0, 0], 3, { layer: 'back' }); b.row('ground_grass', [-40, -0.02, 0], [40, 0, 0], 3, { layer: 'back' });
+  for (const z of [-40, 0, 40]) b.row('ground_grass', [-40, -0.02, z], [40, 0, 0], 3, { layer: 'back', material: { grass: { color: '#4a8a2c' } } });   // meadow green (the toon grade lifts it)
   b.row('dirt_road', [-26, 0, 0], [4, 0, 0], 14, { rot: 90, layer: 'mid' });
   b.row('boardwalk', [-26, 0, -6.3], [4, 0, 0], 14, { layer: 'mid' }); b.row('boardwalk', [-26, 0, 6.3], [4, 0, 0], 14, { rot: 180, layer: 'fore' });
   const far = ['store_general', 'store_barber', 'store_hotel', 'store_feed', 'store_post', 'store_barber', 'store_general'], near = ['store_post', 'store_feed', 'store_hotel', 'store_general', 'store_barber', 'store_feed'];
@@ -225,6 +231,12 @@ RECIPES.frontier = Object.assign((b, { time } = {}) => {
   b.place('wagon', { pos: [5, 0, -2.6], rot: 8, layer: 'mid' }); b.row('hitching_post', [-12, 0, -4.4], [9, 0, 0], 3, { layer: 'mid' }); b.row('hitching_post', [-6, 0, 4.4], [12, 0, 0], 2, { layer: 'fore' });
   b.scatter('barrel', 6, [-22, -7.4, 22, -6.9], { seed: 4, minGap: 2.5, rotJitter: 180, scaleJitter: 0.08, y: 0.3, layer: 'mid' });
   b.scatter('crate', 5, [-22, 6.9, 22, 7.4], { seed: 9, minGap: 3, y: 0.3, layer: 'fore' }); b.scatter('paper_litter', 5, [-20, -7, 20, 7], { seed: 3, minGap: 6, rotJitter: 180, scaleJitter: 0, y: 0.31, layer: 'mid' });
-  b.row('tree_oak', [-30, 0, -20], [9, 0, 0], 8, { layer: 'back' }); b.row('tree_oak', [-26, 0, 21], [11, 0, 0], 5, { rot: 90, layer: 'back' });
+  // meadows behind the stores and at both street ends: grass tufts and flower clumps (instanced), round trees and poplars
+  const street = (x, z) => Math.abs(z) < 16 && Math.abs(x) < 27;   // keep the street block clear
+  b.field('grass_tuft', 2600, [-46, -40, 46, 40], { seed: 21, skip: street, layer: 'back' }); b.field('flowers', 420, [-46, -40, 46, 40], { seed: 22, skip: street, layer: 'back' });
+  b.field('grass_tuft', 2200, [-48, -14, -27.5, 14], { seed: 25, scaleJitter: 0.35, layer: 'fore' }); b.field('flowers', 260, [-48, -14, -27.5, 14], { seed: 26, layer: 'fore' });   // dense meadow at the street's open end
+  b.field('grass_tuft', 260, [-26, -9.2, 26, -7.9], { seed: 23, scaleJitter: 0.2, y: 0, layer: 'mid' }); b.field('grass_tuft', 260, [-26, 7.9, 26, 9.2], { seed: 24, scaleJitter: 0.2, layer: 'fore' });
+  b.row('tree_round', [-32, 0, -21], [9.5, 0, 0], 7, { layer: 'back' }); b.row('poplar', [-27, 0, -27], [6.5, 0, 0], 9, { layer: 'back' });
+  b.row('tree_round', [-28, 0, 22], [11, 0, 0], 6, { rot: 70, layer: 'back' }); b.place('tree_round', { pos: [-37.5, 0, -3.2], rot: 40, layer: 'fore' }); b.place('tree_round', { pos: [-32, 0, 13], rot: 200, scale: 0.9, layer: 'mid' }); b.place('poplar', { pos: [-38, 0, -18] });   // frame the street's open end b.row('poplar', [32, 0, -12], [0, 0, 5], 5, { layer: 'back' });
   b.row('bush', [-23, 0.3, -7.9], [8.5, 0, 0], 6, { scale: 0.6, layer: 'mid' }); b.place('mailbox', { pos: [11, 0.3, -7.0], layer: 'mid' }); b.place('street_sign', { pos: [-14, 0.3, -5.3], layer: 'mid' });
 }, { camera: { start: 0, end: 6, type: 'dolly', from: { pos: [-20, 2.4, 3.0], target: [4, 2.8, -3.0], fov: 44 }, to: { pos: [-15, 2.1, 2.4], target: [6, 2.6, -3.4], fov: 40 }, sway: 1.5 } });

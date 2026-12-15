@@ -45,7 +45,7 @@ export class World {
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.loader = new GLTFLoader(); this.cache = new Map(); this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(40, size[0] / size[1], 0.05, 400); this.objects = new Map(); this.stats = {};
-    this.cards = []; this.casters = []; this.lamps = []; this.effects = [];
+    this.cards = []; this.casters = []; this.lamps = []; this.effects = []; this.noInk = [];
   }
   async loadAsset(file) {
     if (!this.cache.has(file)) this.cache.set(file, this.loader.loadAsync(this.assetBase + 'glb/' + file).then(g => {
@@ -67,7 +67,8 @@ export class World {
       if (plain.length >= INSTANCE_MIN) {   // one InstancedMesh per part of the asset
         src.traverse(m => { if (!m.isMesh) return; const im = new THREE.InstancedMesh(m.geometry, m.material, plain.length);
           plain.forEach((o, i) => im.setMatrixAt(i, mtx(o).multiply(m.matrixWorld)));
-          im.castShadow = m.castShadow && plain.every(o => o.castShadow !== false); im.receiveShadow = true; im.name = asset + ':' + m.name; im.computeBoundingSphere(); root.add(im); });
+          im.castShadow = m.castShadow && plain.every(o => o.castShadow !== false); im.receiveShadow = true; im.name = asset + ':' + m.name; im.computeBoundingSphere(); root.add(im);
+          if (/grass_blade|petal/.test(m.material.name)) this.noInk.push(im); });   // thin blades would turn solid ink: keep them out of the depth used for ink
         plain.forEach(o => this.objects.set(o.id, { asset, instanced: true })); instanced += plain.length;
       } else custom.push(...plain);
       for (const o of custom) {
@@ -148,7 +149,7 @@ export class World {
   render(focus, zoomBlur = 0) {
     const r = this.renderer, cam = this.camera, u = this.atmos.uniforms, info = r.info; info.autoReset = false; info.reset();
     cam.updateMatrixWorld(); r.shadowMap.needsUpdate = true;
-    this.depth.render(r, this.scene, cam, [...this.casters, this.sky.mesh, ...this.effects]);
+    this.depth.render(r, this.scene, cam, [...this.casters, this.sky.mesh, ...this.effects, ...this.noInk]);
     // cards draw without a depth buffer (they test the set depth themselves): far ones first
     [...this.cards].sort((a, b) => b.getWorldPosition(new THREE.Vector3()).distanceTo(cam.position) - a.getWorldPosition(new THREE.Vector3()).distanceTo(cam.position)).forEach((c, i) => (c.renderOrder = i));
     u.uProjInv.value.copy(cam.projectionMatrixInverse); u.uCamWorld.value.copy(cam.matrixWorld); u.uCamPos.value.copy(cam.position);

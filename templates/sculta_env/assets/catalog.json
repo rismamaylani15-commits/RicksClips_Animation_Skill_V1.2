@@ -1751,6 +1751,104 @@
     10.54
    ],
    "floorY": 0
+  },
+  "flowers": {
+   "file": "flowers.glb",
+   "lod1": "flowers_lod1.glb",
+   "source": "src/flowers.sculta",
+   "note": "Meadow flower clump 0.4 m: white daisies, yellow buttercups, blue cornflowers on thin stems",
+   "tags": [
+    "nature",
+    "meadow",
+    "flowers"
+   ],
+   "parts": [
+    "blue",
+    "daisies",
+    "hearts",
+    "stems"
+   ],
+   "faces": 624,
+   "lod1Faces": 352,
+   "watertight": true,
+   "size": [
+    0.35,
+    0.35,
+    0.31
+   ],
+   "floorY": 0
+  },
+  "grass_tuft": {
+   "file": "grass_tuft.glb",
+   "lod1": "grass_tuft_lod1.glb",
+   "source": "src/grass_tuft.sculta",
+   "note": "Grass tuft 0.5 m wide, blades 0.25-0.5 m, bright meadow green (material 'grass_blade' sways in the wind)",
+   "tags": [
+    "nature",
+    "grass",
+    "meadow"
+   ],
+   "parts": [
+    "blades",
+    "dark"
+   ],
+   "faces": 424,
+   "lod1Faces": 126,
+   "watertight": true,
+   "size": [
+    0.38,
+    0.48,
+    0.33
+   ],
+   "floorY": 0
+  },
+  "poplar": {
+   "file": "poplar.glb",
+   "lod1": "poplar_lod1.glb",
+   "source": "src/poplar.sculta",
+   "note": "Lombardy poplar 7.5 m: slim trunk and a tall narrow crown of stacked leaf clumps (columnar silhouette)",
+   "tags": [
+    "nature",
+    "tree"
+   ],
+   "parts": [
+    "leaves",
+    "trunk"
+   ],
+   "faces": 1696,
+   "lod1Faces": 518,
+   "watertight": true,
+   "size": [
+    1.39,
+    10.87,
+    1.41
+   ],
+   "floorY": 0
+  },
+  "tree_round": {
+   "file": "tree_round.glb",
+   "lod1": null,
+   "source": "src/tree_round.sculta",
+   "note": "Cartoon broadleaf tree 5.4 m: short trunk with three limbs, a dense round crown of 46 leaf clumps (bright, two greens)",
+   "tags": [
+    "nature",
+    "tree",
+    "park"
+   ],
+   "parts": [
+    "leaves",
+    "leaves_dark",
+    "trunk"
+   ],
+   "faces": 9812,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    4.43,
+    4.81,
+    4.42
+   ],
+   "floorY": 0
   }
  }
 }

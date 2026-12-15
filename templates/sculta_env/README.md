@@ -1,6 +1,6 @@
 # Sculta environments (three.js r187)
 
-Cinematic 3D sets built only from the Sculta asset library (67 assets), with Rigby2D characters acting in them.
+Cinematic 3D sets built only from the Sculta asset library (71 assets), with Rigby2D characters acting in them.
 
 ```
 cd templates/sculta_env && npm install          # three 0.187.0 + playwright
@@ -62,8 +62,12 @@ Recipes lay out foreground, midground and background (`layer`), and add an estab
 
 ## Cartoon look (`look: 'toon'`, recipe `frontier`)
 - `toon`: deep blue sky with flat two-tone clouds and a strong warm sun. The grade is saturated and contrasty. Ink outlines come from depth jumps and creases, with line width scaled to frame height; `atmos.ink` sets the strength.
+- Nature (`assets/gen/nature.py`): `grass_tuft` (bent leaf blades in two greens), `flowers` (daisies, buttercups, cornflowers), `tree_round` (dense cartoon crown) and `poplar`. Blades and leaves sway in the wind.
+  - Spread meadows with `b.field(asset, count, rect, { seed, skip })`; thousands of tufts become one InstancedMesh per part.
+  - Grass and petals stay out of the ink depth, so blades are not outlined, matching the reference.
+- No dust, no particles: looks carry no `dust`, and the recipes and examples add no steam or bills. The effects still exist for a scene that asks for them explicitly.
 - `frontier` recipe: an old main street with a dirt road, raised boardwalks, and five false-front stores with lettered signs (`assets/gen/frontier.py` writes their sources). It adds utility poles with wires, bunting across the street, a wagon, barrels, hitching rails, paper litter and trees.
-- `scenes/town_reference.json` shows the camera language: a slow push-in with dutch sway, a whip push into a truck that tracks the walker past townsfolk, then a whip into the bank interior. The bank is built in the same scene with `withOffset`, with a push-in and bills raining (`effects: bills`).
+- `scenes/town_reference.json` shows the camera language: a slow push-in with dutch sway, a whip push into a truck that tracks the walker past townsfolk, then a whip into the bank interior. It opens low in a meadow, then whips into the street establishing shot. The bank is built in the same scene with `withOffset`, with a push-in on the surprise.
 
 ## Camera (`env/camera.js`)
 Shots: `static, dolly, pan, tilt, zoom, orbit, follow` with `from/to` (pos, target, fov, roll), `ease`, `blend` (seconds of smooth move from the previous shot; 0 = cut), `handheld` drift and `sway` (roll drift, degrees).

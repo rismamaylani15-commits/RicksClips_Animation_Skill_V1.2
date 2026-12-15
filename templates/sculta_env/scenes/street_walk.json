@@ -28,7 +28,6 @@
    "shafts": 0.6,
    "dof": 3
   },
-  "dust": 0.7,
   "preset": "morning"
  },
  "objects": [
@@ -1923,15 +1922,5 @@
     }
    }
   ]
- },
- "effects": [
-  {
-   "type": "steam",
-   "pos": [
-    -1.5,
-    0,
-    1.6
-   ]
-  }
- ]
+ }
 }

@@ -24,6 +24,7 @@ const TAGS = {
   store_general: 'frontier street building shop', store_barber: 'frontier street building shop', store_hotel: 'frontier street building shop', store_feed: 'frontier street building shop', store_post: 'frontier street building shop',
   boardwalk: 'frontier street sidewalk', dirt_road: 'frontier street road', utility_pole: 'street frontier pole', wire_span: 'street frontier wires', bunting: 'decor street festival',
   barrel: 'frontier clutter', wagon: 'frontier vehicle', hitching_post: 'frontier street', paper_litter: 'clutter floor',
+  grass_tuft: 'nature grass meadow', flowers: 'nature meadow flowers', tree_round: 'nature tree park', poplar: 'nature tree',
   ground_grass: 'ground outdoor nature grass', ground_paving: 'ground outdoor street town',
 };
 const run = (args) => spawnSync('node', [SCULTA, ...args], { encoding: 'utf8', maxBuffer: 1 << 26 });
