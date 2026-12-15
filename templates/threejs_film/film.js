@@ -641,8 +641,9 @@ function drawFx(g, kind, x, y, k, W, seed, tintCol) {
   if (/clank|knock|hit|stamp|kick/.test(kind)) {                      // impact: a white-hot flash of light for 5 frames, a thin ring of air, a few sparks
     g.globalCompositeOperation = 'lighter'; if (k < .28) bloom(0, 0, (50 + 260 * k) * u, '#fff3d0', (1 - k / .28) * .95);
     g.strokeStyle = rgba('#ffffff', .4 * (1 - k)); g.lineWidth = 2.2 * u * (1 - k); g.beginPath(); g.arc(0, 0, (20 + 120 * out) * u, 0, 7); g.stroke();
-    if (/dust/.test(kind)) { g.globalCompositeOperation = 'source-over'; puffs(5, '#e6cfae', k, 0); } else sparks(/knock|stamp/.test(kind) ? 7 : 16, 420);
-  } else if (/dust|puff|steam|whistle|smoke/.test(kind)) {            // soft steam, no outline; "x2" / "x4" in the name = that many bursts one after the other (counted toots)
+    if (!/dust/.test(kind)) sparks(/knock|stamp/.test(kind) ? 7 : 16, 420);   // 2026-12-15: no dust puff on a hit (no dust, no particles in the air)
+  } else if (/^dust$|dust_/.test(kind)) {                            // 2026-12-15: dust effects are removed; the kind draws nothing
+  } else if (/puff|steam|whistle|smoke/.test(kind)) {            // soft steam, no outline; "x2" / "x4" in the name = that many bursts one after the other (counted toots)
     const m = /x(\d)/.exec(kind), n = m ? +m[1] : /counted/.test(kind) ? 3 : 1, span = 1 / (1 + .55 * (n - 1)), ear = /ear/.test(kind);
     for (let j = 0; j < n; j++) { const kj = (k - j * .55 * span) / span; if (kj < 0 || kj >= 1) continue; if (ear) { for (const sx of [-1, 1]) { g.save(); g.translate(sx * 70 * u, 0); g.rotate(sx * .5); puffs(6, '#ffffff', kj, 0); puffs(4, '#ffffff', Math.min(.999, kj * 1.3), 0); g.restore(); } } else puffs(6, /dust/.test(kind) ? '#e6cfae' : '#ffffff', kj, (j - (n - 1) / 2) * 26 * u); }
   } else if (/glint|coin|glow|shine/.test(kind)) {                    // lens glint: a small bloom and ONE thin horizontal streak (anamorphic), never a cross: a cross reads as a cartoon star
@@ -910,8 +911,10 @@ if (q.get('film')) (async () => {
 // film.json "post": false switches it off; "post": { dof, bloom, dust, vignette } (numbers, 0 = off) sets the film's strength;
 // places.<name>.post (same keys, plus dust_color) overrides per place. Camera focus = the camera's aim point (c.focus in m overrides).
 // ============================================================================================================
-const LOOK = { dof: 1, bloom: 1, dust: 1, vignette: 1 };
-function lookCfg(pl) { const fp = R.film.post; if (fp === false) return null; const P = { ...LOOK, ...(typeof fp === 'object' ? fp : {}) }; const name = Object.keys(R.places).find(k => R.places[k] === pl); const pp = name && R.film.places[name] && R.film.places[name].post; if (pp === false) return null; return { ...P, ...(pp || {}) }; }
+// 2026-12-15 (the skill owner: "Hilangkan debu dan partikel dan tidak ada blur pada latar" = remove the dust and the particles, no blur on the background):
+// the background is always sharp and no dust motes float in the air. dof and dust are forced to 0 whatever film.json, a place or a camera says.
+const LOOK = { dof: 0, bloom: 1, dust: 0, vignette: 1 }, NEVER = { dof: 0, dust: 0 };
+function lookCfg(pl) { const fp = R.film.post; if (fp === false) return null; const P = { ...LOOK, ...(typeof fp === 'object' ? fp : {}) }; const name = Object.keys(R.places).find(k => R.places[k] === pl); const pp = name && R.film.places[name] && R.film.places[name].post; if (pp === false) return null; return Object.assign({ ...P, ...(pp || {}) }, NEVER); }
 function initLook() {
   const W = R.W, H = R.H, mk = (w, h, o = {}) => new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, ...o });
   const depth = new THREE.DepthTexture(W, H); depth.type = THREE.FloatType;
@@ -991,7 +994,7 @@ function renderLook(pl, f, t) {
   const bw = L.bright.width, bh = L.bright.height; L.q.material = L.blurMat;
   for (const [src, dst, dx, dy] of [[L.bright, L.bright2, 1.5 / bw, 0], [L.bright2, L.bright, 0, 1.5 / bh], [L.bright, L.bright2, 3.5 / bw, 0], [L.bright2, L.bright, 0, 3.5 / bh]]) { L.blurMat.uniforms.tC.value = src.texture; L.blurMat.uniforms.dir.value.set(dx, dy); rd.setRenderTarget(dst); rd.render(L.quad, L.cam); }
   const u = L.finalMat.uniforms; Object.assign(u.tC, { value: L.scene.texture }); u.tD.value = L.scene.depthTexture; u.tM.value = L.mask.texture; u.tB.value = L.bright.texture;
-  u.near.value = cam.near; u.far.value = cam.far; u.focus.value = focus; u.dof.value = c.dof ?? cfg.dof; u.bloom.value = cfg.bloom; u.vig.value = cfg.vignette;
+  u.near.value = cam.near; u.far.value = cam.far; u.focus.value = focus; u.dof.value = 0;   /* 2026-12-15: no background blur, ever */ u.bloom.value = cfg.bloom; u.vig.value = cfg.vignette;
   L.q.material = L.finalMat; rd.setRenderTarget(null); rd.render(L.quad, L.cam);
 }
 
