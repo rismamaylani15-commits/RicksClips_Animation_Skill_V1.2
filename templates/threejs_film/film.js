@@ -10,6 +10,7 @@ import { initPuppets, svgFor, stateKey, metrics, CARD, moveHands, moveFeet, pose
 import { lieOf } from './poses.mjs';
 import { lieLayout, placeLying } from './lie_cam.mjs';
 import { kit3dFlags, makeKit3d } from './look3d.mjs';
+import { micro } from './micro.mjs';   // 2026-12-15 phase 1 micro animation: eyes, brows, head drift and blinks
 import { makeDress, countDressing } from './dress3d.mjs';   // 2026-12-15: ctx.dress (props) + the dressing gate (60 things, 15 kinds per place)
 
 let MOTION = null;
@@ -58,8 +59,11 @@ function tweenedB(who, f) {
     FC2.forEach((c, i) => { const d = f - c.f0; if (d < 0) return; const T = (i % 2 ? -1 : 1) * (4 + (c.f0 * 7) % 3);   // 4-6 deg, alternating side
       tilt += (T - tilt) * ease(d); if (d < 8) dip = 7 * Math.sin(Math.PI * d / 8); const dl = d - 2; lean = dl <= 0 ? 0 : dl < 10 ? 2 * Math.sin(Math.PI * Math.min(dl, 5) / 10) * (dl < 5 ? 1 : 1 - (dl - 5) / 10) : 1; });
     // LIFE (reference): the head never stops; a slow drift of 2-3 deg and a breathing lean under every pose, a phase per character
-    const ph = [...who].reduce((h, ch) => h + ch.charCodeAt(0), 0);
-    tilt += 2.2 * Math.sin(f / 15.4 + ph) + 1.1 * Math.sin(f / 8.4 + ph * 1.7); lean += .6 * Math.sin(f / 20.8 + ph * .6);
+    // MICRO (micro.mjs): eyes lead, the head follows them through a spring; slow non-repeating drift; asymmetric brows; natural blinks
+    const mc = micro(who, f, R.fps), ph = [...who].reduce((h, ch) => h + ch.charCodeAt(0), 0);
+    tilt += mc.tilt; dip += mc.nod; lean += .6 * Math.sin(f / 20.8 + ph * .6);
+    out.mf = [mc.gx, mc.gy, mc.bL, mc.bR].map(v => Math.round(v * AK * 2) / 2).join(',');
+    if (!out.blink && mc.blink && !out.mouth) out.blink = mc.blink;
     out.fa = [tilt, dip, lean].map(v => Math.round(v * AK * 2) / 2).join(',');
     // the new face lands inside a quick blink (half, shut, half), so the swap reads as a thought, not a sticker change
     const lc = FC2.filter(c => c.f0 <= f).pop(), bd = lc ? f - lc.f0 : -1; if (bd >= 0 && bd < 3 && !out.blink) out.blink = bd === 1 ? 'closed' : 'half';

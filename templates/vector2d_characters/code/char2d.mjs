@@ -166,21 +166,21 @@ export function faceKit(face, fx, ey, turn = 0, mouthY, view = 'front', head = n
   const o = [], at = Math.abs(turn), dir = Math.sign(turn) || 1;
   if (F.side == null && turn) F.side = dir;   // acting habits (tongue corner, side glance) default to the facing side
   const dx = 28 * (1 - .22 * at);                                   // eyes close up when the head turns
-  const look = turn * 3.5;                                         // pupils slide toward the facing side
+  const look = turn * 3.5 + (F.gaze ? F.gaze[0] : 0), gy = F.gaze ? F.gaze[1] : 0;   // pupils slide toward the facing side (+ micro gaze, threejs_film/micro.mjs)
   for (const [i, s] of [[0, -1], [1, 1]]) {
     const far = s * turn > 0, k = far ? 1 - .3 * at : 1;          // far eye narrower (CB 2026-11-11: physical geometry - the eye toward the head's edge is the far one)
     const ex = fx + s * dx * (far ? 1 - .15 * at : 1);
     const et = Array.isArray(F.eyes) ? F.eyes[i] : F.eyes;
     if (et === 'lid') {
-      const ly = ey - 3, lw = 14 * k, pr = 7.6 * k, py = ly + 1, lt = F.lidTilt || 0;
+      const ly = ey - 3, lw = 14 * k, pr = 7.6 * k, py = ly + 1 + Math.max(gy, -1.5) * .6, lt = F.lidTilt || 0;
       o.push(`<path d="M${ex + look - pr},${py} A${pr},${10.5} 0 0,0 ${ex + look + pr},${py} Z" fill="${INK}"/>`);
       o.push(brush(ex - s * lw, ly + lt, ex, ly - 1.2 + lt * .4, ex + s * lw, ly, 4.6, { tip: .45 }));   // lid sits right on the pupil
     } else if (et === 'happy') {
       o.push(brush(ex - 10 * k, ey + 4, ex, ey - 13, ex + 10 * k, ey + 4, 5.5, { tip: .5 }));
     } else if (et === 'wide') {
-      o.push(`<ellipse cx="${ex}" cy="${ey}" rx="${12 * k}" ry="13" fill="#ffffff" stroke="${INK}" stroke-width="4.3"/><circle cx="${ex + look}" cy="${ey + 1}" r="4.6" fill="${INK}"/>`);
+      o.push(`<ellipse cx="${ex}" cy="${ey}" rx="${12 * k}" ry="13" fill="#ffffff" stroke="${INK}" stroke-width="4.3"/><circle cx="${ex + look}" cy="${ey + 1 + gy}" r="4.6" fill="${INK}"/>`);
     } else if (EXT.eye[et]) o.push(...EXT.eye[et]({ ex, ey, s, k, look, F }));
-    else o.push(`<ellipse cx="${ex + look * .6}" cy="${ey}" rx="${7.8 * k}" ry="11"/>`.replace('/>', ` fill="${INK}"/>`));
+    else o.push(`<ellipse cx="${ex + look * .6}" cy="${ey + gy * .6}" rx="${7.8 * k}" ry="11"/>`.replace('/>', ` fill="${INK}"/>`));
     const bi = turn && F.brows && F.brows.length === 2 && dir > 0 ? 1 - i : i;   // CB 2026-11-11: turned head - the bigger brow sits on the near side (centre of the face), the far one is the smaller
     if (F.brows && F.brows[bi]) { const [raise, tilt, arch, bw = 1] = F.brows[bi], by = ey - 21 - raise, L = 13 * k * (bw > 1 ? 1.12 : 1);
     const xi = ex - s * L, xo = ex + s * L, yi = by + tilt, yo = by - tilt * .4;
