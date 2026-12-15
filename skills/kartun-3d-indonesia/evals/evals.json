@@ -5,13 +5,37 @@
       "id": 1,
       "prompt": "Bikinin video kartun 3D kayak Ricks Clips tapi bahasa Indonesia, ceritanya tentang tahanan yang menggali terowongan dari selnya tapi malah tembus ke brankas bank di seberang penjara. Jadiin MP4 ya.",
       "expected_output": "MP4 9:16 55-70 s, narasi Indonesia, subtitle per kata sesuai naskah, tokoh kartun di set 3D penuh, musik+SFX",
-      "files": []
+      "files": [],
+      "assertions": [
+        "Final MP4 exists",
+        "Vertical 9:16 video",
+        "Duration 50-75 s",
+        "Has an audio track",
+        "Loudness about -16 LUFS (-19..-13)",
+        "Script 140-190 words",
+        "Reveal ('Soalnya'/'Ternyata') in last 45 % of script",
+        "No digits in narration (numbers spelled out)",
+        "Has quoted mocking line(s) from another character",
+        "Caption words equal script words"
+      ]
     },
     {
       "id": 2,
       "prompt": "Saya mau video shorts animasi kartun cerita unik berbahasa Indonesia: seorang petani yang menjual es di musim dingin dan malah jadi kaya. Gaya seperti video kartun stikman kepala bulat dengan dunia 3D. Hasil akhir file mp4.",
       "expected_output": "MP4 9:16 55-70 s, narasi Indonesia dengan pola kail-ejekan-Soalnya, subtitle Indonesia, tokoh petani dari kit",
-      "files": []
+      "files": [],
+      "assertions": [
+        "Final MP4 exists",
+        "Vertical 9:16 video",
+        "Duration 50-75 s",
+        "Has an audio track",
+        "Loudness about -16 LUFS (-19..-13)",
+        "Script 140-190 words",
+        "Reveal ('Soalnya'/'Ternyata') in last 45 % of script",
+        "No digits in narration (numbers spelled out)",
+        "Has quoted mocking line(s) from another character",
+        "Caption words equal script words"
+      ]
     }
   ]
 }
