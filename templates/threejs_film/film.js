@@ -729,7 +729,9 @@ function overlay(f, captions) {
   g.font = `700 ${size}px Arial, "Helvetica Neue", Helvetica, "Liberation Sans", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
   g.save(); g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = size * .12; g.shadowOffsetX = size * .05; g.shadowOffsetY = size * .07;
   g.lineWidth = size * .13; g.strokeStyle = '#000'; g.strokeText(txt, W / 2, y); g.restore();
-  g.fillStyle = '#fff'; g.fillText(txt, W / 2, y);
+  // KEY WORDS IN COLOUR: film.json "caption_keys": { "maaf": "#ffd23f", ... } (lowercase, punctuation ignored); a chunk takes the colour of its first key word
+  const keys = R.film.caption_keys || {}, hit = txt.toLowerCase().split(/\s+/).map(w => keys[w.replace(/[^\p{L}\p{N}]/gu, '')]).find(Boolean);
+  g.fillStyle = hit || '#fff'; g.fillText(txt, W / 2, y);
 }
 function oldCaption(g, t, W, H) {
   // the earlier style (one Arial Black word, pop 108 % -> 100 %, centre at 67 %): film.json "caption_style": "old"
