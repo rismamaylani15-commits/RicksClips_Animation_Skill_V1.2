@@ -1,0 +1,2 @@
+# Hitching rail 2.4 m
+rail = box(2.4, 0.1, 0.1, z0=0.95) | add(box(0.12, 0.12, 1.0, z0=0, at=[(-1.1, 0, 0), (1.1, 0, 0)])) | mat("plank_dark", color=(0.38, 0.27, 0.17), roughness=0.85)

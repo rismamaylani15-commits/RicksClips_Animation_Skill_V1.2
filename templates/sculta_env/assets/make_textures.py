@@ -137,16 +137,21 @@ def plastic():
     h = 0.2 * fbm(1, 300, seed=131); sm = norm(blur(fbm(1.4, 1, seed=132), 6))
     return save('plastic', tint(np.ones((N, N)) * 0.9 - 0.05 * sm, (0.9, 0.9, 0.9)), h, 0.35 + 0.25 * sm + 0.1 * h, nstr=0.0006, size_m=0.4, desc='fine textured plastic, scuffs')
 
+def dirt():   # packed dirt road: pebbles, hoof prints, wheel ruts along X, dry cracks
+    peb = (fbm(0.8, 150, seed=151) > 0.78) * fbm(1.0, 200, seed=152); ruts = np.exp(-((((yy * 4) % 1) - 0.5) * 6) ** 2) * norm(blur(fbm(1.6, 2, seed=153), 6))
+    h = 0.5 * fbm(2.2, 3, seed=154) + 0.4 * peb - 0.35 * ruts; g = 0.78 + 0.18 * (fbm(1.8, 20, seed=155) - 0.5) + 0.2 * peb - 0.15 * ruts
+    return save('dirt', tint(g, (0.66, 0.42, 0.26)), h, 0.92 - 0.1 * peb, nstr=0.04, size_m=3.0, desc='packed dirt road, pebbles, ruts')
+
 def rubber():
     h = 0.5 * fbm(1.2, 120, seed=141); return save('rubber', tint(0.9 - 0.1 * h, (0.9, 0.9, 0.9)), h, 0.88, nstr=0.002, size_m=0.5, desc='rubber')
 
 # how strongly each set shows over the Sculta colour (albedo variation) and how strong its relief reads (normal)
 STRENGTH = dict(wood=(0.4, 0.5), wood_floor=(0.6, 0.8), plaster=(0.6, 0.35), concrete=(0.8, 0.7), asphalt=(0.9, 0.8), brick=(1.0, 1.0),
                 fabric=(0.6, 0.7), marble=(0.9, 0.5), ceramic=(0.6, 0.5), metal_painted=(0.8, 0.6), metal_brushed=(0.7, 0.6),
-                roof_tile=(1.0, 1.0), grass=(1.0, 0.8), bark=(1.0, 1.0), plastic=(0.5, 0.5), rubber=(0.6, 0.6))
+                roof_tile=(1.0, 1.0), grass=(1.0, 0.8), bark=(1.0, 1.0), plastic=(0.5, 0.5), rubber=(0.6, 0.6), dirt=(1.0, 0.9))
 GEN = dict(brick=brick, plaster=plaster, concrete=concrete, asphalt=asphalt, wood=lambda: wood('wood', 0, 0.6, (0.55, 0.36, 0.21), 41),
            wood_floor=lambda: wood('wood_floor', 10, 2.0, (0.58, 0.39, 0.23), 44), metal_painted=metal_painted, metal_brushed=metal_brushed,
-           fabric=fabric, ceramic=ceramic, marble=marble, roof_tile=roof_tile, grass=grass, bark=bark, plastic=plastic, rubber=rubber)
+           fabric=fabric, ceramic=ceramic, marble=marble, roof_tile=roof_tile, grass=grass, bark=bark, plastic=plastic, rubber=rubber, dirt=dirt)
 os.makedirs(OUT, exist_ok=True); idx = os.path.join(OUT, 'sets.json')
 sets = json.load(open(idx)) if os.path.exists(idx) else {}
 for k, fn in GEN.items():

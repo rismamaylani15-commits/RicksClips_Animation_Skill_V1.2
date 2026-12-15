@@ -78,9 +78,10 @@ export class RigbyCard {
     return Math.floor(lt / d) * per + this.rootX(c.a, lt % d) - this.rootX(c.a, 0); }
   // pose at t, draw, place in the world, face the camera, light the rim from the sun
   update(t, dt, camera, sunDir) {
+    const sh = this.spec.show; this.group.visible = !sh || (t >= sh[0] && t < sh[1]); if (!this.group.visible) return;   // show: [from, to] seconds
     const { c, lt, dist } = this.clipAt(t), at = c.loop ? lt % c.a.duration : Math.min(lt, c.a.duration);
     const prev = this.position.clone(); this.position.copy(this.base).addScaledVector(this.dirV, dist * this.mpu);
-    this.velocity.copy(this.position).sub(prev).divideScalar(Math.max(dt, 1e-6)); this.group.position.copy(this.position);
+    this.velocity.copy(this.position).sub(prev).divideScalar(Math.max(dt, 1e-6)); if (this.velocity.length() > 8) this.velocity.set(0, 0, 0); /* a jump (seek, clip change) is not motion */ this.group.position.copy(this.position);
     this.poseAt(c.a, at); const rx = this.pose.world[0].tx, g = this.ctx, k = this.ppu, ox = -this.bounds[0], oy = this.bounds[3];
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this.canvas.width, this.canvas.height);
     for (const q of this.pose.quads(this.sk)) { if (q.kind !== 'region') continue; const img = this.images[q.image]; if (!img) continue; const p = q.positions;

@@ -58,3 +58,20 @@ export function flicker(t, seed = 0) {
   if (r2 > 0.82 && r > 0.35) return 0.04 + 0.1 * r;   // short blackout bursts
   return 0.82 + 0.18 * Math.sin(t * 50 + seed) * n(slot + 7) + (r > 0.9 ? -0.4 : 0);
 }
+
+// falling bills / paper: flat sheets that tumble and flutter down in a box (pos = centre at the floor, size = [w, h, d]), loop forever
+export function makeBills({ pos = [0, 0, 0], size = [3, 3, 2], count = 60, color = '#8fc48a', start = 0 } = {}) {
+  const geo = new THREE.InstancedBufferGeometry().copy(new THREE.PlaneGeometry(0.16, 0.07)); geo.instanceCount = count;
+  const seeds = new Float32Array(count); for (let i = 0; i < count; i++) seeds[i] = i / count; geo.setAttribute('seed', new THREE.InstancedBufferAttribute(seeds, 1));
+  const m = new THREE.ShaderMaterial({ side: THREE.DoubleSide,
+    uniforms: { uTime: SHARED.uTime, uPos: { value: new THREE.Vector3(...pos) }, uSize: { value: new THREE.Vector3(...size) }, uC: { value: new THREE.Color(color) }, uStart: { value: start } },
+    vertexShader: `uniform float uTime, uStart; uniform vec3 uPos, uSize; attribute float seed; varying float vShade;
+      mat3 rot(vec3 a){ vec3 s = sin(a), c = cos(a); return mat3(c.y*c.z, c.y*s.z, -s.y, s.x*s.y*c.z - c.x*s.z, s.x*s.y*s.z + c.x*c.z, s.x*c.y, c.x*s.y*c.z + s.x*s.z, c.x*s.y*s.z - s.x*c.z, c.x*c.y); }
+      void main(){ float t = max(uTime - uStart, 0.0), fall = 0.55 + 0.35 * fract(seed * 7.13), per = uSize.y / fall, k = fract(t / per + seed * 3.7);
+        vec3 c = uPos + vec3((fract(seed * 13.7) - 0.5) * uSize.x + sin(t * 2.1 + seed * 40.0) * 0.25, uSize.y * (1.0 - k), (fract(seed * 5.3) - 0.5) * uSize.z + cos(t * 1.7 + seed * 30.0) * 0.2);
+        mat3 r = rot(vec3(t * (2.0 + seed * 3.0), t * 1.3 + seed * 9.0, sin(t * 3.0 + seed * 20.0) * 0.8));
+        vec3 wp = c + r * vec3(position.xy, 0.0); vShade = 0.65 + 0.35 * abs((r * vec3(0.0, 0.0, 1.0)).y);
+        gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0); }`,
+    fragmentShader: `uniform vec3 uC; varying float vShade; void main(){ gl_FragColor = vec4(uC * vShade, 1.0); }` });
+  const mesh = new THREE.Mesh(geo, m); mesh.frustumCulled = false; mesh.name = 'bills'; return mesh;
+}

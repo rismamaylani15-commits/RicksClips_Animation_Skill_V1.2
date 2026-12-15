@@ -12,7 +12,7 @@ const RECIPES = {};   // name -> (builder, opts) => void; filled at the bottom o
 const STORY_WORDS = [  // story keywords (English + Indonesian) -> recipe and look
   [/\b(bedroom|kamar|tidur|bed ?room)\b/i, 'bedroom'], [/\b(bank|teller|vault|brankas)\b/i, 'bank'],
   [/\b(office|kantor|meeting|rapat)\b/i, 'office'], [/\b(street|road|jalan|kota|city|town|trotoar)\b/i, 'street'],
-  [/\b(house|home|rumah|cottage)\b/i, 'house'], [/\b(living ?room|ruang tamu|lounge)\b/i, 'living_room'],
+  [/\b(house|home|rumah|cottage)\b/i, 'house'], [/\b(frontier|western|old town|kota tua|main street|racetrack|pacuan)\b/i, 'frontier'], [/\b(living ?room|ruang tamu|lounge)\b/i, 'living_room'],
 ];
 const TIME_WORDS = [[/\b(rain|rainy|hujan|mendung|overcast|cloudy|berawan|gerimis)\b/i, 'overcast'], [/\b(night|malam|midnight)\b/i, 'night'], [/\b(dusk|sunset|senja|sore|evening)\b/i, 'dusk'],
   [/\b(dawn|sunrise|pagi|fajar|morning)\b/i, 'morning'], [/\b(noon|siang|midday|day)\b/i, 'day']];
@@ -30,6 +30,9 @@ export const LOOKS = {   // light, weather and atmosphere per time of day; world
               weather: { clouds: 0.6, cloudColor: '#39425a', cloudDark: 0.3, wet: 0.85 }, atmos: { mist: 0.7, height: 0.2, shafts: 0, dof: 3 } },
   overcast: { sky: ['#8f99a4', '#cdd2d6'], sun: { elevation: 45, azimuth: 30, color: '#e8ecf0', intensity: 2.0 }, fog: ['#bfc5cb', 0.012], exposure: 1.1, grade: 'cool',
               weather: { clouds: 0.95, cloudColor: '#c9cccf', cloudDark: 0.6, wet: 0.5, wind: 1.6 }, atmos: { mist: 0.8, height: 0.15, shafts: 0, dof: 2.5 } },
+  // toon: the cartoon storybook look (ink outlines, saturated warm grade, flat two-tone clouds in a deep blue sky)
+  toon:     { sky: ['#2d7ad6', '#bfe2fa'], sun: { elevation: 38, azimuth: 40, color: '#fff0d4', intensity: 3.6 }, fog: ['#cfe6f6', 0.004], exposure: 1.05, grade: 'toon',
+              weather: { clouds: 0.56, cloudColor: '#ffffff', toon: true }, atmos: { mist: 0.05, height: 0.2, shafts: 0.15, dof: 1, ink: 1 } },
   interior: { sky: ['#9fb6cc', '#efe6d6'], sun: { elevation: 34, azimuth: 25, color: '#ffe8c8', intensity: 2.6 }, fog: ['#d8cdbb', 0.004], exposure: 1.0, grade: 'warm', room: true,
               weather: { clouds: 0.3 }, atmos: { mist: 0.1, height: 0.3, shafts: 0.5, dof: 3.5 }, dust: 1 },
 };
@@ -44,7 +47,7 @@ export class SceneBuilder {
   asset(name) { const a = this.catalog.assets[name]; if (!a) throw new Error(`unknown asset '${name}'. Known: ${Object.keys(this.catalog.assets).join(', ')}`); return a; }
   find(tag) { return Object.entries(this.catalog.assets).filter(([n, a]) => n === tag || a.tags.includes(tag)).map(([n]) => n); }
   place(asset, { pos = [0, 0, 0], rot = 0, scale = 1, id, material, layer, castShadow = true } = {}) {
-    this.asset(asset);
+    this.asset(asset); if (this._off) pos = pos.map((v, i) => v + this._off[i]);
     const o = { id: id || `${asset}_${++this._n}`, asset, pos: r3(pos), rot: Array.isArray(rot) ? r3(rot) : [0, +rot, 0], scale: Array.isArray(scale) ? r3(scale) : [scale, scale, scale] };
     if (material) o.material = material; if (layer) o.layer = layer; if (!castShadow) o.castShadow = false;
     if (this.doc.objects.some(x => x.id === o.id)) throw new Error('duplicate id ' + o.id);
@@ -64,6 +67,8 @@ export class SceneBuilder {
   // props: { color, roughness, metalness, emissive, emissiveIntensity, opacity, detail: 'wood'|'plaster'|'brick'|'concrete'|'asphalt'|'fabric'|'metal'|'none', detailScale }
   setMaterial(id, material, props) { const o = this.get(id); o.material = { ...(o.material || {}), [material]: { ...((o.material || {})[material] || {}), ...props } }; return id; }
   remove(id) { const n = this.doc.objects.length; this.doc.objects = this.doc.objects.filter(x => x.id !== id); this.doc.characters = this.doc.characters.filter(x => x.id !== id); return n !== this.doc.objects.length; }
+  // build a second set somewhere else in the same scene: b.withOffset([80, 0, 0], () => b.recipe('bank', { keepLook: true }))
+  withOffset(off, fn) { const prev = this._off; this._off = off; try { fn(); } finally { this._off = prev; } return this; }
   row(asset, from, step, count, opts = {}) { return Array.from({ length: count }, (_, k) => this.place(asset, { ...opts, pos: from.map((v, i) => v + step[i] * k) })); }
   // scatter: seeded, keeps a minimum gap, inside [x0,z0,x1,z1]
   scatter(asset, count, [x0, z0, x1, z1], { seed = 1, minGap = 0.8, rotJitter = 180, scaleJitter = 0.15, y = 0, ...opts } = {}) {
@@ -73,11 +78,12 @@ export class SceneBuilder {
       pts.push(p); ids.push(this.place(asset, { ...opts, pos: p, rot: (rnd() - 0.5) * 2 * rotJitter, scale: 1 + (rnd() - 0.5) * 2 * scaleJitter })); }
     return ids;
   }
+  effect(e) { (this.doc.effects ||= []).push(this._off && e.pos ? { ...e, pos: e.pos.map((v, i) => v + this._off[i]) } : e); return this; }
   // ---- look, characters, camera ----
-  setLook(preset, over = {}) { this.doc.look = { ...LOOKS[preset], ...over, preset }; return this; }
+  setLook(preset, over = {}) { if (this._keepLook) return this; this.doc.look = { ...LOOKS[preset], ...over, preset }; return this; }
   // character: a Rigby2D .rigby rig. Root motion of the animation moves it along `dir` (deg, 0 = +X), so the feet stay planted.
-  addCharacter(id, rig, { anim = 'idle', pos = [0, 0, 0], dir = 0, height = 1.75, loop = true, clips } = {}) {
-    this.doc.characters.push({ id, rig, anim, pos: r3(pos), dir, height, loop, ...(clips ? { clips } : {}) }); return id;
+  addCharacter(id, rig, { anim = 'idle', pos = [0, 0, 0], dir = 0, height = 1.75, loop = true, clips, show } = {}) {   // show: [from, to] seconds it is on screen
+    this.doc.characters.push({ id, rig, anim, pos: r3(pos), dir, height, loop, ...(clips ? { clips } : {}), ...(show ? { show } : {}) }); return id;
   }
   // shot: { start, end, type: 'static'|'dolly'|'pan'|'tilt'|'zoom'|'orbit'|'follow', from:{pos,target,fov}, to:{pos,target,fov}, follow, offset, ease, blend }
   //   blend: seconds of smooth move from the previous shot's camera (0 = cut)
@@ -85,7 +91,7 @@ export class SceneBuilder {
   // ---- recipes and stories ----
   // builds the set; adds the recipe's establishing shot when the scene has no shots yet
   recipe(name, opts = {}) { const r = RECIPES[name]; if (!r) throw new Error(`unknown recipe '${name}'. Known: ${Object.keys(RECIPES).join(', ')}`);
-    r(this, opts); if (!this.doc.camera.shots.length && r.camera) this.shot(structuredClone(r.camera)); return this; }
+    this._keepLook = !!opts.keepLook; try { r(this, opts); } finally { this._keepLook = false; } if (!this.doc.camera.shots.length && r.camera && !this._off) this.shot(structuredClone(r.camera)); return this; }
   static recipes() { return Object.keys(RECIPES); }
   // story text -> recipe + time of day + default camera. Returns what it chose so the agent can report it.
   fromStory(text) {
@@ -183,8 +189,8 @@ RECIPES.street = Object.assign((b, { time } = {}) => {
   b.place('car', { pos: [2.5, 0, -3.0], layer: 'mid' }); b.place('car', { pos: [-9, 0, 3.0], rot: 180, layer: 'mid' }); b.setMaterial(b.doc.objects.at(-1).id, 'car_paint', { color: '#2d5f8a' });
   b.place('car', { pos: [13, 0, -3.0], layer: 'back' }); b.setMaterial(b.doc.objects.at(-1).id, 'car_paint', { color: '#d8c9a0' });
   b.row('crate', [10.5, 0.15, -6.3], [0.7, 0, 0.1], 3, { layer: 'mid' }); b.place('plant', { pos: [-1.0, 0.15, -6.3], scale: 1.3, layer: 'mid' }); b.place('plant', { pos: [1.4, 0.15, -6.3], scale: 1.3, layer: 'mid' });
-  (b.doc.effects ||= []).push({ type: 'steam', pos: [-1.5, 0, 1.6] });
-  if (time === 'night') b.doc.effects.push({ type: 'flicker', pos: [2, 4, 4.4], seed: 3 });
+  b.effect({ type: 'steam', pos: [-1.5, 0, 1.6] });
+  if (time === 'night') b.effect({ type: 'flicker', pos: [2, 4, 4.4], seed: 3 });
 }, { camera: { start: 0, end: 6, type: 'dolly', from: { pos: [-15, 1.6, 1.4], target: [6, 3.4, -0.6], fov: 46 }, to: { pos: [-11.5, 1.55, 1.0], target: [7, 3.2, -0.9], fov: 44 } } });
 
 RECIPES.house = Object.assign((b, { time } = {}) => {
@@ -204,3 +210,21 @@ RECIPES.house = Object.assign((b, { time } = {}) => {
   b.place('plant', { pos: [3.2, 0, 3.7], layer: 'mid' }); b.place('plant', { pos: [0.8, 0, 3.7], layer: 'mid' }); b.place('crate', { pos: [5.2, 0, 2.2], rot: 12, layer: 'mid' });
   b.place('lamp_post', { pos: [6.5, 0, 6], rot: 180, layer: 'fore' }); b.place('trash_bin', { pos: [5.4, 0, 3.4], layer: 'mid' }); b.place('treehouse', { pos: [9, 0, -4], rot: -30, layer: 'back' });
 }, { camera: { start: 0, end: 6, type: 'orbit', from: { pos: [-13, 2.6, 19], target: [0, 2.4, 0], fov: 46 }, to: { pos: [8, 2.2, 21], target: [0, 2.2, 0], fov: 46 } } });
+
+RECIPES.frontier = Object.assign((b, { time } = {}) => {
+  b.setLook(time || 'toon'); b.doc.name = b.doc.name === 'scene' ? 'frontier' : b.doc.name;
+  // an old main street: dirt road along X, raised boardwalks, false-front stores both sides, poles and wires, bunting across
+  b.row('ground_grass', [-40, -0.02, -40], [40, 0, 0], 3, { layer: 'back' }); b.row('ground_grass', [-40, -0.02, 40], [40, 0, 0], 3, { layer: 'back' }); b.row('ground_grass', [-40, -0.02, 0], [40, 0, 0], 3, { layer: 'back' });
+  b.row('dirt_road', [-26, 0, 0], [4, 0, 0], 14, { rot: 90, layer: 'mid' });
+  b.row('boardwalk', [-26, 0, -6.3], [4, 0, 0], 14, { layer: 'mid' }); b.row('boardwalk', [-26, 0, 6.3], [4, 0, 0], 14, { rot: 180, layer: 'fore' });
+  const far = ['store_general', 'store_barber', 'store_hotel', 'store_feed', 'store_post', 'store_barber', 'store_general'], near = ['store_post', 'store_feed', 'store_hotel', 'store_general', 'store_barber', 'store_feed'];
+  far.forEach((a, i) => b.place(a, { pos: [-21.6 + i * 7.2, 0.3, -11.6], layer: 'back' })); near.forEach((a, i) => b.place(a, { pos: [-18 + i * 7.2, 0.3, 11.6], rot: 180, layer: 'back' }));
+  b.place('store_hotel', { pos: [30, 0.3, 0], rot: -90, scale: [1.3, 1.2, 1], layer: 'back' });   // closes the street's far end
+  b.row('utility_pole', [-25, 0, -5.15], [10, 0, 0], 6, { layer: 'mid' }); b.row('wire_span', [-20, 0, -5.15], [10, 0, 0], 5, { layer: 'mid' });
+  b.place('bunting', { pos: [-4, 6.4, 0], rot: 90, scale: [1.45, 1, 1], layer: 'mid' }); b.place('bunting', { pos: [9, 6.2, 0], rot: 90, scale: [1.45, 1, 1], layer: 'mid' }); b.place('bunting', { pos: [-17, 6.3, 0], rot: 90, scale: [1.45, 1, 1], layer: 'mid' });
+  b.place('wagon', { pos: [5, 0, -2.6], rot: 8, layer: 'mid' }); b.row('hitching_post', [-12, 0, -4.4], [9, 0, 0], 3, { layer: 'mid' }); b.row('hitching_post', [-6, 0, 4.4], [12, 0, 0], 2, { layer: 'fore' });
+  b.scatter('barrel', 6, [-22, -7.4, 22, -6.9], { seed: 4, minGap: 2.5, rotJitter: 180, scaleJitter: 0.08, y: 0.3, layer: 'mid' });
+  b.scatter('crate', 5, [-22, 6.9, 22, 7.4], { seed: 9, minGap: 3, y: 0.3, layer: 'fore' }); b.scatter('paper_litter', 5, [-20, -7, 20, 7], { seed: 3, minGap: 6, rotJitter: 180, scaleJitter: 0, y: 0.31, layer: 'mid' });
+  b.row('tree_oak', [-30, 0, -20], [9, 0, 0], 8, { layer: 'back' }); b.row('tree_oak', [-26, 0, 21], [11, 0, 0], 5, { rot: 90, layer: 'back' });
+  b.row('bush', [-23, 0.3, -7.9], [8.5, 0, 0], 6, { scale: 0.6, layer: 'mid' }); b.place('mailbox', { pos: [11, 0.3, -7.0], layer: 'mid' }); b.place('street_sign', { pos: [-14, 0.3, -5.3], layer: 'mid' });
+}, { camera: { start: 0, end: 6, type: 'dolly', from: { pos: [-20, 2.4, 3.0], target: [4, 2.8, -3.0], fov: 44 }, to: { pos: [-15, 2.1, 2.4], target: [6, 2.6, -3.4], fov: 40 }, sway: 1.5 } });

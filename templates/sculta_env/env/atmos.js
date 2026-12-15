@@ -44,11 +44,12 @@ export const AtmosShader = {
     uRes: { value: new THREE.Vector2(720, 1280) }, uSunDir: { value: new THREE.Vector3(0, 1, 0) }, uSunUV: { value: new THREE.Vector2(0.5, 0.5) }, uSunVis: { value: 0 },
     uSunC: { value: new THREE.Color(1, 1, 1) }, uFogC: { value: new THREE.Color(0.8, 0.85, 0.9) }, uDensity: { value: 0.01 }, uHeight: { value: 0.12 }, uMist: { value: 0.5 },
     uShafts: { value: 0.5 }, uFocus: { value: 5 }, uAperture: { value: 0 }, uMaxBlur: { value: 9 }, uTime: SHARED.uTime,
+    uInk: { value: 0 }, uInkC: { value: new THREE.Color(0.11, 0.07, 0.05) }, uZoomBlur: { value: 0 },
   },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
   fragmentShader: /* glsl */`
     uniform sampler2D tDiffuse, tDepth, tCardDepth; uniform mat4 uProjInv, uCamWorld; uniform vec3 uCamPos, uSunDir, uSunC, uFogC; uniform vec2 uRes, uSunUV;
-    uniform float uSunVis, uDensity, uHeight, uMist, uShafts, uFocus, uAperture, uMaxBlur, uTime; varying vec2 vUv;
+    uniform float uSunVis, uDensity, uHeight, uMist, uShafts, uFocus, uAperture, uMaxBlur, uTime, uInk, uZoomBlur; uniform vec3 uInkC; varying vec2 vUv;
     float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
     float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(h21(i), h21(i+vec2(1,0)), f.x), mix(h21(i+vec2(0,1)), h21(i+vec2(1,1)), f.x), f.y); }
     vec3 viewPos(vec2 uv, float d){ vec4 p = uProjInv * vec4(uv * 2.0 - 1.0, d * 2.0 - 1.0, 1.0); return p.xyz / p.w; }
@@ -63,6 +64,16 @@ export const AtmosShader = {
           vec2 o = vec2(cos(a), sin(a)) * r / uRes; float ds = depthAt(vUv + o), cs = uAperture > 0.0 ? coc(ds) : 0.0;
           float w = ds < d ? smoothstep(r - 1.0, r, cs) : 1.0; acc += texture2D(tDiffuse, vUv + o).rgb * w; wsum += w; }
         col = acc / max(wsum, 1e-3); } else col = texture2D(tDiffuse, vUv).rgb;
+      // zoom blur during a whip push: smear toward the frame centre
+      if (uZoomBlur > 0.001) { vec3 zb = vec3(0.0); for (int i = 0; i < 12; i++) zb += texture2D(tDiffuse, mix(vUv, vec2(0.5), float(i) / 12.0 * uZoomBlur * 0.12)).rgb; col = mix(col, zb / 12.0, min(1.0, uZoomBlur * 1.5)); }
+      // ink outlines (cartoon look): silhouettes from depth jumps, creases from the depth's second difference
+      if (uInk > 0.0) { vec2 px = (uRes.y / 640.0) * 1.6 / uRes; float zc = -viewPos(vUv, d).z, jump = 0.0, crease = 0.0;   // line width scales with frame height
+        for (int k = 0; k < 4; k++) { vec2 o = (k == 0 ? vec2(1, 0) : k == 1 ? vec2(0, 1) : k == 2 ? vec2(0.7, 0.7) : vec2(0.7, -0.7)) * px;
+          float za = -viewPos(vUv + o, depthAt(vUv + o)).z, zb = -viewPos(vUv - o, depthAt(vUv - o)).z;
+          jump = max(jump, max(abs(za - zc), abs(zb - zc))); crease = max(crease, abs(za + zb - 2.0 * zc)); }
+        jump /= max(zc, 0.1); crease /= max(zc, 0.1);
+        float e = max(smoothstep(0.02, 0.05, jump), smoothstep(0.02, 0.05, crease) * 0.85) * (1.0 - smoothstep(30.0, 80.0, zc));
+        col = mix(col, uInkC, e * uInk); }
       vec3 vp = viewPos(vUv, d), wp = (uCamWorld * vec4(vp, 1.0)).xyz, vd = normalize(wp - uCamPos);
       float sunAmt = pow(max(dot(vd, uSunDir), 0.0), 6.0);
       if (!sky) {   // aerial perspective with height falloff and drifting ground mist

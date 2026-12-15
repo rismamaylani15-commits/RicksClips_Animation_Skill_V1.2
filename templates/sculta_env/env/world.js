@@ -19,7 +19,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { MaterialLibrary, SHARED } from './materials.js';
 import { SkyDome, makeEnvironment, sunDirection } from './sky.js';
 import { DepthPrepass, AtmosShader, CardsPass, CARD_LAYER } from './atmos.js';
-import { makeDust, makePlume, flicker } from './effects.js';
+import { makeDust, makePlume, makeBills, flicker } from './effects.js';
 export { sunDirection };
 
 export const INSTANCE_MIN = 3;
@@ -27,14 +27,14 @@ export const INSTANCE_MIN = 3;
 const LIGHT_POINTS = { lamp_post: [[0.72, 3.8, 0]], desk_lamp: [[0, 0.3, 0]], ceiling_lamp: [[0, -0.98, 0]] };
 const lin = (hex) => new THREE.Color(hex);
 
-const GRADES = { neutral: [1, 1, 1, 1.0], warm: [1.04, 1.0, 0.93, 1.05], cool: [0.93, 0.98, 1.06, 0.95] };
+const GRADES = { neutral: [1, 1, 1, 1.0, 1.0], warm: [1.04, 1.0, 0.93, 1.05, 1.0], cool: [0.93, 0.98, 1.06, 0.95, 1.0], toon: [1.05, 1.0, 0.92, 1.38, 1.12] };   // tint rgb, saturation, contrast
 const GradeShader = {
-  uniforms: { tDiffuse: { value: null }, uTint: { value: new THREE.Vector3(1, 1, 1) }, uSat: { value: 1 }, uVig: { value: 0.32 }, uTime: SHARED.uTime },
+  uniforms: { tDiffuse: { value: null }, uTint: { value: new THREE.Vector3(1, 1, 1) }, uSat: { value: 1 }, uCon: { value: 1 }, uVig: { value: 0.32 }, uTime: SHARED.uTime },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-  fragmentShader: `uniform sampler2D tDiffuse; uniform vec3 uTint; uniform float uSat, uVig, uTime; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse; uniform vec3 uTint; uniform float uSat, uCon, uVig, uTime; varying vec2 vUv;
     float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)) + uTime * 7.0) * 43758.5453); }
     void main(){ vec4 c = texture2D(tDiffuse, vUv); float l = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
-      c.rgb = mix(vec3(l), c.rgb, uSat) * uTint; vec2 q = vUv - 0.5; c.rgb *= 1.0 - uVig * smoothstep(0.25, 0.85, dot(q, q) * 2.2);
+      c.rgb = mix(vec3(l), c.rgb, uSat) * uTint; c.rgb = max(vec3(0.0), (c.rgb - 0.18) * uCon + 0.18); vec2 q = vUv - 0.5; c.rgb *= 1.0 - uVig * smoothstep(0.25, 0.85, dot(q, q) * 2.2);
       c.rgb += (h(vUv * 911.0) - 0.5) * 0.012; gl_FragColor = c; }`,   // + a whisper of film grain against banding
 };
 
@@ -101,6 +101,7 @@ export class World {
   addEffect(e) {
     if (e.type === 'steam' || e.type === 'smoke') { const lit = ['night'].includes(this.doc.look.preset) ? '#3a4152' : this.doc.look.preset === 'dusk' ? '#a08070' : '#ffffff';   // plumes take the scene's light level
       const p = makePlume({ pos: e.pos, kind: e.type, rate: e.rate || 1, wind: e.wind, lightColor: e.light || lit }); this.scene.add(p); this.effects.push(p); }
+    if (e.type === 'bills') { const b = makeBills(e); this.scene.add(b); this.effects.push(b); }
     if (e.type === 'flicker') { const pos = new THREE.Vector3(...e.pos); const l = this.lamps.reduce((b, x) => !b || x.position.distanceTo(pos) < b.position.distanceTo(pos) ? x : b, null);
       if (l) { l.userData.flicker = e.seed ?? 1; l.userData.base = l.intensity; } }
   }
@@ -133,9 +134,9 @@ export class World {
     comp.addPass(new CardsPass(this.scene, this.camera));   // characters after AO
     this.depth = new DepthPrepass(w, h); const at = new ShaderPass(AtmosShader); const u = at.uniforms;
     u.tDepth.value = this.depth.rt.depthTexture; u.tCardDepth.value = this.depth.cardRt.depthTexture; u.uRes.value.set(w, h); u.uSunC.value = lin(look.sun.color); u.uFogC.value = lin(look.fog[0]); u.uSunDir.value = this.sunDir;
-    u.uDensity.value = look.fog[1]; u.uHeight.value = a.height ?? 0.12; u.uMist.value = a.mist ?? 0.5; u.uShafts.value = a.shafts ?? 0.35; u.uAperture.value = a.dof ?? 0; this.atmos = at; comp.addPass(at);
+    u.uDensity.value = look.fog[1]; u.uHeight.value = a.height ?? 0.12; u.uMist.value = a.mist ?? 0.5; u.uShafts.value = a.shafts ?? 0.35; u.uAperture.value = a.dof ?? 0; u.uInk.value = a.ink ?? 0; this.atmos = at; comp.addPass(at);
     comp.addPass(new UnrealBloomPass(new THREE.Vector2(w, h), 0.14, 0.4, 1.0));
-    const g = new ShaderPass(GradeShader), gr = GRADES[look.grade] || GRADES.neutral; g.uniforms.uTint.value.set(gr[0], gr[1], gr[2]); g.uniforms.uSat.value = gr[3]; comp.addPass(g);
+    const g = new ShaderPass(GradeShader), gr = GRADES[look.grade] || GRADES.neutral; g.uniforms.uTint.value.set(gr[0], gr[1], gr[2]); g.uniforms.uSat.value = gr[3]; g.uniforms.uCon.value = gr[4]; comp.addPass(g);
     comp.addPass(new OutputPass()); return comp;
   }
   // per-frame animation: wind, clouds, dust, plumes and flickering lamps all read SHARED.uTime
@@ -144,14 +145,14 @@ export class World {
     for (const l of this.lamps) if (l.userData.flicker !== undefined) l.intensity = l.userData.base * flicker(t, l.userData.flicker);
   }
   // focus: distance the lens is focused at (the shot's subject); stats count the whole frame (all passes)
-  render(focus) {
+  render(focus, zoomBlur = 0) {
     const r = this.renderer, cam = this.camera, u = this.atmos.uniforms, info = r.info; info.autoReset = false; info.reset();
     cam.updateMatrixWorld(); r.shadowMap.needsUpdate = true;
     this.depth.render(r, this.scene, cam, [...this.casters, this.sky.mesh, ...this.effects]);
     // cards draw without a depth buffer (they test the set depth themselves): far ones first
     [...this.cards].sort((a, b) => b.getWorldPosition(new THREE.Vector3()).distanceTo(cam.position) - a.getWorldPosition(new THREE.Vector3()).distanceTo(cam.position)).forEach((c, i) => (c.renderOrder = i));
     u.uProjInv.value.copy(cam.projectionMatrixInverse); u.uCamWorld.value.copy(cam.matrixWorld); u.uCamPos.value.copy(cam.position);
-    if (focus) u.uFocus.value = focus;
+    if (focus) u.uFocus.value = focus; u.uZoomBlur.value = zoomBlur;
     const sp = cam.position.clone().addScaledVector(this.sunDir, 400).project(cam); u.uSunUV.value.set(sp.x * 0.5 + 0.5, sp.y * 0.5 + 0.5);
     const ahead = this.sunDir.dot(cam.getWorldDirection(new THREE.Vector3())); u.uSunVis.value = THREE.MathUtils.smoothstep(ahead, -0.1, 0.5);
     this.composer.render(); return { calls: info.render.calls, triangles: info.render.triangles };

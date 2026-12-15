@@ -1,0 +1,2 @@
+# Dirt street segment 10 m wide, 4 m long, top at z = 0 (the dirt texture adds pebbles and ruts)
+road = box(10, 4, 0.1, z0=-0.1) | mat("dirt", color=(0.66, 0.44, 0.28), roughness=0.95)

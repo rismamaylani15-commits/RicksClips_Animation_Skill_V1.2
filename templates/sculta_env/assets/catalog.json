@@ -1355,6 +1355,402 @@
     0.24
    ],
    "floorY": -0.12
+  },
+  "barrel": {
+   "file": "barrel.glb",
+   "lod1": "barrel_lod1.glb",
+   "source": "src/barrel.sculta",
+   "note": "Wooden barrel 0.9 m with iron hoops",
+   "tags": [
+    "frontier",
+    "clutter"
+   ],
+   "parts": [
+    "body",
+    "hoops"
+   ],
+   "faces": 2216,
+   "lod1Faces": 1312,
+   "watertight": true,
+   "size": [
+    0.66,
+    0.9,
+    0.66
+   ],
+   "floorY": 0
+  },
+  "boardwalk": {
+   "file": "boardwalk.glb",
+   "lod1": null,
+   "source": "src/boardwalk.sculta",
+   "note": "Raised wooden boardwalk 4 m long, 2.6 m deep, 0.3 m high, planks across, a kick board at the street edge (-Y)",
+   "tags": [
+    "frontier",
+    "street",
+    "sidewalk"
+   ],
+   "parts": [
+    "joists",
+    "planks"
+   ],
+   "faces": 144,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    4,
+    0.3,
+    2.62
+   ],
+   "floorY": 0
+  },
+  "bunting": {
+   "file": "bunting.glb",
+   "lod1": null,
+   "source": "src/bunting.sculta",
+   "note": "String of pennant flags 10 m (place at the height wanted, along X; flags hang below the sagging line)",
+   "tags": [
+    "decor",
+    "street",
+    "festival"
+   ],
+   "parts": [
+    "blue",
+    "line",
+    "red",
+    "white",
+    "yellow"
+   ],
+   "faces": 135,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    10,
+    0.91,
+    0.02
+   ],
+   "floorY": -0.9
+  },
+  "dirt_road": {
+   "file": "dirt_road.glb",
+   "lod1": null,
+   "source": "src/dirt_road.sculta",
+   "note": "Dirt street segment 10 m wide, 4 m long, top at z = 0 (the dirt texture adds pebbles and ruts)",
+   "tags": [
+    "frontier",
+    "street",
+    "road"
+   ],
+   "parts": [
+    "road"
+   ],
+   "faces": 6,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    10,
+    0.1,
+    4
+   ],
+   "floorY": -0.1
+  },
+  "hitching_post": {
+   "file": "hitching_post.glb",
+   "lod1": null,
+   "source": "src/hitching_post.sculta",
+   "note": "Hitching rail 2.4 m",
+   "tags": [
+    "frontier",
+    "street"
+   ],
+   "parts": [
+    "rail"
+   ],
+   "faces": 76,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    2.4,
+    1.05,
+    0.12
+   ],
+   "floorY": 0
+  },
+  "paper_litter": {
+   "file": "paper_litter.glb",
+   "lod1": null,
+   "source": "src/paper_litter.sculta",
+   "note": "Scattered paper slips over 3 x 3 m (tickets, flyers): flat sheets lying on the floor",
+   "tags": [
+    "clutter",
+    "floor"
+   ],
+   "parts": [
+    "paper",
+    "slips"
+   ],
+   "faces": 144,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    2.88,
+    0.05,
+    2.64
+   ],
+   "floorY": 0
+  },
+  "store_barber": {
+   "file": "store_barber.glb",
+   "lod1": null,
+   "source": "src/store_barber.sculta",
+   "note": "Frontier main-street store 7 x 8 m, two storeys (6.2 m) with a false front to 8 m: big lettered sign \"BARBER\", painted clapboard, shop windows, door, porch roof on posts over the boardwalk, upper windows with trim",
+   "tags": [
+    "frontier",
+    "street",
+    "building",
+    "shop"
+   ],
+   "parts": [
+    "body",
+    "door",
+    "false_front",
+    "frames",
+    "glass",
+    "goods",
+    "lettering",
+    "porch",
+    "posts",
+    "roof",
+    "shopglass",
+    "siding",
+    "signboard"
+   ],
+   "faces": 1192,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    7.6,
+    8.37,
+    10.54
+   ],
+   "floorY": 0
+  },
+  "store_general": {
+   "file": "store_general.glb",
+   "lod1": null,
+   "source": "src/store_general.sculta",
+   "note": "Frontier main-street store 7 x 8 m, two storeys (6.2 m) with a false front to 8 m: big lettered sign \"GENERAL STORE\", painted clapboard, shop windows, door, porch roof on posts over the boardwalk, upper windows with trim",
+   "tags": [
+    "frontier",
+    "street",
+    "building",
+    "shop"
+   ],
+   "parts": [
+    "body",
+    "door",
+    "false_front",
+    "frames",
+    "glass",
+    "goods",
+    "lettering",
+    "porch",
+    "posts",
+    "roof",
+    "shopglass",
+    "siding",
+    "signboard"
+   ],
+   "faces": 1492,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    7.6,
+    8.37,
+    10.54
+   ],
+   "floorY": 0
+  },
+  "store_hotel": {
+   "file": "store_hotel.glb",
+   "lod1": null,
+   "source": "src/store_hotel.sculta",
+   "note": "Frontier main-street store 7 x 8 m, two storeys (6.2 m) with a false front to 8 m: big lettered sign \"HOTEL\", painted clapboard, shop windows, door, porch roof on posts over the boardwalk, upper windows with trim",
+   "tags": [
+    "frontier",
+    "street",
+    "building",
+    "shop"
+   ],
+   "parts": [
+    "body",
+    "door",
+    "false_front",
+    "frames",
+    "glass",
+    "goods",
+    "lettering",
+    "porch",
+    "posts",
+    "roof",
+    "shopglass",
+    "siding",
+    "signboard"
+   ],
+   "faces": 1078,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    7.6,
+    8.37,
+    10.54
+   ],
+   "floorY": 0
+  },
+  "store_post": {
+   "file": "store_post.glb",
+   "lod1": null,
+   "source": "src/store_post.sculta",
+   "note": "Frontier main-street store 7 x 8 m, two storeys (6.2 m) with a false front to 8 m: big lettered sign \"POST OFFICE\", painted clapboard, shop windows, door, porch roof on posts over the boardwalk, upper windows with trim",
+   "tags": [
+    "frontier",
+    "street",
+    "building",
+    "shop"
+   ],
+   "parts": [
+    "body",
+    "door",
+    "false_front",
+    "frames",
+    "glass",
+    "goods",
+    "lettering",
+    "porch",
+    "posts",
+    "roof",
+    "shopglass",
+    "siding",
+    "signboard"
+   ],
+   "faces": 1294,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    7.6,
+    8.37,
+    10.54
+   ],
+   "floorY": 0
+  },
+  "utility_pole": {
+   "file": "utility_pole.glb",
+   "lod1": null,
+   "source": "src/utility_pole.sculta",
+   "note": "Wooden utility pole 8 m with crossarm, braces and glass insulators (wires run along X at z = 7.45)",
+   "tags": [
+    "street",
+    "frontier",
+    "pole"
+   ],
+   "parts": [
+    "arm",
+    "insulators",
+    "pole"
+   ],
+   "faces": 108,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    0.28,
+    8,
+    2
+   ],
+   "floorY": 0
+  },
+  "wagon": {
+   "file": "wagon.glb",
+   "lod1": "wagon_lod1.glb",
+   "source": "src/wagon.sculta",
+   "note": "Delivery wagon 3.2 m: bed with sides, light trim, spoked wheels, shafts (front at +X)",
+   "tags": [
+    "frontier",
+    "vehicle"
+   ],
+   "parts": [
+    "axle",
+    "bed",
+    "spokes",
+    "trim",
+    "wheels"
+   ],
+   "faces": 4868,
+   "lod1Faces": 1546,
+   "watertight": true,
+   "size": [
+    4.24,
+    1.45,
+    1.62
+   ],
+   "floorY": -0.02
+  },
+  "wire_span": {
+   "file": "wire_span.glb",
+   "lod1": null,
+   "source": "src/wire_span.sculta",
+   "note": "Wires between two utility poles 10 m apart (place at the midpoint, along X): four sagging lines",
+   "tags": [
+    "street",
+    "frontier",
+    "wires"
+   ],
+   "parts": [
+    "wires"
+   ],
+   "faces": 392,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    10,
+    0.47,
+    1.72
+   ],
+   "floorY": 7.04
+  },
+  "store_feed": {
+   "file": "store_feed.glb",
+   "lod1": null,
+   "source": "src/store_feed.sculta",
+   "note": "Frontier main-street store 7 x 8 m, two storeys (6.2 m) with a false front to 8 m: big lettered sign \"FEED AND SEED\", painted clapboard, shop windows, door, porch roof on posts over the boardwalk, upper windows with trim",
+   "tags": [
+    "frontier",
+    "street",
+    "building",
+    "shop"
+   ],
+   "parts": [
+    "body",
+    "door",
+    "false_front",
+    "frames",
+    "glass",
+    "goods",
+    "lettering",
+    "porch",
+    "posts",
+    "roof",
+    "shopglass",
+    "siding",
+    "signboard"
+   ],
+   "faces": 1432,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    7.6,
+    8.37,
+    10.54
+   ],
+   "floorY": 0
   }
  }
 }

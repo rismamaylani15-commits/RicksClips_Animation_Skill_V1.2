@@ -6,7 +6,8 @@
 //   follow  track a character: camera = character + offset (default behind-side), aimed at character + look,
 //           spring-smoothed (no snap), leading the move by `lead` seconds of its velocity
 // blend: seconds to travel smoothly from wherever the previous shot left the camera (0 or absent = cut)
-// handheld: amplitude in metres of a slow breathing drift (0 = locked off)
+// handheld: amplitude in metres of a slow breathing drift (0 = locked off); from.roll / to.roll: dutch angle (deg); sway: roll drift (deg)
+// whipOut: { dur, dist } push forward fast at the end of the shot; whipIn: { dur, dist } arrive from a fast push (zoom blur on both)
 import * as THREE from 'three';
 
 export const EASE = {
@@ -20,7 +21,7 @@ export class CineCamera {
   // characters: (id) => ({ position: Vector3, velocity: Vector3, height }) or null
   constructor(camera, shots, characters = () => null) {
     this.cam = camera; this.shots = [...shots].sort((a, b) => a.start - b.start); this.chars = characters;
-    this.state = { pos: new THREE.Vector3(), target: new THREE.Vector3(), fov: camera.fov }; this.active = null; this.blendFrom = null; this.inited = false;
+    this.state = { pos: new THREE.Vector3(), target: new THREE.Vector3(), fov: camera.fov }; this.active = null; this.blendFrom = null; this.inited = false; this.blur = 0;
   }
   duration() { return this.shots.length ? Math.max(...this.shots.map(s => s.end)) : 6; }
   shotAt(t) { let s = this.shots[0]; for (const x of this.shots) if (t >= x.start) s = x; return s; }
@@ -58,6 +59,14 @@ export class CineCamera {
     const k = s.type === 'follow' ? 1 - Math.exp(-dt * (s.stiffness || 3.5)) : 1;
     this.state.pos.lerp(want.pos, this.inited ? k : 1); this.state.target.lerp(want.target, this.inited ? k : 1); this.state.fov += (want.fov - this.state.fov) * (this.inited ? k : 1); this.inited = true;
     const hh = s.handheld ?? 0.012, p = this.state.pos.clone().add(new THREE.Vector3(noise1(t * 0.7) * hh, noise1(t * 0.5 + 9) * hh * 0.7, noise1(t * 0.6 + 4) * hh * 0.5));
+    // whip push: the end of a shot accelerates forward into the next one, the next shot arrives decelerating; blur follows the speed
+    const fwd = this.state.target.clone().sub(this.state.pos).normalize(); this.blur = 0;
+    if (s.whipOut && t > s.end - s.whipOut.dur) { const k = (t - (s.end - s.whipOut.dur)) / s.whipOut.dur; p.addScaledVector(fwd, s.whipOut.dist * k * k * k); this.blur = k * k; }
+    if (s.whipIn && t < s.start + s.whipIn.dur) { const k = (t - s.start) / s.whipIn.dur; p.addScaledVector(fwd, -s.whipIn.dist * Math.pow(1 - k, 3)); this.blur = Math.max(this.blur, (1 - k) * (1 - k)); }
     this.cam.position.copy(p); this.cam.fov = this.state.fov; this.cam.updateProjectionMatrix(); this.cam.lookAt(this.state.target);
+    // roll: a set dutch angle eased from -> to, plus a slow sway (degrees)
+    const u = Math.min(1, Math.max(0, (t - s.start) / Math.max(1e-6, s.end - s.start))), r0 = (s.from && s.from.roll) || 0, r1 = (s.to && s.to.roll !== undefined) ? s.to.roll : r0;
+    const roll = r0 + (r1 - r0) * EASE.smoother(u) + (s.sway || 0) * noise1(t * 0.45 + 2);
+    if (roll) this.cam.rotateZ(THREE.MathUtils.degToRad(roll));
   }
 }

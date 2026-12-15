@@ -8,6 +8,7 @@ export const SHARED = { uTime: { value: 0 }, uWet: { value: 0 }, uWind: { value:
 const SET_BY_NAME = [
   [/glass_dark/, 'window'], [/glass|bottle/, 'glass'], [/leaf/, 'leaf'], [/bulb|headlight|display/, 'none'], [/brick/, 'brick'],
   [/plank/, 'wood_floor'], [/bark/, 'bark'], [/oak|wood|walnut|slat|crate|laminate|skirting/, 'wood'],
+  [/dirt/, 'dirt'], [/siding/, 'plaster'],
   [/asphalt/, 'asphalt'], [/marble/, 'marble'], [/ceramic/, 'ceramic'], [/roof_tile/, 'roof_tile'], [/grass/, 'grass'],
   [/concrete|curb|grout|sill|terracotta|soil|stone/, 'concrete'], [/plaster|frame|trim|paint_white|label|canvas_|enamel/, 'plaster'],
   [/steel|chrome|brass|gilt/, 'metal_brushed'], [/iron|bin_|hydrant|car_paint/, 'metal_painted'],

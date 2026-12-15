@@ -32,3 +32,16 @@ const RIG = '../characters/garbo.rigby';
   for (const n of names) { const [w, , d] = cat.assets[n].size; if (x + w > 9) { x = -9; z -= rowD + 1.2; rowD = 0; }
     b.place(n, { pos: [x + w / 2, n === 'ceiling_lamp' ? 1.0 : n === 'painting' ? 0.4 : 0, z], id: 'test_' + n }); x += w + 0.8; rowD = Math.max(rowD, d); }
   b.shot({ start: 0, end: 4, type: 'static', from: { pos: [0, 16, 22], target: [0, 0, -6], fov: 50 } }); save(b, 'catalog_test'); }
+// frontier town in the cartoon look, with the reference camera language: slow push-ins with a dutch sway, a truck that
+// tracks the walker, fast whip pushes between places (zoom blur), townsfolk on the boardwalk, bills raining in the bank
+{ const b = new SceneBuilder(cat, { name: 'town_reference' }); b.recipe('frontier'); b.doc.camera.shots = [];
+  b.withOffset([80, 0, 0], () => b.recipe('bank', { keepLook: true }));   // the bank interior, built away from the street
+  b.addCharacter('garbo', RIG, { pos: [-12, 0.3, -6.3], dir: 0, show: [0, 7.4], clips: [{ anim: 'walk', at: 0, loop: true }] });
+  for (const [x, z, anim, dir, s] of [[-3, -6.9, 'talk', 180, 0.96], [-1.8, -6.9, 'idle', 0, 1.04], [6, -7.0, 'idle', 180, 1.0], [-8, 6.6, 'talk', 0, 0.98]])
+    b.addCharacter('townsfolk_' + x, RIG, { pos: [x, 0.3, z], dir, height: 1.75 * s, clips: [{ anim, at: x * 0.13 + 3, loop: true }], show: [0, 7.4] });
+  b.addCharacter('garbo_bank', RIG, { pos: [78.6, 0, 0.6], dir: 0, show: [7.4, 99], clips: [{ anim: 'idle', at: 0, loop: true }, { anim: 'surprised', at: 9.6, loop: false }] });
+  b.effect({ type: 'bills', pos: [79.4, 0, -1.0], size: [3.2, 2.8, 1.8], count: 70, start: 9.4 });
+  b.shot({ start: 0, end: 3.2, type: 'dolly', from: { pos: [-20, 3.2, 3.4], target: [0, 2.6, -4], fov: 44, roll: -2 }, to: { pos: [-15.5, 2.3, 2.4], target: [-6, 1.6, -6], fov: 40, roll: 1 }, sway: 1.2, whipOut: { dur: 0.35, dist: 5 } });
+  b.shot({ start: 3.2, end: 7.4, type: 'follow', follow: 'garbo', offset: [-1.4, 1.7, 7.8], look: [0.6, 1.2, 0], lead: 0.6, fov: 42, sway: 2, whipIn: { dur: 0.35, dist: 4 }, whipOut: { dur: 0.4, dist: 7 } });
+  b.shot({ start: 7.4, end: 12.6, type: 'dolly', from: { pos: [80.6, 1.6, 5.4], target: [78.6, 1.2, -0.6], fov: 42, roll: 2 }, to: { pos: [79.6, 1.45, 3.4], target: [78.7, 1.15, -0.4], fov: 36, roll: -1 }, sway: 1.8, whipIn: { dur: 0.4, dist: 5 } });
+  save(b, 'town_reference'); }

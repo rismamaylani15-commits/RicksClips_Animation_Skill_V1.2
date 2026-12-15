@@ -26,7 +26,7 @@ const errs = await page.evaluate(() => window.ERRORS || []); if (errs.length || 
 const stats = await page.evaluate(() => window.ENV.stats), dur = +opt('dur', await page.evaluate(() => window.DURATION));
 fs.mkdirSync(path.dirname(out), { recursive: true }); const canvas = await page.$('canvas'), t0 = Date.now(); let fr = {};
 if (still !== undefined) {   // warm the follow/spring state up to the still's time, then shoot it
-  for (let t = 0; t < +still; t += 1 / fps) await page.evaluate(([t, dt]) => window.ENV.cine.update(t, dt), [t, 1 / fps]);
+  for (let t = 0; t < +still; t += 1 / fps) await page.evaluate(([t, dt]) => window.stepAt(t, dt), [t, 1 / fps]);
   fr = await page.evaluate(([t, dt]) => window.renderAt(t, dt), [+still, 1 / fps]); await canvas.screenshot({ path: out });
 } else {
   const n = Math.round(dur * fps), ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', out]);

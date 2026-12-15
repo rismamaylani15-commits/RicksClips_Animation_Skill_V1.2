@@ -1,6 +1,6 @@
 # Sculta environments (three.js r187)
 
-Cinematic 3D sets built only from the Sculta asset library (53 assets), with Rigby2D characters acting in them.
+Cinematic 3D sets built only from the Sculta asset library (67 assets), with Rigby2D characters acting in them.
 
 ```
 cd templates/sculta_env && npm install          # three 0.187.0 + playwright
@@ -60,8 +60,15 @@ Recipes lay out foreground, midground and background (`layer`), and add an estab
   - Textures loaded once per set, with anisotropy and mipmaps.
   - Shared programs per material kind, and the probe rendered once at build.
 
+## Cartoon look (`look: 'toon'`, recipe `frontier`)
+- `toon`: deep blue sky with flat two-tone clouds and a strong warm sun. The grade is saturated and contrasty. Ink outlines come from depth jumps and creases, with line width scaled to frame height; `atmos.ink` sets the strength.
+- `frontier` recipe: an old main street with a dirt road, raised boardwalks, and five false-front stores with lettered signs (`assets/gen/frontier.py` writes their sources). It adds utility poles with wires, bunting across the street, a wagon, barrels, hitching rails, paper litter and trees.
+- `scenes/town_reference.json` shows the camera language: a slow push-in with dutch sway, a whip push into a truck that tracks the walker past townsfolk, then a whip into the bank interior. The bank is built in the same scene with `withOffset`, with a push-in and bills raining (`effects: bills`).
+
 ## Camera (`env/camera.js`)
-Shots: `static, dolly, pan, tilt, zoom, orbit, follow` with `from/to` (pos, target, fov), `ease`, `blend` (seconds of smooth move from the previous shot; 0 = cut) and `handheld` drift.
+Shots: `static, dolly, pan, tilt, zoom, orbit, follow` with `from/to` (pos, target, fov, roll), `ease`, `blend` (seconds of smooth move from the previous shot; 0 = cut), `handheld` drift and `sway` (roll drift, degrees).
+`whipOut: { dur, dist }` pushes fast forward at the end of a shot, and `whipIn` arrives from a fast push. Both add zoom blur; it is the push-through transition of the reference.
+Characters take `show: [from, to]`, so one rig can play in several places.
 `follow` tracks a character with a spring (stiffness), leads its velocity, and uses offset/look scaled to the character height.
 
 ## Rigby2D characters (`env/rigby_card.js`)
