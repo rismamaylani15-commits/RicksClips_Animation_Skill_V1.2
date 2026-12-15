@@ -6,6 +6,8 @@ import fs from 'fs'; import path from 'path'; import http from 'http'; import { 
 const HERE = path.dirname(new URL(import.meta.url).pathname), ROOT = path.resolve(HERE, '..');   // serves templates/: sculta_env + rigby2d_core
 const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf('--' + k); return i < 0 ? d : args[i + 1]; };
 const scene = args[0]; if (!scene || !fs.existsSync(scene)) { console.log('usage: node render.mjs <scene.json> --out <file.mp4|.png> [--size WxH] [--fps 24] [--dur s] [--still t]'); process.exit(2); }
+// PBR texture sets are generated, not stored: make them once if missing (deterministic, ~10 s)
+if (!fs.existsSync(path.join(HERE, 'assets/textures/sets.json'))) { console.log('making PBR textures...'); const r = (await import('child_process')).spawnSync('python3', [path.join(HERE, 'assets/make_textures.py')], { stdio: 'inherit' }); if (r.status) process.exit(1); }
 const [W, H] = opt('size', '720x1280').split('x').map(Number), fps = +opt('fps', 24), still = opt('still'), out = path.resolve(opt('out', still !== undefined ? 'out/still.png' : 'out/scene.mp4'));
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.glb': 'model/gltf-binary', '.png': 'image/png', '.hdr': 'application/octet-stream', '.rigby': 'application/octet-stream' };
 const server = http.createServer((req, res) => {

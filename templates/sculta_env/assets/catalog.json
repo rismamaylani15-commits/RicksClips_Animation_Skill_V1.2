@@ -112,27 +112,32 @@
   },
   "car": {
    "file": "car.glb",
-   "lod1": null,
+   "lod1": "car_lod1.glb",
    "source": "src/car.sculta",
-   "note": "Small car 3.8 x 1.7 x 1.45 m, front at +X",
+   "note": "Sedan 4.2 x 1.75 x 1.42 m, front at +X: body with wheel arches, glasshouse with pillars, bumpers, lights, mirrors, handles, plate",
    "tags": [
     "street",
     "vehicle"
    ],
    "parts": [
     "body",
+    "bumpers",
     "cabin",
+    "grille",
     "hubs",
     "lights",
+    "mirrors",
+    "pillars",
+    "tail",
     "wheels"
    ],
-   "faces": 272,
-   "lod1Faces": null,
+   "faces": 1290,
+   "lod1Faces": 618,
    "watertight": true,
    "size": [
-    3.82,
-    1.42,
-    1.84
+    4.44,
+    1.44,
+    1.96
    ],
    "floorY": 0
   },
@@ -372,7 +377,7 @@
    "file": "floor_wood.glb",
    "lod1": null,
    "source": "src/floor_wood.sculta",
-   "note": "Wooden plank floor 4 x 4 m, 3 cm thick, 20 planks",
+   "note": "Wooden plank floor 4 x 4 m, 3 cm thick, 20 planks running along X (the grain of the wood texture runs along X)",
    "tags": [
     "architecture",
     "floor",
@@ -1046,6 +1051,310 @@
     40
    ],
    "floorY": -0.1
+  },
+  "apartment": {
+   "file": "apartment.glb",
+   "lod1": "apartment_lod1.glb",
+   "source": "src/apartment.sculta",
+   "note": "Apartment block 8 x 8 x 13.2 m: shop ground floor (two display windows, door, awning, sign), three upper floors with framed windows, sills, lintels, two balconies, cornice on brackets, drainpipe, AC units, chimney",
+   "tags": [
+    "street",
+    "building",
+    "exterior",
+    "shop",
+    "architecture"
+   ],
+   "parts": [
+    "ac",
+    "awning",
+    "balconies",
+    "body",
+    "cornice",
+    "drain",
+    "frames",
+    "glass",
+    "interior",
+    "lettering",
+    "mullions",
+    "plinth",
+    "roofstuff",
+    "shopdoor",
+    "shopfront",
+    "shopglass",
+    "sign",
+    "sills",
+    "string"
+   ],
+   "faces": 3884,
+   "lod1Faces": 1946,
+   "watertight": true,
+   "size": [
+    8.74,
+    15.1,
+    9.6
+   ],
+   "floorY": 0
+  },
+  "bollard": {
+   "file": "bollard.glb",
+   "lod1": "bollard_lod1.glb",
+   "source": "src/bollard.sculta",
+   "note": "Cast iron bollard 0.95 m",
+   "tags": [
+    "street"
+   ],
+   "parts": [
+    "post"
+   ],
+   "faces": 590,
+   "lod1Faces": 176,
+   "watertight": true,
+   "size": [
+    0.22,
+    0.9,
+    0.22
+   ],
+   "floorY": 0
+  },
+  "bush": {
+   "file": "bush.glb",
+   "lod1": "bush_lod1.glb",
+   "source": "src/bush.sculta",
+   "note": "Garden bush 1.2 m wide, 0.9 m high, nine leaf clusters",
+   "tags": [
+    "garden",
+    "nature"
+   ],
+   "parts": [
+    "leaves"
+   ],
+   "faces": 1228,
+   "lod1Faces": 368,
+   "watertight": true,
+   "size": [
+    1.33,
+    0.86,
+    1.45
+   ],
+   "floorY": -0.01
+  },
+  "curtains": {
+   "file": "curtains.glb",
+   "lod1": "curtains_lod1.glb",
+   "source": "src/curtains.sculta",
+   "note": "Pair of pleated curtains on a rod, 1.6 m wide, 2.3 m drop (rod at z = 2.4; back at y = 0, faces -Y)",
+   "tags": [
+    "interior",
+    "window",
+    "decor",
+    "fabric"
+   ],
+   "parts": [
+    "left",
+    "right",
+    "rod"
+   ],
+   "faces": 828,
+   "lod1Faces": 248,
+   "watertight": true,
+   "size": [
+    1.96,
+    2.37,
+    0.11
+   ],
+   "floorY": 0.08
+  },
+  "fence": {
+   "file": "fence.glb",
+   "lod1": "fence_lod1.glb",
+   "source": "src/fence.sculta",
+   "note": "Picket fence segment 3 m long, 1 m high (pickets on the -Y face)",
+   "tags": [
+    "garden",
+    "house"
+   ],
+   "parts": [
+    "pickets",
+    "rails"
+   ],
+   "faces": 514,
+   "lod1Faces": 220,
+   "watertight": true,
+   "size": [
+    3.08,
+    1.03,
+    0.14
+   ],
+   "floorY": 0
+  },
+  "mailbox": {
+   "file": "mailbox.glb",
+   "lod1": null,
+   "source": "src/mailbox.sculta",
+   "note": "Street mailbox 1.25 m, rounded top, slot, on two legs",
+   "tags": [
+    "street"
+   ],
+   "parts": [
+    "body",
+    "legs"
+   ],
+   "faces": 108,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    0.5,
+    1.35,
+    0.46
+   ],
+   "floorY": 0
+  },
+  "manhole": {
+   "file": "manhole.glb",
+   "lod1": "manhole_lod1.glb",
+   "source": "src/manhole.sculta",
+   "note": "Manhole cover 0.7 m in a frame, flush with the road (top at z = 0.004)",
+   "tags": [
+    "street",
+    "road"
+   ],
+   "parts": [
+    "cover",
+    "frame"
+   ],
+   "faces": 310,
+   "lod1Faces": 122,
+   "watertight": true,
+   "size": [
+    0.84,
+    0.03,
+    0.84
+   ],
+   "floorY": -0.02
+  },
+  "stanchion": {
+   "file": "stanchion.glb",
+   "lod1": "stanchion_lod1.glb",
+   "source": "src/stanchion.sculta",
+   "note": "Queue stanchion pair with a velvet rope, 1.6 m apart (bank)",
+   "tags": [
+    "bank",
+    "queue"
+   ],
+   "parts": [
+    "posts",
+    "rope"
+   ],
+   "faces": 766,
+   "lod1Faces": 264,
+   "watertight": true,
+   "size": [
+    1.94,
+    1.01,
+    0.34
+   ],
+   "floorY": 0
+  },
+  "street_sign": {
+   "file": "street_sign.glb",
+   "lod1": null,
+   "source": "src/street_sign.sculta",
+   "note": "Street name sign 2.8 m on a pole",
+   "tags": [
+    "street",
+    "sign"
+   ],
+   "parts": [
+    "plate",
+    "pole",
+    "text"
+   ],
+   "faces": 546,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    0.9,
+    2.84,
+    0.9
+   ],
+   "floorY": 0
+  },
+  "tree_oak": {
+   "file": "tree_oak.glb",
+   "lod1": "tree_oak_lod1.glb",
+   "source": "src/tree_oak.sculta",
+   "note": "Street tree 5.6 m: trunk, five limbs, a crown of 34 leaf clusters in three sizes (wind sways the 'leaf' material)",
+   "tags": [
+    "street",
+    "park",
+    "nature",
+    "tree"
+   ],
+   "parts": [
+    "leaves",
+    "trunk"
+   ],
+   "faces": 5152,
+   "lod1Faces": 1544,
+   "watertight": true,
+   "size": [
+    3.92,
+    5,
+    3.9
+   ],
+   "floorY": 0
+  },
+  "wall_clock": {
+   "file": "wall_clock.glb",
+   "lod1": "wall_clock_lod1.glb",
+   "source": "src/wall_clock.sculta",
+   "note": "Wall clock 0.36 m (back at y = 0, faces -Y)",
+   "tags": [
+    "interior",
+    "decor"
+   ],
+   "parts": [
+    "case",
+    "face",
+    "marks"
+   ],
+   "faces": 538,
+   "lod1Faces": 190,
+   "watertight": true,
+   "size": [
+    0.36,
+    0.36,
+    0.05
+   ],
+   "floorY": -0.18
+  },
+  "wall_shelf": {
+   "file": "wall_shelf.glb",
+   "lod1": null,
+   "source": "src/wall_shelf.sculta",
+   "note": "Wall shelf 1.4 m with books, a vase and a box (back at y = 0, faces -Y; hang it at the height wanted)",
+   "tags": [
+    "interior",
+    "decor",
+    "books"
+   ],
+   "parts": [
+    "board",
+    "books",
+    "books2",
+    "books3",
+    "box_",
+    "vase"
+   ],
+   "faces": 278,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    1.4,
+    0.4,
+    0.24
+   ],
+   "floorY": -0.12
   }
  }
 }

@@ -14,15 +14,24 @@ const STORY_WORDS = [  // story keywords (English + Indonesian) -> recipe and lo
   [/\b(office|kantor|meeting|rapat)\b/i, 'office'], [/\b(street|road|jalan|kota|city|town|trotoar)\b/i, 'street'],
   [/\b(house|home|rumah|cottage)\b/i, 'house'], [/\b(living ?room|ruang tamu|lounge)\b/i, 'living_room'],
 ];
-const TIME_WORDS = [[/\b(night|malam|midnight)\b/i, 'night'], [/\b(dusk|sunset|senja|sore|evening)\b/i, 'dusk'],
+const TIME_WORDS = [[/\b(rain|rainy|hujan|mendung|overcast|cloudy|berawan|gerimis)\b/i, 'overcast'], [/\b(night|malam|midnight)\b/i, 'night'], [/\b(dusk|sunset|senja|sore|evening)\b/i, 'dusk'],
   [/\b(dawn|sunrise|pagi|fajar|morning)\b/i, 'morning'], [/\b(noon|siang|midday|day)\b/i, 'day']];
 
-export const LOOKS = {   // light setups; world.js turns these into an HDR sky, a sun with shadows, fog and grade
-  day:     { sky: ['#9ec7ee', '#eef3f6'], sun: { elevation: 52, azimuth: 35, color: '#fff4e0', intensity: 3.2 }, hdrIntensity: 1.0, fog: ['#cfdbe4', 0.006], exposure: 1.0, grade: 'neutral' },
-  morning: { sky: ['#a9c4e0', '#f6dcc0'], sun: { elevation: 18, azimuth: 70, color: '#ffd9a8', intensity: 2.8 }, hdrIntensity: 0.8, fog: ['#e8d8c6', 0.008], exposure: 1.05, grade: 'warm' },
-  dusk:    { sky: ['#47507a', '#f29a5c'], sun: { elevation: 7, azimuth: -60, color: '#ffae6e', intensity: 2.6 }, hdrIntensity: 0.6, fog: ['#b08070', 0.011], exposure: 1.1, grade: 'warm' },
-  night:   { sky: ['#0b1224', '#22304e'], sun: { elevation: 40, azimuth: 120, color: '#8fa6d8', intensity: 0.6 }, hdrIntensity: 0.25, fog: ['#141c2e', 0.016], exposure: 1.25, grade: 'cool' },
-  interior:{ sky: ['#c9c2b4', '#efe6d6'], sun: { elevation: 38, azimuth: 25, color: '#ffe8c8', intensity: 2.4 }, hdrIntensity: 0.7, fog: ['#d8cdbb', 0.004], exposure: 1.0, grade: 'warm', room: true },
+export const LOOKS = {   // light, weather and atmosphere per time of day; world.js builds sky, sun, probe, haze, lens from these
+  // weather: clouds (cover 0..1), cloudColor, cloudDark, wet (0..1 puddles and darkened ground), wind (leaf sway)
+  // atmos: mist (drifting ground mist), height (haze falloff per metre), shafts (sun rays), dof (lens blur in px at infinity)
+  day:      { sky: ['#7fb0e6', '#e6eef5'], sun: { elevation: 52, azimuth: 35, color: '#fff4e0', intensity: 3.2 }, fog: ['#c9d8e6', 0.006], exposure: 1.0, grade: 'neutral',
+              weather: { clouds: 0.38 }, atmos: { mist: 0.25, height: 0.1, shafts: 0.25, dof: 2.5 } },
+  morning:  { sky: ['#8fb2d8', '#f4d6b6'], sun: { elevation: 16, azimuth: 70, color: '#ffd29a', intensity: 2.8 }, fog: ['#e6d3bf', 0.01], exposure: 1.05, grade: 'warm',
+              weather: { clouds: 0.45, cloudColor: '#f4e2d0' }, atmos: { mist: 0.9, height: 0.22, shafts: 0.6, dof: 3 }, dust: 0.7 },
+  dusk:     { sky: ['#3d4a78', '#f09458'], sun: { elevation: 7, azimuth: -60, color: '#ffa260', intensity: 2.6 }, fog: ['#b07a68', 0.011], exposure: 1.1, grade: 'warm',
+              weather: { clouds: 0.55, cloudColor: '#f2a882', cloudDark: 0.45 }, atmos: { mist: 0.6, height: 0.15, shafts: 0.7, dof: 3 } },
+  night:    { sky: ['#070d1c', '#1c2944'], sun: { elevation: 40, azimuth: 120, color: '#8fa6d8', intensity: 0.6 }, fog: ['#141c2e', 0.016], exposure: 1.25, grade: 'cool',
+              weather: { clouds: 0.6, cloudColor: '#39425a', cloudDark: 0.3, wet: 0.85 }, atmos: { mist: 0.7, height: 0.2, shafts: 0, dof: 3 } },
+  overcast: { sky: ['#8f99a4', '#cdd2d6'], sun: { elevation: 45, azimuth: 30, color: '#e8ecf0', intensity: 2.0 }, fog: ['#bfc5cb', 0.012], exposure: 1.1, grade: 'cool',
+              weather: { clouds: 0.95, cloudColor: '#c9cccf', cloudDark: 0.6, wet: 0.5, wind: 1.6 }, atmos: { mist: 0.8, height: 0.15, shafts: 0, dof: 2.5 } },
+  interior: { sky: ['#9fb6cc', '#efe6d6'], sun: { elevation: 34, azimuth: 25, color: '#ffe8c8', intensity: 2.6 }, fog: ['#d8cdbb', 0.004], exposure: 1.0, grade: 'warm', room: true,
+              weather: { clouds: 0.3 }, atmos: { mist: 0.1, height: 0.3, shafts: 0.5, dof: 3.5 }, dust: 1 },
 };
 
 const r3 = (v) => v.map(x => +(+x).toFixed(4));
@@ -104,7 +113,7 @@ function room(b, { w = 8, d = 8, floor = 'floor_wood', windows = [1], doors = []
   for (let z = -hd + 2; z < hd; z += 4) { ids.push(b.place('wall', { pos: [-hw, 0, z], rot: 90, layer: 'back' })); ids.push(b.place('wall', { pos: [hw, 0, z], rot: -90, layer: 'back' })); }
   if (wallColor) for (const id of ids) if (b.get(id).asset.startsWith('wall')) b.setMaterial(id, 'plaster', { color: wallColor });
   // ceiling: painted boards at 3 m; it casts no shadow, so the sun still models the room like a skylight would
-  for (let x = -hw + 2; x < hw; x += 4) for (let z = -hd + 2; z < hd; z += 4) b.place('floor_wood', { pos: [x, 3.03, z], rot: [180, 0, 0], castShadow: false, layer: 'back', material: { '*': { color: '#e9e4da', roughness: 0.85, detail: 'plaster' } } });
+  for (let x = -hw + 2; x < hw; x += 4) for (let z = -hd + 2; z < hd; z += 4) b.place('floor_wood', { pos: [x, 3.03, z], rot: [180, 0, 0], castShadow: false, layer: 'back', material: { '*': { color: '#ece8e0', roughness: 0.9, texture: 'none' } } });   // plain painted ceiling
   return ids;
 }
 RECIPES.bedroom = Object.assign((b, { time } = {}) => {
@@ -116,6 +125,7 @@ RECIPES.bedroom = Object.assign((b, { time } = {}) => {
   b.place('table', { pos: [2.6, 0, 1.6], rot: -90, layer: 'mid' }); b.place('chair', { pos: [1.85, 0, 1.6], rot: 90, layer: 'mid' }); b.place('computer', { pos: [2.6, 0.75, 1.6], rot: -90, layer: 'mid' });
   b.place('bookshelf', { pos: [-3.75, 0, 1.0], rot: 90, layer: 'mid' }); b.place('painting', { pos: [-0.6, 1.95, -3.92], layer: 'back' }); b.place('painting', { pos: [-3.92, 1.8, -1.6], rot: 90, scale: 0.8, layer: 'back' });
   b.place('ceiling_lamp', { pos: [0, 3.0, -1], layer: 'mid' }); b.place('plant', { pos: [-3.4, 0, -3.4], layer: 'mid' });
+  b.place('curtains', { pos: [2, 0, -3.92], layer: 'back' }); b.place('wall_shelf', { pos: [-3.92, 1.55, -1.0], rot: 90, layer: 'back' }); b.place('wall_clock', { pos: [2.6, 2.45, -3.92], layer: 'back' });
   b.place('crate', { pos: [3.3, 0, 3.3], rot: 20, scale: 0.7, layer: 'fore' }); b.place('plant', { pos: [-3.2, 0, 3.4], scale: 1.2, layer: 'fore' });
 }, { camera: { start: 0, end: 6, type: 'dolly', from: { pos: [1.8, 1.6, 6.4], target: [-0.6, 0.9, -2.2], fov: 42 }, to: { pos: [0.9, 1.5, 4.6], target: [-0.6, 0.9, -2.4], fov: 40 } } });
 
@@ -125,6 +135,7 @@ RECIPES.living_room = Object.assign((b, { time } = {}) => {
   b.place('bookshelf', { pos: [-3.75, 0, -2.6], rot: 90, layer: 'mid' }); b.place('bookshelf', { pos: [-3.75, 0, -1.6], rot: 90, layer: 'mid' }); b.place('plant', { pos: [3.3, 0, -3.3], layer: 'mid' });
   b.place('desk_lamp', { pos: [0.3, 0.45, -1.2], layer: 'mid' }); b.place('painting', { pos: [0, 2.1, -3.92], scale: 1.4, layer: 'back' }); b.place('ceiling_lamp', { pos: [0, 3, -1.2] });
   b.place('chair', { pos: [2.2, 0, -0.8], rot: -110, layer: 'mid' }); b.place('plant', { pos: [-3.2, 0, 3.3], scale: 1.3, layer: 'fore' });
+  b.place('curtains', { pos: [-2, 0, -3.92], layer: 'back' }); b.place('curtains', { pos: [2, 0, -3.92], layer: 'back' }); b.place('wall_shelf', { pos: [3.92, 1.5, -1.5], rot: -90, layer: 'back' });
 }, { camera: { start: 0, end: 6, type: 'pan', from: { pos: [0, 1.5, 5.5], target: [-1.5, 1.0, -2.5], fov: 40 }, to: { pos: [0, 1.5, 5.5], target: [1.2, 1.0, -2.5], fov: 40 } } });
 
 RECIPES.office = Object.assign((b, { time } = {}) => {
@@ -137,6 +148,7 @@ RECIPES.office = Object.assign((b, { time } = {}) => {
   b.row('filing_cabinet', [-4.0, 0, -3.6], [0.5, 0, 0], 4, { layer: 'back' }); b.place('water_cooler', { pos: [5.4, 0, -3.5], layer: 'back' }); b.place('bookshelf', { pos: [2.2, 0, -3.75], layer: 'back' }); b.place('bookshelf', { pos: [3.15, 0, -3.75], layer: 'back' });
   b.place('plant', { pos: [-5.5, 0, -3.4], layer: 'back' }); b.place('plant', { pos: [5.4, 0, 3.4], scale: 1.3, layer: 'fore' }); b.place('painting', { pos: [0, 2.1, -3.92], scale: 1.3, layer: 'back' });
   b.row('ceiling_lamp', [-3, 3, -0.8], [3, 0, 0], 3); b.place('crate', { pos: [-5.2, 0, 3.0], rot: 15, scale: 0.8, layer: 'fore' });
+  b.place('wall_clock', { pos: [-2, 2.45, -3.92], layer: 'back' }); b.place('wall_shelf', { pos: [5.92, 1.6, 0.5], rot: -90, layer: 'back' }); b.row('curtains', [-4, 0, -3.92], [8, 0, 0], 2, { layer: 'back' });
 }, { camera: { start: 0, end: 6, type: 'dolly', from: { pos: [-4.5, 1.7, 6.5], target: [0, 0.9, -1], fov: 42 }, to: { pos: [-2.5, 1.6, 5.0], target: [0.5, 0.9, -1.2], fov: 40 } } });
 
 RECIPES.bank = Object.assign((b, { time } = {}) => {
@@ -149,21 +161,31 @@ RECIPES.bank = Object.assign((b, { time } = {}) => {
   b.place('computer', { pos: [4.35, 0.75, 0.4], rot: -90 }); b.row('bench', [-5.4, 0, -0.4], [0, 0, 2.0], 2, { rot: 90, layer: 'mid' }); b.place('plant', { pos: [-5.4, 0, 3.3], scale: 1.4, layer: 'fore' });
   b.place('plant', { pos: [5.4, 0, 3.3], scale: 1.4, layer: 'fore' }); b.place('water_cooler', { pos: [5.4, 0, -1.6], rot: -90, layer: 'back' }); b.row('ceiling_lamp', [-4, 3, 0], [2.67, 0, 0], 4);
   b.place('painting', { pos: [-3.5, 2.1, -3.92], scale: 1.3, layer: 'back' }); b.place('rug', { pos: [-1, 0, 2], scale: [1.6, 1, 1.4], layer: 'mid' });
+  b.row('stanchion', [-1.4, 0, 1.5], [1.75, 0, 0], 2, { layer: 'mid' }); b.place('wall_clock', { pos: [1.8, 2.55, -3.92], scale: 1.4, layer: 'back' }); b.place('curtains', { pos: [-4, 0, -3.92], layer: 'back' });
 }, { camera: { start: 0, end: 6, type: 'dolly', from: { pos: [0, 1.6, 7.2], target: [0.5, 1.2, -2.2], fov: 42 }, to: { pos: [1.2, 1.5, 4.8], target: [1.4, 1.2, -2.6], fov: 38 } } });
 
 RECIPES.street = Object.assign((b, { time } = {}) => {
   b.setLook(time || 'day'); b.doc.name = b.doc.name === 'scene' ? 'street' : b.doc.name;
-  // the road runs along X; buildings line the far side (background), props on the near sidewalk (foreground)
-  b.row('ground_paving', [-20, -0.01, -20], [40, 0, 0], 2, { layer: 'back' });
-  b.row('road', [-14, 0, 0], [4, 0, 0], 8, { rot: 90, layer: 'mid' });   // rot 90: segment length along X
-  b.row('sidewalk', [-14, 0, -5.25], [4, 0, 0], 8, { rot: 90, layer: 'mid' }); b.row('sidewalk', [-14, 0, 5.25], [4, 0, 0], 8, { rot: -90, layer: 'fore' });   // curb (-X local) toward the road
-  b.row('building', [-14, 0, -10], [8.6, 0, 0], 4, { layer: 'back' }); b.row('building', [-9.7, 0, -19], [8.6, 0, 0], 3, { scale: [1, 1.3, 1], layer: 'back' });
-  b.row('lamp_post', [-12, 0, -4.4], [8, 0, 0], 4, { rot: -90, layer: 'mid' }); b.row('lamp_post', [-8, 0, 4.4], [8, 0, 0], 3, { rot: 90, layer: 'fore' });
-  b.row('tree', [-16, 0, -5.6], [8, 0, 0], 5, { layer: 'mid' }); b.place('bench', { pos: [-2, 0, -5.4], layer: 'mid' }); b.place('bench', { pos: [6, 0, -5.4], layer: 'mid' });
-  b.place('trash_bin', { pos: [-0.6, 0, -5.4], layer: 'mid' }); b.place('hydrant', { pos: [2.2, 0, 4.6], layer: 'fore' }); b.place('trash_bin', { pos: [-4.4, 0, 4.7], layer: 'fore' });
-  b.place('car', { pos: [10, 0, -1.8], layer: 'mid' }); b.place('car', { pos: [7, 0, 2.0], rot: 180, layer: 'mid' }); b.setMaterial(b.doc.objects.at(-1).id, 'car_paint', { color: '#2d5f8a' });
-  b.row('crate', [10.5, 0, -6.2], [0.7, 0, 0.1], 3, { layer: 'mid' }); b.place('plant', { pos: [-1.0, 0.15, -6.6], scale: 1.3, layer: 'mid' });
-}, { camera: { start: 0, end: 6, type: 'dolly', from: { pos: [-6, 1.8, 11], target: [0, 1.4, -2], fov: 40 }, to: { pos: [-1, 1.6, 9], target: [1, 1.4, -3], fov: 36 } } });
+  // a street canyon: road along X, apartment blocks with shops on both sides, sidewalks with trees, lamps and clutter
+  b.row('ground_paving', [-20, -0.01, -20], [40, 0, 0], 2, { layer: 'back' }); b.row('ground_paving', [-20, -0.01, 20], [40, 0, 0], 2, { layer: 'back' });
+  b.row('road', [-18, 0, 0], [4, 0, 0], 10, { rot: 90, layer: 'mid' });   // rot 90: segment length along X
+  b.row('sidewalk', [-18, 0, -5.25], [4, 0, 0], 10, { rot: 90, layer: 'mid' }); b.row('sidewalk', [-18, 0, 5.25], [4, 0, 0], 10, { rot: -90, layer: 'fore' });   // curb toward the road
+  b.row('apartment', [-16.8, 0, -10.5], [8.4, 0, 0], 5, { layer: 'back' }); b.row('apartment', [-12.6, 0, 10.5], [8.4, 0, 0], 4, { rot: 180, layer: 'back' });
+  b.row('building', [-13, 0, -24], [9, 0, 0], 4, { scale: [1, 1.6, 1], layer: 'back' });   // taller blocks behind, for the skyline
+  b.place('apartment', { pos: [27, 0, -3], rot: -90, layer: 'back' }); b.place('building', { pos: [27, 0, 5.5], rot: -90, scale: [1, 1.4, 1], layer: 'back' });   // the far end closes the vista
+  b.place('building', { pos: [-27, 0, 0], rot: 90, scale: [1, 1.2, 1], layer: 'back' });
+  b.row('lamp_post', [-14, 0, -4.4], [8, 0, 0], 5, { rot: -90, layer: 'mid' }); b.row('lamp_post', [-10, 0, 4.4], [8, 0, 0], 4, { rot: 90, layer: 'fore' });
+  b.row('tree_oak', [-18, 0, -5.7], [8, 0, 0], 5, { layer: 'mid' }); b.row('tree_oak', [-14, 0, 5.7], [8, 0, 0], 4, { rot: 140, layer: 'fore' });
+  b.row('bollard', [-3.0, 0.15, -4.35], [1.1, 0, 0], 4, { layer: 'mid' }); b.place('bench', { pos: [-6, 0.15, -6.1], layer: 'mid' }); b.place('bench', { pos: [6, 0.15, -6.1], layer: 'mid' });
+  b.place('trash_bin', { pos: [-4.6, 0.15, -6.2], layer: 'mid' }); b.place('mailbox', { pos: [3.4, 0.15, -6.1], layer: 'mid' }); b.place('street_sign', { pos: [9.6, 0.15, -4.5], layer: 'mid' });
+  b.place('hydrant', { pos: [1.2, 0.15, 4.6], layer: 'fore' }); b.place('trash_bin', { pos: [-6.4, 0.15, 4.7], layer: 'fore' }); b.place('bush', { pos: [-10.6, 0.15, 6.2], layer: 'fore' });
+  b.place('manhole', { pos: [-1.5, 0, 1.6], layer: 'mid' }); b.place('manhole', { pos: [9, 0, -1.2], layer: 'mid' });
+  b.place('car', { pos: [2.5, 0, -3.0], layer: 'mid' }); b.place('car', { pos: [-9, 0, 3.0], rot: 180, layer: 'mid' }); b.setMaterial(b.doc.objects.at(-1).id, 'car_paint', { color: '#2d5f8a' });
+  b.place('car', { pos: [13, 0, -3.0], layer: 'back' }); b.setMaterial(b.doc.objects.at(-1).id, 'car_paint', { color: '#d8c9a0' });
+  b.row('crate', [10.5, 0.15, -6.3], [0.7, 0, 0.1], 3, { layer: 'mid' }); b.place('plant', { pos: [-1.0, 0.15, -6.3], scale: 1.3, layer: 'mid' }); b.place('plant', { pos: [1.4, 0.15, -6.3], scale: 1.3, layer: 'mid' });
+  (b.doc.effects ||= []).push({ type: 'steam', pos: [-1.5, 0, 1.6] });
+  if (time === 'night') b.doc.effects.push({ type: 'flicker', pos: [2, 4, 4.4], seed: 3 });
+}, { camera: { start: 0, end: 6, type: 'dolly', from: { pos: [-15, 1.6, 1.4], target: [6, 3.4, -0.6], fov: 46 }, to: { pos: [-11.5, 1.55, 1.0], target: [7, 3.2, -0.9], fov: 44 } } });
 
 RECIPES.house = Object.assign((b, { time } = {}) => {
   b.setLook(time || 'morning'); b.doc.name = b.doc.name === 'scene' ? 'house' : b.doc.name;
@@ -175,7 +197,9 @@ RECIPES.house = Object.assign((b, { time } = {}) => {
   b.place('wall', { pos: [4, 0, 1], rot: 90 }); b.place('wall', { pos: [4, 0, -2], rot: 90, scale: [0.5, 1, 1] });
   b.place('roof', { pos: [0, 3, 0], rot: 90 });   // roof is 6 x 8: turned, its 8 m runs along the house
   b.row('floor_wood', [-2, 0.001, -1], [4, 0, 0], 2); b.place('floor_wood', { pos: [-2, 0.001, 1], scale: [1, 1, 0.5] }); b.place('floor_wood', { pos: [2, 0.001, 1], scale: [1, 1, 0.5] }); b.place('stairs', { pos: [2, 0, 3.9], scale: [1.2, 0.08, 0.6] });
-  b.scatter('tree', 6, [-14, -14, 14, -6], { seed: 7, minGap: 4, layer: 'back' }); b.row('tree', [-9, 0, 2], [18, 0, 0], 2, { layer: 'mid' });
+  b.scatter('tree_oak', 7, [-16, -16, 16, -7], { seed: 7, minGap: 4, layer: 'back' }); b.row('tree_oak', [-9, 0, 2], [18, 0, 0], 2, { layer: 'mid' });
+  b.row('fence', [-6.5, 0, 6.2], [3, 0, 0], 3, { layer: 'fore' }); b.row('fence', [3.5, 0, 6.2], [3, 0, 0], 2, { layer: 'fore' }); b.place('mailbox', { pos: [1.4, 0, 6.6], layer: 'fore' });
+  b.row('bush', [-3.4, 0, 3.8], [1.3, 0, 0], 3, { layer: 'mid' }); b.place('bush', { pos: [3.6, 0, 3.8], layer: 'mid' }); b.row('sidewalk', [2, 0.005, 4.6], [0, 0, 1.6], 1, { scale: [0.5, 0.2, 0.45] });
   b.row('sidewalk', [-6, 0, 7.4], [4, 0, 0], 4, { rot: 90, scale: [0.6, 0.4, 1], layer: 'fore' }); b.place('bench', { pos: [-5.5, 0, 5], rot: 30, layer: 'fore' });
   b.place('plant', { pos: [3.2, 0, 3.7], layer: 'mid' }); b.place('plant', { pos: [0.8, 0, 3.7], layer: 'mid' }); b.place('crate', { pos: [5.2, 0, 2.2], rot: 12, layer: 'mid' });
   b.place('lamp_post', { pos: [6.5, 0, 6], rot: 180, layer: 'fore' }); b.place('trash_bin', { pos: [5.4, 0, 3.4], layer: 'mid' }); b.place('treehouse', { pos: [9, 0, -4], rot: -30, layer: 'back' });

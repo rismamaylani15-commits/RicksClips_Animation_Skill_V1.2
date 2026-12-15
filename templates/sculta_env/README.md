@@ -1,6 +1,6 @@
 # Sculta environments (three.js r187)
 
-Cinematic 3D sets built only from the Sculta asset library, with Rigby2D characters acting in them.
+Cinematic 3D sets built only from the Sculta asset library (53 assets), with Rigby2D characters acting in them.
 
 ```
 cd templates/sculta_env && npm install          # three 0.187.0 + playwright
@@ -36,13 +36,29 @@ Scene JSON: `look` (sky, sun, fog, exposure, grade), `objects` (`id, asset, pos,
 
 Recipes lay out foreground, midground and background (`layer`), and add an establishing shot.
 
-## Look (`env/world.js`)
-- PBR: the Sculta materials, plus a procedural detail layer in the shader picked from the material name (wood grain, plaster,
-  brick bond, concrete/asphalt speckle, fabric weave, brushed metal). The layer adds bump, roughness breakup and a grime band at the floor. `detail` overrides it.
-- HDR light: a procedural equirect HDR sky (sun disc about 40x the sky) through PMREM as environment and background, or `look.hdri` = an `.hdr` file.
-- One sun with PCF shadows fitted to the set, a sky/ground fill, warm practical point lights at lamp assets (up to 8), and exponential fog for depth.
-- Post: GTAO ambient occlusion, light bloom (HDR highlights only), grade (neutral/warm/cool) + vignette, ACES tone mapping.
-- Speed: an asset used 3+ times without material overrides is one `InstancedMesh` per part. Other objects are `THREE.LOD` (full detail -> Sculta lod1). GLBs load once and share geometry; materials are cloned only when overridden.
+## Look
+- **Materials** (`env/materials.js`): every Sculta material keeps its colour, roughness and metalness. A PBR texture set picked from the material name is added on top. Sets: brick, plaster, concrete, asphalt, wood, wood_floor, metal_painted, metal_brushed, fabric, ceramic, marble, roof_tile, grass, bark, plastic, rubber.
+  - Each set has an albedo detail map (its mean is divided out), a normal map and ORM (AO, roughness, metalness). Sets are 1024 px and seamless, made by `assets/make_textures.py` (run by `render.mjs` when missing).
+  - Sculta GLBs carry no UVs, so the sets are mapped triplanar in world space at their real tile size. `albedoStrength` and `normalStrength` in `textures/sets.json` tune each set.
+  - Glass is physical transmission. Building windows are dark glass, and some light up at night.
+  - Leaves sway in the wind. Wet weather darkens ground and makes mirror puddles. Every wall has a grime band at the floor.
+  - Override per object: `material: { name: { color, roughness, metalness, texture: '<set>' | 'none' } }`.
+- **Light** (`env/sky.js`): an HDR sky dome (sun disc, glow, horizon haze) with fbm clouds that drift. It becomes the PMREM environment; `look.hdri` can name a real `.hdr` instead.
+  - A reflection probe (CubeCamera in the lit set) then replaces the environment. It gives local reflections and one bounce of light from walls and floor (a GI approximation).
+  - One sun casts PCF shadows fitted to the set (softer under cloud), with a sky fill and practical lamps at lamp assets, which can flicker.
+- **Looks** (`builder.js` LOOKS): day, morning, dusk, night, overcast, interior. Each sets the sun, sky, fog, weather (`clouds`, `wet`, `wind`) and atmosphere (`mist`, `height`, `shafts`, `dof`). Story words such as hujan, malam, pagi or senja pick one.
+- **Post** (`env/atmos.js`, `world.js`):
+  1. GTAO.
+  2. Character cards, drawn after AO.
+  3. Atmosphere: aerial perspective with height falloff, drifting ground mist, sun in-scatter and screen-space light shafts.
+  4. Depth of field from a depth prepass: focus on the camera's subject, gathered bokeh, character silhouettes exact.
+  5. Bloom, then grade, vignette and fine grain, then ACES.
+- **Effects** (`env/effects.js`, scene `effects`): dust motes (`look.dust`), `{ type: 'steam' | 'smoke', pos }` plumes, and `{ type: 'flicker', pos }` for the nearest lamp. All run on scene time, so renders are deterministic.
+- **Speed**:
+  - Instanced repeats, LODs from Sculta decimate, and frustum culling.
+  - Shadow map updated once per frame (`autoUpdate` off).
+  - Textures loaded once per set, with anisotropy and mipmaps.
+  - Shared programs per material kind, and the probe rendered once at build.
 
 ## Camera (`env/camera.js`)
 Shots: `static, dolly, pan, tilt, zoom, orbit, follow` with `from/to` (pos, target, fov), `ease`, `blend` (seconds of smooth move from the previous shot; 0 = cut) and `handheld` drift.
@@ -53,7 +69,7 @@ Shots: `static, dolly, pan, tilt, zoom, orbit, follow` with `from/to` (pos, targ
 - The Rigby2D runtime (`templates/rigby2d_core`) poses the rig each frame (IK, attachments, faces, visemes). The pose is drawn into a canvas texture on a card in the world.
 - Root motion moves the card along `dir`, so planted feet stay planted. The card turns to the camera around Y and mirrors when walking screen-left.
 - The card is lit by the same sun, sky and lamps, with a rim on the silhouette edge facing the sun. An invisible sun-facing copy casts the real silhouette shadow, and a soft contact shadow sits under the feet.
-- Cards are hidden from GTAO's depth pass, which ignores `alphaTest` and would otherwise darken a rectangle around them.
+- Cards live on layer 1. A cards pass draws them after GTAO and tests them against the set's depth, so the set's AO never prints on a character and objects in front still hide it. The depth prepass gives them exact silhouettes for haze and depth of field.
 
 ## Page API (for agents in a browser)
 `env/page.html?scene=/sculta_env/scenes/x.json&w=720&h=1280`. It exposes `window.ENV` (world, chars, cine, doc, builder, stats) and `window.renderAt(t, dt)`, which returns draw calls and triangles.

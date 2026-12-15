@@ -1,0 +1,4 @@
+# Street name sign 2.8 m on a pole
+pole = cyl(0.035, 2.8, segs=12, z0=0) | add(sphere(0.045, segs=10, rings=6, at=(0, 0, 2.8))) | mat("iron", color=(0.20, 0.22, 0.23), metallic=0.7, roughness=0.5)
+plate = box(0.9, 0.03, 0.22, z0=2.45) | bevel(outer_rim, 0.01) | add(box(0.03, 0.9, 0.22, z0=2.15)) | mat("sign_green", color=(0.08, 0.36, 0.20), roughness=0.4)
+text = text3d("MAIN ST", height=0.12, depth=0.008) | rot(90, 0, 0) | align(x, center, 0) | align(z, center, 2.56) | align(y, max, -0.016) | mat("paint_white", color=(0.95, 0.95, 0.92), roughness=0.5)

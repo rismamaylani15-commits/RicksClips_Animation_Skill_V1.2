@@ -3,22 +3,32 @@
  "name": "house",
  "look": {
   "sky": [
-   "#a9c4e0",
-   "#f6dcc0"
+   "#8fb2d8",
+   "#f4d6b6"
   ],
   "sun": {
-   "elevation": 18,
+   "elevation": 16,
    "azimuth": 70,
-   "color": "#ffd9a8",
+   "color": "#ffd29a",
    "intensity": 2.8
   },
-  "hdrIntensity": 0.8,
   "fog": [
-   "#e8d8c6",
-   0.008
+   "#e6d3bf",
+   0.01
   ],
   "exposure": 1.05,
   "grade": "warm",
+  "weather": {
+   "clouds": 0.45,
+   "cloudColor": "#f4e2d0"
+  },
+  "atmos": {
+   "mist": 0.9,
+   "height": 0.22,
+   "shafts": 0.6,
+   "dof": 3
+  },
+  "dust": 0.7,
   "preset": "morning"
  },
  "objects": [
@@ -370,12 +380,12 @@
    ]
   },
   {
-   "id": "tree_19",
-   "asset": "tree",
+   "id": "tree_oak_19",
+   "asset": "tree_oak",
    "pos": [
-    -6.1617,
+    -7.042,
     0,
-    -12.5733
+    -14.3949
    ],
    "rot": [
     0,
@@ -390,12 +400,12 @@
    "layer": "back"
   },
   {
-   "id": "tree_20",
-   "asset": "tree",
+   "id": "tree_oak_20",
+   "asset": "tree_oak",
    "pos": [
-    2.2333,
+    2.5524,
     0,
-    -13.6829
+    -15.6433
    ],
    "rot": [
     0,
@@ -410,12 +420,12 @@
    "layer": "back"
   },
   {
-   "id": "tree_21",
-   "asset": "tree",
+   "id": "tree_oak_21",
+   "asset": "tree_oak",
    "pos": [
-    1.1924,
+    1.3628,
     0,
-    -9.5939
+    -11.0432
    ],
    "rot": [
     0,
@@ -430,12 +440,12 @@
    "layer": "back"
   },
   {
-   "id": "tree_22",
-   "asset": "tree",
+   "id": "tree_oak_22",
+   "asset": "tree_oak",
    "pos": [
-    12.9615,
+    14.8131,
     0,
-    -11.7003
+    -13.4129
    ],
    "rot": [
     0,
@@ -450,12 +460,12 @@
    "layer": "back"
   },
   {
-   "id": "tree_23",
-   "asset": "tree",
+   "id": "tree_oak_23",
+   "asset": "tree_oak",
    "pos": [
-    -13.7461,
+    -15.7098,
     0,
-    -12.0365
+    -13.791
    ],
    "rot": [
     0,
@@ -470,12 +480,12 @@
    "layer": "back"
   },
   {
-   "id": "tree_24",
-   "asset": "tree",
+   "id": "tree_oak_24",
+   "asset": "tree_oak",
    "pos": [
-    8.1019,
+    9.2594,
     0,
-    -13.484
+    -15.4195
    ],
    "rot": [
     0,
@@ -490,8 +500,28 @@
    "layer": "back"
   },
   {
-   "id": "tree_25",
-   "asset": "tree",
+   "id": "tree_oak_25",
+   "asset": "tree_oak",
+   "pos": [
+    8.7456,
+    0,
+    -11.2251
+   ],
+   "rot": [
+    0,
+    -153.33833444863558,
+    0
+   ],
+   "scale": [
+    0.851460398407653,
+    0.851460398407653,
+    0.851460398407653
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "tree_oak_26",
+   "asset": "tree_oak",
    "pos": [
     -9,
     0,
@@ -510,8 +540,8 @@
    "layer": "mid"
   },
   {
-   "id": "tree_26",
-   "asset": "tree",
+   "id": "tree_oak_27",
+   "asset": "tree_oak",
    "pos": [
     9,
     0,
@@ -530,7 +560,226 @@
    "layer": "mid"
   },
   {
-   "id": "sidewalk_27",
+   "id": "fence_28",
+   "asset": "fence",
+   "pos": [
+    -6.5,
+    0,
+    6.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "fence_29",
+   "asset": "fence",
+   "pos": [
+    -3.5,
+    0,
+    6.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "fence_30",
+   "asset": "fence",
+   "pos": [
+    -0.5,
+    0,
+    6.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "fence_31",
+   "asset": "fence",
+   "pos": [
+    3.5,
+    0,
+    6.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "fence_32",
+   "asset": "fence",
+   "pos": [
+    6.5,
+    0,
+    6.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "mailbox_33",
+   "asset": "mailbox",
+   "pos": [
+    1.4,
+    0,
+    6.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "bush_34",
+   "asset": "bush",
+   "pos": [
+    -3.4,
+    0,
+    3.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "bush_35",
+   "asset": "bush",
+   "pos": [
+    -2.1,
+    0,
+    3.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "bush_36",
+   "asset": "bush",
+   "pos": [
+    -0.8,
+    0,
+    3.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "bush_37",
+   "asset": "bush",
+   "pos": [
+    3.6,
+    0,
+    3.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "sidewalk_38",
+   "asset": "sidewalk",
+   "pos": [
+    2,
+    0.005,
+    4.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.5,
+    0.2,
+    0.45
+   ]
+  },
+  {
+   "id": "sidewalk_39",
    "asset": "sidewalk",
    "pos": [
     -6,
@@ -550,7 +799,7 @@
    "layer": "fore"
   },
   {
-   "id": "sidewalk_28",
+   "id": "sidewalk_40",
    "asset": "sidewalk",
    "pos": [
     -2,
@@ -570,7 +819,7 @@
    "layer": "fore"
   },
   {
-   "id": "sidewalk_29",
+   "id": "sidewalk_41",
    "asset": "sidewalk",
    "pos": [
     2,
@@ -590,7 +839,7 @@
    "layer": "fore"
   },
   {
-   "id": "sidewalk_30",
+   "id": "sidewalk_42",
    "asset": "sidewalk",
    "pos": [
     6,
@@ -610,7 +859,7 @@
    "layer": "fore"
   },
   {
-   "id": "bench_31",
+   "id": "bench_43",
    "asset": "bench",
    "pos": [
     -5.5,
@@ -630,7 +879,7 @@
    "layer": "fore"
   },
   {
-   "id": "plant_32",
+   "id": "plant_44",
    "asset": "plant",
    "pos": [
     3.2,
@@ -650,7 +899,7 @@
    "layer": "mid"
   },
   {
-   "id": "plant_33",
+   "id": "plant_45",
    "asset": "plant",
    "pos": [
     0.8,
@@ -670,7 +919,7 @@
    "layer": "mid"
   },
   {
-   "id": "crate_34",
+   "id": "crate_46",
    "asset": "crate",
    "pos": [
     5.2,
@@ -690,7 +939,7 @@
    "layer": "mid"
   },
   {
-   "id": "lamp_post_35",
+   "id": "lamp_post_47",
    "asset": "lamp_post",
    "pos": [
     6.5,
@@ -710,7 +959,7 @@
    "layer": "fore"
   },
   {
-   "id": "trash_bin_36",
+   "id": "trash_bin_48",
    "asset": "trash_bin",
    "pos": [
     5.4,
@@ -730,7 +979,7 @@
    "layer": "mid"
   },
   {
-   "id": "treehouse_37",
+   "id": "treehouse_49",
    "asset": "treehouse",
    "pos": [
     9,

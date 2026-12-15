@@ -1,0 +1,2 @@
+# Cast iron bollard 0.95 m
+post = cyl(0.09, 0.8, segs=20, z0=0) | add(cyl(0.11, 0.06, segs=20, z0=0.0)) | add(cyl(0.1, 0.05, segs=20, z0=0.62)) | add(sphere(0.1, segs=16, rings=8, at=(0, 0, 0.8))) | mat("iron", color=(0.12, 0.13, 0.14), metallic=0.8, roughness=0.45)

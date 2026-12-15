@@ -1,0 +1,3 @@
+# Manhole cover 0.7 m in a frame, flush with the road (top at z = 0.004)
+frame = cyl(0.42, 0.02, segs=40, z0=-0.016) | mat("iron", color=(0.18, 0.18, 0.18), metallic=0.8, roughness=0.6)
+cover = cyl(0.35, 0.02, segs=40, z0=-0.012) | cut(box(0.6, 0.025, 0.02, z0=-0.002, at=[(0, -0.24 + i*0.08, 0) for i in range(7)])) | mat("iron_cover", color=(0.24, 0.23, 0.22), metallic=0.8, roughness=0.55)

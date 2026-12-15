@@ -7,8 +7,8 @@ for (const r of SceneBuilder.recipes()) { const b = new SceneBuilder(cat, { name
 const RIG = '../characters/garbo.rigby';
 
 // street: Garbo walks along the far sidewalk; the camera tracks him, then blends to a wide static as he stops
-{ const b = new SceneBuilder(cat, { name: 'street_walk' }); b.recipe('street', { time: 'dusk' }); b.doc.camera.shots = [];
-  b.addCharacter('garbo', RIG, { pos: [-6, 0.15, -5.0], dir: 0, clips: [{ anim: 'walk', at: 0, loop: true }, { anim: 'idle', at: 5, loop: true }] });
+{ const b = new SceneBuilder(cat, { name: 'street_walk' }); b.recipe('street', { time: 'morning' }); b.doc.camera.shots = [];
+  b.addCharacter('garbo', RIG, { pos: [-7, 0.15, -5.0], dir: 0, clips: [{ anim: 'walk', at: 0, loop: true }, { anim: 'idle', at: 5, loop: true }] });
   b.shot({ start: 0, end: 5, type: 'follow', follow: 'garbo', offset: [-1.2, 1.35, 6.5], look: [0, 1.05, 0], lead: 0.5, fov: 36 });
   b.shot({ start: 5, end: 8, type: 'dolly', blend: 1.2, from: { pos: [-3, 1.5, 5], target: [-3.3, 1.2, -5], fov: 40 }, to: { pos: [-3.5, 1.4, 3.6], target: [-3.4, 1.15, -5], fov: 36 } });
   save(b, 'street_walk'); }

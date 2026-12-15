@@ -7,12 +7,11 @@
    "#eef1f2"
   ],
   "sun": {
-   "elevation": 38,
+   "elevation": 34,
    "azimuth": 25,
    "color": "#f2f4ff",
-   "intensity": 2.4
+   "intensity": 2.6
   },
-  "hdrIntensity": 0.7,
   "fog": [
    "#d8cdbb",
    0.004
@@ -20,6 +19,16 @@
   "exposure": 1,
   "grade": "neutral",
   "room": true,
+  "weather": {
+   "clouds": 0.3
+  },
+  "atmos": {
+   "mist": 0.1,
+   "height": 0.3,
+   "shafts": 0.5,
+   "dof": 3.5
+  },
+  "dust": 1,
   "preset": "interior"
  },
  "objects": [
@@ -378,9 +387,9 @@
    ],
    "material": {
     "*": {
-     "color": "#e9e4da",
-     "roughness": 0.85,
-     "detail": "plaster"
+     "color": "#ece8e0",
+     "roughness": 0.9,
+     "texture": "none"
     }
    },
    "layer": "back",
@@ -406,9 +415,9 @@
    ],
    "material": {
     "*": {
-     "color": "#e9e4da",
-     "roughness": 0.85,
-     "detail": "plaster"
+     "color": "#ece8e0",
+     "roughness": 0.9,
+     "texture": "none"
     }
    },
    "layer": "back",
@@ -434,9 +443,9 @@
    ],
    "material": {
     "*": {
-     "color": "#e9e4da",
-     "roughness": 0.85,
-     "detail": "plaster"
+     "color": "#ece8e0",
+     "roughness": 0.9,
+     "texture": "none"
     }
    },
    "layer": "back",
@@ -462,9 +471,9 @@
    ],
    "material": {
     "*": {
-     "color": "#e9e4da",
-     "roughness": 0.85,
-     "detail": "plaster"
+     "color": "#ece8e0",
+     "roughness": 0.9,
+     "texture": "none"
     }
    },
    "layer": "back",
@@ -490,9 +499,9 @@
    ],
    "material": {
     "*": {
-     "color": "#e9e4da",
-     "roughness": 0.85,
-     "detail": "plaster"
+     "color": "#ece8e0",
+     "roughness": 0.9,
+     "texture": "none"
     }
    },
    "layer": "back",
@@ -518,9 +527,9 @@
    ],
    "material": {
     "*": {
-     "color": "#e9e4da",
-     "roughness": 0.85,
-     "detail": "plaster"
+     "color": "#ece8e0",
+     "roughness": 0.9,
+     "texture": "none"
     }
    },
    "layer": "back",
@@ -1282,6 +1291,86 @@
     0.8
    ],
    "layer": "fore"
+  },
+  {
+   "id": "wall_clock_60",
+   "asset": "wall_clock",
+   "pos": [
+    -2,
+    2.45,
+    -3.92
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "wall_shelf_61",
+   "asset": "wall_shelf",
+   "pos": [
+    5.92,
+    1.6,
+    0.5
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "curtains_62",
+   "asset": "curtains",
+   "pos": [
+    -4,
+    0,
+    -3.92
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "curtains_63",
+   "asset": "curtains",
+   "pos": [
+    4,
+    0,
+    -3.92
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back"
   }
  ],
  "characters": [],

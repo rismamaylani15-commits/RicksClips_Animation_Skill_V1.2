@@ -3,16 +3,15 @@
  "name": "bedroom_talk",
  "look": {
   "sky": [
-   "#c9c2b4",
+   "#9fb6cc",
    "#efe6d6"
   ],
   "sun": {
-   "elevation": 38,
+   "elevation": 34,
    "azimuth": 25,
    "color": "#ffe8c8",
-   "intensity": 2.4
+   "intensity": 2.6
   },
-  "hdrIntensity": 0.7,
   "fog": [
    "#d8cdbb",
    0.004
@@ -20,6 +19,16 @@
   "exposure": 1,
   "grade": "warm",
   "room": true,
+  "weather": {
+   "clouds": 0.3
+  },
+  "atmos": {
+   "mist": 0.1,
+   "height": 0.3,
+   "shafts": 0.5,
+   "dof": 3.5
+  },
+  "dust": 1,
   "preset": "interior"
  },
  "objects": [
@@ -293,9 +302,9 @@
    ],
    "material": {
     "*": {
-     "color": "#e9e4da",
-     "roughness": 0.85,
-     "detail": "plaster"
+     "color": "#ece8e0",
+     "roughness": 0.9,
+     "texture": "none"
     }
    },
    "layer": "back",
@@ -321,9 +330,9 @@
    ],
    "material": {
     "*": {
-     "color": "#e9e4da",
-     "roughness": 0.85,
-     "detail": "plaster"
+     "color": "#ece8e0",
+     "roughness": 0.9,
+     "texture": "none"
     }
    },
    "layer": "back",
@@ -349,9 +358,9 @@
    ],
    "material": {
     "*": {
-     "color": "#e9e4da",
-     "roughness": 0.85,
-     "detail": "plaster"
+     "color": "#ece8e0",
+     "roughness": 0.9,
+     "texture": "none"
     }
    },
    "layer": "back",
@@ -377,9 +386,9 @@
    ],
    "material": {
     "*": {
-     "color": "#e9e4da",
-     "roughness": 0.85,
-     "detail": "plaster"
+     "color": "#ece8e0",
+     "roughness": 0.9,
+     "texture": "none"
     }
    },
    "layer": "back",
@@ -686,7 +695,67 @@
    "layer": "mid"
   },
   {
-   "id": "crate_31",
+   "id": "curtains_31",
+   "asset": "curtains",
+   "pos": [
+    2,
+    0,
+    -3.92
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "wall_shelf_32",
+   "asset": "wall_shelf",
+   "pos": [
+    -3.92,
+    1.55,
+    -1
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "wall_clock_33",
+   "asset": "wall_clock",
+   "pos": [
+    2.6,
+    2.45,
+    -3.92
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "crate_34",
    "asset": "crate",
    "pos": [
     3.3,
@@ -706,7 +775,7 @@
    "layer": "fore"
   },
   {
-   "id": "plant_32",
+   "id": "plant_35",
    "asset": "plant",
    "pos": [
     -3.2,

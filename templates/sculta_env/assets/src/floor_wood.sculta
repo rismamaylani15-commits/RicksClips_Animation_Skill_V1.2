@@ -1,2 +1,2 @@
-# Wooden plank floor 4 x 4 m, 3 cm thick, 20 planks
-planks = [box(0.195, 4, 0.03, z0=-0.03, at=(-1.9 + i*0.2, 0, 0)) for i in range(20)] | mat("oak_floor", color=(0.60, 0.40, 0.24), roughness=0.55)
+# Wooden plank floor 4 x 4 m, 3 cm thick, 20 planks running along X (the grain of the wood texture runs along X)
+planks = [box(4, 0.195, 0.03, z0=-0.03, at=(0, -1.9 + i*0.2, 0)) for i in range(20)] | mat("oak_floor", color=(0.60, 0.40, 0.24), roughness=0.55)

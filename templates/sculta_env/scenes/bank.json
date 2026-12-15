@@ -7,12 +7,11 @@
    "#f1e7d2"
   ],
   "sun": {
-   "elevation": 38,
+   "elevation": 34,
    "azimuth": 25,
    "color": "#ffe8c8",
-   "intensity": 2.4
+   "intensity": 2.6
   },
-  "hdrIntensity": 0.7,
   "fog": [
    "#d8c8a8",
    0.008
@@ -20,6 +19,16 @@
   "exposure": 1,
   "grade": "warm",
   "room": true,
+  "weather": {
+   "clouds": 0.3
+  },
+  "atmos": {
+   "mist": 0.1,
+   "height": 0.3,
+   "shafts": 0.5,
+   "dof": 3.5
+  },
+  "dust": 1,
   "preset": "interior"
  },
  "objects": [
@@ -358,9 +367,9 @@
    ],
    "material": {
     "*": {
-     "color": "#e9e4da",
-     "roughness": 0.85,
-     "detail": "plaster"
+     "color": "#ece8e0",
+     "roughness": 0.9,
+     "texture": "none"
     }
    },
    "layer": "back",
@@ -386,9 +395,9 @@
    ],
    "material": {
     "*": {
-     "color": "#e9e4da",
-     "roughness": 0.85,
-     "detail": "plaster"
+     "color": "#ece8e0",
+     "roughness": 0.9,
+     "texture": "none"
     }
    },
    "layer": "back",
@@ -414,9 +423,9 @@
    ],
    "material": {
     "*": {
-     "color": "#e9e4da",
-     "roughness": 0.85,
-     "detail": "plaster"
+     "color": "#ece8e0",
+     "roughness": 0.9,
+     "texture": "none"
     }
    },
    "layer": "back",
@@ -442,9 +451,9 @@
    ],
    "material": {
     "*": {
-     "color": "#e9e4da",
-     "roughness": 0.85,
-     "detail": "plaster"
+     "color": "#ece8e0",
+     "roughness": 0.9,
+     "texture": "none"
     }
    },
    "layer": "back",
@@ -470,9 +479,9 @@
    ],
    "material": {
     "*": {
-     "color": "#e9e4da",
-     "roughness": 0.85,
-     "detail": "plaster"
+     "color": "#ece8e0",
+     "roughness": 0.9,
+     "texture": "none"
     }
    },
    "layer": "back",
@@ -498,9 +507,9 @@
    ],
    "material": {
     "*": {
-     "color": "#e9e4da",
-     "roughness": 0.85,
-     "detail": "plaster"
+     "color": "#ece8e0",
+     "roughness": 0.9,
+     "texture": "none"
     }
    },
    "layer": "back",
@@ -1159,6 +1168,86 @@
     1.4
    ],
    "layer": "mid"
+  },
+  {
+   "id": "stanchion_54",
+   "asset": "stanchion",
+   "pos": [
+    -1.4,
+    0,
+    1.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "stanchion_55",
+   "asset": "stanchion",
+   "pos": [
+    0.35,
+    0,
+    1.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "wall_clock_56",
+   "asset": "wall_clock",
+   "pos": [
+    1.8,
+    2.55,
+    -3.92
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.4,
+    1.4,
+    1.4
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "curtains_57",
+   "asset": "curtains",
+   "pos": [
+    -4,
+    0,
+    -3.92
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back"
   }
  ],
  "characters": [],

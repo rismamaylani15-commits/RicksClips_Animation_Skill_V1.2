@@ -9,6 +9,7 @@
 import * as THREE from 'three';
 import { Skeleton, Pose } from '../../rigby2d_core/core/index.js';
 import { unzip } from '../../rigby2d_core/editor/zip.js';
+import { CARD_DEPTH, CARD_LAYER } from './atmos.js';
 
 const PX = 900;   // canvas height in pixels for the character's full pose range
 
@@ -36,18 +37,20 @@ export class RigbyCard {
     this.tex = new THREE.CanvasTexture(this.canvas); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.anisotropy = 4;
     // card geometry: rig origin (root, on the floor) is the group origin
     const geo = new THREE.PlaneGeometry(bw * this.mpu, bh * this.mpu); geo.translate((this.bounds[0] + bw / 2) * this.mpu, (this.bounds[1] + bh / 2) * this.mpu, 0);
-    this.mat = new THREE.MeshStandardMaterial({ map: this.tex, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.85, metalness: 0, envMapIntensity: 1.2 });
+    this.mat = new THREE.MeshStandardMaterial({ map: this.tex, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.85, metalness: 0, envMapIntensity: 1.2, depthTest: false });
     this.rim = { dir: { value: new THREE.Vector2(1, 0) }, color: { value: new THREE.Color(1, 0.95, 0.85) }, amount: { value: 0.0 } };
     this.mat.onBeforeCompile = (sh) => {
-      Object.assign(sh.uniforms, { uRimDir: this.rim.dir, uRimColor: this.rim.color, uRim: this.rim.amount });
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec2 uRimDir; uniform vec3 uRimColor; uniform float uRim;')
+      Object.assign(sh.uniforms, { uRimDir: this.rim.dir, uRimColor: this.rim.color, uRim: this.rim.amount }, CARD_DEPTH);
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec2 uRimDir; uniform vec3 uRimColor; uniform float uRim; uniform sampler2D tSceneDepth; uniform vec2 uRes;')
+        // hidden behind the set? (the card is drawn with no depth buffer, after AO)
+        .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n if (gl_FragCoord.z > texture2D(tSceneDepth, gl_FragCoord.xy / uRes).x + 0.00001) discard;')
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
           // rim: this pixel is opaque and its neighbour toward the sun is empty -> the silhouette edge the sun grazes
           { vec2 px_ = 1.0 / vec2(textureSize(map, 0)); float o_ = texture2D(map, vMapUv + uRimDir * px_ * 7.0).a;
             totalEmissiveRadiance += uRimColor * uRim * diffuseColor.a * (1.0 - o_); }`);
     };
     this.mat.customProgramCacheKey = () => 'rigbyRim';
-    this.card = new THREE.Mesh(geo, this.mat); this.card.receiveShadow = false;
+    this.card = new THREE.Mesh(geo, this.mat); this.card.receiveShadow = false; this.card.layers.set(CARD_LAYER);   // drawn by the cards pass, after AO
     // shadow caster: same picture, faces the sun, writes only into the shadow map
     this.caster = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
     this.caster.castShadow = true; this.caster.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: this.tex, alphaTest: 0.5, side: THREE.DoubleSide });

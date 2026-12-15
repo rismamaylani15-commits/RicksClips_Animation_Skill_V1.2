@@ -12,8 +12,10 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffe
 const catalog = await (await fetch('../assets/catalog.json')).json(), doc = await (await fetch(sceneUrl)).json();
 const world = await new World(renderer, { size: [W, H] }).build(doc, catalog);
 const chars = await Promise.all((doc.characters || []).map(c => RigbyCard.load(new URL(c.rig, sceneUrl).href, c)));
-for (const c of chars) { world.scene.add(c.group); world.aoHidden.push(c.card, c.caster); }
+for (const c of chars) { world.scene.add(c.group); world.cards.push(c.card); world.casters.push(c.caster); }
 const cine = new CineCamera(world.camera, doc.camera.shots, id => chars.find(c => c.spec.id === id) || null);
-window.renderAt = (t, dt = 1 / 24) => { for (const c of chars) c.update(t, dt, world.camera, world.sunDir); cine.update(t, dt); return world.render(); };
+// order: environment time -> characters (pose, root motion) -> camera (may follow them) -> render focused on the shot's subject
+window.renderAt = (t, dt = 1 / 24) => { world.update(t); for (const c of chars) c.update(t, dt, world.camera, world.sunDir); cine.update(t, dt);
+  return world.render(world.camera.position.distanceTo(cine.state.target)); };
 window.ENV = { THREE, world, chars, cine, doc, catalog, builder: SceneBuilder.load(catalog, doc), stats: world.stats };
 window.DURATION = cine.duration(); window.READY = true;
