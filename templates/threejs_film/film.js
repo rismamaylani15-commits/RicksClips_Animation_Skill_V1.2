@@ -11,7 +11,7 @@ import { lieOf } from './poses.mjs';
 import { lieLayout, placeLying } from './lie_cam.mjs';
 import { kit3dFlags, makeKit3d } from './look3d.mjs';
 import { micro, blinkStarts, body, arms } from './micro.mjs';   // 2026-12-15 phase 1 micro animation: eyes, brows, head drift and blinks
-import { makeDress, countDressing } from './dress3d.mjs';   // 2026-12-15: ctx.dress (props) + the dressing gate (60 things, 15 kinds per place)
+import { makeDress, countDressing, makeGroundDetail } from './dress3d.mjs';   // 2026-12-15: ctx.dress (props) + the dressing gate (60 things, 15 kinds per place)
 
 let MOTION = null;
 const B2T = p => new THREE.Vector3(p[0], p[2], -p[1]);          // plan is metres, Z up, Y forward (Blender) -> three is Y up, -Z forward
@@ -430,7 +430,9 @@ window.setup = async (cfg) => {
     baseLight(scene, L); const built = (await mod.build(THREE, scene, film, ctx)) || {};
     R.places[name] = { scene, L, set, update: k3.finish(renderer, built.update), anchors: built.anchors || {} };
     // DRESSING GATE (CB_RULES 11i): no empty background. At least 60 things of 15 kinds in every place (film.json places.<name>.dressing_min = [things, kinds] for a place that must stay bare, with its reason in PICTURE_PLAN.md)
-    { const d = countDressing(scene), min = pl.dressing_min || film.dressing_min || [60, 15]; R.places[name].dressing = { ...d, min, ok: d.things >= min[0] && d.kinds >= min[1] }; }
+    // GROUND DETAIL (default): 60+ small things on the floor (pebbles, stones, twigs, leaves outdoors; scraps, caps, screws, crumbs, coins indoors)
+    if (pl.ground_detail !== false) makeGroundDetail(THREE, scene, ctx.B2T, { outdoor: !/interior/.test(pl.light || ''), seed: [...name].reduce((h, ch) => h + ch.charCodeAt(0), 0) });
+    { const d = countDressing(scene), min = pl.dressing_min || film.dressing_min || [60, 15]; R.places[name].dressing = { ...d, min, ok: d.things >= min[0] && d.kinds >= min[1] && (pl.ground_detail === false || d.ground >= 60) }; }
     // lamps bloom (Rick: every lamp, headlight and lens glows): a soft additive halo on each lit lens or globe, depth-tested so things in front hide it
     scene.updateMatrixWorld(true); const lamps = []; scene.traverse(o => { if (o.isMesh && o.userData.role === 'lamp' && /lens|globe/.test(o.name) && !/halo/.test(o.name)) lamps.push(o); });
     for (const o of lamps) { o.geometry.computeBoundingSphere(); const r = o.geometry.boundingSphere.radius, sp = glowSprite('#' + o.material.color.getHexString(), .6); sp.scale.setScalar(r * 9); sp.position.set(0, 0, o.geometry.type === 'CircleGeometry' ? r * 1.2 : 0); o.add(sp); }

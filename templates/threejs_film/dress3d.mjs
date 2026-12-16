@@ -91,15 +91,44 @@ export function makeDress(THREE, scene, B2T, toon, relief, pbr) {
 // DRESSING GATE: the things in a place. A dress prop counts once (its kind is its userData.item). A set's own meshes count by name
 // (its first word: lamp_post + lamp_globe = a lamp), each name at most 5 times (73 sleepers are one kind of thing, not 73), structure never counts.
 const STRUCTURE = /^(ground|floor|wall|walls|ceiling|roof|sky|cloud|dome|slab|road|terrain|platform_slab|track_bed|horizon|backdrop|far_)/;
+// GROUND DETAIL (CB 2026-12-16 "setiap latar harus ada 60 lebih benda seperti kerikil, batu dan lain lain"): every place gets the
+// small things that lie on a real floor, as instanced meshes (cheap): outdoors pebbles, stones, twigs and leaves; indoors paper scraps,
+// bottle caps, screws, crumbs and coins. Spread over the floor the camera sees (x -5..5, y -2.6..5 plan metres). Returns the count.
+export function makeGroundDetail(THREE, scene, B2T, { outdoor = true, seed = 1, area = [-5, -2.6, 5, 5] } = {}) {
+  let s = seed * 9301 + 49297; const R = () => ((s = (s * 9301 + 49297) % 233280) / 233280), [x0, y0, x1, y1] = area;
+  const kinds = outdoor
+    ? [['pebble', 44, new THREE.IcosahedronGeometry(1, 0), [.025, .06], ['#8a857c', '#a39b8c', '#6e6a62', '#b5a890', '#7a6a58'], [1, .6, 1]],
+       ['stone', 18, new THREE.DodecahedronGeometry(1, 0), [.07, .18], ['#8f8a80', '#76716a', '#a59e90'], [1, .5, .8]],
+       ['twig', 14, new THREE.CylinderGeometry(.006, .009, 1, 5), [.15, .35], ['#5a3f2a', '#6e4e34', '#4a3424'], 'twig'],
+       ['leaf', 16, new THREE.CircleGeometry(1, 6), [.035, .06], ['#8a6a2a', '#a8842e', '#6e7a3a', '#9a5a2a'], 'flat']]
+    : [['scrap', 16, new THREE.PlaneGeometry(1, 1.3), [.06, .11], ['#fbf6e8', '#f0e8d4', '#e8eef8'], 'flat'],
+       ['cap', 10, new THREE.CylinderGeometry(1, 1, .4, 10), [.012, .016], ['#c0392b', '#2a6ad0', '#c8b26a', '#3a8a4a'], [1, 1, 1]],
+       ['screw', 10, new THREE.CylinderGeometry(.25, .25, 1, 6), [.02, .03], ['#9aa4a8', '#b8bcc0'], 'twig'],
+       ['crumb', 22, new THREE.IcosahedronGeometry(1, 0), [.01, .02], ['#c8a878', '#a88a5a', '#8a7a6a', '#d8c8a8'], [1, .6, 1]],
+       ['coin', 6, new THREE.CylinderGeometry(1, 1, .12, 14), [.012, .014], ['#e0b43a', '#b8bcc0'], [1, 1, 1]]];
+  let n = 0; const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), c = new THREE.Color();
+  for (const [kind, count, geo, [r0, r1], cols, shape] of kinds) {
+    const mesh = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ roughness: kind === 'coin' || kind === 'screw' ? .35 : .9, metalness: kind === 'coin' || kind === 'screw' ? .8 : 0, side: THREE.DoubleSide }), count);
+    for (let i = 0; i < count; i++) {
+      const r = r0 + (r1 - r0) * R(), x = x0 + (x1 - x0) * R(), y = y0 + (y1 - y0) * R(), p = B2T([x, y, 0]);
+      let sc; if (shape === 'twig') { e.set(Math.PI / 2, R() * Math.PI * 2, 0, 'YXZ'); sc = new THREE.Vector3(1, r, 1); p.y += .01; }
+      else if (shape === 'flat') { e.set(-Math.PI / 2, 0, R() * Math.PI * 2); sc = new THREE.Vector3(r, r, r); p.y += .004 + .003 * R(); }
+      else { e.set(R() * Math.PI, R() * Math.PI, 0); sc = new THREE.Vector3(r * shape[0], r * shape[1], r * shape[2]); p.y += r * shape[1] * .5; }
+      m4.compose(p, q.setFromEuler(e), sc); mesh.setMatrixAt(i, m4); mesh.setColorAt(i, c.set(cols[Math.floor(R() * cols.length)]));
+    }
+    mesh.name = 'ground_' + kind; mesh.userData = { role: 'detail', item: kind, count, ground: true }; mesh.castShadow = kind === 'stone'; mesh.receiveShadow = true; scene.add(mesh); n += count;
+  }
+  return n;
+}
 export function countDressing(scene) {
-  const items = {}, names = {};
+  const items = {}, names = {}; let ground = 0;
   scene.traverse(o => {
-    if (o.userData && o.userData.item) { items[o.userData.item] = (items[o.userData.item] || 0) + 1; return; }
+    if (o.userData && o.userData.item) { items[o.userData.item] = (items[o.userData.item] || 0) + (o.userData.count || 1); if (o.userData.ground) ground += o.userData.count || 1; return; }
     if (!o.isMesh || o.userData.noExport || /ground|roof|sky/.test(o.userData.role || '')) return;
     for (let p = o.parent; p; p = p.parent) if (p.userData && p.userData.item) return;   // part of a dress prop: already counted
     const full = (o.name || '').replace(/_\d+$/, ''), base = full.split('_')[0]; if (!base || STRUCTURE.test(full) || STRUCTURE.test(base)) return; names[base] = (names[base] || 0) + 1;   // lamp_post, lamp_arm, lamp_globe = the lamp
   });
   for (const [k, v] of Object.entries(names)) items[k] = (items[k] || 0) + Math.min(5, v);
   const things = Object.values(items).reduce((a, b) => a + b, 0);
-  return { things, kinds: Object.keys(items).length, list: items };
+  return { things, kinds: Object.keys(items).length, list: items, ground };
 }

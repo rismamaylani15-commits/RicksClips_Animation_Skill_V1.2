@@ -52,7 +52,7 @@ const info = await page.evaluate(c => window.setup(c), { film: '/ep/' + path.bas
 // DRESSING GATE (CB_RULES 11i, 2026-12-15): every place holds at least 60 things of 15 kinds (no empty background). Report: out/plan/dressing.json
 const sparse = Object.entries(info.dressing || {}).filter(([, d]) => d && !d.ok);
 fs.mkdirSync(path.join(OUT, 'plan'), { recursive: true }); fs.writeFileSync(path.join(OUT, 'plan', 'dressing.json'), JSON.stringify(info.dressing || {}, null, 1));
-for (const [pl, d] of Object.entries(info.dressing || {})) if (d) console.log(`dressing: ${d.ok ? 'PASS' : 'FAIL'} ${pl}: ${d.things} things, ${d.kinds} kinds (min ${d.min[0]} / ${d.min[1]})${d.ok ? '' : ' -> add props: ctx.dress.scatter / ctx.dress.wall in sets/' + pl + '.js (templates/threejs_film/dress3d.mjs)'}`);
+for (const [pl, d] of Object.entries(info.dressing || {})) if (d) console.log(`dressing: ${d.ok ? 'PASS' : 'FAIL'} ${pl}: ${d.things} things, ${d.kinds} kinds, ${d.ground ?? 0} on the ground (min ${d.min[0]} / ${d.min[1]} / 60)${d.ok ? '' : ' -> add props: ctx.dress.scatter / ctx.dress.wall in sets/' + pl + '.js (templates/threejs_film/dress3d.mjs)'}`);
 const stage = page.locator('#stage');
 const shot = async (f, file) => { await page.evaluate(f => window.renderFrame(f), f); await stage.screenshot({ path: file, ...(file.endsWith('.jpg') ? { type: 'jpeg', quality: 95 } : {}) }); };   // animatic frames are jpeg q95: a full HD minute as png is about 5 GB of temp disk
 console.log(`film: ${info.frames} frames at ${info.fps} fps, ${W}x${H}, cast ${info.cast.join(', ')}`);
