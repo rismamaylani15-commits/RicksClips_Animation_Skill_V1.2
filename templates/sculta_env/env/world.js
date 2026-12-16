@@ -9,6 +9,8 @@
 // - effects (effects.js): dust motes, steam/smoke plumes
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { makeTerrain } from './terrain.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';   // assets/opt (gltfpack -cc, tools/optimize.mjs)
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -43,12 +45,12 @@ export class World {
     this.renderer = renderer; this.assetBase = assetBase; this.size = size;
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;   // updated once per frame in render()
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
-    this.loader = new GLTFLoader(); this.cache = new Map(); this.scene = new THREE.Scene();
+    this.loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder); this.cache = new Map(); this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(40, size[0] / size[1], 0.05, 400); this.objects = new Map(); this.stats = {};
     this.cards = []; this.casters = []; this.lamps = []; this.effects = []; this.noInk = [];
   }
   async loadAsset(file) {
-    if (!this.cache.has(file)) this.cache.set(file, this.loader.loadAsync(this.assetBase + 'glb/' + file).then(g => {
+    if (!this.cache.has(file)) this.cache.set(file, this.loader.loadAsync(this.assetBase + (this.doc && this.doc.optimized ? 'opt/' : 'glb/') + file).then(g => {
       g.scene.traverse(m => { if (!m.isMesh) return; m.castShadow = m.receiveShadow = true; m.material = this.mats.upgrade(m.material);
         if (m.material.transmission) m.castShadow = false; else if (m.material.transparent) { m.material.depthWrite = false; m.castShadow = false; } });
       g.scene.updateMatrixWorld(true); return g.scene; }));
@@ -60,6 +62,7 @@ export class World {
     const groups = new Map(); for (const o of doc.objects) { if (!groups.has(o.asset)) groups.set(o.asset, []); groups.get(o.asset).push(o); }
     await Promise.all([...groups.keys()].flatMap(a => [this.loadAsset(catalog.assets[a].file), catalog.assets[a].lod1 && this.loadAsset(catalog.assets[a].lod1)].filter(Boolean)));
     let instanced = 0, lods = 0; const root = new THREE.Group(); root.name = 'set'; this.scene.add(root); this.root = root; const spots = [];
+    if (doc.terrain) root.add(makeTerrain(THREE, doc.terrain, this.mats));   // FastNoiseLite ground (env/terrain.js); objects are placed on it by the scene maker
     const mtx = (o) => new THREE.Matrix4().compose(new THREE.Vector3(...o.pos), new THREE.Quaternion().setFromEuler(new THREE.Euler(...o.rot.map(THREE.MathUtils.degToRad), 'YXZ')), new THREE.Vector3(...o.scale));
     for (const [asset, list] of groups) {
       const a = catalog.assets[asset], src = await this.loadAsset(a.file);

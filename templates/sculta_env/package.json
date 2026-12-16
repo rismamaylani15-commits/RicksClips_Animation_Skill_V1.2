@@ -4,6 +4,9 @@
   "type": "module",
   "description": "Cinematic three.js environments from the Sculta asset library, with Rigby2D characters",
   "dependencies": {
+    "fastnoise-lite": "^1.1.1",
+    "gltfpack": "^1.3.0",
+    "meshoptimizer": "^1.3.0",
     "playwright": "1.63.0",
     "three": "0.187.0"
   }

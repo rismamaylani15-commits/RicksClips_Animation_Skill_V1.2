@@ -14,7 +14,8 @@ const SET_BY_NAME = [
   [/steel|chrome|brass|gilt/, 'metal_brushed'], [/iron|bin_|hydrant|car_paint/, 'metal_painted'],
   [/fabric|linen|duvet|rug|shade|cushion/, 'fabric'], [/plastic/, 'plastic'], [/tyre/, 'rubber'],
 ];
-export const setFor = (name = '') => (SET_BY_NAME.find(([re]) => re.test(name)) || [, 'none'])[1];
+// a material named mm_<set> uses that Material Maker set (tools/material_maker.mjs), e.g. mm_rock, mm_rusted_metal
+export const setFor = (name = '') => { const mm = /^(mm_[a-z_]+?)(_\d+)?$/.exec(name); if (mm) return mm[1]; return (SET_BY_NAME.find(([re]) => re.test(name)) || [, 'none'])[1]; };
 
 const NOISE = /* glsl */`
 float h31(vec3 p){ p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
