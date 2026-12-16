@@ -423,6 +423,17 @@ export function makeProps(THREE, scene, ctx, opt = {}) {
     s = s0; return Object.values(detail).reduce((a, b) => a + b, 0);
   }
   // MINIMUM OBJECTS (CB 2026-12-13: "setiap latar harus ada minimal 60 benda"; 2026-12-16 "lebih dari 60"): top the place up from its theme (floor kinds, then scatter) until it holds n objects (default 80).
+  // FOREGROUND (2026-12-17, CB: "karakter terlalu jauh sehingga depan terlihat kosong"): low things on both sides of the camera lane, close to the lens,
+  // so the bottom of a wide frame is never bare ground. The lane itself (|x| < 1.1) stays clear for the camera and the actors.
+  const FRONT = { street: ['planter', 'trash_bag', 'cone', 'bin', 'hydrant', 'grass_tuft', 'flower_bed', 'bicycle'], beach: ['shells', 'rock', 'deckchair', 'surfboard', 'grass_tuft', 'boulder'],
+    desert: ['dry_bush', 'rock', 'cactus', 'skull_bones', 'boulder'], snow: ['snow_pile', 'rock', 'snowy_pine', 'sled', 'boulder'], underwater: ['coral', 'seaweed', 'shells', 'rock'] };
+  function front(theme, o = {}) {
+    const list = (FRONT[theme] || ['bush', 'fern', 'grass_tuft', 'rock', 'flower_bed', 'grass_tuft', 'log', 'stump', 'mushrooms', 'bush']).filter(k => D[k]); if (!list.length) return;
+    for (const side of [-1, 1]) for (let i = 0, n = o.n ?? 5; i < n; i++) { const kind = pick(list), x = side * rr(1.3, 3.6), y = rr(o.y0 ?? -4.2, o.y1 ?? -1.2);
+      if ((o.keep || []).some(([kx, ky, kr]) => Math.hypot(x - kx, y - ky) < kr)) continue; place(kind, [x, y, 0], rr(0, 6.28)); }
+    // and LOW things in the lane itself, between the lens and the actors' feet (under 0.4 m, so a face is never covered): the bottom of a tall 9:16 frame
+    const LOW = { street: ['leaf_litter', 'grass_tuft', 'leaf_litter'], beach: ['shells', 'shells', 'rock'], desert: ['rock', 'skull_bones', 'rock'], snow: ['snow_pile', 'rock'], underwater: ['shells', 'seaweed', 'coral'] }[theme] || ['grass_tuft', 'mushrooms', 'leaf_litter', 'grass_tuft', 'rock', 'grass_tuft'];
+    for (let i = 0, n = o.low ?? 7; i < n; i++) { const kind = pick(LOW.filter(k => D[k])), x = rr(-1.1, 1.6), y = rr(-1.5, -.45); if (kind) place(kind, [x, y, 0], rr(0, 6.28)); } }
   function fill(o) {
     const T = THEMES[o.theme] || {}, list = [...(T.floor || []).map(([k]) => k), ...(T.floor || []).map(([k]) => k), ...(T.scatter || [])], n = o.n ?? 80;   /* floor kinds twice: the top-up reads as things, not as more pebbles */ if (!list.length) return report().objects;
     for (let tries = 0; report().objects < n && tries < n * 60; tries++) { const kind = pick(list), r = D[kind].size, x = rr(o.x0 + r, o.x1 - r), y = rr(o.y0 + r, o.y1 - r);
@@ -431,7 +442,7 @@ export function makeProps(THREE, scene, ctx, opt = {}) {
   }
 
   const report = () => ({ kinds: Object.keys(tally).length, objects: Object.values(tally).reduce((a, b) => a + b, 0), tally, detail: Object.values(detail).reduce((a, b) => a + b, 0), detail_kinds: { ...detail } });
-  return { place, room, dress, paddy, road, surface, grass, treeLine, fill, ground, report, kinds: Object.keys(D), themes: Object.keys(THEMES), pattern };
+  return { front, place, room, dress, paddy, road, surface, grass, treeLine, fill, ground, report, kinds: Object.keys(D), themes: Object.keys(THEMES), pattern };
 }
 
 // ---- the two example places (set "props"): copy one into an episode set and change the story's own things
@@ -473,6 +484,7 @@ export function build(THREE, scene, film, ctx) {
     const KP = [[-1, 0, 1.6], [1, 0, 1.6], [0, -2, 1.6]], green = !['beach', 'underwater', 'desert', 'snow'].includes(kind);
     if (green) { P.treeLine({ x0: -34, x1: 34, y: kind === 'plantation' ? 24 : 19, kinds: kind === 'mountain' ? ['pine', 'pine', 'tree'] : kind === 'plantation' ? ['oil_palm', 'tree'] : ['tree', 'tree', 'pine'] });   // CB 2026-12-13: more trees, a wood edge behind
       P.grass({ x0: -16, y0: -7, x1: 16, y1: kind === 'plantation' ? 2.5 : 17, keep: KP, density: kind === 'mountain' ? 9 : 16 }); }   // and a real lawn of blades
+    if (!(ctx.place && ctx.place.front === false)) P.front(theme);
     P.fill({ theme, x0: -14, y0: -6, x1: 14, y1: kind === 'plantation' ? 2.5 : 16, keep: KP });
     if (['desert', 'snow', 'mountain', 'underwater'].includes(kind) && ctx.dress) ctx.dress.scatter({ area: [-14, -6, 14, 16], n: 10, kinds: kind === 'desert' ? ['barrel', 'crate', 'sign', 'bucket', 'basket', 'logs', 'sack', 'jar', 'fence', 'tire'] : ['logs', 'crate', 'barrel', 'sign', 'bucket', 'basket', 'fence', 'sack', 'lantern', 'bench'], seed: 77, avoid: KP, gap: 1.6 });   // 2026-12-17: the few kinds of these lands pass the dressing gate (15 kinds)
     if (ctx.sky && ctx.sky.on && kind !== 'underwater') ctx.sky.clouds({ kind: 'clear-day' });
@@ -483,6 +495,7 @@ export function build(THREE, scene, film, ctx) {
     P.dress({ theme: 'forest', density: 2, x0: -14, y0: -6, x1: 14, y1: 18, keep: [[-1, 0, 1.6], [1, 0, 1.6], [0, -2, 1.6]] });
     for (let x = -30; x <= 30; x += 2.6) P.place('tree', [x + (x * 7 % 3), 22 + (x * 13 % 5), 0], x);   // a wall of trees behind: the forest never ends in sky
     P.grass({ x0: -16, y0: -7, x1: 16, y1: 21, keep: [[-1, 0, 1.6], [1, 0, 1.6], [0, -2, 1.6]], density: 10, colors: ['#4f7a3a', '#3f6a34', '#5e8a44', '#6a8a48', '#a09a5a'] });   // forest floor grass (CB 2026-12-13)
+    if (!(ctx.place && ctx.place.front === false)) P.front('forest');
     P.fill({ theme: 'forest', x0: -14, y0: -6, x1: 14, y1: 18, keep: [[-1, 0, 1.6], [1, 0, 1.6], [0, -2, 1.6]] });
   } else if (kind === 'sawah') {
     groundTex('grass', '#7a8a4a', '#00000015');
@@ -491,6 +504,7 @@ export function build(THREE, scene, film, ctx) {
     for (let x = -30; x <= 30; x += 3.4) P.place(x % 2 ? 'palm' : 'bamboo', [x, 30 + (x * 7 % 4), 0], x);
     P.paddy({ x0: -18, y0: 2.5, x1: 18, y1: 28, plot: 6, keep: [[5, 7, 1.8], [-3, 6, .4]] });
     P.grass({ x0: -16, y0: -7, x1: 16, y1: 2.4, keep: [[-1, 0, 1.6], [1, 0, 1.6], [0, -2, 1.6]] });   // the grass bank in front of the paddies (CB 2026-12-13)
+    if (!(ctx.place && ctx.place.front === false)) P.front('sawah');
     P.fill({ theme: 'sawah', x0: -14, y0: -6, x1: 14, y1: 2.5, keep: [[-1, 0, 1.6], [1, 0, 1.6], [0, -2, 1.6]] });
     for (const [x, y, r, h, c] of [[-40, 150, 70, 55, '#6a8a9a'], [35, 170, 80, 70, '#7a96a8'], [0, 210, 90, 45, '#8aa4b4'], [-15, 95, 35, 14, '#5a7a50'], [25, 100, 40, 12, '#628a58']]) { const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 24), toon(c)); m.position.copy(B2T([x, y, h / 2 - 2])); m.name = 'mountain'; m.userData.role = 'ground'; scene.add(m); }   // the volcano line behind every Javanese sawah
     if (ctx.sky && ctx.sky.on) ctx.sky.clouds({ kind: 'clear-day' });
@@ -501,6 +515,7 @@ export function build(THREE, scene, film, ctx) {
     for (let x = -16; x <= 16; x += 5.5) { P.place('tree', [x + 1.3, 8.4, 0], x); P.place('grass_tuft', [x + 1.6, 8.2, 0], x); }   // street trees in pits along the far pavement (CB 2026-12-13)
     P.treeLine({ x0: -16, x1: 16, y: 17, kinds: ['tree', 'tree', 'pine'] });   // trees over the roofs behind (the street's house rows go on past the set: horizon.mjs)
     for (const [x, y, r] of [[-11, .5, 0], [5.5, .5, 0], [16, .5, 0], [-6, 7.5, Math.PI], [10.5, 7.5, Math.PI]]) P.place('street_lamp', [x, y, 0], r);   // street lamps on both pavements: they light the street at dusk, night and in rain (CB 2026-12-16)
+    if (!(ctx.place && ctx.place.front === false)) P.front('street');
     P.fill({ theme: 'street', x0: -14, y0: -6, x1: 14, y1: 9, keep: [[-1, 0, 1.4], [1, 0, 1.4], [0, -2, 1.3]] });
     for (let x = -17.5; x <= 17.5; x += 7) { P.place('utility_pole', [x, 7.6, 0]); if (x < 17) for (const dz of [0, .25]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, 7, 4), toon('#22232b')); w.rotation.z = Math.PI / 2; w.position.copy(B2T([x + 3.5, 7.6, 6.4 - dz - .3])); w.name = 'power_wire'; w.userData.role = 'metal'; scene.add(w); } }   // overhead wires: Rick's streets always have them
   } else {
