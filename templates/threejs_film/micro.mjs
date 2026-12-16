@@ -56,6 +56,30 @@ function blinkAt(p, t) {
   return b.kind === 'double' ? one(d) || (d >= 6 ? one(d - 6) : null) : one(d);
 }
 
+// PHASE 2, body: breathing, weight shift, torso sway, neck stabilization. Pure in (who, t); springs on a fixed 1/120 s step.
+//   breath  0..1 chest fill (inhale 40 %, exhale 60 %, each breath 3.4-4.6 s long, no two alike)
+//   hipX    px the upper body sits over the weight leg; lean deg the torso leans with it (a spring: lag, overshoot, settle)
+//   headComp deg the head counter-tilts against the lean, a beat later (the neck keeps the eyes level)
+const SHIFTS = new Map();
+function shifts(s) {   // weight moves to a new leg every 3.5-8 s: left, centre or right, never the same twice
+  if (SHIFTS.has(s)) return SHIFTS.get(s); const out = []; let t = 0, k = 0, prev = 0;
+  while (t < 600) { let w; do { w = [-1, 0, 1][Math.floor(hash(k * 5 + 21, s) * 3)]; k++; } while (w === prev && k < 9999); out.push({ t, w }); prev = w; t += 3.5 + hash(k * 11 + 23, s) * 4.5; }
+  SHIFTS.set(s, out); return out;
+}
+function breathAt(t, s) {
+  let b0 = 0, k = 0, len = 0; while (true) { len = 3.4 + hash(k * 3 + 41, s) * 1.2; if (b0 + len > t) break; b0 += len; k++; }
+  const u = (t - b0) / len; return u < .4 ? .5 - .5 * Math.cos(Math.PI * u / .4) : .5 + .5 * Math.cos(Math.PI * (u - .4) / .6);   // smooth in, slower out
+}
+export function body(who, f, fps = 30, still = 1) {
+  const s = seedOf(who) + 99, t = f / fps, sh = shifts(s), dt = 1 / 120, w = 5, z = .65; let x = 0, v = 0, h = 0, hv = 0;
+  for (let q = Math.max(0, t - 3); q <= t; q += dt) {   // hip spring follows the weight leg; the head spring follows the hip 0.12 s later
+    const i = at(sh, q), tx = i < 0 ? 0 : sh[i].w * still; v += (w * w * (tx - x) - 2 * z * w * v) * dt; x += v * dt;
+    hv += (64 * (x - h) - 2 * .5 * 8 * hv) * dt; h += hv * dt;
+  }
+  const sway = .35 * vnoise(t * .5, s + 1);
+  return { breath: breathAt(t, s), hipX: 3 * x, lean: 1.2 * x + sway, headComp: -.7 * 1.2 * h };
+}
+
 // the frames where a blink starts (for the head bounce in film.js)
 export function blinkStarts(who, fps = 30) { const p = plan(who); return p.bf ||= p.blinks.flatMap(b => b.kind === 'double' ? [b.t, b.t + .2] : [b.t]).map(t => Math.round(t * fps)); }
 export function micro(who, f, fps = 30) {
