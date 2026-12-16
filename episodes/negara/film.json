@@ -1,0 +1,3034 @@
+{
+ "title": "Negara",
+ "end": [
+  "pajak",
+  2,
+  90
+ ],
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "words": "voice/words.json",
+ "kit3d": true,
+ "camera": {
+  "v2": true
+ },
+ "camsafe": true,
+ "tween": {
+  "ones": true,
+  "face_frames": 0
+ },
+ "card_shade": {
+  "amount": 0,
+  "rim_amount": 0
+ },
+ "costume_shade": {
+  "keep_drawn_light": true,
+  "smooth": 40
+ },
+ "puppet_pkg": [
+  "../../templates/vector2d_characters/code",
+  "cast"
+ ],
+ "camera_idea": {
+  "name": "The flag keeps the score",
+  "why": "The province's flag pole is planted in the first second, stands over every proud moment and is the last thing to fall when the tax man comes.",
+  "signature": "Low hero angle up the flag pole, returned to at the declaration, the flag, and the fall."
+ },
+ "cast": {
+  "leonard": {
+   "puppet": "cast:leonard",
+   "height": 1.7
+  },
+  "pangeran": {
+   "puppet": "cast:pangeran",
+   "height": 1.7
+  },
+  "pejabat": {
+   "puppet": "cast:pejabat",
+   "height": 1.78
+  },
+  "turis1": {
+   "puppet": "cast:turis1",
+   "height": 1.72,
+   "walk_speed": 0.7
+  },
+  "turis2": {
+   "puppet": "cast:turis2",
+   "height": 1.66,
+   "walk_speed": 0.7
+  },
+  "pajak": {
+   "puppet": "cast:pajak",
+   "height": 1.8,
+   "walk_speed": 0.7
+  }
+ },
+ "places": {
+  "ladang": {
+   "set": "ladang",
+   "light": "day",
+   "backdrop": 30
+  },
+  "kantor": {
+   "set": "kantor",
+   "light": "interior",
+   "backdrop": 5.5
+  },
+  "istana": {
+   "set": "istana",
+   "light": "interior",
+   "backdrop": 5.5
+  }
+ },
+ "props": {
+  "flag": {
+   "pos": [
+    1.4,
+    1.3,
+    2.6
+   ]
+  },
+  "booth": {
+   "pos": [
+    4.6,
+    0.7,
+    1.0
+   ]
+  },
+  "rot": {
+   "pos": [
+    -2.4,
+    1.0,
+    0.4
+   ]
+  },
+  "royal_flag": {
+   "pos": [
+    -1.4,
+    3.5,
+    1.7
+   ]
+  },
+  "cannon": {
+   "pos": [
+    2.8,
+    0.2,
+    0.5
+   ]
+  },
+  "sale": {
+   "pos": [
+    -1.6,
+    0.2,
+    1.0
+   ]
+  },
+  "house": {
+   "pos": [
+    -8,
+    6,
+    1.5
+   ]
+  },
+  "rule": {
+   "pos": [
+    0.6,
+    3.5,
+    1.8
+   ]
+  },
+  "stamp": {
+   "pos": [
+    0.2,
+    1.1,
+    0.9
+   ]
+  },
+  "throne": {
+   "pos": [
+    0,
+    1.3,
+    1.0
+   ]
+  },
+  "crown": {
+   "pos": [
+    0.9,
+    1.2,
+    0.9
+   ]
+  }
+ },
+ "flag": [
+  [
+   0,
+   "drop"
+  ],
+  [
+   6,
+   "up"
+  ],
+  [
+   168,
+   "hidden"
+  ],
+  [
+   932,
+   "up"
+  ],
+  [
+   1791,
+   "down"
+  ]
+ ],
+ "sale": 1836,
+ "crown_rest": 1465,
+ "fly": [
+  {
+   "at": 0,
+   "place": "ladang",
+   "kind": "dust",
+   "n": 10,
+   "dur": 45,
+   "from": [
+    1.4,
+    1.3,
+    0.05
+   ]
+  },
+  {
+   "at": 0,
+   "place": "ladang",
+   "kind": "coin",
+   "n": 22,
+   "up": 3.0,
+   "spread": 1.6,
+   "dur": 55,
+   "from": [
+    1.2,
+    1.1,
+    1.0
+   ]
+  },
+  {
+   "at": 527,
+   "place": "kantor",
+   "kind": "dust",
+   "n": 8,
+   "dur": 50,
+   "col": "#7a7a62",
+   "from": [
+    -2.4,
+    1.0,
+    0.4
+   ]
+  },
+  {
+   "at": 581,
+   "place": "kantor",
+   "kind": "paper",
+   "n": 22,
+   "up": 2.4,
+   "spread": 1.4,
+   "dur": 80,
+   "from": [
+    0.3,
+    1.2,
+    1.0
+   ]
+  },
+  {
+   "at": 722,
+   "place": "kantor",
+   "kind": "paper",
+   "n": 18,
+   "up": 2.2,
+   "spread": 1.3,
+   "dur": 70,
+   "from": [
+    0.0,
+    1.1,
+    0.9
+   ]
+  },
+  {
+   "at": 722,
+   "place": "kantor",
+   "kind": "wheat",
+   "n": 18,
+   "up": 2.0,
+   "dur": 50,
+   "from": [
+    -0.4,
+    0.9,
+    0.9
+   ]
+  },
+  {
+   "at": 1035,
+   "place": "ladang",
+   "kind": "coin",
+   "n": 24,
+   "up": 2.6,
+   "spread": 1.2,
+   "dur": 50,
+   "from": [
+    4.7,
+    0.7,
+    1.0
+   ]
+  },
+  {
+   "at": 1144,
+   "place": "ladang",
+   "kind": "paper",
+   "n": 10,
+   "up": 1.8,
+   "dur": 60,
+   "from": [
+    4.4,
+    0.7,
+    1.0
+   ]
+  },
+  {
+   "at": 1257,
+   "place": "ladang",
+   "kind": "dust",
+   "n": 12,
+   "dur": 55,
+   "col": "#8a8a8a",
+   "from": [
+    2.4,
+    0.0,
+    0.6
+   ]
+  },
+  {
+   "at": 1691,
+   "place": "ladang",
+   "kind": "bill",
+   "n": 28,
+   "up": 2.6,
+   "spread": 1.6,
+   "dur": 90,
+   "from": [
+    -0.5,
+    0.3,
+    1.3
+   ]
+  },
+  {
+   "at": 1791,
+   "place": "ladang",
+   "kind": "dust",
+   "n": 8,
+   "dur": 45,
+   "from": [
+    1.4,
+    1.3,
+    0.05
+   ]
+  },
+  {
+   "at": 1874,
+   "place": "ladang",
+   "kind": "coin",
+   "n": 24,
+   "up": 2.4,
+   "spread": 1.5,
+   "dur": 50,
+   "from": [
+    -0.3,
+    0.6,
+    1.2
+   ]
+  },
+  {
+   "at": 1920,
+   "place": "ladang",
+   "kind": "lens",
+   "to": [
+    -0.122,
+    -1.081,
+    1.421
+   ],
+   "dur": 16,
+   "from": [
+    -0.5,
+    0.35,
+    1.3
+   ]
+  }
+ ],
+ "caption_keys": {
+  "pemerintah": "#ff5a4f",
+  "negara": "#ffd23f",
+  "ladangmu": "#e2bd52",
+  "ladangnya": "#e2bd52",
+  "gandum": "#e2bd52",
+  "gandumnya": "#e2bd52",
+  "busuk": "#9a9a6a",
+  "ditolak": "#ff5a4f",
+  "hutt": "#5aa0ff",
+  "river": "#5aa0ff",
+  "pangeran": "#c58bff",
+  "bendera": "#5aa0ff",
+  "koin": "#ffd23f",
+  "paspor": "#5aa0ff",
+  "paspornya": "#5aa0ff",
+  "perang": "#ff5a4f",
+  "wafat": "#ffffff",
+  "pajak": "#6ee07a",
+  "bubar": "#ff5a4f",
+  "dijual": "#ff5a4f",
+  "utang": "#ff5a4f"
+ },
+ "takes": [
+  {
+   "id": "t1_farm",
+   "place": "ladang",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      0.9,
+      -1.5,
+      0.65
+     ],
+     "aim": [
+      0.9,
+      0.8,
+      1.45
+     ],
+     "lens": 24,
+     "subject": "leonard",
+     "framing": "M",
+     "hold": 0.4,
+     "drift": [
+      -0.2415,
+      0.0,
+      0
+     ],
+     "shows": [
+      "flag"
+     ]
+    },
+    {
+     "at": [
+      "kesal",
+      1
+     ],
+     "pos": [
+      0.75,
+      -0.7499999999999999,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      0.4,
+      1.5
+     ],
+     "lens": 24,
+     "subject": "leonard",
+     "framing": "C",
+     "hold": 0.3,
+     "drift": [
+      0.0862,
+      0.0187,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "kesal"
+    },
+    {
+     "at": 64,
+     "pos": [
+      1.757,
+      -1.615,
+      1.5
+     ],
+     "aim": [
+      0.5,
+      0.4,
+      1.5
+     ],
+     "lens": 24,
+     "subject": "leonard",
+     "framing": "M",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      -0.345,
+      -0.075,
+      0
+     ]
+    },
+    {
+     "at": [
+      "negara",
+      1
+     ],
+     "pos": [
+      0.9,
+      -2.1,
+      1.6
+     ],
+     "aim": [
+      0.9,
+      0.6,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "leonard",
+     "framing": "W",
+     "hold": 0.3,
+     "drift": [
+      -0.2835,
+      0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "negara",
+     "shows": [
+      "flag"
+     ]
+    },
+    {
+     "at": 137,
+     "pos": [
+      0.1,
+      -2.775,
+      1.6
+     ],
+     "aim": [
+      0.9,
+      0.6,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "leonard",
+     "framing": "W",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      0.81,
+      -0.0,
+      0
+     ],
+     "shows": [
+      "flag"
+     ]
+    },
+    {
+     "at": [
+      "Australia",
+      1
+     ],
+     "pos": [
+      -1.5,
+      -6.5,
+      2.8
+     ],
+     "aim": [
+      -1.5,
+      5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "leonard",
+     "framing": "W",
+     "hold": 0.4,
+     "drift": [
+      1.2075,
+      -0.0,
+      0
+     ],
+     "travel": 0.8,
+     "lead": 8,
+     "word": "Australia",
+     "shows": [
+      "house"
+     ]
+    },
+    {
+     "at": 200,
+     "pos": [
+      -0.94,
+      -9.375,
+      2.8
+     ],
+     "aim": [
+      -1.5,
+      5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "leonard",
+     "framing": "W",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      -3.45,
+      0.0,
+      0
+     ],
+     "shows": [
+      "house"
+     ]
+    },
+    {
+     "at": 245,
+     "pos": [
+      -2.06,
+      -4.775,
+      2.8
+     ],
+     "aim": [
+      -1.5,
+      5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "leonard",
+     "framing": "M",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      3.45,
+      -0.0,
+      0
+     ],
+     "shows": [
+      "house"
+     ]
+    },
+    {
+     "at": [
+      "petani",
+      1
+     ],
+     "pos": [
+      0.5,
+      -1.5,
+      1.45
+     ],
+     "aim": [
+      0.5,
+      0.4,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "leonard",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      -0.1995,
+      0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "petani",
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t2_office",
+   "place": "kantor",
+   "stations": [
+    {
+     "at": [
+      "Lalu",
+      2,
+      -6
+     ],
+     "pos": [
+      0.3,
+      -1.5000000000000002,
+      1.35
+     ],
+     "aim": [
+      0.3,
+      1.2,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "pejabat",
+     "framing": "W",
+     "hold": 0.4,
+     "drift": [
+      -0.2835,
+      0.0,
+      0
+     ],
+     "lead": 0,
+     "word": "Lalu",
+     "shows": [
+      "rule"
+     ]
+    },
+    {
+     "at": [
+      "aturan",
+      1
+     ],
+     "pos": [
+      0.5,
+      0.2,
+      1.6
+     ],
+     "aim": [
+      0.6,
+      3.5,
+      1.65
+     ],
+     "lens": 24,
+     "subject": "rule",
+     "framing": "O",
+     "hold": 0.3,
+     "drift": [
+      -0.3465,
+      0.0105,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "aturan"
+    },
+    {
+     "at": [
+      "cuma",
+      1
+     ],
+     "pos": [
+      0.85,
+      0.6500000000000001,
+      1.62
+     ],
+     "aim": [
+      0.6,
+      1.8,
+      1.62
+     ],
+     "lens": 24,
+     "subject": "pejabat",
+     "framing": "C",
+     "hold": 0.3,
+     "drift": [
+      -0.0862,
+      -0.0187,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "cuma"
+    },
+    {
+     "at": 471,
+     "pos": [
+      0.293,
+      -0.555,
+      1.62
+     ],
+     "aim": [
+      0.6,
+      1.8,
+      1.62
+     ],
+     "lens": 24,
+     "subject": "pejabat",
+     "framing": "M",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      0.345,
+      0.075,
+      0
+     ]
+    },
+    {
+     "at": [
+      "Sisanya",
+      1
+     ],
+     "pos": [
+      -1.4,
+      -1.6,
+      1.3
+     ],
+     "aim": [
+      -1.6,
+      0.8,
+      0.8
+     ],
+     "lens": 24,
+     "subject": "leonard",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      0.252,
+      0.021,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "Sisanya",
+     "shows": [
+      "rot",
+      "pejabat"
+     ]
+    },
+    {
+     "at": 546,
+     "pos": [
+      -0.553,
+      -2.134,
+      1.3
+     ],
+     "aim": [
+      -1.6,
+      0.8,
+      0.8
+     ],
+     "lens": 24,
+     "subject": "leonard",
+     "framing": "W",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      -0.72,
+      -0.06,
+      0
+     ],
+     "shows": [
+      "rot",
+      "pejabat"
+     ]
+    },
+    {
+     "at": [
+      "Ditolak",
+      1
+     ],
+     "pos": [
+      0.1,
+      -0.7,
+      1.5
+     ],
+     "aim": [
+      0.3,
+      1.6,
+      1.35
+     ],
+     "lens": 24,
+     "subject": "pejabat",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      0.2415,
+      -0.021,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "Ditolak",
+     "shows": [
+      "leonard"
+     ]
+    },
+    {
+     "at": 609,
+     "pos": [
+      -0.747,
+      -1.206,
+      1.5
+     ],
+     "aim": [
+      0.3,
+      1.6,
+      1.35
+     ],
+     "lens": 24,
+     "subject": "pejabat",
+     "framing": "W",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      0.69,
+      -0.06,
+      0
+     ],
+     "shows": [
+      "leonard"
+     ]
+    },
+    {
+     "at": 654,
+     "pos": [
+      0.927,
+      -0.424,
+      1.5
+     ],
+     "aim": [
+      0.3,
+      1.6,
+      1.35
+     ],
+     "lens": 24,
+     "subject": "pejabat",
+     "framing": "M",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      -0.69,
+      0.06,
+      0
+     ],
+     "shows": [
+      "leonard"
+     ]
+    },
+    {
+     "at": [
+      "keluar",
+      1
+     ],
+     "pos": [
+      -0.2,
+      -0.6,
+      1.0
+     ],
+     "aim": [
+      0.3,
+      1.2,
+      0.95
+     ],
+     "lens": 24,
+     "subject": "leonard",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      -0.189,
+      0.0525,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "keluar",
+     "shows": [
+      "pejabat"
+     ]
+    },
+    {
+     "at": 752,
+     "pos": [
+      0.446,
+      -1.264,
+      1.0
+     ],
+     "aim": [
+      0.3,
+      1.2,
+      0.95
+     ],
+     "lens": 24,
+     "subject": "leonard",
+     "framing": "W",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      -0.54,
+      0.15,
+      0
+     ],
+     "shows": [
+      "pejabat"
+     ],
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t3_crown",
+   "place": "istana",
+   "stations": [
+    {
+     "at": [
+      "Provinsi",
+      1,
+      -6
+     ],
+     "pos": [
+      -1.2,
+      0.6,
+      1.5
+     ],
+     "aim": [
+      -1.4,
+      3.5,
+      1.6
+     ],
+     "lens": 24,
+     "subject": "royal_flag",
+     "framing": "O",
+     "hold": 0.5,
+     "drift": [
+      -0.3045,
+      -0.021,
+      0
+     ],
+     "lead": 0,
+     "word": "Provinsi",
+     "shows": [
+      "pangeran"
+     ]
+    },
+    {
+     "at": 814,
+     "pos": [
+      -1.948,
+      -0.18,
+      1.5
+     ],
+     "aim": [
+      -1.4,
+      3.5,
+      1.6
+     ],
+     "lens": 24,
+     "subject": "royal_flag",
+     "framing": "M",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      0.87,
+      0.06,
+      0
+     ],
+     "shows": [
+      "pangeran"
+     ]
+    },
+    {
+     "at": [
+      "mengangkat",
+      1
+     ],
+     "pos": [
+      0,
+      -1.35,
+      1.4
+     ],
+     "aim": [
+      0,
+      1.25,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "pangeran",
+     "framing": "W",
+     "hold": 0.4,
+     "drift": [
+      -0.273,
+      0.0,
+      0
+     ],
+     "travel": 0.7,
+     "lead": 4,
+     "word": "mengangkat",
+     "shows": [
+      "throne"
+     ]
+    },
+    {
+     "at": [
+      "Pangeran",
+      1
+     ],
+     "pos": [
+      0.2,
+      0.10000000000000009,
+      1.2
+     ],
+     "aim": [
+      0,
+      1.25,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "pangeran",
+     "framing": "C",
+     "hold": 0.3,
+     "drift": [
+      -0.0862,
+      -0.015,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "Pangeran",
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t4_country",
+   "place": "ladang",
+   "stations": [
+    {
+     "at": [
+      "Dia",
+      4
+     ],
+     "pos": [
+      3.0,
+      -1.2,
+      0.75
+     ],
+     "aim": [
+      3.7,
+      0.55,
+      1.5
+     ],
+     "lens": 24,
+     "subject": "pangeran",
+     "framing": "M",
+     "hold": 0.4,
+     "drift": [
+      0.1838,
+      -0.0735,
+      0
+     ],
+     "lead": 0,
+     "word": "Dia",
+     "shows": [
+      "flag",
+      "booth"
+     ]
+    },
+    {
+     "at": 962,
+     "pos": [
+      2.082,
+      -1.34,
+      0.75
+     ],
+     "aim": [
+      3.7,
+      0.55,
+      1.5
+     ],
+     "lens": 24,
+     "subject": "pangeran",
+     "framing": "W",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      0.525,
+      -0.21,
+      0
+     ],
+     "shows": [
+      "flag",
+      "booth"
+     ]
+    },
+    {
+     "at": 1007,
+     "pos": [
+      3.848,
+      -1.235,
+      0.75
+     ],
+     "aim": [
+      3.7,
+      0.55,
+      1.5
+     ],
+     "lens": 24,
+     "subject": "pangeran",
+     "framing": "M",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      -0.525,
+      0.21,
+      0
+     ],
+     "shows": [
+      "flag",
+      "booth"
+     ]
+    },
+    {
+     "at": [
+      "paspor",
+      1
+     ],
+     "pos": [
+      4.5,
+      0.15,
+      1.15
+     ],
+     "aim": [
+      4.7,
+      0.62,
+      0.9
+     ],
+     "lens": 24,
+     "subject": "booth",
+     "framing": "O",
+     "hold": 0.3,
+     "drift": [
+      -0.0493,
+      0.021,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "paspor"
+    },
+    {
+     "at": [
+      "Turis",
+      1
+     ],
+     "pos": [
+      5.6,
+      -3.0,
+      1.45
+     ],
+     "aim": [
+      5.6,
+      0.2,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "turis1",
+     "framing": "W",
+     "hold": 0.3,
+     "drift": [
+      0.336,
+      -0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "Turis",
+     "shows": [
+      "pangeran",
+      "turis2"
+     ]
+    },
+    {
+     "at": [
+      "dicap",
+      1
+     ],
+     "pos": [
+      4.5,
+      -2.1,
+      1.4
+     ],
+     "aim": [
+      4.5,
+      0.4,
+      1.15
+     ],
+     "lens": 24,
+     "subject": "pangeran",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      0.2625,
+      -0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "dicap",
+     "shows": [
+      "turis1"
+     ]
+    },
+    {
+     "at": [
+      "Tahun",
+      1
+     ],
+     "pos": [
+      2.4,
+      -2.2,
+      1.35
+     ],
+     "aim": [
+      2.4,
+      0.5,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "pangeran",
+     "framing": "W",
+     "hold": 0.3,
+     "drift": [
+      0.2835,
+      -0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "Tahun",
+     "shows": [
+      "cannon"
+     ]
+    },
+    {
+     "at": 1206,
+     "pos": [
+      1.6,
+      -2.875,
+      1.35
+     ],
+     "aim": [
+      2.4,
+      0.5,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "pangeran",
+     "framing": "W",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      0.81,
+      -0.0,
+      0
+     ],
+     "shows": [
+      "cannon"
+     ]
+    },
+    {
+     "at": [
+      "perang",
+      1
+     ],
+     "pos": [
+      2.55,
+      -0.6499999999999999,
+      1.5
+     ],
+     "aim": [
+      2.3,
+      0.5,
+      1.5
+     ],
+     "lens": 24,
+     "subject": "pangeran",
+     "framing": "C",
+     "hold": 0.3,
+     "drift": [
+      -0.0862,
+      -0.0187,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "perang"
+    },
+    {
+     "at": 1287,
+     "pos": [
+      3.557,
+      -1.515,
+      1.5
+     ],
+     "aim": [
+      2.3,
+      0.5,
+      1.5
+     ],
+     "lens": 24,
+     "subject": "pangeran",
+     "framing": "M",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      -0.345,
+      -0.075,
+      0
+     ]
+    },
+    {
+     "at": [
+      "menghentikannya",
+      1
+     ],
+     "pos": [
+      2.3,
+      -1.5,
+      1.45
+     ],
+     "aim": [
+      2.3,
+      0.5,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "pangeran",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      0.21,
+      -0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "menghentikannya"
+    },
+    {
+     "at": [
+      "Hampir",
+      1
+     ],
+     "pos": [
+      1.6,
+      -1.7000000000000002,
+      1.6
+     ],
+     "aim": [
+      1.6,
+      1.0,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "pangeran",
+     "framing": "W",
+     "hold": 0.3,
+     "drift": [
+      -0.2835,
+      0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "Hampir",
+     "shows": [
+      "flag"
+     ]
+    },
+    {
+     "at": 1411,
+     "pos": [
+      2.4,
+      -2.375,
+      1.6
+     ],
+     "aim": [
+      1.6,
+      1.0,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "pangeran",
+     "framing": "W",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      -0.81,
+      0.0,
+      0
+     ],
+     "shows": [
+      "flag"
+     ],
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t5_crown",
+   "place": "istana",
+   "stations": [
+    {
+     "at": [
+      "Sang",
+      1
+     ],
+     "pos": [
+      0.9,
+      -0.5,
+      1.2
+     ],
+     "aim": [
+      0.9,
+      1.2,
+      0.85
+     ],
+     "lens": 24,
+     "subject": "crown",
+     "framing": "O",
+     "hold": 0.4,
+     "drift": [
+      -0.1785,
+      0.0,
+      0
+     ],
+     "lead": 0,
+     "word": "Sang",
+     "shows": [
+      "throne"
+     ]
+    },
+    {
+     "at": 1495,
+     "pos": [
+      0.1,
+      -0.925,
+      1.2
+     ],
+     "aim": [
+      0.9,
+      1.2,
+      0.85
+     ],
+     "lens": 24,
+     "subject": "crown",
+     "framing": "M",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      0.51,
+      -0.0,
+      0
+     ],
+     "shows": [
+      "throne"
+     ]
+    },
+    {
+     "at": [
+      "umur",
+      1
+     ],
+     "pos": [
+      0.3,
+      -1.5000000000000002,
+      1.3
+     ],
+     "aim": [
+      0.3,
+      1.2,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "throne",
+     "framing": "W",
+     "hold": 0.3,
+     "drift": [
+      -0.2835,
+      0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "umur",
+     "shows": [
+      "crown"
+     ],
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t6_tax",
+   "place": "ladang",
+   "stations": [
+    {
+     "at": [
+      "Tapi",
+      1
+     ],
+     "pos": [
+      -0.5,
+      -2.3000000000000003,
+      1.35
+     ],
+     "aim": [
+      -0.5,
+      0.4,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "pajak",
+     "framing": "W",
+     "hold": 0.4,
+     "drift": [
+      -0.2835,
+      0.0,
+      0
+     ],
+     "lead": 0,
+     "word": "Tapi",
+     "shows": [
+      "flag"
+     ]
+    },
+    {
+     "at": 1613,
+     "pos": [
+      -1.3,
+      -2.975,
+      1.35
+     ],
+     "aim": [
+      -0.5,
+      0.4,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "pajak",
+     "framing": "W",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      0.81,
+      -0.0,
+      0
+     ],
+     "shows": [
+      "flag"
+     ]
+    },
+    {
+     "at": 1658,
+     "pos": [
+      0.3,
+      -1.895,
+      1.35
+     ],
+     "aim": [
+      -0.5,
+      0.4,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "pajak",
+     "framing": "M",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      -0.81,
+      0.0,
+      0
+     ],
+     "shows": [
+      "flag"
+     ]
+    },
+    {
+     "at": [
+      "Pajak",
+      1
+     ],
+     "pos": [
+      -0.65,
+      -0.7499999999999999,
+      1.58
+     ],
+     "aim": [
+      -0.5,
+      0.4,
+      1.58
+     ],
+     "lens": 24,
+     "subject": "pajak",
+     "framing": "C",
+     "hold": 0.3,
+     "drift": [
+      0.0862,
+      -0.0113,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "Pajak"
+    },
+    {
+     "at": 1721,
+     "pos": [
+      0.008,
+      -1.888,
+      1.58
+     ],
+     "aim": [
+      -0.5,
+      0.4,
+      1.58
+     ],
+     "lens": 24,
+     "subject": "pajak",
+     "framing": "M",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      -0.345,
+      0.045,
+      0
+     ]
+    },
+    {
+     "at": [
+      "bubar",
+      1
+     ],
+     "pos": [
+      1.5,
+      -0.40000000000000013,
+      0.55
+     ],
+     "aim": [
+      1.2,
+      1.2,
+      1.8
+     ],
+     "lens": 24,
+     "subject": "flag",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      0.168,
+      0.0315,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "bubar",
+     "shows": [
+      "pajak"
+     ]
+    },
+    {
+     "at": [
+      "dijual",
+      1
+     ],
+     "pos": [
+      -1.3,
+      -0.9,
+      1.1
+     ],
+     "aim": [
+      -1.6,
+      0.2,
+      0.9
+     ],
+     "lens": 24,
+     "subject": "sale",
+     "framing": "O",
+     "hold": 0.3,
+     "drift": [
+      -0.1155,
+      -0.0315,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "dijual",
+     "shows": [
+      "pajak"
+     ]
+    },
+    {
+     "at": [
+      "utang",
+      1
+     ],
+     "pos": [
+      -0.5,
+      -1.7,
+      1.45
+     ],
+     "aim": [
+      -0.5,
+      0.4,
+      1.35
+     ],
+     "lens": 24,
+     "subject": "pajak",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      0.2205,
+      -0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "utang",
+     "creep": 0.0006
+    }
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "who": "pangeran",
+   "at": 0,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "pejabat",
+   "at": 0,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "turis1",
+   "at": 0,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "turis2",
+   "at": 0,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "pajak",
+   "at": 0,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "leonard",
+   "at": 0,
+   "place": "ladang",
+   "pos": [
+    0.5,
+    0.4,
+    0
+   ],
+   "look": [
+    0.5,
+    -6,
+    1.5
+   ],
+   "pose": "m:react/backaway",
+   "face": "k:shocked",
+   "look_full": true
+  },
+  {
+   "who": "leonard",
+   "at": 12,
+   "face": "k:smug",
+   "pose": "m:idle/A"
+  },
+  {
+   "who": "leonard",
+   "at": [
+    "kesal",
+    1
+   ],
+   "face": "k:furious",
+   "pose": "m:react/stomp"
+  },
+  {
+   "who": "leonard",
+   "at": [
+    "negara",
+    1
+   ],
+   "look": [
+    1.4,
+    1.3,
+    2.6
+   ],
+   "pose": "point_out",
+   "face": "k:proud",
+   "look_full": true
+  },
+  {
+   "who": "leonard",
+   "at": [
+    "ladangmu",
+    1
+   ],
+   "look": [
+    0.5,
+    -6,
+    1.5
+   ],
+   "pose": "m:idle/B",
+   "face": "k:slyWink",
+   "look_full": true
+  },
+  {
+   "who": "leonard",
+   "at": [
+    "Australia",
+    1
+   ],
+   "look": [
+    -3,
+    6,
+    1
+   ],
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "look_full": true
+  },
+  {
+   "who": "leonard",
+   "at": [
+    "Leonard",
+    1
+   ],
+   "look": [
+    0.5,
+    -6,
+    1.5
+   ],
+   "face": "k:smirk",
+   "look_full": true
+  },
+  {
+   "who": "leonard",
+   "at": [
+    "petani",
+    1
+   ],
+   "face": "k:proud"
+  },
+  {
+   "who": "leonard",
+   "at": [
+    "panen",
+    1
+   ],
+   "look": [
+    -3.4,
+    3.2,
+    1
+   ],
+   "pose": "m:react/idea",
+   "face": "k:happy",
+   "look_full": true
+  },
+  {
+   "who": "pejabat",
+   "at": 359,
+   "place": "kantor",
+   "visible": true,
+   "pos": [
+    0.6,
+    1.8,
+    0
+   ],
+   "look": [
+    0.6,
+    -6,
+    1.5
+   ],
+   "pose": "m:idle/B",
+   "face": "k:smug",
+   "look_full": true
+  },
+  {
+   "who": "leonard",
+   "at": 359,
+   "place": "kantor",
+   "pos": [
+    -0.6,
+    0.4,
+    0
+   ],
+   "look": "pejabat",
+   "pose": "m:idle/A",
+   "face": "k:worried",
+   "look_full": true
+  },
+  {
+   "who": "pejabat",
+   "at": [
+    "aturan",
+    1
+   ],
+   "look": [
+    0.6,
+    3.5,
+    1.6
+   ],
+   "pose": "point_out",
+   "face": "k:smirk",
+   "look_full": true
+  },
+  {
+   "who": "pejabat",
+   "at": [
+    "cuma",
+    1
+   ],
+   "look": [
+    0.6,
+    -6,
+    1.5
+   ],
+   "pose": "m:shrug/A",
+   "face": "k:slyWink",
+   "look_full": true
+  },
+  {
+   "who": "leonard",
+   "at": [
+    "cuma",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "pejabat",
+   "at": [
+    "kecil",
+    1
+   ],
+   "look": [
+    0.2,
+    1.1,
+    0.8
+   ],
+   "face": "k:evil",
+   "look_full": true
+  },
+  {
+   "who": "leonard",
+   "at": [
+    "Sisanya",
+    1
+   ],
+   "look": [
+    -2.4,
+    1.0,
+    0.4
+   ],
+   "pose": "point_out",
+   "face": "k:scared",
+   "look_full": true
+  },
+  {
+   "who": "pejabat",
+   "at": [
+    "Sisanya",
+    1
+   ],
+   "look": "leonard",
+   "face": "k:annoyed",
+   "look_full": true
+  },
+  {
+   "who": "leonard",
+   "at": [
+    "protes",
+    1
+   ],
+   "look": "pejabat",
+   "pose": "m:react/stomp",
+   "face": "k:furious",
+   "look_full": true
+  },
+  {
+   "who": "pejabat",
+   "at": [
+    "Ditolak",
+    1
+   ],
+   "look": [
+    0.6,
+    -6,
+    1.5
+   ],
+   "pose": "m:react/stomp",
+   "face": "k:evil",
+   "look_full": true
+  },
+  {
+   "who": "leonard",
+   "at": [
+    "Ditolak",
+    1
+   ],
+   "face": "k:shocked",
+   "pose": "m:react/backaway"
+  },
+  {
+   "who": "leonard",
+   "at": [
+    "Maka",
+    1
+   ],
+   "look": [
+    -0.6,
+    -6,
+    1.5
+   ],
+   "pose": "m:react/idea",
+   "face": "k:slyWink",
+   "look_full": true
+  },
+  {
+   "who": "leonard",
+   "at": [
+    "mengumumkan",
+    1
+   ],
+   "pose": "point_out",
+   "face": "k:proud"
+  },
+  {
+   "who": "leonard",
+   "at": [
+    "keluar",
+    1
+   ],
+   "look": "pejabat",
+   "pose": "m:react/stomp",
+   "face": "k:furious",
+   "look_full": true
+  },
+  {
+   "who": "pejabat",
+   "at": [
+    "keluar",
+    1
+   ],
+   "face": "k:shocked",
+   "pose": "m:react/backaway"
+  },
+  {
+   "who": "leonard",
+   "at": 784,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "pejabat",
+   "at": 784,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "pangeran",
+   "at": 784,
+   "place": "istana",
+   "visible": true,
+   "pos": [
+    0,
+    1.25,
+    0
+   ],
+   "look": [
+    0,
+    -6,
+    1.5
+   ],
+   "pose": "sit_chair",
+   "face": "k:smirk",
+   "look_full": true
+  },
+  {
+   "who": "pangeran",
+   "at": [
+    "Provinsi",
+    1
+   ],
+   "face": "k:proud"
+  },
+  {
+   "who": "pangeran",
+   "at": [
+    "Pangeran",
+    1
+   ],
+   "face": "k:smug"
+  },
+  {
+   "who": "pangeran",
+   "at": 932,
+   "place": "ladang",
+   "pos": [
+    3.7,
+    0.55,
+    0
+   ],
+   "look": [
+    3.7,
+    -6,
+    1.5
+   ],
+   "pose": "m:idle/A",
+   "face": "k:concentrate",
+   "look_full": true
+  },
+  {
+   "who": "pangeran",
+   "at": [
+    "bendera",
+    1
+   ],
+   "look": [
+    1.4,
+    1.3,
+    2.6
+   ],
+   "pose": "point_out",
+   "face": "k:proud",
+   "look_full": true
+  },
+  {
+   "who": "pangeran",
+   "at": [
+    "koin",
+    1
+   ],
+   "look": [
+    3.7,
+    -6,
+    1.5
+   ],
+   "pose": "m:shrug/B",
+   "face": "k:happy",
+   "look_full": true
+  },
+  {
+   "who": "pangeran",
+   "at": [
+    "paspor",
+    1
+   ],
+   "look": [
+    4.7,
+    0.62,
+    0.9
+   ],
+   "face": "k:smug",
+   "look_full": true
+  },
+  {
+   "who": "turis1",
+   "at": 932,
+   "place": "ladang",
+   "visible": true,
+   "pos": [
+    6.7,
+    0.3,
+    0
+   ],
+   "look": [
+    3.7,
+    0.55,
+    1.5
+   ],
+   "pose": "m:idle/A",
+   "face": "k:excited",
+   "look_full": true
+  },
+  {
+   "who": "turis2",
+   "at": 932,
+   "place": "ladang",
+   "visible": true,
+   "pos": [
+    7.3,
+    0.0,
+    0
+   ],
+   "look": [
+    3.7,
+    0.55,
+    1.5
+   ],
+   "pose": "m:idle/A",
+   "face": "k:happy",
+   "look_full": true
+  },
+  {
+   "who": "turis1",
+   "at": [
+    "Turis",
+    1
+   ],
+   "pos": [
+    4.8,
+    0.15,
+    0
+   ],
+   "walk": true,
+   "walk_pose": "m:walk/D",
+   "look": [
+    3.7,
+    0.55,
+    1.5
+   ],
+   "look_full": true
+  },
+  {
+   "who": "turis2",
+   "at": [
+    "Turis",
+    1
+   ],
+   "pos": [
+    5.6,
+    -0.1,
+    0
+   ],
+   "walk": true,
+   "walk_pose": "m:walk/D",
+   "look": [
+    3.7,
+    0.55,
+    1.5
+   ],
+   "look_full": true
+  },
+  {
+   "who": "turis1",
+   "at": [
+    "dicap",
+    1
+   ],
+   "pose": "m:react/idea",
+   "face": "k:excited"
+  },
+  {
+   "who": "pangeran",
+   "at": [
+    "dicap",
+    1
+   ],
+   "look": [
+    7.0,
+    -2.5,
+    1.5
+   ],
+   "pose": "m:react/stomp",
+   "face": "k:slyWink",
+   "look_full": true
+  },
+  {
+   "who": "pangeran",
+   "at": [
+    "Tahun",
+    1,
+    -16
+   ],
+   "pos": [
+    2.3,
+    0.5,
+    0
+   ],
+   "walk": true,
+   "walk_pose": "m:walk/D",
+   "look": [
+    -6,
+    -2,
+    1.2
+   ],
+   "face": "k:angry",
+   "look_full": true
+  },
+  {
+   "who": "pangeran",
+   "at": [
+    "perang",
+    1
+   ],
+   "look": [
+    2.3,
+    -6,
+    1.5
+   ],
+   "pose": "m:react/stomp",
+   "face": "k:furious",
+   "look_full": true
+  },
+  {
+   "who": "pangeran",
+   "at": [
+    "Beberapa",
+    1
+   ],
+   "look": [
+    6.5,
+    -3.0,
+    1.5
+   ],
+   "pose": "m:shrug/A",
+   "face": "k:nervous",
+   "look_full": true
+  },
+  {
+   "who": "pangeran",
+   "at": [
+    "menghentikannya",
+    1
+   ],
+   "pose": "m:shrug/B",
+   "face": "k:nervousSmile"
+  },
+  {
+   "who": "pangeran",
+   "at": [
+    "Hampir",
+    1
+   ],
+   "look": [
+    1.4,
+    1.3,
+    2.6
+   ],
+   "pose": "m:idle/A",
+   "face": "k:proud",
+   "look_full": true
+  },
+  {
+   "who": "pangeran",
+   "at": [
+    "bertahan",
+    1
+   ],
+   "look": [
+    2.3,
+    -6,
+    1.5
+   ],
+   "face": "k:tired",
+   "look_full": true
+  },
+  {
+   "who": "pangeran",
+   "at": 1465,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "turis1",
+   "at": 1465,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "turis2",
+   "at": 1465,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "pajak",
+   "at": 1583,
+   "place": "ladang",
+   "visible": true,
+   "pos": [
+    -1.7,
+    0.5,
+    0
+   ],
+   "look": [
+    0,
+    0.4,
+    1.5
+   ],
+   "pose": "m:idle/A",
+   "face": "k:smirk",
+   "look_full": true
+  },
+  {
+   "who": "pajak",
+   "at": [
+    "Tapi",
+    1
+   ],
+   "pos": [
+    -0.5,
+    0.4,
+    0
+   ],
+   "walk": true,
+   "walk_pose": "m:walk/D",
+   "look": [
+    0,
+    0.4,
+    1.5
+   ],
+   "look_full": true
+  },
+  {
+   "who": "pajak",
+   "at": [
+    "hindari",
+    1,
+    -8
+   ],
+   "look": [
+    -0.5,
+    -6,
+    1.5
+   ],
+   "pose": "m:idle/B",
+   "face": "k:slyWink",
+   "look_full": true
+  },
+  {
+   "who": "pajak",
+   "at": [
+    "Pajak",
+    1
+   ],
+   "pose": "m:react/stomp",
+   "face": "k:evil"
+  },
+  {
+   "who": "pajak",
+   "at": [
+    "bubar",
+    1
+   ],
+   "look": [
+    -0.5,
+    -6,
+    1.5
+   ],
+   "pose": "point_out",
+   "face": "k:smug",
+   "look_full": true
+  },
+  {
+   "who": "pajak",
+   "at": [
+    "dijual",
+    1
+   ],
+   "look": [
+    -0.5,
+    -6,
+    1.5
+   ],
+   "face": "k:happy",
+   "look_full": true
+  },
+  {
+   "who": "pajak",
+   "at": [
+    "utang",
+    1
+   ],
+   "look": [
+    -0.5,
+    -6,
+    1.5
+   ],
+   "pose": "m:shrug/B",
+   "face": "k:slyWink",
+   "look_full": true
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Bayangkan kamu kesal pada pemerintah, lalu kamu bikin negara sendiri.",
+   "words": [
+    0,
+    9
+   ],
+   "subject": "leonard"
+  },
+  {
+   "text": "Di ladangmu.",
+   "words": [
+    10,
+    11
+   ],
+   "subject": "leonard"
+  },
+  {
+   "text": "Australia Barat, 1969.",
+   "words": [
+    12,
+    14
+   ],
+   "subject": "leonard"
+  },
+  {
+   "text": "Leonard Casley, petani gandum, siap panen besar.",
+   "words": [
+    15,
+    21
+   ],
+   "subject": "leonard"
+  },
+  {
+   "text": "Lalu pemerintah membuat aturan baru: dia cuma boleh menjual sebagian kecil gandumnya.",
+   "words": [
+    22,
+    33
+   ],
+   "subject": "pejabat"
+  },
+  {
+   "text": "Sisanya busuk.",
+   "words": [
+    34,
+    35
+   ],
+   "subject": "rot"
+  },
+  {
+   "text": "Dia protes. Ditolak.",
+   "words": [
+    36,
+    38
+   ],
+   "subject": "pejabat"
+  },
+  {
+   "text": "Maka April 1970, Leonard mengumumkan ladangnya keluar dari Australia.",
+   "words": [
+    39,
+    47
+   ],
+   "subject": "leonard"
+  },
+  {
+   "text": "Namanya: Provinsi Hutt River.",
+   "words": [
+    48,
+    51
+   ],
+   "subject": "booth"
+  },
+  {
+   "text": "Dan dia mengangkat dirinya sendiri jadi Pangeran Leonard.",
+   "words": [
+    52,
+    59
+   ],
+   "subject": "pangeran"
+  },
+  {
+   "text": "Dia serius.",
+   "words": [
+    60,
+    61
+   ],
+   "subject": "pangeran"
+  },
+  {
+   "text": "Negaranya punya bendera, perangko, uang koin, bahkan paspor sendiri.",
+   "words": [
+    62,
+    70
+   ],
+   "subject": "booth"
+  },
+  {
+   "text": "Turis datang dari mana-mana untuk dicap paspornya.",
+   "words": [
+    71,
+    77
+   ],
+   "subject": "turis1"
+  },
+  {
+   "text": "Tahun 1977, dia menyatakan perang pada Australia.",
+   "words": [
+    78,
+    84
+   ],
+   "subject": "pangeran"
+  },
+  {
+   "text": "Beberapa hari kemudian, dia menghentikannya sendiri.",
+   "words": [
+    85,
+    90
+   ],
+   "subject": "pangeran"
+  },
+  {
+   "text": "Hampir 50 tahun negara kecil itu bertahan.",
+   "words": [
+    91,
+    97
+   ],
+   "subject": "pangeran"
+  },
+  {
+   "text": "Sang pangeran wafat tahun 2019, umur 93.",
+   "words": [
+    98,
+    104
+   ],
+   "subject": "crown"
+  },
+  {
+   "text": "Tapi ada satu hal yang tidak pernah bisa dia hindari dari Australia.",
+   "words": [
+    105,
+    116
+   ],
+   "subject": "pajak"
+  },
+  {
+   "text": "Pajak.",
+   "words": [
+    117,
+    117
+   ],
+   "subject": "pajak"
+  },
+  {
+   "text": "Setahun setelah dia wafat, negaranya bubar, dan ladangnya dijual untuk membayar utang pajak.",
+   "words": [
+    118,
+    130
+   ],
+   "subject": "sale"
+  }
+ ],
+ "fx": [
+  {
+   "at": [
+    "negara",
+    1
+   ],
+   "kind": "glow",
+   "on": "leonard"
+  },
+  {
+   "at": [
+    "panen",
+    1
+   ],
+   "kind": "glow",
+   "on": "leonard"
+  },
+  {
+   "at": [
+    "aturan",
+    1
+   ],
+   "kind": "glow",
+   "on": "pejabat"
+  },
+  {
+   "at": [
+    "busuk",
+    1
+   ],
+   "kind": "glow",
+   "on": "leonard"
+  },
+  {
+   "at": [
+    "Ditolak",
+    1
+   ],
+   "kind": "stamp_stop",
+   "on": "pejabat"
+  },
+  {
+   "at": [
+    "keluar",
+    1
+   ],
+   "kind": "glow",
+   "on": "leonard"
+  },
+  {
+   "at": [
+    "Pangeran",
+    1
+   ],
+   "kind": "glow",
+   "on": "pangeran"
+  },
+  {
+   "at": [
+    "koin",
+    1
+   ],
+   "kind": "glow",
+   "on": "pangeran"
+  },
+  {
+   "at": [
+    "paspor",
+    1
+   ],
+   "kind": "glow",
+   "on": "pangeran"
+  },
+  {
+   "at": [
+    "dicap",
+    1
+   ],
+   "kind": "stamp_stop",
+   "on": "pangeran"
+  },
+  {
+   "at": [
+    "perang",
+    1
+   ],
+   "kind": "glow",
+   "on": "pangeran"
+  },
+  {
+   "at": [
+    "wafat",
+    1
+   ],
+   "kind": "glow",
+   "on": "pangeran"
+  },
+  {
+   "at": [
+    "Pajak",
+    1
+   ],
+   "kind": "stamp_stop",
+   "on": "pajak"
+  },
+  {
+   "at": [
+    "dijual",
+    1
+   ],
+   "kind": "glow",
+   "on": "pajak"
+  }
+ ],
+ "moods": [
+  {
+   "at": [
+    "Bayangkan",
+    1
+   ],
+   "look": "gold"
+  },
+  {
+   "at": [
+    "Australia",
+    1
+   ],
+   "look": "warm"
+  },
+  {
+   "at": [
+    "Lalu",
+    2
+   ],
+   "look": "cold"
+  },
+  {
+   "at": [
+    "Sisanya",
+    1
+   ],
+   "look": "dark"
+  },
+  {
+   "at": [
+    "Ditolak",
+    1
+   ],
+   "look": "red"
+  },
+  {
+   "at": [
+    "Maka",
+    1
+   ],
+   "look": "gold"
+  },
+  {
+   "at": [
+    "Dan",
+    1
+   ],
+   "look": "gold"
+  },
+  {
+   "at": [
+    "Dia",
+    4
+   ],
+   "look": "warm"
+  },
+  {
+   "at": [
+    "perang",
+    1
+   ],
+   "look": "red"
+  },
+  {
+   "at": [
+    "Beberapa",
+    1
+   ],
+   "look": "warm"
+  },
+  {
+   "at": [
+    "Hampir",
+    1
+   ],
+   "look": "warm"
+  },
+  {
+   "at": [
+    "Sang",
+    1
+   ],
+   "look": "blue"
+  },
+  {
+   "at": [
+    "Tapi",
+    1
+   ],
+   "look": "cold"
+  },
+  {
+   "at": [
+    "Pajak",
+    1
+   ],
+   "look": "red"
+  },
+  {
+   "at": [
+    "Setahun",
+    1
+   ],
+   "look": "dark"
+  }
+ ],
+ "kicks": [
+  {
+   "at": [
+    "kesal",
+    1
+   ],
+   "amp": 1.2
+  },
+  {
+   "at": [
+    "Ditolak",
+    1
+   ],
+   "amp": 1.5
+  },
+  {
+   "at": [
+    "keluar",
+    1
+   ],
+   "amp": 1.4
+  },
+  {
+   "at": [
+    "dicap",
+    1
+   ],
+   "amp": 1.2
+  },
+  {
+   "at": [
+    "perang",
+    1
+   ],
+   "amp": 1.5
+  },
+  {
+   "at": [
+    "Pajak",
+    1
+   ],
+   "amp": 1.5
+  },
+  {
+   "at": [
+    "dijual",
+    1
+   ],
+   "amp": 1.2
+  },
+  {
+   "at": 0,
+   "amp": 1.4
+  }
+ ],
+ "sound": []
+}

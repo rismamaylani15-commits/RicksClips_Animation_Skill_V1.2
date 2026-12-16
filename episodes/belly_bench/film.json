@@ -1,0 +1,359 @@
+{
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "words": "voice/words.json",
+ "kit3d": true,
+ "camera": {
+  "v2": true
+ },
+ "camsafe": true,
+ "tween": {
+  "ones": true,
+  "face_frames": 0,
+  "pop": 1
+ },
+ "card_shade": {
+  "amount": 0,
+  "rim_amount": 0
+ },
+ "costume_shade": {
+  "keep_drawn_light": true,
+  "smooth": 40
+ },
+ "puppet_pkg": [
+  "../../templates/vector2d_characters/code",
+  "cast"
+ ],
+ "cast": {
+  "raka": {
+   "puppet": "cast:raka",
+   "height": 1.74
+  },
+  "gendut": {
+   "puppet": "form:bigboi",
+   "height": 1.75
+  }
+ },
+ "places": {
+  "ibu_home": {
+   "set": "ibu_home",
+   "light": "golden",
+   "backdrop": 5.5
+  }
+ },
+ "props": {
+  "slip": {
+   "held_by": "raka"
+  },
+  "jar": {
+   "held_by": "raka"
+  },
+  "jar_room": {
+   "pos": [
+    1.5,
+    1.32,
+    0.95
+   ]
+  },
+  "jar_bed": {
+   "pos": [
+    0.95,
+    1.62,
+    0.8
+   ]
+  },
+  "cake": {
+   "pos": [
+    1.2,
+    1.15,
+    0.95
+   ]
+  },
+  "phone": {
+   "pos": [
+    -1.6,
+    2.9,
+    0.8
+   ]
+  }
+ },
+ "jar": {
+  "raka_room": [
+   [
+    0,
+    60
+   ],
+   [
+    157,
+    0
+   ],
+   [
+    410,
+    1
+   ],
+   [
+    487,
+    2
+   ],
+   [
+    604,
+    3
+   ],
+   [
+    760,
+    4
+   ],
+   [
+    913,
+    6
+   ],
+   [
+    997,
+    14
+   ],
+   [
+    1019,
+    24
+   ],
+   [
+    1058,
+    34
+   ],
+   [
+    1075,
+    44
+   ],
+   [
+    1117,
+    52
+   ],
+   [
+    1151,
+    60
+   ]
+  ],
+  "drops": [
+   402,
+   479,
+   596,
+   752,
+   997,
+   1012,
+   1027,
+   1042,
+   1057,
+   1072,
+   1087,
+   1102,
+   1117,
+   1132,
+   1147
+  ],
+  "spill": [
+   0,
+   151
+  ]
+ },
+ "caption_keys": {
+  "maaf": "#ffd23f",
+  "toples": "#7fd3ff",
+  "toplesnya": "#7fd3ff",
+  "ibunya": "#ff8fb1",
+  "ibu": "#ff8fb1",
+  "bu": "#ff8fb1",
+  "nanti": "#ff5a4f",
+  "sibuk": "#ff5a4f",
+  "penuh": "#ffa23f",
+  "sadar": "#ffffff",
+  "ucapkan": "#6ee07a",
+  "kertas": "#ffd23f",
+  "terlambat": "#ff5a4f"
+ },
+ "moods": [
+  {
+   "at": [
+    "Bayangkan",
+    1
+   ],
+   "look": "warm"
+  },
+  {
+   "at": [
+    "benda",
+    1
+   ],
+   "look": "gold"
+  },
+  {
+   "at": [
+    "Raka",
+    1
+   ],
+   "look": "warm"
+  },
+  {
+   "at": [
+    "membentak",
+    1
+   ],
+   "look": "red"
+  },
+  {
+   "at": [
+    "lupa",
+    1
+   ],
+   "look": "blue"
+  },
+  {
+   "at": [
+    "menelepon",
+    1
+   ],
+   "look": "warm"
+  },
+  {
+   "at": [
+    "Nanti",
+    1
+   ],
+   "look": "cold"
+  },
+  {
+   "at": [
+    "Tahun",
+    2
+   ],
+   "look": "dark"
+  },
+  {
+   "at": [
+    "Lalu",
+    2
+   ],
+   "look": "cold"
+  },
+  {
+   "at": [
+    "Bukan",
+    1
+   ],
+   "look": "dark"
+  },
+  {
+   "at": [
+    "Raka",
+    3
+   ],
+   "look": "blue"
+  },
+  {
+   "at": [
+    "Dia",
+    7
+   ],
+   "look": "blue"
+  },
+  {
+   "at": [
+    "sadar",
+    1
+   ],
+   "look": "dark"
+  },
+  {
+   "at": [
+    "Jadi",
+    2
+   ],
+   "look": "warm"
+  }
+ ],
+ "title": "Micro bench",
+ "end": 160,
+ "jar_open": 99999,
+ "takes": [
+  {
+   "id": "bench",
+   "place": "ibu_home",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      0.6,
+      -2.4,
+      1.1
+     ],
+     "aim": [
+      0.6,
+      0.4,
+      1.0
+     ],
+     "lens": 35,
+     "subject": "ibu",
+     "framing": "C",
+     "hold": 0.4,
+     "creep": 0,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "lead": 0
+    }
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "who": "raka",
+   "at": 0,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ]
+  },
+  {
+   "who": "gendut",
+   "at": 0,
+   "place": "ibu_home",
+   "visible": true,
+   "pos": [
+    0.6,
+    0.4,
+    0
+   ],
+   "look": [
+    0.6,
+    -3,
+    1.3
+   ],
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "look_full": true
+  },
+  {
+   "who": "gendut",
+   "at": 30,
+   "face": "k:surprised"
+  },
+  {
+   "who": "gendut",
+   "at": 75,
+   "face": "k:happy"
+  },
+  {
+   "who": "gendut",
+   "at": 120,
+   "face": "k:smug"
+  }
+ ],
+ "sentences": [],
+ "fx": [],
+ "kicks": []
+}
