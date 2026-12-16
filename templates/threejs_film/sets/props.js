@@ -42,9 +42,13 @@ export function makeProps(THREE, scene, ctx, opt = {}) {
   const texMat = (kind, base, line, rep) => { if (RK[kind] && ctx.relief && ctx.relief.on) return ctx.relief(RK[kind], base, { seed: rseed++ % 4 + 1, size: kind === 'planks' ? 1.2 : undefined });   // floor boards ~0.24 m wide
     const m = toon('#ffffff').clone(); m.map = pattern(kind, base, line, rep); return m; };
 
+  // 2026-12-17 (CB: "tekstur daun kelihatan ... tekstur batu"): round crowns, bushes and cones get the leaves surface, stones the rock surface (same colour)
+  const LRC = new Map(), leafRock = (m, role) => { if (!(ctx.relief && ctx.relief.on) || !m.material || !m.material.color || !/Sphere|Cone|Icosahedron|Dodecahedron/.test(m.geometry.type) && !(role === 'foliage' && m.geometry.type === 'CylinderGeometry' && m.geometry.parameters.radiusBottom > .3)) return;   /* pine crowns are wide cylinders */
+    const kind = role === 'foliage' ? 'leaves' : role === 'stone' ? 'rock' : null; if (!kind) return; const col = '#' + m.material.color.getHexString(), key = kind + col;
+    if (!LRC.has(key)) LRC.set(key, ctx.relief(kind, col, { seed: LRC.size % 4 + 1 })); m.material = LRC.get(key); };
   // ---- mesh helpers inside a group (local plan coordinates)
   function K(g) {
-    const add = (m, name, role, o = {}) => { m.name = name; m.userData.role = role; if (o.mat) m.userData.mat = o.mat; m.castShadow = o.cast ?? true; m.receiveShadow = true; g.add(m); return m; };
+    const add = (m, name, role, o = {}) => { m.name = name; m.userData.role = role; leafRock(m, role); if (o.mat) m.userData.mat = o.mat; m.castShadow = o.cast ?? true; m.receiveShadow = true; g.add(m); return m; };
     return {
       box: (name, role, w, d, h, at, col, o = {}) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), o.m || toon(col)); m.position.copy(B2T([at[0], at[1], at[2] + h / 2])); if (o.rot) m.rotation.y = o.rot; return add(m, name, role, o); },
       cyl: (name, role, r, h, at, col, o = {}) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(o.r2 ?? r, r, h, o.seg ?? 14), o.m || toon(col));

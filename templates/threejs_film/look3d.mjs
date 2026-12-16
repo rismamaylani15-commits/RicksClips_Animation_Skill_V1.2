@@ -42,6 +42,16 @@ function dataTex(THREE, bytes, N, srgb) { const t = new THREE.DataTexture(bytes,
 
 // ---------- RELIEF patterns: each returns per pixel { h: height 0..1, k: colour factor, m: mix to the joint colour 0..1 } ----------
 const RELIEF = {
+  // 2026-12-17 (CB: "Rubah pohon dan semak agar tekstur daun kelihatan. Dan buat tekstur batu juga"): leaves for every crown and bush, rock for stones
+  leaves: { N: 512, str: 5, joint: .25, gen(u, v, s) {          // overlapping leaves: each a domed oval cell with a midrib, its own tone, dark gaps between
+    const [f1, f2, id] = voro(u, v, 14, s, .95), leaf = sm(.0, .14, f2 - f1), tone = h2(id, 1, s), a = h2(id, 2, s) * 6.283;
+    const [g1, g2] = voro(u + .031, v + .017, 14, s + 7, .95), back = sm(.0, .14, g2 - g1);   // a second layer showing through the gaps
+    const du = Math.cos(a), dv = Math.sin(a), rib = 1 - sm(.0, .012, Math.abs(((u * 14) % 1 - .5) * dv - ((v * 14) % 1 - .5) * du));
+    return { h: leaf * (.75 - f1 * 1.2) + back * .25, k: leaf > .05 ? .72 + tone * .5 + rib * .12 : .5 + back * .25, m: (1 - leaf) * (1 - back * .6) }; } },
+  rock: { N: 512, str: 2.2, joint: .7, gen(u, v, s) {            // weathered stone: lumpy faces, mineral speckle, a few cracks, pale lichen patches
+    const n = fbm(u, v, 5, 5, s), d = fbm(u, v, 14, 4, s + 3), sp = sm(.82, .9, vn(u * 300, v * 300, 300, s + 5)), dk = sm(.9, .96, vn(u * 200, v * 200, 200, s + 9));
+    const cr = 1 - sm(.004, .014, Math.abs(fbm(u, v, 4, 4, s + 11) - .5)), lich = sm(.66, .74, fbm(u, v, 6, 3, s + 13));
+    return { h: n * .7 + d * .3 - cr * .4, k: 1.0 + (n - .5) * .3 + (d - .5) * .18 + sp * .2 - dk * .22 + lich * .2, m: cr * .7 }; } },
   // 2026-12-17 (CB: "Saya mau latar seperti ini", the cuaca skill's look): road, pavement and sand surfaces, from the cuaca kit
   asphalt: { N: 512, str: 3.2, joint: .35, gen(u, v, s) {     // road: fine aggregate, light stone chips, darker patch repairs, thin tar-sealed cracks
     const g = vn(u * 256, v * 256, 256, s + 1), n = fbm(u, v, 24, 3, s), [f1, f2] = voro(u, v, 48, s + 2, .9), chip = sm(.55, .7, h2(Math.floor(u * 48), Math.floor(v * 48), s + 4)) * sm(.02, .1, f2 - f1);
@@ -109,7 +119,7 @@ Object.assign(RELIEF, {
     const rg = .5 + .5 * Math.sin(u * 24 * Math.PI * 2), n = fbm(u, v, 4, 4, s), rust = sm(.58, .72, n * .7 + fbm(u, .5, 16, 3, s + 2) * .3 * (1 - v));
     return { h: rg * .8 + n * .1, k: .88 + (rg - .5) * .16 + (n - .5) * .15, m: rust * .75 }; } },
 });
-const JOINT = { asphalt: '#1c1c20', paving: '#8a8478', sand: '#9a8460', stone: '#5a5048', brick: '#cfc6b8', tile: '#bdb6aa', cobble: '#3e342c', plaster: '#8a8076', wood: '#2e2016', mud: '#3a2a1e', bark: '#2a1e16', grass: '#7a6248',
+const JOINT = { leaves: '#16301a', rock: '#3a3632', asphalt: '#1c1c20', paving: '#8a8478', sand: '#9a8460', stone: '#5a5048', brick: '#cfc6b8', tile: '#bdb6aa', cobble: '#3e342c', plaster: '#8a8076', wood: '#2e2016', mud: '#3a2a1e', bark: '#2a1e16', grass: '#7a6248',
   concrete: '#5e5a54', paint: '#c9bfae', wallpaper: '#7a5a4a', carpet: '#000000', parquet: '#3a2616', metalsheet: '#7a4626' };
 // AGE on every kind: big colour patches; walls get grime streaks running down; floors get dirt, scuffs and specks
 const WALLISH = new Set(['plaster', 'brick', 'concrete', 'paint', 'wallpaper', 'metalsheet']), FLOORISH = new Set(['stone', 'tile', 'cobble', 'wood', 'parquet', 'carpet']);
@@ -178,7 +188,7 @@ vec2 mcUV(){ vec3 a = abs(normalize(cross(dFdx(vMacroW), dFdy(vMacroW)))); retur
     // metres per texture repeat (texel density). REAL = real-world size (2026-11-15 fix: cobble 0.18 m, flag 0.5 m, brick 0.23 x 0.077 m, roof tile row 0.3 m).
     // opts.scale keeps its old numbers but is read as a MULTIPLIER of the old default (LEGACY), so a set that passed scale keeps its proportion and shrinks with
     // the new real size; scale 1.4 on a cobble = exactly the default. opts.size = absolute metres per repeat (wins).
-    const LEGACY = { asphalt: 4, paving: 1.2, sand: 4, cobble: 1.4, stone: 3.2, brick: 1.6, tile: 1.8, wood: 2.4, bark: 1.0, grass: 2.5, mud: 3, plaster: 3, concrete: 3, paint: 2.5, wallpaper: 1.6, carpet: 1.2, parquet: 1.8, metalsheet: 1.6 }, REAL = { ...LEGACY, cobble: 1.8, stone: 2.0, brick: .92 }, lg = LEGACY[kind] || 2;
+    const LEGACY = { leaves: 1.4, rock: 1.6, asphalt: 4, paving: 1.2, sand: 4, cobble: 1.4, stone: 3.2, brick: 1.6, tile: 1.8, wood: 2.4, bark: 1.0, grass: 2.5, mud: 3, plaster: 3, concrete: 3, paint: 2.5, wallpaper: 1.6, carpet: 1.2, parquet: 1.8, metalsheet: 1.6 }, REAL = { ...LEGACY, cobble: 1.8, stone: 2.0, brick: .92 }, lg = LEGACY[kind] || 2;
     m.userData.k3scale = opts.size ?? (REAL[kind] || 2) * (opts.scale ?? lg) / lg;
     m.userData.k3kind = kind; used.relief.push(m); return m; }
 
