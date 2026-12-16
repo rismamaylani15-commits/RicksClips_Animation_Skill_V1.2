@@ -1,0 +1,2 @@
+# Medium rock ~1.3 x 1.0 x 0.8 m: an irregular block, chipped corners, softened edges
+rock = box(1, 1, 1, z0=0) | intersect(box(1.5, 1.3, 1.6, z0=-0.3, rot=(22, -18, 25))) | intersect(box(1.4, 1.6, 1.3, z0=-0.2, rot=(-26, 20, -35))) | cut(box(0.6, 0.6, 0.6, at=(0.5, 0.45, 0.85), rot=(30, 20, 45))) | subsurf(levels=2) | scale(1.35, 1.0, 0.82) | align_z0(0) | smooth(angle=55) | mat("mm_stone_natural", color=(0.5, 0.48, 0.45), roughness=0.85)

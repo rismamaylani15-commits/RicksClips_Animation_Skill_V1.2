@@ -1,0 +1,9 @@
+# Motor scooter 1.85 x 0.7 x 1.15 m, front at +X: small wheels, step-through floor, rear body with seat, front shield, handlebar, light
+wheels = cyl(0.22, 0.12, segs=28, axis=y, at=[(-0.65, 0, 0.22), (0.68, 0, 0.22)]) | mat("tyre", color=(0.06, 0.06, 0.06), roughness=0.9)
+floor = box(0.6, 0.38, 0.08, z0=0.24, at=(0.05, 0, 0)) | mat("plastic_black", color=(0.08, 0.08, 0.09), roughness=0.5)
+rear = loft([(0.3, [(-0.9, -0.2), (-0.2, -0.2), (-0.2, 0.2), (-0.9, 0.2)]), (0.72, [(-0.85, -0.22), (-0.25, -0.22), (-0.25, 0.22), (-0.85, 0.22)])]) | mat("car_paint", color=(0.75, 0.15, 0.12), metallic=0.4, roughness=0.3)
+seat = box(0.62, 0.3, 0.1, z0=0.72, at=(-0.55, 0, 0)) | bevel(top_rim, 0.04, segs=2) | mat("leather", color=(0.1, 0.08, 0.07), roughness=0.6)
+shield = loft([(0.28, [(0.32, -0.22), (0.46, -0.22), (0.46, 0.22), (0.32, 0.22)]), (0.95, [(0.4, -0.16), (0.5, -0.16), (0.5, 0.16), (0.4, 0.16)])]) | mat("car_paint", color=(0.75, 0.15, 0.12), metallic=0.4, roughness=0.3)
+bars = tube([(0.5, 0, 0.9), (0.55, 0, 1.08)], r=0.02) | add(cyl(0.016, 0.64, segs=10, axis=y, at=(0.55, 0, 1.08))) | mat("chrome", color=(0.78, 0.78, 0.8), metallic=1, roughness=0.25)
+light = cyl(0.07, 0.05, segs=20, axis=x, at=(0.58, 0, 1.0)) | mat("headlight", color=(1.0, 0.95, 0.8), roughness=0.15, emissive=(0.5, 0.45, 0.35))
+fork = tube([(0.68, 0, 0.22), (0.5, 0, 0.9)], r=0.025) | mat("chrome", color=(0.78, 0.78, 0.8), metallic=1, roughness=0.25)

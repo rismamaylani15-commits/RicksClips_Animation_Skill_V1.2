@@ -14,6 +14,8 @@ const TAGS = {
   rug: 'decor floor', painting: 'decor wall', plant: 'decor plant', sofa: 'living furniture seat', table: 'furniture table',
   chair: 'furniture seat', bookshelf: 'furniture storage books office', treehouse: 'outdoor tree house',
   road: 'street road asphalt', sidewalk: 'street sidewalk', lamp_post: 'street light', building: 'street building exterior',
+  rock_small: 'nature rock stone ground', rock_medium: 'nature rock stone', boulder: 'nature rock stone mountain', cliff_rock: 'nature rock stone mountain cliff', rock_slab: 'nature rock stone ledge',
+  pickup_truck: 'street vehicle truck', bus: 'street vehicle city', bicycle: 'street vehicle bike', scooter: 'street vehicle motorbike',
   bench: 'street park seat', trash_bin: 'street clutter', hydrant: 'street clutter', tree: 'street park nature', car: 'street vehicle',
   counter: 'bank counter teller', computer: 'office bank tech desk-top', safe: 'bank vault', office_desk: 'office bank furniture desk',
   office_chair: 'office bank furniture seat', filing_cabinet: 'office bank storage', water_cooler: 'office clutter',

@@ -1,0 +1,6 @@
+# Cliff rock ~3.2 x 2.4 x 4.5 m: a tall layered outcrop of stacked, offset slabs with broken edges
+_s1 = box(3.2, 2.4, 1.4, z0=0) | intersect(box(4, 3, 2, z0=-0.3, rot=(10, -8, 20))) | subsurf(levels=1)
+_s2 = box(2.7, 2.1, 1.3, z0=1.3) | intersect(box(3.4, 2.8, 2, z0=1.0, rot=(-12, 10, -25))) | subsurf(levels=1) | move(0.2, -0.1, 0)
+_s3 = box(2.1, 1.7, 1.2, z0=2.5) | intersect(box(2.8, 2.4, 1.9, z0=2.2, rot=(14, 6, 35))) | subsurf(levels=1) | move(-0.15, 0.15, 0)
+_s4 = box(1.3, 1.2, 1.0, z0=3.6) | intersect(box(1.8, 1.7, 1.5, z0=3.4, rot=(-8, 18, 15))) | subsurf(levels=1) | move(0.1, 0, 0)
+rock = _s1 | add(_s2) | add(_s3) | add(_s4) | align_z0(0) | smooth(angle=40) | mat("mm_stone_natural", color=(0.52, 0.49, 0.45), roughness=0.9)

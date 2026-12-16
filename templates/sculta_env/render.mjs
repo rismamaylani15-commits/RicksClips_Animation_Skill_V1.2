@@ -24,6 +24,15 @@ page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') lo
 await page.goto(url); try { await page.waitForFunction(() => window.READY || window.ERRORS, null, { timeout: 180000 }); } catch { logs.push('timeout waiting for the scene'); }
 const errs = await page.evaluate(() => window.ERRORS || []); if (errs.length || !(await page.evaluate(() => window.READY))) { console.log('SCENE FAILED\n' + [...errs, ...logs].join('\n')); await browser.close(); server.close(); process.exit(1); }
 const stats = await page.evaluate(() => window.ENV.stats), dur = +opt('dur', await page.evaluate(() => window.DURATION));
+// QUALITY GATE before a video (env/qc.js): --no-qc skips it, --force renders after a FAIL, --final demands 1920x1080 at 24+ fps
+if (still === undefined && !args.includes('--no-qc')) {
+  const tm = Date.now(); for (const t of [0, dur / 2]) await page.evaluate(([t, dt]) => window.renderAt(t, dt), [t, 1 / fps]); const renderMs = (Date.now() - tm) / 2;
+  const rows = await page.evaluate(o => window.runQC(o), { fps, final: args.includes('--final'), renderMs }); console.log('QUALITY GATE');
+  for (const r of rows) console.log(`  ${r.status.padEnd(4)} ${r.check.padEnd(26)} ${r.detail}`);
+  const fails = rows.filter(r => r.status === 'FAIL'); fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out.replace(/\.[^.]+$/, '') + '.qc.json', JSON.stringify(rows, null, 1));
+  if (fails.length && !args.includes('--force')) { console.log(`QUALITY GATE FAIL (${fails.length}): fix the scene, or --force to render anyway`); await browser.close(); server.close(); process.exit(1); }
+  await page.evaluate(() => window.stepAt(0, 0));   // back to the start
+}
 fs.mkdirSync(path.dirname(out), { recursive: true }); const canvas = await page.$('canvas'), t0 = Date.now(); let fr = {};
 if (still !== undefined) {   // warm the follow/spring state up to the still's time, then shoot it
   for (let t = 0; t < +still; t += 1 / fps) await page.evaluate(([t, dt]) => window.stepAt(t, dt), [t, 1 / fps]);

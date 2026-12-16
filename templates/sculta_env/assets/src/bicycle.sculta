@@ -1,0 +1,7 @@
+# Bicycle 1.75 x 0.55 x 1.05 m, front at +X: two spoked wheels, diamond frame, fork, handlebar, saddle, pedals
+wheels = torus(0.34, 0.025, at=[(-0.55, 0, 0.36), (0.55, 0, 0.36)], rot=(90, 0, 0)) | mat("tyre", color=(0.06, 0.06, 0.06), roughness=0.9)
+rims = torus(0.31, 0.012, at=[(-0.55, 0, 0.36), (0.55, 0, 0.36)], rot=(90, 0, 0)) | add(cyl(0.004, 0.62, segs=6, axis=x, at=[(-0.55, 0, 0.36), (0.55, 0, 0.36)])) | add(cyl(0.004, 0.62, segs=6, axis=z, at=[(-0.55, 0, 0.05), (0.55, 0, 0.05)])) | mat("chrome", color=(0.78, 0.78, 0.8), metallic=1, roughness=0.25)
+frame = tube([(-0.55, 0, 0.36), (-0.05, 0, 0.34)], r=0.018) | add(tube([(-0.05, 0, 0.34), (0.42, 0, 0.78)], r=0.02)) | add(tube([(0.42, 0, 0.78), (-0.15, 0, 0.82)], r=0.018)) | add(tube([(-0.15, 0, 0.82), (-0.05, 0, 0.34)], r=0.018)) | add(tube([(-0.55, 0, 0.36), (-0.15, 0, 0.82)], r=0.016)) | add(tube([(0.55, 0, 0.36), (0.44, 0, 0.9)], r=0.018)) | mat("car_paint", color=(0.1, 0.5, 0.3), metallic=0.5, roughness=0.3)
+bars = tube([(0.44, 0, 0.9), (0.4, 0, 1.0)], r=0.015) | add(cyl(0.013, 0.56, segs=10, axis=y, at=(0.4, 0, 1.0))) | mat("chrome", color=(0.78, 0.78, 0.8), metallic=1, roughness=0.25)
+saddle = box(0.24, 0.12, 0.05, at=(-0.17, 0, 0.92)) | add(tube([(-0.15, 0, 0.82), (-0.17, 0, 0.9)], r=0.012)) | mat("plastic_black", color=(0.05, 0.05, 0.06), roughness=0.5)
+pedals = box(0.08, 0.1, 0.02, at=[(-0.05, -0.12, 0.25), (-0.05, 0.12, 0.43)]) | add(cyl(0.05, 0.03, segs=16, axis=y, at=(-0.05, 0, 0.34))) | mat("plastic_black", color=(0.05, 0.05, 0.06), roughness=0.5)

@@ -1,0 +1,78 @@
+{
+ "mm_wood_new": {
+  "size": 1.2,
+  "desc": "new planed wood (own Material Maker graph)"
+ },
+ "mm_wood_old": {
+  "size": 1.2,
+  "desc": "old weathered wood, cracks and grime (own Material Maker graph)"
+ },
+ "mm_concrete": {
+  "size": 3.0,
+  "desc": "concrete, pits (own Material Maker graph)"
+ },
+ "mm_concrete_dirty": {
+  "size": 3.0,
+  "desc": "dirty concrete (own Material Maker graph)"
+ },
+ "mm_concrete_wet": {
+  "size": 3.0,
+  "desc": "wet concrete (own Material Maker graph)"
+ },
+ "mm_asphalt": {
+  "size": 3.5,
+  "desc": "asphalt, aggregate, patches (own Material Maker graph)"
+ },
+ "mm_asphalt_wet": {
+  "size": 3.5,
+  "desc": "wet asphalt (own Material Maker graph)"
+ },
+ "mm_stone_natural": {
+  "size": 2.0,
+  "desc": "natural stone (own Material Maker graph)"
+ },
+ "mm_stone_wet": {
+  "size": 2.0,
+  "desc": "wet natural stone (own Material Maker graph)"
+ },
+ "mm_steel": {
+  "size": 1.0,
+  "desc": "brushed steel (own Material Maker graph)"
+ },
+ "mm_steel_dirty": {
+  "size": 1.0,
+  "desc": "dirty steel (own Material Maker graph)"
+ },
+ "mm_rust": {
+  "size": 1.2,
+  "desc": "rusted steel (own Material Maker graph)"
+ },
+ "mm_glass": {
+  "size": 1.5,
+  "desc": "glass with faint smudges (own Material Maker graph)"
+ },
+ "mm_earth": {
+  "size": 3.0,
+  "desc": "earth with pebbles (own Material Maker graph)"
+ },
+ "mm_earth_wet": {
+  "size": 3.0,
+  "desc": "wet earth, mud (own Material Maker graph)"
+ },
+ "mm_grass_plain": {
+  "size": 2.0,
+  "desc": "grass (own Material Maker graph)"
+ },
+ "mm_fabric": {
+  "size": 0.4,
+  "desc": "woven cloth (own Material Maker graph)"
+ },
+ "mm_wall_plaster": {
+  "size": 2.5,
+  "desc": "plastered wall with streaks (own Material Maker graph)"
+ },
+ "mm_wall_brick": {
+  "size": 1.8,
+  "desc": "brick wall (own Material Maker graph)"
+ }
+}

@@ -1,0 +1,259 @@
+{
+ "version": 1,
+ "name": "lineup",
+ "look": {
+  "sky": [
+   "#7fb0e6",
+   "#e6eef5"
+  ],
+  "sun": {
+   "elevation": 52,
+   "azimuth": 35,
+   "color": "#fff4e0",
+   "intensity": 3.2
+  },
+  "fog": [
+   "#c9d8e6",
+   0.006
+  ],
+  "exposure": 1,
+  "grade": "neutral",
+  "weather": {
+   "clouds": 0.38
+  },
+  "atmos": {
+   "mist": 0.25,
+   "height": 0.1,
+   "shafts": 0.25,
+   "dof": 2.5
+  },
+  "preset": "day",
+  "hdri": "quarry"
+ },
+ "objects": [
+  {
+   "id": "ground_grass_1",
+   "asset": "ground_grass",
+   "pos": [
+    0,
+    -0.01,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back"
+  },
+  {
+   "id": "rock_small_2",
+   "asset": "rock_small",
+   "pos": [
+    -9,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    15,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "rock_medium_3",
+   "asset": "rock_medium",
+   "pos": [
+    -7.4,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    15,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "boulder_4",
+   "asset": "boulder",
+   "pos": [
+    -4.8,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    15,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "cliff_rock_5",
+   "asset": "cliff_rock",
+   "pos": [
+    -1,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    15,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "rock_slab_6",
+   "asset": "rock_slab",
+   "pos": [
+    2.4,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    15,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "bicycle_7",
+   "asset": "bicycle",
+   "pos": [
+    5,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    15,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "scooter_8",
+   "asset": "scooter",
+   "pos": [
+    7,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    15,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "pickup_truck_9",
+   "asset": "pickup_truck",
+   "pos": [
+    11.5,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    20,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "bus_10",
+   "asset": "bus",
+   "pos": [
+    21,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    20,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  }
+ ],
+ "characters": [],
+ "camera": {
+  "shots": [
+   {
+    "start": 0,
+    "end": 2,
+    "type": "static",
+    "from": {
+     "pos": [
+      5,
+      4.5,
+      21
+     ],
+     "target": [
+      5,
+      1.2,
+      0
+     ],
+     "fov": 50
+    }
+   }
+  ]
+ },
+ "optimized": true
+}

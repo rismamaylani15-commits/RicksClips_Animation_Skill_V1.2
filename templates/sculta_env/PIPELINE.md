@@ -29,9 +29,20 @@ Machine setup for Material Maker (once): `apt-get install -y mesa-vulkan-drivers
 github.com/godotengine/godot-builds (check SHA512-SUMS.txt), Material Maker source from GitHub, then
 `godot --headless --editor --import --path material-maker` once.
 
+## Phase 2 (2026-12-17, done, tested)
+- **Own Material Maker graphs** (`tools/mm_graphs.py` -> `assets/mm_src/*.ptex`, exported by `tools/material_maker.mjs`): 19 sets, all PASS:
+  mm_wood_new, mm_wood_old, mm_concrete (+ _dirty, _wet), mm_asphalt (+ _wet), mm_stone_natural (+ mm_stone_wet), mm_steel (+ _dirty), mm_rust, mm_glass,
+  mm_earth (+ _wet), mm_grass_plain, mm_fabric, mm_wall_plaster, mm_wall_brick. Each graph: a height field (grain, aggregate, cracks, weave, bricks)
+  -> normal map, AO, albedo gradient, roughness gradient; dirt and wet are masks laid over it. Material Maker's blend node takes its BASE on input 2.
+- **Rocks and vehicles** (Sculta): rock_small, rock_medium, boulder, cliff_rock, rock_slab (material mm_stone_natural), pickup_truck, bus, bicycle, scooter.
+  Sculta exports every named variable as a part: helper shapes must be named `_x` (local), or they show as white untextured copies.
+- **Characters follow the ground**: on a scene with `terrain`, each Rigby2D card's height is the terrain height under it on every frame (env/rigby_card.js `ground`).
+  Test scene `scenes/make_walk_test.mjs` (a walk over a 3.8 m rise): feet within 0.0 cm.
+- **Quality gate** (`env/qc.js`, run by render.mjs before every video; `--no-qc` skips, `--force` renders after a FAIL, `--final` demands 1920x1080 at 24+ fps):
+  textures loaded, object scale, objects on the ground (floating / sunk > 0.4 m), shadows and sun height, feet on the ground (> 5 cm), smooth camera
+  (jumps outside cuts), the camera or a character inside an object or the camera under the ground, objects through each other (tree crowns may mingle),
+  frame time, resolution. Writes `<out>.qc.json`. Tested on a broken scene: a floating building and a camera inside a store both stop the render.
+
 ## Next phases (not built yet)
-1. Own Material Maker graphs (.ptex) for the full list: old and new wood, concrete, asphalt, steel, glass, cloth, wet and dirty variants; height maps.
-2. Rock and cliff assets in Sculta; vehicles; per-material detail tiers for close objects.
-3. Characters that follow the terrain height while walking.
-4. Quality gate before the final render (textures present, scale, shadows, feet on the ground, intersections, resolution).
-5. A small control page for the phone: story text in, scene preview stills, render button, video out.
+1. Height maps exported from the graphs (parallax), per-material detail tiers for close objects.
+2. A small control page for the phone: story text in, scene preview stills, render button, video out.

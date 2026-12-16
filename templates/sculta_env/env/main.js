@@ -12,6 +12,7 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffe
 const catalog = await (await fetch('../assets/catalog.json')).json(), doc = await (await fetch(sceneUrl)).json();
 const world = await new World(renderer, { size: [W, H] }).build(doc, catalog);
 const chars = await Promise.all((doc.characters || []).map(c => RigbyCard.load(new URL(c.rig, sceneUrl).href, c)));
+if (doc.terrain) { const { heightAt } = await import('./terrain.js'); for (const c of chars) c.ground = (x, z) => heightAt(doc.terrain, x, z); }   // characters walk on the FastNoiseLite ground
 for (const c of chars) { world.scene.add(c.group); world.cards.push(c.card); world.casters.push(c.caster); }
 const cine = new CineCamera(world.camera, doc.camera.shots, id => chars.find(c => c.spec.id === id) || null);
 // order: environment time -> characters (pose, root motion) -> camera (may follow them) -> render focused on the shot's subject
@@ -19,4 +20,5 @@ window.stepAt = (t, dt = 1 / 24) => { world.update(t); for (const c of chars) c.
 window.renderAt = (t, dt = 1 / 24) => { window.stepAt(t, dt);
   return world.render(world.camera.position.distanceTo(cine.state.target), cine.blur); };
 window.ENV = { THREE, world, chars, cine, doc, catalog, builder: SceneBuilder.load(catalog, doc), stats: world.stats };
+window.runQC = async (o = {}) => (await import('./qc.js')).runQC({ THREE, world, chars, cine, doc, catalog, W, H, ...o });   // the quality gate (env/qc.js)
 window.DURATION = cine.duration(); window.READY = true;

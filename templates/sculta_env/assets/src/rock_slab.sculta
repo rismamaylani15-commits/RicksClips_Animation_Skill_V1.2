@@ -1,0 +1,2 @@
+# Flat rock slab ~1.8 x 1.2 x 0.3 m, a stepping stone or ledge
+rock = box(1.8, 1.2, 0.3, z0=0) | intersect(box(2.2, 1.5, 0.6, z0=-0.1, rot=(4, -3, 18))) | intersect(box(2.1, 1.6, 0.6, z0=-0.12, rot=(-3, 5, -24))) | subsurf(levels=1) | align_z0(0) | smooth(angle=50) | mat("mm_stone_natural", color=(0.56, 0.54, 0.5), roughness=0.85)

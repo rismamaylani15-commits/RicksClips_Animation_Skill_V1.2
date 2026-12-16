@@ -1849,6 +1849,248 @@
     4.42
    ],
    "floorY": 0
+  },
+  "boulder": {
+   "file": "boulder.glb",
+   "lod1": "boulder_lod1.glb",
+   "source": "src/boulder.sculta",
+   "note": "Boulder ~2.6 x 2.1 x 1.7 m: two fused lumps, a cracked face, settled into the ground (flat base)",
+   "tags": [
+    "nature",
+    "rock",
+    "stone",
+    "mountain"
+   ],
+   "parts": [
+    "rock"
+   ],
+   "faces": 1558,
+   "lod1Faces": 466,
+   "watertight": true,
+   "size": [
+    2.38,
+    1.48,
+    1.83
+   ],
+   "floorY": 0
+  },
+  "cliff_rock": {
+   "file": "cliff_rock.glb",
+   "lod1": "cliff_rock_lod1.glb",
+   "source": "src/cliff_rock.sculta",
+   "note": "Cliff rock ~3.2 x 2.4 x 4.5 m: a tall layered outcrop of stacked, offset slabs with broken edges",
+   "tags": [
+    "nature",
+    "rock",
+    "stone",
+    "mountain",
+    "cliff"
+   ],
+   "parts": [
+    "rock"
+   ],
+   "faces": 792,
+   "lod1Faces": 238,
+   "watertight": true,
+   "size": [
+    3.2,
+    4.6,
+    2.4
+   ],
+   "floorY": 0
+  },
+  "pickup_truck": {
+   "file": "pickup_truck.glb",
+   "lod1": "pickup_truck_lod1.glb",
+   "source": "src/pickup_truck.sculta",
+   "note": "Pickup truck 5.2 x 1.9 x 1.85 m, front at +X: cab with glasshouse, open bed with tailgate, wheel arches, bumpers, lights, mirrors",
+   "tags": [
+    "street",
+    "vehicle",
+    "truck"
+   ],
+   "parts": [
+    "bed",
+    "body",
+    "bumpers",
+    "cab",
+    "grille",
+    "hubs",
+    "lights",
+    "mirrors",
+    "roof",
+    "tail",
+    "wheels"
+   ],
+   "faces": 633,
+   "lod1Faces": 482,
+   "watertight": true,
+   "size": [
+    5.5,
+    1.88,
+    2.12
+   ],
+   "floorY": 0
+  },
+  "rock_medium": {
+   "file": "rock_medium.glb",
+   "lod1": null,
+   "source": "src/rock_medium.sculta",
+   "note": "Medium rock ~1.3 x 1.0 x 0.8 m: an irregular block, chipped corners, softened edges",
+   "tags": [
+    "nature",
+    "rock",
+    "stone"
+   ],
+   "parts": [
+    "rock"
+   ],
+   "faces": 624,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    1.34,
+    0.81,
+    0.99
+   ],
+   "floorY": 0
+  },
+  "rock_slab": {
+   "file": "rock_slab.glb",
+   "lod1": null,
+   "source": "src/rock_slab.sculta",
+   "note": "Flat rock slab ~1.8 x 1.2 x 0.3 m, a stepping stone or ledge",
+   "tags": [
+    "nature",
+    "rock",
+    "stone",
+    "ledge"
+   ],
+   "parts": [
+    "rock"
+   ],
+   "faces": 108,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    1.8,
+    0.3,
+    1.2
+   ],
+   "floorY": 0
+  },
+  "rock_small": {
+   "file": "rock_small.glb",
+   "lod1": null,
+   "source": "src/rock_small.sculta",
+   "note": "Small rock ~0.6 x 0.45 x 0.32 m: a chunk cut by tilted planes, rounded by one subdivision, flat underside",
+   "tags": [
+    "nature",
+    "rock",
+    "stone",
+    "ground"
+   ],
+   "parts": [
+    "rock"
+   ],
+   "faces": 480,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    0.61,
+    0.34,
+    0.46
+   ],
+   "floorY": 0
+  },
+  "scooter": {
+   "file": "scooter.glb",
+   "lod1": null,
+   "source": "src/scooter.sculta",
+   "note": "Motor scooter 1.85 x 0.7 x 1.15 m, front at +X: small wheels, step-through floor, rear body with seat, front shield, handlebar, light",
+   "tags": [
+    "street",
+    "vehicle",
+    "motorbike"
+   ],
+   "parts": [
+    "bars",
+    "floor",
+    "fork",
+    "light",
+    "rear",
+    "seat",
+    "shield",
+    "wheels"
+   ],
+   "faces": 280,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    1.8,
+    1.1,
+    0.64
+   ],
+   "floorY": 0
+  },
+  "bicycle": {
+   "file": "bicycle.glb",
+   "lod1": "bicycle_lod1.glb",
+   "source": "src/bicycle.sculta",
+   "note": "Bicycle 1.75 x 0.55 x 1.05 m, front at +X: two spoked wheels, diamond frame, fork, handlebar, saddle, pedals",
+   "tags": [
+    "street",
+    "vehicle",
+    "bike"
+   ],
+   "parts": [
+    "bars",
+    "frame",
+    "pedals",
+    "rims",
+    "saddle",
+    "wheels"
+   ],
+   "faces": 3832,
+   "lod1Faces": 1636,
+   "watertight": true,
+   "size": [
+    1.84,
+    1.27,
+    0.56
+   ],
+   "floorY": -0.26
+  },
+  "bus": {
+   "file": "bus.glb",
+   "lod1": "bus_lod1.glb",
+   "source": "src/bus.sculta",
+   "note": "City bus 11 x 2.5 x 3.1 m, front at +X: long body, window band, doors, wheels, lights, destination sign",
+   "tags": [
+    "street",
+    "vehicle",
+    "city"
+   ],
+   "parts": [
+    "body",
+    "bumper",
+    "doors",
+    "hubs",
+    "lights",
+    "roofkit",
+    "sign",
+    "wheels",
+    "windows"
+   ],
+   "faces": 536,
+   "lod1Faces": 370,
+   "watertight": true,
+   "size": [
+    11.3,
+    3.38,
+    2.58
+   ],
+   "floorY": 0
   }
  }
 }
