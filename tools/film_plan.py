@@ -17,7 +17,7 @@ Coordinates: metres, Z up, Y forward (Blender). three.js converts (x, y, z) -> (
 Time values anywhere in film.json:  12 (frame)  |  ["word", n, offset_frames]  = T(word, n) + offset  |  {"s": 1.5} (seconds)
 Gate numbers come from 24 of Rick's Shorts, same instruments as tools/check_film.py (references/measure/gates_film.json).
 """
-import os, sys, json, math, hashlib
+import os, sys, json, math, hashlib, re, unicodedata
 
 FPS = 30
 PXW, PXH = 720, 1280                 # the measuring size used by every motion number in the skill
@@ -56,7 +56,41 @@ def load(path):
     F["_words"] = json.load(open(wp, encoding="utf-8")) if os.path.exists(wp) else []
     for w in F["_words"]: w["_k"] = w["w"].strip(" .,?!\"';:-").lower()
     F["_end"] = fr(F, F["end"]) if "end" in F else int(round((F["_words"][-1]["e"] + 0.6) * F["fps"])) if F["_words"] else 300
+    if F.get("auto_say", True) and F["_words"]: auto_say(F)
     return F
+
+SAY_LEAD = {"katanya", "kata", "berkata", "bilang", "teriak", "berteriak", "bisik", "berbisik", "jawab", "menjawab", "tanya", "bertanya", "said", "says", "asked", "shouted", "replied", "whispered"}
+def _plain(t): return "".join(c for c in unicodedata.normalize("NFKD", t) if not unicodedata.combining(c)).lower()
+def auto_say(F):
+    """AUTO SAY (CB 2026-12-18: every character's quoted line moves its mouth, by default). A quote in words.json is the words after a say-word that
+    ends with ':' or ',' ("berkata:", "Katanya,", "said,"), or the words inside quote marks, up to the end of that sentence.
+    Its speaker is the cast member named in the sentence before the quote (accents ignored), else the subject of the camera station that is
+    live when the quote starts. Each quote not already covered by an act's "say" gets an act {who, at, say: [i0, i1]}. film.json "auto_say": false = off."""
+    W, cast = F["_words"], F.get("cast", {}); names = {_plain(k): k for k in cast}
+    for k, v in cast.items():
+        for n in (v.get("name"), v.get("label")) if isinstance(v, dict) else ():
+            if n: names[_plain(str(n)).split()[0]] = k
+    said = set(i for a in F.get("acts", []) if "say" in a for i in range(a["say"][0], a["say"][1] + 1))
+    stations = sorted(((fr(F, s["at"]), s.get("subject")) for tk in F.get("takes", []) for s in tk.get("stations", []) if "at" in s), key=lambda x: x[0])
+    i = 0
+    while i < len(W):
+        w = W[i]["w"]; start = None
+        if W[i]["_k"] in SAY_LEAD and w.rstrip()[-1:] in ":,": start = i + 1   # "berkata:", "Katanya,", "said," (a bare ':' is often a list or a gloss)
+        elif w.lstrip()[:1] in "\"“«": start = i
+        if start is None or start >= len(W): i += 1; continue
+        end = start
+        while end < len(W) - 1 and not re.search(r"[.!?\"”»]$", W[end]["w"].strip()): end += 1
+        if not any(k in said for k in range(start, end + 1)):
+            s0 = start - 1
+            while s0 > 0 and not re.search(r"[.!?]$", W[s0 - 1]["w"].strip()): s0 -= 1
+            who = next((names[_plain(W[k]["_k"])] for k in range(start - 1, s0 - 1, -1) if _plain(W[k]["_k"]) in names), None)
+            if who is None:
+                f0 = int(round(W[start]["s"] * F["fps"])); live = [sj for f, sj in stations if f <= f0]
+                who = live[-1] if live and live[-1] in cast else None
+            f0 = int(round(W[start]["s"] * F["fps"]))
+            if who and any(a["who"] == who and fr(F, a["at"]) <= f0 for a in F.get("acts", [])):   # only a character already in the film (its first act sets place and pos)
+                F.setdefault("acts", []).append({"who": who, "at": int(round(W[start]["s"] * F["fps"])), "say": [start, end], "_auto": True}); said.update(range(start, end + 1))
+        i = end + 1
 def T(F, word, n=1):
     hits = [w["s"] for w in F["_words"] if w["_k"] == word.lower()]
     if len(hits) < n: raise KeyError("word %r (#%d) is not in words.json" % (word, n))
