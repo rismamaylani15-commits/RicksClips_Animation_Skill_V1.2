@@ -86,6 +86,10 @@ function tweenedB(who, f) {
       // CB 2026-12-16: 'terlalu besar, kurangin sedikit' -> the ball bounce at 65 %
       const k = ev[1] * Math.min(PK, 3) * .65; return key(f - lag - ev[0]).map(v => Math.round(v * k * 100) / 100).join(','); };
     const hb = ball(0), bb = ball(2); if (hb) out.pop = hb; if (bb) out.pb = bb;
+    // WALKING (CB 2026-12-16): every footfall bounces the head too, the same ball squeezed into one step, at 40 %.
+    // shortcut: the step length is walk/D's (0.55 s, 167 card px/s; legacy walks use their move time), add others when they get a speed
+    if (!hb && /walk/.test(out.pose || '')) { const t = out.wd != null ? out.wd / (92 / .55) : (out.mt || f / R.fps), u = (t % .55) / .55;
+      out.pop = key(u * 30).map(v => Math.round(v * .4 * Math.min(PK, 3) * 100) / 100).join(','); if (!bb) out.pb = out.pop; }
   }
   // kit_patch FACE-CHANGE ACCENT (reference study 2026-12-15): on every face change the head snaps to a new tilt in 2-3 f with a small
   // overshoot and HOLDS it till the next change, the head dips a few px, and the body leans 1-2 deg two frames later, then settles.
