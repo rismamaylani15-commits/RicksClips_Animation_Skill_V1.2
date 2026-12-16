@@ -1,0 +1,2418 @@
+{
+ "title": "Sinar X",
+ "end": [
+  "orang",
+  1,
+  75
+ ],
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "words": "voice/words.json",
+ "kit3d": true,
+ "camera": {
+  "v2": true
+ },
+ "camsafe": true,
+ "tween": {
+  "ones": true,
+  "face_frames": 0
+ },
+ "card_shade": {
+  "amount": 0,
+  "rim_amount": 0
+ },
+ "costume_shade": {
+  "keep_drawn_light": true,
+  "smooth": 40
+ },
+ "puppet_pkg": [
+  "../../templates/vector2d_characters/code",
+  "cast"
+ ],
+ "camera_idea": {
+  "name": "The glow keeps the secret",
+  "why": "The green glow of the screen and the white X-ray are the only bright things in a dark room; the camera goes to them first, faces second.",
+  "signature": "Over Bertha's shoulder into her own glowing bones."
+ },
+ "cast": {
+  "rontgen": {
+   "puppet": "cast:rontgen",
+   "height": 1.76,
+   "walk_speed": 0.6
+  },
+  "bertha": {
+   "puppet": "cast:bertha",
+   "height": 1.64,
+   "walk_speed": 0.6
+  },
+  "dokter": {
+   "puppet": "cast:dokter",
+   "height": 1.74
+  }
+ },
+ "places": {
+  "lab": {
+   "set": "lab",
+   "light": "interior",
+   "backdrop": 5.5
+  },
+  "rumah_sakit": {
+   "set": "rumah_sakit",
+   "light": "interior",
+   "backdrop": 5.5
+  },
+  "nobel": {
+   "set": "nobel",
+   "light": "interior",
+   "backdrop": 5.5
+  }
+ },
+ "props": {
+  "tube": {
+   "pos": [
+    -1.6,
+    1.35,
+    1.12
+   ]
+  },
+  "screen": {
+   "pos": [
+    2.2,
+    1.6,
+    1.2
+   ]
+  },
+  "plate": {
+   "pos": [
+    0.6,
+    1.35,
+    0.9
+   ]
+  },
+  "xray": {
+   "pos": [
+    3.2,
+    3.3,
+    1.55
+   ]
+  },
+  "cot": {
+   "pos": [
+    -3.6,
+    -0.6,
+    0.5
+   ]
+  },
+  "lightbox": {
+   "pos": [
+    0,
+    3.3,
+    1.6
+   ]
+  },
+  "news": {
+   "pos": [
+    1.6,
+    2.1,
+    1.25
+   ]
+  },
+  "medal": {
+   "pos": [
+    -1.0,
+    1.4,
+    1.55
+   ]
+  },
+  "patent": {
+   "pos": [
+    1.4,
+    1.38,
+    1.9
+   ]
+  }
+ },
+ "tube_on": [
+  [
+   0,
+   0
+  ],
+  [
+   419,
+   1
+  ],
+  [
+   883,
+   0
+  ],
+  [
+   1186,
+   1
+  ],
+  [
+   1258,
+   0
+  ]
+ ],
+ "xray": [
+  [
+   0,
+   1
+  ],
+  [
+   110,
+   0
+  ],
+  [
+   1258,
+   1
+  ]
+ ],
+ "patent_torn": 1828,
+ "caption_keys": {
+  "tulangmu": "#e8f4ff",
+  "tulang": "#e8f4ff",
+  "hidup": "#6ee07a",
+  "röntgen": "#ffd23f",
+  "tabung": "#7ae0b0",
+  "kertas": "#aaaaaa",
+  "hitam": "#aaaaaa",
+  "layar": "#5aff7a",
+  "menyala": "#5aff7a",
+  "sinar": "#5aff7a",
+  "x": "#5aff7a",
+  "diketahui": "#c58bff",
+  "bertha": "#ff8ab0",
+  "cincin": "#ffd23f",
+  "kematianku": "#ff5a4f",
+  "heboh": "#ff8a3a",
+  "dokter": "#5aa0ff",
+  "membedah": "#ff5a4f",
+  "nobel": "#ffd23f",
+  "menolak": "#ff5a4f",
+  "mematenkan": "#ff5a4f",
+  "semua": "#6ee07a",
+  "orang": "#6ee07a"
+ },
+ "takes": [
+  {
+   "id": "t0_hook",
+   "place": "lab",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      1.5,
+      0.4,
+      1.55
+     ],
+     "aim": [
+      2.6,
+      2.9,
+      1.5
+     ],
+     "lens": 24,
+     "subject": "bertha",
+     "framing": "M",
+     "hold": 0.4,
+     "drift": [
+      -0.9,
+      0.396,
+      0
+     ],
+     "shows": [
+      "xray"
+     ]
+    },
+    {
+     "at": [
+      "tulangmu",
+      1
+     ],
+     "pos": [
+      2.15,
+      0.6000000000000001,
+      1.5
+     ],
+     "aim": [
+      2.4,
+      2.5,
+      1.45
+     ],
+     "lens": 24,
+     "subject": "bertha",
+     "framing": "C",
+     "hold": 0.3,
+     "drift": [
+      -0.418,
+      0.055,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "tulangmu"
+    },
+    {
+     "at": [
+      "hidup",
+      1
+     ],
+     "pos": [
+      1.4,
+      0.3,
+      1.5
+     ],
+     "aim": [
+      2.7,
+      3.0,
+      1.55
+     ],
+     "lens": 24,
+     "subject": "bertha",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      0.972,
+      -0.468,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "hidup",
+     "shows": [
+      "xray"
+     ],
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t1_dark",
+   "place": "lab",
+   "stations": [
+    {
+     "at": [
+      "Jerman",
+      1,
+      -6
+     ],
+     "pos": [
+      -1.0,
+      -2.1,
+      1.5
+     ],
+     "aim": [
+      -1.0,
+      0.6,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "rontgen",
+     "framing": "W",
+     "hold": 0.4,
+     "drift": [
+      -0.972,
+      0.0,
+      0
+     ],
+     "lead": 0,
+     "word": "Jerman",
+     "shows": [
+      "tube"
+     ]
+    },
+    {
+     "at": 140,
+     "pos": [
+      -1.8,
+      -2.775,
+      1.5
+     ],
+     "aim": [
+      -1.0,
+      0.6,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "rontgen",
+     "framing": "W",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      0.81,
+      -0.0,
+      0
+     ],
+     "shows": [
+      "tube"
+     ]
+    },
+    {
+     "at": 185,
+     "pos": [
+      -0.2,
+      -1.695,
+      1.5
+     ],
+     "aim": [
+      -1.0,
+      0.6,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "rontgen",
+     "framing": "M",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      -0.81,
+      0.0,
+      0
+     ],
+     "shows": [
+      "tube"
+     ]
+    },
+    {
+     "at": [
+      "Röntgen",
+      1
+     ],
+     "pos": [
+      -1.4,
+      -1.45,
+      1.45
+     ],
+     "aim": [
+      -1.4,
+      0.55,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "rontgen",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      0.72,
+      -0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "Röntgen",
+     "shows": [
+      "tube"
+     ]
+    },
+    {
+     "at": [
+      "tabung",
+      1
+     ],
+     "pos": [
+      -0.9,
+      -0.6,
+      1.45
+     ],
+     "aim": [
+      -1.5,
+      1.2,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "rontgen",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      -0.648,
+      -0.216,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 8,
+     "word": "tabung",
+     "shows": [
+      "tube"
+     ]
+    },
+    {
+     "at": 322,
+     "pos": [
+      -1.509,
+      -1.303,
+      1.45
+     ],
+     "aim": [
+      -1.5,
+      1.2,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "rontgen",
+     "framing": "W",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      0.54,
+      0.18,
+      0
+     ],
+     "shows": [
+      "tube"
+     ]
+    },
+    {
+     "at": 367,
+     "pos": [
+      -0.231,
+      -0.077,
+      1.45
+     ],
+     "aim": [
+      -1.5,
+      1.2,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "rontgen",
+     "framing": "M",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      -0.54,
+      -0.18,
+      0
+     ],
+     "shows": [
+      "tube"
+     ]
+    },
+    {
+     "at": [
+      "Tapi",
+      1
+     ],
+     "pos": [
+      -1.2,
+      -1.6500000000000001,
+      1.45
+     ],
+     "aim": [
+      -1.2,
+      0.55,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "rontgen",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      -0.792,
+      0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "Tapi",
+     "shows": [
+      "screen"
+     ]
+    },
+    {
+     "at": 455,
+     "pos": [
+      -0.4,
+      -2.2,
+      1.45
+     ],
+     "aim": [
+      -1.2,
+      0.55,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "rontgen",
+     "framing": "W",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      -0.66,
+      0.0,
+      0
+     ],
+     "shows": [
+      "screen"
+     ]
+    },
+    {
+     "at": [
+      "menyala",
+      1
+     ],
+     "pos": [
+      -1.65,
+      -1.3499999999999999,
+      1.55
+     ],
+     "aim": [
+      -1.4,
+      0.55,
+      1.5
+     ],
+     "lens": 24,
+     "subject": "rontgen",
+     "framing": "C",
+     "hold": 0.5,
+     "drift": [
+      0.418,
+      -0.055,
+      0
+     ],
+     "travel": 1.0,
+     "lead": 4,
+     "word": "menyala"
+    },
+    {
+     "at": [
+      "keluar",
+      1
+     ],
+     "pos": [
+      0.4,
+      -1.4,
+      1.4
+     ],
+     "aim": [
+      0.4,
+      1.4,
+      1.1
+     ],
+     "lens": 24,
+     "subject": "rontgen",
+     "framing": "W",
+     "hold": 0.4,
+     "drift": [
+      -1.008,
+      0.0,
+      0
+     ],
+     "travel": 1.0,
+     "lead": 4,
+     "word": "keluar",
+     "shows": [
+      "tube",
+      "screen"
+     ]
+    },
+    {
+     "at": 604,
+     "pos": [
+      1.2,
+      -2.1,
+      1.4
+     ],
+     "aim": [
+      0.4,
+      1.4,
+      1.1
+     ],
+     "lens": 24,
+     "subject": "rontgen",
+     "framing": "W",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      -0.84,
+      0.0,
+      0
+     ],
+     "shows": [
+      "tube",
+      "screen"
+     ]
+    },
+    {
+     "at": 649,
+     "pos": [
+      -0.4,
+      -0.98,
+      1.4
+     ],
+     "aim": [
+      0.4,
+      1.4,
+      1.1
+     ],
+     "lens": 24,
+     "subject": "rontgen",
+     "framing": "M",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      0.84,
+      -0.0,
+      0
+     ],
+     "shows": [
+      "tube",
+      "screen"
+     ]
+    },
+    {
+     "at": [
+      "tahu",
+      1
+     ],
+     "pos": [
+      -0.2,
+      -1.55,
+      1.45
+     ],
+     "aim": [
+      -0.2,
+      0.45,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "rontgen",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      -0.72,
+      0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "tahu"
+    },
+    {
+     "at": 737,
+     "pos": [
+      -1.0,
+      -2.05,
+      1.45
+     ],
+     "aim": [
+      -0.2,
+      0.45,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "rontgen",
+     "framing": "W",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      0.6,
+      -0.0,
+      0
+     ]
+    },
+    {
+     "at": [
+      "sinar",
+      1
+     ],
+     "pos": [
+      -0.2,
+      -1.95,
+      1.45
+     ],
+     "aim": [
+      -0.2,
+      0.45,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "rontgen",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      0.864,
+      -0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "sinar",
+     "shows": [
+      "screen"
+     ]
+    },
+    {
+     "at": [
+      "diketahui",
+      1
+     ],
+     "pos": [
+      -0.6,
+      -2.2,
+      1.5
+     ],
+     "aim": [
+      -0.6,
+      0.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "rontgen",
+     "framing": "W",
+     "hold": 0.3,
+     "drift": [
+      0.972,
+      -0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "diketahui",
+     "shows": [
+      "tube"
+     ],
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t2_weeks",
+   "place": "lab",
+   "stations": [
+    {
+     "at": [
+      "Berminggu-minggu",
+      1,
+      -6
+     ],
+     "pos": [
+      -2.6,
+      -2.6,
+      1.5
+     ],
+     "aim": [
+      -3.4,
+      0.4,
+      0.8
+     ],
+     "lens": 24,
+     "subject": "rontgen",
+     "framing": "W",
+     "hold": 0.4,
+     "drift": [
+      -1.08,
+      -0.288,
+      0
+     ],
+     "lead": 0,
+     "word": "Berminggu-minggu",
+     "shows": [
+      "cot"
+     ]
+    },
+    {
+     "at": 913,
+     "pos": [
+      -3.173,
+      -3.556,
+      1.5
+     ],
+     "aim": [
+      -3.4,
+      0.4,
+      0.8
+     ],
+     "lens": 24,
+     "subject": "rontgen",
+     "framing": "W",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      0.9,
+      0.24,
+      0
+     ],
+     "shows": [
+      "cot"
+     ]
+    },
+    {
+     "at": [
+      "Makan",
+      1
+     ],
+     "pos": [
+      -0.2,
+      -1.7500000000000002,
+      1.45
+     ],
+     "aim": [
+      -0.2,
+      0.45,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "rontgen",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      0.792,
+      -0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "Makan",
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t3_hand",
+   "place": "lab",
+   "stations": [
+    {
+     "at": 1036,
+     "pos": [
+      0.3,
+      -2.0,
+      1.5
+     ],
+     "aim": [
+      0.3,
+      0.7,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "rontgen",
+     "framing": "W",
+     "hold": 0.4,
+     "drift": [
+      0.972,
+      -0.0,
+      0
+     ],
+     "lead": 0,
+     "shows": [
+      "bertha"
+     ]
+    },
+    {
+     "at": [
+      "Bertha",
+      1
+     ],
+     "pos": [
+      0.75,
+      -1.2,
+      1.45
+     ],
+     "aim": [
+      0.75,
+      0.8,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "bertha",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      -0.72,
+      0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "Bertha"
+    },
+    {
+     "at": [
+      "tangannya",
+      1
+     ],
+     "pos": [
+      0.5,
+      0.2,
+      1.45
+     ],
+     "aim": [
+      0.6,
+      1.35,
+      0.9
+     ],
+     "lens": 24,
+     "subject": "plate",
+     "framing": "O",
+     "hold": 0.3,
+     "drift": [
+      0.414,
+      -0.036,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "tangannya"
+    },
+    {
+     "at": 1202,
+     "pos": [
+      0.398,
+      0.417,
+      1.45
+     ],
+     "aim": [
+      0.6,
+      1.35,
+      0.9
+     ],
+     "lens": 24,
+     "subject": "plate",
+     "framing": "M",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      0.345,
+      -0.03,
+      0
+     ]
+    },
+    {
+     "at": [
+      "Hasilnya",
+      1
+     ],
+     "pos": [
+      3.0,
+      1.7,
+      1.6
+     ],
+     "aim": [
+      3.2,
+      3.3,
+      1.55
+     ],
+     "lens": 24,
+     "subject": "xray",
+     "framing": "O",
+     "hold": 0.3,
+     "drift": [
+      -0.576,
+      0.072,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "Hasilnya"
+    },
+    {
+     "at": 1288,
+     "pos": [
+      3.155,
+      1.973,
+      1.6
+     ],
+     "aim": [
+      3.2,
+      3.3,
+      1.55
+     ],
+     "lens": 24,
+     "subject": "xray",
+     "framing": "M",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      -0.48,
+      0.06,
+      0
+     ]
+    },
+    {
+     "at": 1333,
+     "pos": [
+      2.861,
+      1.555,
+      1.6
+     ],
+     "aim": [
+      3.2,
+      3.3,
+      1.55
+     ],
+     "lens": 24,
+     "subject": "xray",
+     "framing": "M",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      0.48,
+      -0.06,
+      0
+     ]
+    },
+    {
+     "at": 1378,
+     "pos": [
+      3.155,
+      1.973,
+      1.6
+     ],
+     "aim": [
+      3.2,
+      3.3,
+      1.55
+     ],
+     "lens": 24,
+     "subject": "xray",
+     "framing": "M",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      -0.48,
+      0.06,
+      0
+     ]
+    },
+    {
+     "at": [
+      "Bertha",
+      3
+     ],
+     "pos": [
+      1.5,
+      -0.7999999999999998,
+      1.45
+     ],
+     "aim": [
+      1.5,
+      1.6,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "bertha",
+     "framing": "M",
+     "hold": 0.4,
+     "drift": [
+      -0.864,
+      0.0,
+      0
+     ],
+     "travel": 1.0,
+     "lead": 4,
+     "word": "Bertha",
+     "shows": [
+      "xray"
+     ]
+    },
+    {
+     "at": 1466,
+     "pos": [
+      0.7,
+      -1.4,
+      1.45
+     ],
+     "aim": [
+      1.5,
+      1.6,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "bertha",
+     "framing": "W",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      0.72,
+      -0.0,
+      0
+     ],
+     "shows": [
+      "xray"
+     ]
+    },
+    {
+     "at": [
+      "kematianku",
+      1
+     ],
+     "pos": [
+      1.4000000000000001,
+      -0.09999999999999987,
+      1.5
+     ],
+     "aim": [
+      1.6,
+      1.8,
+      1.45
+     ],
+     "lens": 24,
+     "subject": "bertha",
+     "framing": "C",
+     "hold": 0.3,
+     "drift": [
+      -0.418,
+      0.044,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "kematianku",
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t4_world",
+   "place": "rumah_sakit",
+   "stations": [
+    {
+     "at": [
+      "Dunia",
+      1,
+      -6
+     ],
+     "pos": [
+      0,
+      -2.1,
+      1.5
+     ],
+     "aim": [
+      0,
+      0.6,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "dokter",
+     "framing": "W",
+     "hold": 0.4,
+     "drift": [
+      0.972,
+      -0.0,
+      0
+     ],
+     "lead": 0,
+     "word": "Dunia",
+     "shows": [
+      "news"
+     ]
+    },
+    {
+     "at": [
+      "heboh",
+      1
+     ],
+     "pos": [
+      -0.4,
+      0.19999999999999973,
+      1.45
+     ],
+     "aim": [
+      -0.4,
+      2.4,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "dokter",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      0.792,
+      -0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "heboh",
+     "shows": [
+      "news"
+     ]
+    },
+    {
+     "at": [
+      "Dokter",
+      1
+     ],
+     "pos": [
+      0.4,
+      0.9,
+      1.6
+     ],
+     "aim": [
+      0,
+      3.4,
+      1.6
+     ],
+     "lens": 24,
+     "subject": "dokter",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      -0.9,
+      -0.144,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "Dokter",
+     "shows": [
+      "lightbox"
+     ]
+    },
+    {
+     "at": 1658,
+     "pos": [
+      -0.29,
+      0.149,
+      1.6
+     ],
+     "aim": [
+      0,
+      3.4,
+      1.6
+     ],
+     "lens": 24,
+     "subject": "dokter",
+     "framing": "W",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      0.75,
+      0.12,
+      0
+     ],
+     "shows": [
+      "lightbox"
+     ]
+    },
+    {
+     "at": [
+      "membedah",
+      1
+     ],
+     "pos": [
+      -0.7,
+      0.20000000000000018,
+      1.45
+     ],
+     "aim": [
+      -0.7,
+      2.6,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "dokter",
+     "framing": "W",
+     "hold": 0.3,
+     "drift": [
+      -0.864,
+      0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "membedah",
+     "shows": [
+      "lightbox"
+     ],
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t5_nobel",
+   "place": "nobel",
+   "stations": [
+    {
+     "at": [
+      "Röntgen",
+      2,
+      -6
+     ],
+     "pos": [
+      0,
+      -4.6,
+      2.0
+     ],
+     "aim": [
+      0.4,
+      2.0,
+      1.9
+     ],
+     "lens": 24,
+     "subject": "rontgen",
+     "framing": "W",
+     "hold": 0.4,
+     "drift": [
+      1.4374,
+      -0.0871,
+      0
+     ],
+     "lead": 0,
+     "word": "Röntgen",
+     "shows": [
+      "medal"
+     ]
+    },
+    {
+     "at": [
+      "Nobel",
+      1
+     ],
+     "pos": [
+      0.2,
+      -1.1,
+      1.9
+     ],
+     "aim": [
+      0.2,
+      1.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "rontgen",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      0.936,
+      -0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "Nobel",
+     "shows": [
+      "medal"
+     ]
+    },
+    {
+     "at": [
+      "Tapi",
+      2
+     ],
+     "pos": [
+      0.9,
+      -0.8999999999999999,
+      1.9
+     ],
+     "aim": [
+      0.9,
+      1.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "rontgen",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      -0.864,
+      0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "Tapi"
+    },
+    {
+     "at": [
+      "Katanya",
+      1
+     ],
+     "pos": [
+      0.9,
+      -1.1,
+      1.85
+     ],
+     "aim": [
+      0.9,
+      1.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "rontgen",
+     "framing": "M",
+     "hold": 0.4,
+     "drift": [
+      0.936,
+      -0.0,
+      0
+     ],
+     "travel": 1.0,
+     "lead": 4,
+     "word": "Katanya"
+    },
+    {
+     "at": [
+      "semua",
+      1
+     ],
+     "pos": [
+      0.7,
+      -0.3999999999999999,
+      1.95
+     ],
+     "aim": [
+      0.9,
+      1.5,
+      1.9
+     ],
+     "lens": 24,
+     "subject": "rontgen",
+     "framing": "C",
+     "hold": 0.3,
+     "drift": [
+      0.418,
+      -0.044,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "semua",
+     "creep": 0.0006
+    }
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "who": "dokter",
+   "at": 0,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "bertha",
+   "at": 0,
+   "place": "lab",
+   "pos": [
+    1.9,
+    2.4,
+    0
+   ],
+   "look": [
+    1.9,
+    -6,
+    1.5
+   ],
+   "pose": "m:react/backaway",
+   "face": "k:shocked",
+   "look_full": true
+  },
+  {
+   "who": "rontgen",
+   "at": 0,
+   "place": "lab",
+   "pos": [
+    3.9,
+    1.9,
+    0
+   ],
+   "look": "bertha",
+   "pose": "m:idle/A",
+   "face": "k:smirk",
+   "look_full": true
+  },
+  {
+   "who": "bertha",
+   "at": [
+    "tulangmu",
+    1
+   ],
+   "look": [
+    1.9,
+    -6,
+    1.5
+   ],
+   "face": "k:scared",
+   "look_full": true
+  },
+  {
+   "who": "bertha",
+   "at": [
+    "hidup",
+    1
+   ],
+   "look": [
+    3.2,
+    3.4,
+    1.55
+   ],
+   "pose": "m:shrug/A",
+   "face": "k:worried",
+   "look_full": true
+  },
+  {
+   "who": "bertha",
+   "at": 110,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "rontgen",
+   "at": 110,
+   "pos": [
+    -1.4,
+    0.55,
+    0
+   ],
+   "look": [
+    -1.6,
+    1.35,
+    1.1
+   ],
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "look_full": true
+  },
+  {
+   "who": "rontgen",
+   "at": [
+    "Röntgen",
+    1,
+    -14
+   ],
+   "look": [
+    -1.4,
+    -6,
+    1.5
+   ],
+   "face": "k:slyWink",
+   "look_full": true
+  },
+  {
+   "who": "rontgen",
+   "at": [
+    "tabung",
+    1
+   ],
+   "look": [
+    -1.4,
+    -6,
+    1.5
+   ],
+   "pose": "point_out",
+   "look_full": true
+  },
+  {
+   "who": "rontgen",
+   "at": [
+    "hitam",
+    1
+   ],
+   "look": [
+    -1.4,
+    -6,
+    1.5
+   ],
+   "pose": "m:react/idea",
+   "face": "k:smug",
+   "look_full": true
+  },
+  {
+   "who": "rontgen",
+   "at": [
+    "Tapi",
+    1
+   ],
+   "look": [
+    -1.4,
+    -6,
+    1.5
+   ],
+   "face": "k:shocked",
+   "look_full": true
+  },
+  {
+   "who": "rontgen",
+   "at": [
+    "menyala",
+    1
+   ],
+   "look": [
+    -1.4,
+    -6,
+    1.5
+   ],
+   "pose": "m:react/backaway",
+   "face": "k:shocked",
+   "look_full": true
+  },
+  {
+   "who": "rontgen",
+   "at": [
+    "keluar",
+    1
+   ],
+   "pos": [
+    -0.2,
+    0.45,
+    0
+   ],
+   "walk": true,
+   "walk_pose": "m:walk/D",
+   "look": [
+    2.2,
+    1.6,
+    1.1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "rontgen",
+   "at": [
+    "tahu",
+    1
+   ],
+   "look": [
+    -0.2,
+    -6,
+    1.5
+   ],
+   "pose": "m:shrug/B",
+   "face": "k:nervous",
+   "look_full": true
+  },
+  {
+   "who": "rontgen",
+   "at": [
+    "Jadi",
+    1
+   ],
+   "look": [
+    2.2,
+    1.6,
+    1.1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "rontgen",
+   "at": [
+    "sinar",
+    1
+   ],
+   "look": [
+    -0.2,
+    -6,
+    1.5
+   ],
+   "pose": "point_out",
+   "face": "k:smirk",
+   "look_full": true
+  },
+  {
+   "who": "rontgen",
+   "at": [
+    "diketahui",
+    1
+   ],
+   "face": "k:slyWink"
+  },
+  {
+   "who": "rontgen",
+   "at": 883,
+   "pos": [
+    -2.7,
+    0.0,
+    0
+   ],
+   "look": [
+    -3.6,
+    -0.6,
+    0.4
+   ],
+   "pose": "m:idle/A",
+   "face": "k:tired",
+   "look_full": true
+  },
+  {
+   "who": "rontgen",
+   "at": [
+    "Makan",
+    1
+   ],
+   "pos": [
+    -0.2,
+    0.45,
+    0
+   ],
+   "look": [
+    -0.2,
+    -6,
+    1.5
+   ],
+   "pose": "m:shrug/A",
+   "face": "k:happy",
+   "look_full": true
+  },
+  {
+   "who": "rontgen",
+   "at": 1036,
+   "pos": [
+    -0.2,
+    0.45,
+    0
+   ],
+   "look": [
+    -0.2,
+    -6,
+    1.5
+   ],
+   "pose": "m:idle/B",
+   "face": "k:smug",
+   "look_full": true
+  },
+  {
+   "who": "bertha",
+   "at": 1036,
+   "place": "lab",
+   "visible": true,
+   "pos": [
+    0.75,
+    1.95,
+    0
+   ],
+   "look": "rontgen",
+   "pose": "m:idle/A",
+   "face": "k:worried",
+   "look_full": true
+  },
+  {
+   "who": "rontgen",
+   "at": [
+    "meminta",
+    1
+   ],
+   "look": "bertha",
+   "pose": "point_out",
+   "face": "k:slyWink",
+   "look_full": true
+  },
+  {
+   "who": "bertha",
+   "at": [
+    "tangannya",
+    1
+   ],
+   "look": [
+    0.6,
+    1.35,
+    0.9
+   ],
+   "face": "k:nervous",
+   "look_full": true
+  },
+  {
+   "who": "rontgen",
+   "at": [
+    "Hasilnya",
+    1
+   ],
+   "look": [
+    3.2,
+    3.4,
+    1.55
+   ],
+   "pose": "m:react/idea",
+   "face": "k:excited",
+   "look_full": true
+  },
+  {
+   "who": "bertha",
+   "at": [
+    "Hasilnya",
+    1
+   ],
+   "pos": [
+    1.6,
+    1.8,
+    0
+   ],
+   "walk": true,
+   "walk_pose": "m:walk/D",
+   "look": [
+    3.2,
+    3.4,
+    1.55
+   ],
+   "look_full": true
+  },
+  {
+   "who": "bertha",
+   "at": [
+    "cincin",
+    1
+   ],
+   "face": "k:shocked"
+  },
+  {
+   "who": "bertha",
+   "at": [
+    "kematianku",
+    1,
+    -20
+   ],
+   "look": [
+    1.6,
+    -6,
+    1.5
+   ],
+   "pose": "m:react/backaway",
+   "face": "k:scared",
+   "look_full": true
+  },
+  {
+   "who": "rontgen",
+   "at": [
+    "kematianku",
+    1
+   ],
+   "face": "k:worried"
+  },
+  {
+   "who": "rontgen",
+   "at": 1578,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "bertha",
+   "at": 1578,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "dokter",
+   "at": 1578,
+   "place": "rumah_sakit",
+   "visible": true,
+   "pos": [
+    -0.7,
+    2.6,
+    0
+   ],
+   "look": [
+    0,
+    3.4,
+    1.6
+   ],
+   "pose": "m:idle/A",
+   "face": "k:excited",
+   "look_full": true
+  },
+  {
+   "who": "dokter",
+   "at": [
+    "heboh",
+    1
+   ],
+   "look": [
+    -0.7,
+    -6,
+    1.5
+   ],
+   "pose": "m:react/stomp",
+   "face": "k:shocked",
+   "look_full": true
+  },
+  {
+   "who": "dokter",
+   "at": [
+    "Dokter",
+    1
+   ],
+   "look": [
+    0,
+    3.4,
+    1.6
+   ],
+   "pose": "point_out",
+   "face": "k:happy",
+   "look_full": true
+  },
+  {
+   "who": "dokter",
+   "at": [
+    "membedah",
+    1
+   ],
+   "look": [
+    -0.7,
+    -6,
+    1.5
+   ],
+   "pose": "m:shrug/B",
+   "face": "k:slyWink",
+   "look_full": true
+  },
+  {
+   "who": "dokter",
+   "at": 1724,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "rontgen",
+   "at": 1724,
+   "place": "nobel",
+   "visible": true,
+   "pos": [
+    0.9,
+    1.5,
+    0.4
+   ],
+   "look": [
+    0.9,
+    -6,
+    1.5
+   ],
+   "pose": "m:idle/A",
+   "face": "k:proud",
+   "look_full": true
+  },
+  {
+   "who": "rontgen",
+   "at": [
+    "Nobel",
+    1
+   ],
+   "look": [
+    -1.0,
+    1.4,
+    1.55
+   ],
+   "face": "k:happy",
+   "look_full": true
+  },
+  {
+   "who": "rontgen",
+   "at": [
+    "Tapi",
+    2
+   ],
+   "look": [
+    0.9,
+    -6,
+    1.5
+   ],
+   "pose": "m:idle/B",
+   "face": "k:smirk",
+   "look_full": true
+  },
+  {
+   "who": "rontgen",
+   "at": [
+    "menolak",
+    1
+   ],
+   "look": [
+    1.4,
+    1.38,
+    1.9
+   ],
+   "look_full": true,
+   "pose": "m:react/stomp",
+   "face": "k:annoyed"
+  },
+  {
+   "who": "rontgen",
+   "at": [
+    "Katanya",
+    1
+   ],
+   "look": [
+    0.9,
+    -6,
+    1.5
+   ],
+   "pose": "m:shrug/A",
+   "face": "k:smug",
+   "look_full": true
+  },
+  {
+   "who": "rontgen",
+   "at": [
+    "semua",
+    1
+   ],
+   "pose": "point_out",
+   "face": "k:happy"
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Bayangkan melihat tulangmu sendiri, saat kamu masih hidup.",
+   "words": [
+    0,
+    7
+   ],
+   "subject": "bertha"
+  },
+  {
+   "text": "Jerman, November 1895.",
+   "words": [
+    8,
+    10
+   ],
+   "subject": "rontgen"
+  },
+  {
+   "text": "Wilhelm Röntgen bereksperimen dengan tabung kaca di ruangan gelap.",
+   "words": [
+    11,
+    19
+   ],
+   "subject": "tube"
+  },
+  {
+   "text": "Tabungnya sudah dia tutup rapat dengan kertas hitam.",
+   "words": [
+    20,
+    27
+   ],
+   "subject": "screen"
+  },
+  {
+   "text": "Tapi di seberang ruangan, sebuah layar kecil tiba-tiba menyala.",
+   "words": [
+    28,
+    36
+   ],
+   "subject": "rontgen"
+  },
+  {
+   "text": "Ada sesuatu yang keluar dari tabung, menembus kertas, dan tidak terlihat mata.",
+   "words": [
+    37,
+    48
+   ],
+   "subject": "rontgen"
+  },
+  {
+   "text": "Dia tidak tahu itu apa.",
+   "words": [
+    49,
+    53
+   ],
+   "subject": "rontgen"
+  },
+  {
+   "text": "Jadi dia menamainya sinar X.",
+   "words": [
+    54,
+    58
+   ],
+   "subject": "rontgen"
+  },
+  {
+   "text": "X artinya: tidak diketahui.",
+   "words": [
+    59,
+    62
+   ],
+   "subject": "rontgen"
+  },
+  {
+   "text": "Berminggu-minggu dia mengurung diri di laboratorium.",
+   "words": [
+    63,
+    68
+   ],
+   "subject": "rontgen"
+  },
+  {
+   "text": "Makan dan tidur di sana.",
+   "words": [
+    69,
+    73
+   ],
+   "subject": "rontgen"
+  },
+  {
+   "text": "Lalu dia memanggil istrinya, Bertha.",
+   "words": [
+    74,
+    78
+   ],
+   "subject": "bertha"
+  },
+  {
+   "text": "Dia meminta Bertha meletakkan tangannya di depan sinar itu selama beberapa menit.",
+   "words": [
+    79,
+    90
+   ],
+   "subject": "plate"
+  },
+  {
+   "text": "Hasilnya foto pertama tulang manusia yang masih hidup.",
+   "words": [
+    91,
+    98
+   ],
+   "subject": "xray"
+  },
+  {
+   "text": "Lengkap dengan cincin di jarinya.",
+   "words": [
+    99,
+    103
+   ],
+   "subject": "xray"
+  },
+  {
+   "text": "Bertha menatapnya lama, lalu berkata: aku sudah melihat kematianku.",
+   "words": [
+    104,
+    112
+   ],
+   "subject": "bertha"
+  },
+  {
+   "text": "Dunia langsung heboh.",
+   "words": [
+    113,
+    115
+   ],
+   "subject": "dokter"
+  },
+  {
+   "text": "Dokter kini bisa melihat ke dalam tubuh tanpa membedah.",
+   "words": [
+    116,
+    124
+   ],
+   "subject": "dokter"
+  },
+  {
+   "text": "Röntgen menang Nobel Fisika pertama.",
+   "words": [
+    125,
+    129
+   ],
+   "subject": "medal"
+  },
+  {
+   "text": "Tapi dia menolak mematenkan penemuannya.",
+   "words": [
+    130,
+    134
+   ],
+   "subject": "patent"
+  },
+  {
+   "text": "Katanya, penemuan ini milik semua orang.",
+   "words": [
+    135,
+    140
+   ],
+   "subject": "rontgen"
+  }
+ ],
+ "fx": [
+  {
+   "at": [
+    "menyala",
+    1
+   ],
+   "kind": "glow",
+   "on": "rontgen"
+  },
+  {
+   "at": [
+    "sinar",
+    1
+   ],
+   "kind": "glow",
+   "on": "rontgen"
+  },
+  {
+   "at": [
+    "Hasilnya",
+    1
+   ],
+   "kind": "glow",
+   "on": "bertha"
+  },
+  {
+   "at": [
+    "kematianku",
+    1
+   ],
+   "kind": "glow",
+   "on": "bertha"
+  },
+  {
+   "at": [
+    "heboh",
+    1
+   ],
+   "kind": "stamp_stop",
+   "on": "dokter"
+  },
+  {
+   "at": [
+    "Nobel",
+    1
+   ],
+   "kind": "glow",
+   "on": "rontgen"
+  },
+  {
+   "at": [
+    "menolak",
+    1
+   ],
+   "kind": "stamp_stop",
+   "on": "rontgen"
+  },
+  {
+   "at": [
+    "semua",
+    1
+   ],
+   "kind": "glow",
+   "on": "rontgen"
+  }
+ ],
+ "moods": [
+  {
+   "at": [
+    "Bayangkan",
+    1
+   ],
+   "look": "cold"
+  },
+  {
+   "at": [
+    "Jerman",
+    1
+   ],
+   "look": "dark"
+  },
+  {
+   "at": [
+    "menyala",
+    1
+   ],
+   "look": "cold"
+  },
+  {
+   "at": [
+    "Berminggu-minggu",
+    1
+   ],
+   "look": "warm"
+  },
+  {
+   "at": [
+    "Lalu",
+    1
+   ],
+   "look": "warm"
+  },
+  {
+   "at": [
+    "Hasilnya",
+    1
+   ],
+   "look": "cold"
+  },
+  {
+   "at": [
+    "kematianku",
+    1
+   ],
+   "look": "dark"
+  },
+  {
+   "at": [
+    "Dunia",
+    1
+   ],
+   "look": "warm"
+  },
+  {
+   "at": [
+    "Röntgen",
+    2
+   ],
+   "look": "gold"
+  },
+  {
+   "at": [
+    "Katanya",
+    1
+   ],
+   "look": "gold"
+  }
+ ],
+ "kicks": [
+  {
+   "at": [
+    "menyala",
+    1
+   ],
+   "amp": 1.4
+  },
+  {
+   "at": [
+    "Hasilnya",
+    1
+   ],
+   "amp": 1.2
+  },
+  {
+   "at": [
+    "kematianku",
+    1
+   ],
+   "amp": 1.3
+  },
+  {
+   "at": [
+    "heboh",
+    1
+   ],
+   "amp": 1.4
+  },
+  {
+   "at": [
+    "menolak",
+    1
+   ],
+   "amp": 1.3
+  },
+  {
+   "at": 0,
+   "amp": 1.4
+  }
+ ],
+ "sound": []
+}
