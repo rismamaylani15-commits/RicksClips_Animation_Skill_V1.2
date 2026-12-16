@@ -42,6 +42,17 @@ function dataTex(THREE, bytes, N, srgb) { const t = new THREE.DataTexture(bytes,
 
 // ---------- RELIEF patterns: each returns per pixel { h: height 0..1, k: colour factor, m: mix to the joint colour 0..1 } ----------
 const RELIEF = {
+  // 2026-12-17 (CB: "Saya mau latar seperti ini", the cuaca skill's look): road, pavement and sand surfaces, from the cuaca kit
+  asphalt: { N: 512, str: 3.2, joint: .35, gen(u, v, s) {     // road: fine aggregate, light stone chips, darker patch repairs, thin tar-sealed cracks
+    const g = vn(u * 256, v * 256, 256, s + 1), n = fbm(u, v, 24, 3, s), [f1, f2] = voro(u, v, 48, s + 2, .9), chip = sm(.55, .7, h2(Math.floor(u * 48), Math.floor(v * 48), s + 4)) * sm(.02, .1, f2 - f1);
+    const patch = sm(.6, .63, fbm(u, v, 3, 3, s + 5)), cr = Math.abs(fbm(u, v, 4, 5, s + 9) - .5), crack = 1 - sm(.004, .011, cr), wear = fbm(u, v, 2, 3, s + 13);
+    return { h: .55 + (g - .5) * .45 + chip * .25 - crack * .45, k: .8 + (n - .5) * .3 + (g - .5) * .22 + chip * .35 - patch * .16 + (wear - .5) * .18, m: crack * .85 }; } },
+  paving: { N: 512, str: 4, joint: .85, gen(u, v, s) {         // pavement: rectangular pavers in running bond, bevelled edges, each a slightly different tone
+    const rows = 8, r = Math.floor(v * rows), fv = v * rows - r, x = wrapI(u + (r % 2) * .125, 1) * 4, c = Math.floor(x), fx = x - c, e = Math.min(fx / 2, (1 - fx) / 2, fv, 1 - fv) * 10, n = fbm(u, v, 16, 4, s), moss = sm(.62, .7, fbm(u, v, 6, 3, s + 7));
+    return { h: sm(.05, .4, e) * (.85 + .15 * n), k: .86 + .16 * h2(c, r, s) + (n - .5) * .18, m: (1 - sm(.05, .35, e)) * (1 - moss * .3) }; } },
+  sand: { N: 512, str: 2.4, joint: .8, gen(u, v, s) {          // wind ripples over fine grain, a few darker damp hollows
+    const w = fbm(u, v, 3, 3, s), rp = .5 + .5 * Math.sin((v * 18 + w * 3 + fbm(u, v, 6, 2, s + 2) * .8) * Math.PI * 2), g = vn(u * 300, v * 300, 300, s + 4), damp = sm(.6, .7, fbm(u, v, 2, 3, s + 6));
+    return { h: rp * .6 + g * .25 + w * .15, k: .9 + (rp - .5) * .14 + (g - .5) * .2 - damp * .15, m: damp * .3 }; } },
   stone: { N: 512, str: 5, joint: .55, gen(u, v, s) {          // flagstones: rows of slabs of random length, bevelled, joints sunk
     const rows = 4, r = Math.floor(v * rows), fv = v * rows - r, off = h2(r, 0, s); let x = wrapI(u + off, 1) * 4, c = Math.floor(x), fx = x - c;
     const cut = .35 + .3 * h2(c, r, s + 3); let id = c * 2; if (h2(c, r, s + 9) > .75) { if (fx > cut) { fx = (fx - cut) / (1 - cut); id++; } else fx = fx / cut; }
@@ -98,7 +109,7 @@ Object.assign(RELIEF, {
     const rg = .5 + .5 * Math.sin(u * 24 * Math.PI * 2), n = fbm(u, v, 4, 4, s), rust = sm(.58, .72, n * .7 + fbm(u, .5, 16, 3, s + 2) * .3 * (1 - v));
     return { h: rg * .8 + n * .1, k: .88 + (rg - .5) * .16 + (n - .5) * .15, m: rust * .75 }; } },
 });
-const JOINT = { stone: '#5a5048', brick: '#cfc6b8', tile: '#bdb6aa', cobble: '#3e342c', plaster: '#8a8076', wood: '#2e2016', mud: '#3a2a1e', bark: '#2a1e16', grass: '#7a6248',
+const JOINT = { asphalt: '#1c1c20', paving: '#8a8478', sand: '#9a8460', stone: '#5a5048', brick: '#cfc6b8', tile: '#bdb6aa', cobble: '#3e342c', plaster: '#8a8076', wood: '#2e2016', mud: '#3a2a1e', bark: '#2a1e16', grass: '#7a6248',
   concrete: '#5e5a54', paint: '#c9bfae', wallpaper: '#7a5a4a', carpet: '#000000', parquet: '#3a2616', metalsheet: '#7a4626' };
 // AGE on every kind: big colour patches; walls get grime streaks running down; floors get dirt, scuffs and specks
 const WALLISH = new Set(['plaster', 'brick', 'concrete', 'paint', 'wallpaper', 'metalsheet']), FLOORISH = new Set(['stone', 'tile', 'cobble', 'wood', 'parquet', 'carpet']);
@@ -137,19 +148,37 @@ export function makeKit3d(THREE, scene, L, F, toon) {
   // ---- relief ----
   const reliefGrad = (() => { const d = new Uint8Array([110, 110, 110, 255, 190, 190, 190, 255, 255, 255, 255, 255]); const t = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; })();   // the kit's 3 steps, blended, so the relief reads instead of speckling
   function reliefMaps(kind, color, seed) {
-    const key = 'relief|' + kind + '|' + color + '|' + seed; if (cache.has(key)) return cache.get(key);
-    const P = RELIEF[kind] || RELIEF.stone, N = P.N, H = new Float32Array(N * N), C = new Uint8ClampedArray(N * N * 4), base = hexRGB(color), jn = hexRGB(JOINT[kind] || '#4a4038'), jo = base.map((b, i) => b * P.joint * .5 + jn[i] * .5);
+    const key = 'relief|' + kind + '|' + color + '|' + seed + (F.real ? '|real' : ''); if (cache.has(key)) return cache.get(key);
+    const P = RELIEF[kind] || RELIEF.stone, N = F.real ? Math.min(1024, P.N * 2) : P.N, up = N / P.N, H = new Float32Array(N * N), C = new Uint8ClampedArray(N * N * 4), base = hexRGB(color), jn = hexRGB(JOINT[kind] || '#4a4038'), jo = base.map((b, i) => b * P.joint * .5 + jn[i] * .5);
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const o = aged(kind, P.gen(x / N, y / N, seed), x / N, y / N, seed), i = y * N + x, k = cl(o.k, .3, 1.6), m = cl(o.m); H[i] = o.h; const ao = .72 + .28 * cl(o.h);   // cavities darker: the relief reads even where the light is flat
       for (let c = 0; c < 3; c++) C[i * 4 + c] = 255 * cl((base[c] * k * (1 - m) + jo[c] * m) * ao); C[i * 4 + 3] = 255; }
-    const out = { map: dataTex(THREE, C, N, true), normal: dataTex(THREE, normalBytes(H, N, P.str), N, false) }; cache.set(key, out); return out; }
+    const out = { map: dataTex(THREE, C, N, true), normal: dataTex(THREE, normalBytes(H, N, P.str * up), N, false) };
+    if (F.real) { const G = new Uint8ClampedArray(N * N * 4); for (let i = 0; i < N * N; i++) { const v = 255 * cl(.62 + (1 - cl(H[i])) * .3 + (h2(i % N, i / N | 0, seed + 5) - .5) * .12); G[i * 4] = G[i * 4 + 1] = G[i * 4 + 2] = v; G[i * 4 + 3] = 255; } out.rough = dataTex(THREE, G, N, false); }   // joints and cavities rougher than worn faces
+    cache.set(key, out); return out; }
+  // MACRO VARIATION (realistic look, CB 2026-12-16): a tiled texture repeats every metre or two and reads as wallpaper from afar. Large world-space patches
+  // (stains, sun fade, damp) vary the colour by -18 / +12 % and the roughness by +-15 %, over 9-30 m, so a road or a wall never shows its repeat. Static: no flicker.
+  function macro(m) {
+    m.onBeforeCompile = sh => {
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vMacroW;').replace('#include <project_vertex>', '#include <project_vertex>\n{ vec4 mw = vec4(transformed, 1.);\n#ifdef USE_INSTANCING\nmw = instanceMatrix * mw;\n#endif\nvMacroW = (modelMatrix * mw).xyz; }');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vMacroW;
+float mcH(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float mcN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(mcH(i), mcH(i + vec2(1., 0.)), f.x), mix(mcH(i + vec2(0., 1.)), mcH(i + vec2(1., 1.)), f.x), f.y); }
+float mcF(vec2 p){ return mcN(p) * .55 + mcN(p * 2.3 + 4.1) * .3 + mcN(p * 5.1 + 9.7) * .15; }
+vec2 mcUV(){ vec3 a = abs(normalize(cross(dFdx(vMacroW), dFdy(vMacroW)))); return a.y > .6 ? vMacroW.xz : a.x > a.z ? vMacroW.zy : vMacroW.xy; }`)
+        .replace('#include <map_fragment>', '#include <map_fragment>\n{ vec2 q = mcUV(); float n = mcF(q * .09) * .65 + mcF(q * .034 + 3.) * .35; diffuseColor.rgb *= mix(.82, 1.12, n); }')
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor * mix(.85, 1.15, mcF(mcUV() * .07 + 7.)), .04, 1.);'); };
+    m.customProgramCacheKey = () => 'k3macro'; }
   function relief(kind, colorHex, opts = {}) {
     if (!F.relief) return toon(colorHex);
     const M = reliefMaps(kind, colorHex, opts.seed ?? 1), ns = opts.normal ?? 1;
-    const m = new THREE.MeshToonMaterial({ color: '#ffffff', map: M.map, normalMap: M.normal, normalScale: new THREE.Vector2(ns, ns), gradientMap: reliefGrad });
+    const base = toon('#ffffff'), m = base.isMeshToonMaterial ? new THREE.MeshToonMaterial({ color: '#ffffff', gradientMap: reliefGrad }) : base;   // 2026-12-17: follows the film's look (PBR default, "look": "toon" = toon)
+    Object.assign(m, { map: M.map, normalMap: M.normal, normalScale: new THREE.Vector2(ns, ns) }); if (m.isMeshStandardMaterial) m.roughness = opts.rough ?? (kind === 'asphalt' || kind === 'concrete' || kind === 'sand' ? .92 : .8);
+    if (F.real && m.isMeshStandardMaterial) { if (M.rough) { m.roughnessMap = M.rough; m.roughness = Math.min(1, m.roughness * 1.15); } macro(m); }
     // metres per texture repeat (texel density). REAL = real-world size (2026-11-15 fix: cobble 0.18 m, flag 0.5 m, brick 0.23 x 0.077 m, roof tile row 0.3 m).
     // opts.scale keeps its old numbers but is read as a MULTIPLIER of the old default (LEGACY), so a set that passed scale keeps its proportion and shrinks with
     // the new real size; scale 1.4 on a cobble = exactly the default. opts.size = absolute metres per repeat (wins).
-    const LEGACY = { cobble: 1.4, stone: 3.2, brick: 1.6, tile: 1.8, wood: 2.4, bark: 1.0, grass: 2.5, mud: 3, plaster: 3, concrete: 3, paint: 2.5, wallpaper: 1.6, carpet: 1.2, parquet: 1.8, metalsheet: 1.6 }, REAL = { ...LEGACY, cobble: 1.8, stone: 2.0, brick: .92 }, lg = LEGACY[kind] || 2;
+    const LEGACY = { asphalt: 4, paving: 1.2, sand: 4, cobble: 1.4, stone: 3.2, brick: 1.6, tile: 1.8, wood: 2.4, bark: 1.0, grass: 2.5, mud: 3, plaster: 3, concrete: 3, paint: 2.5, wallpaper: 1.6, carpet: 1.2, parquet: 1.8, metalsheet: 1.6 }, REAL = { ...LEGACY, cobble: 1.8, stone: 2.0, brick: .92 }, lg = LEGACY[kind] || 2;
     m.userData.k3scale = opts.size ?? (REAL[kind] || 2) * (opts.scale ?? lg) / lg;
     m.userData.k3kind = kind; used.relief.push(m); return m; }
 

@@ -428,7 +428,7 @@ window.setup = async (cfg) => {
     const scene = new THREE.Scene(), L = { ...ATM.light(LIGHTS, pl, sky), ...(pl.light_over || {}) }, set = pl.set || name;   // light_over (optional, film.json places.<name>.light_over): any of top, hor, sun, si, amb, ai, dir, tint replaces the preset's value for this place; tint is the colour laid over the character cards (white = cards keep their own colours). No key = the preset, as before
     const own = cfg.epSets ? cfg.epSets.includes(set + '.js') : (await fetch(dir + 'sets/' + set + '.js', { method: 'HEAD' })).ok;      // the episode's own sets/ folder wins over the kit's
     const mod = await import((own ? dir : './') + 'sets/' + set + '.js');
-    const k3 = makeKit3d(THREE, scene, L, kit3dFlags(film, pl), toonMat);   // kit 2026-11-15 (look3d.mjs, PBR_FEATURES.md): opt-in real metal, relief, sky, trees; film.json "kit3d" switches them on, off = the old toon picture
+    const k3 = makeKit3d(THREE, scene, L, { ...kit3dFlags(film, pl), real: !!(sky && sky.real) }, toonMat);   // kit 2026-11-15 (look3d.mjs, PBR_FEATURES.md): opt-in real metal, relief, sky, trees; film.json "kit3d" switches them on, off = the old toon picture
     const ctx = { THREE, B2T, film, place: pl, light: L, toon: toonMat, pbr: k3.pbr, relief: k3.relief, sky: ATM.wrapSky(THREE, k3.sky, L), trees: k3.trees, fx: k3.fx /* FX BOLT HOOK 2026-11-15: ctx.fx.bolt (fx_bolt.mjs) */ };
     ctx.dress = makeDress(THREE, scene, B2T, toonMat, k3.relief, k3.pbr);
     baseLight(scene, L); const built = (await mod.build(THREE, scene, film, ctx)) || {};
@@ -442,7 +442,7 @@ window.setup = async (cfg) => {
     ATM.dress(THREE, scene, L); scene.traverse(o => { if (o.material && o.material.userData && o.material.userData.lit) o.material.userData.lit.value = L.lamps || 0; });   // far facades: windows lit at dusk and night   // lamps and about two thirds of the windows lit at dusk and night, wet ground in rain, white ground in snow
     // CB 2026-12-16: every place holds 80 to 720 things, pebbles, stones, leaves, twigs, trash and cracks included; puddles when it rains
     if (pl.ground_detail !== false) makeGroundDetail(THREE, scene, ctx.B2T, { outdoor: !/interior/.test(pl.light || ''), seed: [...name].reduce((h, ch) => h + ch.charCodeAt(0), 0), rain: /rain/.test(pl.weather || film.weather || '') });
-    if (pl.grass !== false && !/interior/.test(pl.light || '')) makeGrass(THREE, scene, ctx.B2T, { seed: [...name].reduce((h, ch) => h + ch.charCodeAt(0), 0) });   // 2026-12-17: real grass tufts on grass ground
+    if (pl.grass !== false && set !== 'props' && !/interior/.test(pl.light || '')) makeGrass(THREE, scene, ctx.B2T, { seed: [...name].reduce((h, ch) => h + ch.charCodeAt(0), 0) });   // 2026-12-17: real grass tufts on grass ground
     { const d = countDressing(scene), min = pl.dressing_min || film.dressing_min || [80, 15], max = pl.dressing_max || film.dressing_max || 720; R.places[name].dressing = { ...d, min, max, ok: d.things >= min[0] && d.things <= max && d.kinds >= min[1] && (pl.ground_detail === false || d.ground >= 60) }; }
     // lamps bloom (Rick: every lamp, headlight and lens glows): a soft additive halo on each lit lens or globe, depth-tested so things in front hide it
     scene.updateMatrixWorld(true); const lamps = []; scene.traverse(o => { if (o.isMesh && o.userData.role === 'lamp' && /lens|globe/.test(o.name) && !/halo/.test(o.name)) lamps.push(o); });
@@ -480,7 +480,9 @@ window.setup = async (cfg) => {
   return { frames: R.end, fps: R.fps, W, H, cast: Object.keys(R.cards), places: Object.keys(R.places), dressing: Object.fromEntries(Object.entries(R.places).map(([k, p]) => [k, p.dressing])) };
 };
 
-function toonMat(color, opt = {}) {                                                  // 3-step toon shading shared by every set
+function toonMat(color, opt = {}) {                                                  // the shared set material
+  // 2026-12-17 (CB "Saya mau latar seperti ini", the cuaca look): smooth PBR shading lit by the place's own light by default; film.json "look": "toon" = the old 3-step toon
+  if (!(R && R.film && R.film.look === 'toon')) { const { gradientMap, ...o } = opt; return new THREE.MeshStandardMaterial({ color, roughness: .78, metalness: 0, ...o }); }
   if (!toonMat.g) { const d = new Uint8Array([110, 110, 110, 255, 190, 190, 190, 255, 255, 255, 255, 255]); toonMat.g = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat); toonMat.g.minFilter = toonMat.g.magFilter = THREE.NearestFilter; toonMat.g.needsUpdate = true; }
   return new THREE.MeshToonMaterial({ color, gradientMap: toonMat.g, ...opt });
 }
