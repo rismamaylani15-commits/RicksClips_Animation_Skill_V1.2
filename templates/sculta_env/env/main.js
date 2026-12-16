@@ -16,8 +16,8 @@ if (doc.terrain) { const { heightAt } = await import('./terrain.js'); for (const
 for (const c of chars) { world.scene.add(c.group); world.cards.push(c.card); world.casters.push(c.caster); }
 const cine = new CineCamera(world.camera, doc.camera.shots, id => chars.find(c => c.spec.id === id) || null);
 // order: environment time -> characters (pose, root motion) -> camera (may follow them) -> render focused on the shot's subject
-window.stepAt = (t, dt = 1 / 24) => { world.update(t); for (const c of chars) c.update(t, dt, world.camera, world.sunDir); cine.update(t, dt); };   // advance without drawing
-window.renderAt = (t, dt = 1 / 24) => { window.stepAt(t, dt);
+window.stepAt = (t, dt = 1 / 30) => { world.update(t); for (const c of chars) c.update(t, dt, world.camera, world.sunDir); cine.update(t, dt); };   // advance without drawing
+window.renderAt = (t, dt = 1 / 30) => { window.stepAt(t, dt);
   return world.render(world.camera.position.distanceTo(cine.state.target), cine.blur); };
 window.ENV = { THREE, world, chars, cine, doc, catalog, builder: SceneBuilder.load(catalog, doc), stats: world.stats };
 window.runQC = async (o = {}) => (await import('./qc.js')).runQC({ THREE, world, chars, cine, doc, catalog, W, H, ...o });   // the quality gate (env/qc.js)

@@ -38,7 +38,7 @@ github.com/godotengine/godot-builds (check SHA512-SUMS.txt), Material Maker sour
   Sculta exports every named variable as a part: helper shapes must be named `_x` (local), or they show as white untextured copies.
 - **Characters follow the ground**: on a scene with `terrain`, each Rigby2D card's height is the terrain height under it on every frame (env/rigby_card.js `ground`).
   Test scene `scenes/make_walk_test.mjs` (a walk over a 3.8 m rise): feet within 0.0 cm.
-- **Quality gate** (`env/qc.js`, run by render.mjs before every video; `--no-qc` skips, `--force` renders after a FAIL, `--final` demands 1920x1080 at 24+ fps):
+- **Quality gate** (`env/qc.js`, run by render.mjs before every video; `--no-qc` skips, `--force` renders after a FAIL, every video 30+ fps (default 30), `--final` demands 1920x1080):
   textures loaded, object scale, objects on the ground (floating / sunk > 0.4 m), shadows and sun height, feet on the ground (> 5 cm), smooth camera
   (jumps outside cuts), the camera or a character inside an object or the camera under the ground, objects through each other (tree crowns may mingle),
   frame time, resolution. Writes `<out>.qc.json`. Tested on a broken scene: a floating building and a camera inside a store both stop the render.

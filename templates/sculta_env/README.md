@@ -6,7 +6,7 @@ Cinematic 3D sets built only from the Sculta asset library (71 assets), with Rig
 cd templates/sculta_env && npm install          # three 0.187.0 + playwright
 node assets/build.mjs                            # .sculta -> glb/ (+ _lod1.glb) + catalog.json
 node scenes/make_examples.mjs                    # example scenes (recipes, Garbo scenes, story, catalog test)
-node render.mjs scenes/street_walk.json --out out/street_walk.mp4 [--size 720x1280] [--fps 24] [--gpu]
+node render.mjs scenes/street_walk.json --out out/street_walk.mp4 [--size 720x1280] [--fps 30] [--gpu]
 node render.mjs scenes/bank.json --still 2.5 --out out/bank.png
 ```
 

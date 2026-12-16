@@ -4,7 +4,7 @@
 //  1 textures loaded   2 object scale   3 objects on the ground   4 shadows   5 characters' feet on the ground   6 smooth camera
 //  7 objects through each other, characters inside objects, the camera inside an object or under the ground   8 frame time   9 resolution / fps
 import { heightAt } from './terrain.js';
-export async function runQC({ THREE, world, chars, cine, doc, catalog, W, H, fps = 24, final = false, renderMs }) {
+export async function runQC({ THREE, world, chars, cine, doc, catalog, W, H, fps = 30, final = false, renderMs }) {
   const rows = [], add = (check, status, detail = '') => rows.push({ check, status, detail }), T = doc.terrain, ground = (x, z) => T ? heightAt(T, x, z) : 0;
   // 1. textures: every texture the material library asked for has an image (a missing file leaves it empty)
   await new Promise(r => setTimeout(r, 300)); const missing = [...world.mats.tex].filter(([, t]) => !(t.image && (t.image.width || t.image.data))).map(([k]) => k);
@@ -47,6 +47,6 @@ export async function runQC({ THREE, world, chars, cine, doc, catalog, W, H, fps
   add('objects through each other', over.length ? 'WARN' : 'PASS', over.slice(0, 5).join('; ') || 'no deep overlaps');
   // 8. frame time (the caller passes the measured ms of a few drawn frames) and 9. resolution / fps
   if (renderMs != null) add('frame time', renderMs > 30000 ? 'WARN' : 'PASS', `${(renderMs / 1000).toFixed(1)} s a frame`);
-  add('resolution', final && !(W === 1920 && H === 1080 && fps >= 24) ? 'FAIL' : W * H < 1920 * 1080 ? 'WARN' : 'PASS', `${W}x${H} at ${fps} fps${final ? ' (final: 1920x1080, 24+ fps)' : ''}`);
+  add('resolution', fps < 30 || (final && !(W === 1920 && H === 1080)) ? 'FAIL' : W * H < 1920 * 1080 ? 'WARN' : 'PASS', `${W}x${H} at ${fps} fps (30+ fps always${final ? ', final 1920x1080' : ''})`);   // CB 2026-12-17: minimal 30 fps
   return rows;
 }
