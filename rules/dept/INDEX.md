@@ -1,13 +1,13 @@
-# Rule slices (GENERATED 2026-12-16). Master CB_RULES.md = 205,496 bytes, about 51,374 tokens.
+# Rule slices (GENERATED 2026-12-16). Master CB_RULES.md = 205,898 bytes, about 51,474 tokens.
 
 | department | bytes | about tokens | share of the master |
 |---|---|---|---|
 | writer | 68,232 | 17,058 | 33 % |
 | creative-director | 59,022 | 14,755 | 28 % |
 | rick-researcher | 40,940 | 10,235 | 19 % |
-| set-builder | 84,194 | 21,048 | 40 % |
-| props-hero | 63,821 | 15,955 | 31 % |
-| background-painter | 57,466 | 14,366 | 27 % |
+| set-builder | 84,596 | 21,149 | 41 % |
+| props-hero | 63,821 | 15,955 | 30 % |
+| background-painter | 57,868 | 14,467 | 28 % |
 | 3d-designer | 55,822 | 13,955 | 27 % |
 | character-artist | 102,516 | 25,629 | 49 % |
 | animator | 99,790 | 24,947 | 48 % |
@@ -20,4 +20,4 @@
 | storyboard-judge | 54,881 | 13,720 | 26 % |
 | studio-director | 58,690 | 14,672 | 28 % |
 | stretch-builder | 100,963 | 25,240 | 49 % |
-| lead | 204,470 | 51,117 | 99 % |
+| lead | 204,872 | 51,218 | 99 % |

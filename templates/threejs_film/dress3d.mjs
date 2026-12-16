@@ -94,24 +94,34 @@ const STRUCTURE = /^(ground|floor|wall|walls|ceiling|roof|sky|cloud|dome|slab|ro
 // GROUND DETAIL (CB 2026-12-16 "setiap latar harus ada 60 lebih benda seperti kerikil, batu dan lain lain"): every place gets the
 // small things that lie on a real floor, as instanced meshes (cheap): outdoors pebbles, stones, twigs and leaves; indoors paper scraps,
 // bottle caps, screws, crumbs and coins. Spread over the floor the camera sees (x -5..5, y -2.6..5 plan metres). Returns the count.
-export function makeGroundDetail(THREE, scene, B2T, { outdoor = true, seed = 1, area = [-5, -2.6, 5, 5] } = {}) {
+// trash (cans, wrappers, paper balls) and cracks in every place; puddles when it rains (rain: true)
+export function makeGroundDetail(THREE, scene, B2T, { outdoor = true, seed = 1, area = [-5, -2.6, 5, 5], rain = false } = {}) {
   let s = seed * 9301 + 49297; const R = () => ((s = (s * 9301 + 49297) % 233280) / 233280), [x0, y0, x1, y1] = area;
   const kinds = outdoor
     ? [['pebble', 44, new THREE.IcosahedronGeometry(1, 0), [.025, .06], ['#8a857c', '#a39b8c', '#6e6a62', '#b5a890', '#7a6a58'], [1, .6, 1]],
        ['stone', 18, new THREE.DodecahedronGeometry(1, 0), [.07, .18], ['#8f8a80', '#76716a', '#a59e90'], [1, .5, .8]],
        ['twig', 14, new THREE.CylinderGeometry(.006, .009, 1, 5), [.15, .35], ['#5a3f2a', '#6e4e34', '#4a3424'], 'twig'],
-       ['leaf', 16, new THREE.CircleGeometry(1, 6), [.035, .06], ['#8a6a2a', '#a8842e', '#6e7a3a', '#9a5a2a'], 'flat']]
+       ['leaf', 16, new THREE.CircleGeometry(1, 6), [.035, .06], ['#8a6a2a', '#a8842e', '#6e7a3a', '#9a5a2a'], 'flat'],
+       ['can', 8, new THREE.CylinderGeometry(.33, .33, 1, 10), [.1, .12], ['#c0392b', '#b8bcc0', '#2f8a4a', '#e0b43a'], 'twig'],
+       ['wrapper', 10, new THREE.PlaneGeometry(1, .7), [.06, .1], ['#e8e2d6', '#d84a3a', '#3a6ad0', '#f2c230'], 'flat'],
+       ['crack', 12, new THREE.PlaneGeometry(.06, 1), [.25, .6], ['#3a2e24', '#2e261f'], 'crack']]
     : [['scrap', 16, new THREE.PlaneGeometry(1, 1.3), [.06, .11], ['#fbf6e8', '#f0e8d4', '#e8eef8'], 'flat'],
        ['cap', 10, new THREE.CylinderGeometry(1, 1, .4, 10), [.012, .016], ['#c0392b', '#2a6ad0', '#c8b26a', '#3a8a4a'], [1, 1, 1]],
        ['screw', 10, new THREE.CylinderGeometry(.25, .25, 1, 6), [.02, .03], ['#9aa4a8', '#b8bcc0'], 'twig'],
        ['crumb', 22, new THREE.IcosahedronGeometry(1, 0), [.01, .02], ['#c8a878', '#a88a5a', '#8a7a6a', '#d8c8a8'], [1, .6, 1]],
-       ['coin', 6, new THREE.CylinderGeometry(1, 1, .12, 14), [.012, .014], ['#e0b43a', '#b8bcc0'], [1, 1, 1]]];
+       ['coin', 6, new THREE.CylinderGeometry(1, 1, .12, 14), [.012, .014], ['#e0b43a', '#b8bcc0'], [1, 1, 1]],
+       ['paperball', 6, new THREE.IcosahedronGeometry(1, 1), [.025, .035], ['#fbf6e8', '#eae2cc'], [1, .9, 1]],
+       ['wrapper', 6, new THREE.PlaneGeometry(1, .7), [.05, .08], ['#d84a3a', '#3a6ad0', '#f2c230'], 'flat'],
+       ['crack', 10, new THREE.PlaneGeometry(.06, 1), [.2, .5], ['#4a3e34', '#3a3028'], 'crack']];
+  if (rain) kinds.push(['puddle', 12, new THREE.CircleGeometry(1, 24), [.3, .8], ['#7a8a9c', '#6a7a8c'], 'puddle']);   // a wet mirror: bright, smooth, metallic, it picks up the sky and the lamps
   let n = 0; const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), c = new THREE.Color();
   for (const [kind, count, geo, [r0, r1], cols, shape] of kinds) {
-    const mesh = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ roughness: kind === 'coin' || kind === 'screw' ? .35 : .9, metalness: kind === 'coin' || kind === 'screw' ? .8 : 0, side: THREE.DoubleSide }), count);
+    const metal = kind === 'coin' || kind === 'screw' || kind === 'can', wet = kind === 'puddle';
+    const mesh = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ roughness: wet ? .02 : metal ? .35 : .9, metalness: wet ? .9 : metal ? .8 : 0, emissive: wet ? '#1c2634' : '#000000', side: THREE.DoubleSide, transparent: kind === 'crack' || wet, opacity: kind === 'crack' ? .75 : wet ? .85 : 1, depthWrite: !(kind === 'crack' || wet), polygonOffset: kind === 'crack' || wet, polygonOffsetFactor: -2 }), count);
     for (let i = 0; i < count; i++) {
       const r = r0 + (r1 - r0) * R(), x = x0 + (x1 - x0) * R(), y = y0 + (y1 - y0) * R(), p = B2T([x, y, 0]);
-      let sc; if (shape === 'twig') { e.set(Math.PI / 2, R() * Math.PI * 2, 0, 'YXZ'); sc = new THREE.Vector3(1, r, 1); p.y += .01; }
+      let sc; if (shape === 'crack' || shape === 'puddle') { e.set(-Math.PI / 2, 0, R() * Math.PI * 2); sc = shape === 'crack' ? new THREE.Vector3(1 + R(), r, 1) : new THREE.Vector3(r * (1 + R() * .8), r, 1); p.y += shape === 'crack' ? .002 : .003; }
+      else if (shape === 'twig') { e.set(Math.PI / 2, R() * Math.PI * 2, 0, 'YXZ'); sc = new THREE.Vector3(1, r, 1); p.y += .01; }
       else if (shape === 'flat') { e.set(-Math.PI / 2, 0, R() * Math.PI * 2); sc = new THREE.Vector3(r, r, r); p.y += .004 + .003 * R(); }
       else { e.set(R() * Math.PI, R() * Math.PI, 0); sc = new THREE.Vector3(r * shape[0], r * shape[1], r * shape[2]); p.y += r * shape[1] * .5; }
       m4.compose(p, q.setFromEuler(e), sc); mesh.setMatrixAt(i, m4); mesh.setColorAt(i, c.set(cols[Math.floor(R() * cols.length)]));

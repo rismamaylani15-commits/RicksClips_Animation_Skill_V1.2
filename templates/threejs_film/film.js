@@ -431,8 +431,9 @@ window.setup = async (cfg) => {
     R.places[name] = { scene, L, set, update: k3.finish(renderer, built.update), anchors: built.anchors || {} };
     // DRESSING GATE (CB_RULES 11i): no empty background. At least 60 things of 15 kinds in every place (film.json places.<name>.dressing_min = [things, kinds] for a place that must stay bare, with its reason in PICTURE_PLAN.md)
     // GROUND DETAIL (default): 60+ small things on the floor (pebbles, stones, twigs, leaves outdoors; scraps, caps, screws, crumbs, coins indoors)
-    if (pl.ground_detail !== false) makeGroundDetail(THREE, scene, ctx.B2T, { outdoor: !/interior/.test(pl.light || ''), seed: [...name].reduce((h, ch) => h + ch.charCodeAt(0), 0) });
-    { const d = countDressing(scene), min = pl.dressing_min || film.dressing_min || [60, 15]; R.places[name].dressing = { ...d, min, ok: d.things >= min[0] && d.kinds >= min[1] && (pl.ground_detail === false || d.ground >= 60) }; }
+    // CB 2026-12-16: every place holds 80 to 720 things, pebbles, stones, leaves, twigs, trash and cracks included; puddles when it rains
+    if (pl.ground_detail !== false) makeGroundDetail(THREE, scene, ctx.B2T, { outdoor: !/interior/.test(pl.light || ''), seed: [...name].reduce((h, ch) => h + ch.charCodeAt(0), 0), rain: /rain/.test(pl.weather || film.weather || '') });
+    { const d = countDressing(scene), min = pl.dressing_min || film.dressing_min || [80, 15], max = pl.dressing_max || film.dressing_max || 720; R.places[name].dressing = { ...d, min, max, ok: d.things >= min[0] && d.things <= max && d.kinds >= min[1] && (pl.ground_detail === false || d.ground >= 60) }; }
     // lamps bloom (Rick: every lamp, headlight and lens glows): a soft additive halo on each lit lens or globe, depth-tested so things in front hide it
     scene.updateMatrixWorld(true); const lamps = []; scene.traverse(o => { if (o.isMesh && o.userData.role === 'lamp' && /lens|globe/.test(o.name) && !/halo/.test(o.name)) lamps.push(o); });
     for (const o of lamps) { o.geometry.computeBoundingSphere(); const r = o.geometry.boundingSphere.radius, sp = glowSprite('#' + o.material.color.getHexString(), .6); sp.scale.setScalar(r * 9); sp.position.set(0, 0, o.geometry.type === 'CircleGeometry' ? r * 1.2 : 0); o.add(sp); }
@@ -442,6 +443,10 @@ window.setup = async (cfg) => {
     { const warm = [], flick = [], maxAn = renderer.capabilities.getMaxAnisotropy();
       scene.traverse(o => { if (!o.isMesh) return; for (const m of [].concat(o.material)) for (const k of ['map', 'normalMap', 'roughnessMap']) if (m && m[k]) m[k].anisotropy = maxAn;
         if (/^(lamp_globe|lamp_bulb|bulb|lantern_glass|lantern_flame|flame|candle)(_\d+)?$/.test(o.name) && o.userData.role !== 'lamp') warm.push(o); });
+      // STREET LAMPS (CB 2026-12-16): lit at dusk and at night (place light golden / dusk / night), dark grey glass by day
+      const dark = /night|golden|dusk/.test(pl.light || ''); scene.traverse(o => { if (!o.isMesh || o.userData.role !== 'lamp') return; let post = false; for (let q = o.parent; q; q = q.parent) if (q.userData && q.userData.item === 'lamp_post') post = true; if (!post) return;
+        if (dark) { const L = new THREE.PointLight('#ffd89a', 14, 12, 2); o.updateWorldMatrix(true, false); L.position.copy(o.localToWorld(new THREE.Vector3(0, -.1, 0))); scene.add(L); flick.push({ L, base: 14, seed: flick.length * 1.7, candle: false }); }
+        else { o.material = o.material.clone(); o.material.color.set('#8a8e94'); o.children.filter(c => c.isSprite).forEach(c => (c.visible = false)); } });
       for (const o of warm) { o.geometry.computeBoundingSphere(); const r = o.geometry.boundingSphere.radius, candle = /candle|flame/.test(o.name), col = candle ? '#ffb35a' : '#ffe2a8';
         const tip = new THREE.Vector3(0, candle ? r * .9 : 0, 0); const sp = glowSprite(col, candle ? .9 : .75); sp.scale.setScalar(candle ? .35 : r * 12); sp.position.copy(tip); o.add(sp);
         if (flick.length < 6) { const L = new THREE.PointLight(col, candle ? 1.6 : 4.5, candle ? 3.5 : 7, 2); o.updateWorldMatrix(true, false); L.position.copy(o.localToWorld(tip.clone())); scene.add(L);
