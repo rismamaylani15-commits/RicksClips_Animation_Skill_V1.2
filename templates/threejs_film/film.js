@@ -77,7 +77,7 @@ function tweenedB(who, f) {
     // two smaller bounces, at rest in 18 f. The belly of a big-bellied character bounces the same way 2 frames later (out.pb).
     const evs = [...(FC || []).map(c => [c.f0, 1]), ...blinkStarts(who, R.fps).map(b => [b, .6])];
     const ball = lag => { const ev = evs.filter(e => e[0] <= f - lag && f - lag - e[0] < 18).sort((a, b) => b[0] - a[0])[0]; if (!ev) return null;
-      const d = f - lag - ev[0], k = ev[1] * Math.min(PK, 3), size = .1 * Math.exp(-d / 5) * Math.sin(Math.PI * (d + 1) / 4.5), sq = .17 * Math.exp(-d / 4) * Math.cos(Math.PI * d / 3.5);
+      const d = f - lag - ev[0], k = ev[1] * Math.min(PK, 3), size = .14 * Math.exp(-d / 5.5) * Math.sin(Math.PI * (d + 1) / 4.5), sq = .3 * Math.exp(-d / 4.5) * Math.cos(Math.PI * d / 3.5);   // 2026-12-16 CB: bigger, it must read
       return [(size + sq) * k, (size - sq) * k].map(v => Math.round(v * 100) / 100).join(','); };
     const hb = ball(0), bb = ball(2); if (hb) out.pop = hb; if (bb) out.pb = bb;
   }

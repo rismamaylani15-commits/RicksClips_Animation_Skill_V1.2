@@ -40,7 +40,7 @@ Object.assign(FACES, {
   open: { eyes: 'oval', brows: [[3, 0, 3], [4, -1, 4]], mouth: 'lens' },
   smirk: { eyes: 'lid', brows: [[-1, 2, 1], [6, -2, 5]], mouth: 'smirk' },
   happy: { eyes: 'happy', brows: [[6, -2, 5], [7, -2, 5]], mouth: 'smile' },
-  angry: { eyes: 'lidHalf', brows: [[-4, 8, 0], [-4, 8, 0]], mouth: 'frown' },
+  angry: { eyes: 'angry', brows: [[-5, 11, -1, 1.1], [-5, 11, -1, 1.1]], mouth: 'frown' },   // open eyes under a lid slanting to the nose: a glare, not a sleepy look
   sad: { eyes: 'oval', brows: [[5, -8, 2], [5, -8, 2]], mouth: 'frown' },
   surprised: { eyes: 'wide', brows: [[12, -1, 6], [12, -1, 6]], mouth: 'o' },
   smug: { eyes: 'lidHalf', brows: [[-2, 2, 1], [9, -3, 6]], mouth: 'smirk' },
@@ -55,12 +55,12 @@ Object.assign(FACES, {
   nervous: { eyes: 'dot', brows: [[5, -6, 2], [5, -6, 2]], mouth: 'flat' },
   crying: { eyes: 'closed', brows: [[5, -9, 2], [5, -9, 2]], mouth: 'frown', fx: ['tears'] },
   teary: { eyes: 'tearful', brows: [[6, -8, 2], [6, -8, 2]], mouth: 'frown' },
-  furious: { eyes: 'lidHalf', brows: [[-6, 10, -1, 1.1], [-6, 10, -1, 1.1]], mouth: 'frown' },
+  furious: { eyes: 'angry', brows: [[-7, 14, -2, 1.2], [-7, 14, -2, 1.2]], mouth: 'teeth', teethW: 18, teethH: 7 },   // clenched teeth
   annoyed: { eyes: 'lidHalf', brows: [[-4, 5, 0], [-3, 5, 0]], mouth: 'flat' },
   frustrated: { eyes: 'lidHalf', brows: [[0, 7, 0], [0, 7, 0]], mouth: 'wavy', wavyW: 14 },
   skeptical: { eyes: ['lidHalf', 'lid'], brows: [[-4, 4, 0], [10, -3, 6]], mouth: 'smirk' },
   confused: { eyes: ['lid', 'oval'], brows: [[8, -4, 5], [-2, 5, 0]], mouth: 'flat' },
-  evil: { eyes: 'lidHalf', brows: [[-4, 9, -2], [-4, 9, -2]], mouth: 'smirk' },
+  evil: { eyes: 'angry', brows: [[-4, 9, -2], [-4, 9, -2]], mouth: 'smirk' },
   dizzy: { eyes: 'closed', brows: [[2, -3, 2], [2, -3, 2]], mouth: 'flat' },
   sleepy: { eyes: 'closed', brows: [[-2, 0, 1], [-2, 0, 1]], mouth: 'flat' },
   wink: { eyes: ['happy', 'lid'], brows: [[4, -2, 4], [8, -2, 5]], mouth: 'smirk' },
