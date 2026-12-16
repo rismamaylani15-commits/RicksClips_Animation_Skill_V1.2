@@ -71,7 +71,16 @@ function tweenedB(who, f) {
     const still = /walk|run|jog|sprint/.test(out.pose || '') ? 0 : 1, bdy = body(who, f, R.fps, still);   // PHASE 2: breath, weight shift, neck
     tilt += mc.tilt + bdy.headComp; dip += mc.nod; lean += bdy.lean;
     out.br = [Math.round(bdy.breath * 20) / 20, Math.round(bdy.hipX * 2) / 2].join(',');
-    out.am = arms(who, f, R.fps, { breath: bdy.breath, hipX: bdy.hipX / 4 }).map(v => Math.round(v * AK * 4) / 4).join(',');   // PHASE 3: shoulders, hands, elbows
+    // PHASE 5: around every pose change (MC): ANTICIPATION 6 f before (the body dips and leans back, the eyes go first), then
+    // FOLLOW-THROUGH after it, each part on its own beat (overlap): the torso settles with a small overshoot (0-12 f), the head
+    // lags it and overshoots later (2-16 f), the hands trail last (3-18 f). Nothing moves on the same frame.
+    const am = arms(who, f, R.fps, { breath: bdy.breath, hipX: bdy.hipX / 4 }), nx = MC.find(x => x > f), pv = [...MC].reverse().find(x => x <= f);
+    let gLead = 0;
+    if (nx != null && nx - f <= 6 && nx > 0) { const u = 1 - (nx - f) / 6, w = Math.sin(Math.PI * u / 2) ** 2; dip += 7 * w; lean -= 1.6 * w; gLead = 2.5 * w; }
+    if (pv != null && pv > 0 && f - pv < 20) { const d = f - pv, sp = (x, k, T) => x < 0 ? 0 : Math.exp(-x / k) * Math.sin(Math.PI * x / T);
+      lean += 2.2 * sp(d, 4, 6); dip -= 4 * sp(d, 3, 5); tilt += 3.5 * sp(d - 2, 4, 7); const hd = 7 * sp(d - 3, 4.5, 8); am[2] -= hd; am[4] -= hd; am[3] += .5 * hd; am[5] += .5 * hd; }
+    mc.gx += gLead * (out.dir || 1);   // the eyes go first
+    out.am = am.map(v => Math.round(v * AK * 4) / 4).join(',');   // PHASE 3: shoulders, hands, elbows (+ phase 5 trail)
     out.mf = [mc.gx, mc.gy, mc.bL, mc.bR].map(v => Math.round(v * AK * 2) / 2).join(',');
     if (!out.blink && mc.blink && !out.mouth) out.blink = mc.blink;
     out.fa = [tilt, dip, lean].map(v => Math.round(v * AK * 2) / 2).join(',');
