@@ -1,0 +1,162 @@
+{
+ "venice_sunset": {
+  "file": "venice_sunset.hdr",
+  "desc": "city canal at sunset",
+  "source": "Poly Haven via github.com/mrdoob/three.js",
+  "license": "CC0 (polyhaven.com)",
+  "size": [
+   1024,
+   512
+  ],
+  "sun": {
+   "elevation": 3.3,
+   "azimuth": 54,
+   "color": "#ff2700"
+  },
+  "skyLuminance": 0.7
+ },
+ "spruit_sunrise": {
+  "file": "spruit_sunrise.hdr",
+  "desc": "open field at sunrise",
+  "source": "Poly Haven via github.com/mrdoob/three.js",
+  "license": "CC0 (polyhaven.com)",
+  "size": [
+   1024,
+   512
+  ],
+  "sun": {
+   "elevation": 7.9,
+   "azimuth": 54.3,
+   "color": "#ffb133"
+  },
+  "skyLuminance": 1.637
+ },
+ "blouberg_sunrise": {
+  "file": "blouberg_sunrise.hdr",
+  "desc": "beach at sunrise",
+  "source": "Poly Haven via github.com/mrdoob/three.js",
+  "license": "CC0 (polyhaven.com)",
+  "size": [
+   1024,
+   512
+  ],
+  "sun": {
+   "elevation": 8.3,
+   "azimuth": -110.2,
+   "color": "#ffb33d"
+  },
+  "skyLuminance": 0.786
+ },
+ "quarry": {
+  "file": "quarry.hdr",
+  "desc": "rocky quarry, clear day",
+  "source": "Poly Haven via github.com/mrdoob/three.js",
+  "license": "CC0 (polyhaven.com)",
+  "size": [
+   1024,
+   512
+  ],
+  "sun": {
+   "elevation": 10,
+   "azimuth": 54,
+   "color": "#ffb448"
+  },
+  "skyLuminance": 0.806
+ },
+ "pedestrian_overpass": {
+  "file": "pedestrian_overpass.hdr",
+  "desc": "city overpass, overcast day",
+  "source": "Poly Haven via github.com/mrdoob/three.js",
+  "license": "CC0 (polyhaven.com)",
+  "size": [
+   1024,
+   512
+  ],
+  "sun": {
+   "elevation": 2.6,
+   "azimuth": 38.8,
+   "color": "#ff821e"
+  },
+  "skyLuminance": 0.912
+ },
+ "moonless_golf": {
+  "file": "moonless_golf.hdr",
+  "desc": "golf course at night",
+  "source": "Poly Haven via github.com/mrdoob/three.js",
+  "license": "CC0 (polyhaven.com)",
+  "size": [
+   1024,
+   512
+  ],
+  "sun": {
+   "elevation": 6.5,
+   "azimuth": 168.2,
+   "color": "#ff8435"
+  },
+  "skyLuminance": 0.211
+ },
+ "san_giuseppe_bridge": {
+  "file": "san_giuseppe_bridge.hdr",
+  "desc": "bridge under a bright sky (2k)",
+  "source": "Poly Haven via github.com/mrdoob/three.js",
+  "license": "CC0 (polyhaven.com)",
+  "size": [
+   2048,
+   1024
+  ],
+  "sun": {
+   "elevation": 28.6,
+   "azimuth": 54.1,
+   "color": "#ffd389"
+  },
+  "skyLuminance": 1.067
+ },
+ "ferndale_studio": {
+  "file": "ferndale_studio.hdr",
+  "desc": "photo studio, soft lights",
+  "source": "Poly Haven via github.com/mrdoob/three.js",
+  "license": "CC0 (polyhaven.com)",
+  "size": [
+   1024,
+   512
+  ],
+  "sun": {
+   "elevation": 10,
+   "azimuth": -138,
+   "color": "#0138ff"
+  },
+  "skyLuminance": 0.771
+ },
+ "monochrome_studio": {
+  "file": "monochrome_studio.hdr",
+  "desc": "grey studio",
+  "source": "Poly Haven via github.com/mrdoob/three.js",
+  "license": "CC0 (polyhaven.com)",
+  "size": [
+   1024,
+   512
+  ],
+  "sun": {
+   "elevation": 14.9,
+   "azimuth": 53.6,
+   "color": "#ffe5f7"
+  },
+  "skyLuminance": 0.443
+ },
+ "epping_forest": {
+  "file": "epping_forest.hdr",
+  "desc": "forest clearing (from Material Maker)",
+  "source": "Poly Haven via Material Maker (github.com/RodZill4/material-maker)",
+  "license": "CC0 (polyhaven.com)",
+  "size": [
+   1024,
+   512
+  ],
+  "sun": {
+   "elevation": 42.7,
+   "azimuth": 65.6,
+   "color": "#ffebd6"
+  },
+  "skyLuminance": 0.99
+ }
+}
