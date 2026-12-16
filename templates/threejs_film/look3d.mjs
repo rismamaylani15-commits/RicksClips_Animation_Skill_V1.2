@@ -444,7 +444,7 @@ vec2 mcUV(){ vec3 a = abs(normalize(cross(dFdx(vMacroW), dFdy(vMacroW)))); retur
   function boxUV(mesh, scale) {
     let g = mesh.geometry; if (!g || !g.attributes.position || g.userData.k3uvDone) return; g = mesh.geometry = g.clone(); const ws = new THREE.Vector3(); mesh.updateWorldMatrix(true, false); mesh.matrixWorld.decompose(new THREE.Vector3(), new THREE.Quaternion(), ws);
     const P = g.attributes.position, Nn = g.attributes.normal, n = P.count, uv = new Float32Array(n * 2), t = g.type, pr = g.parameters || {};
-    if (/^(Cylinder|Cone|Lathe|Sphere|Torus|Tube|Capsule)Geometry$/.test(t) && g.attributes.uv) { const U = g.attributes.uv, r = (pr.radiusTop ?? pr.radius ?? pr.tube ?? .5) * Math.max(ws.x, ws.z), h = (pr.height ?? pr.length ?? (pr.radius || .5) * 2) * ws.y, circ = Math.PI * 2 * Math.max(r, .01);
+    if (/^(Cylinder|Cone|Lathe|Sphere|Torus|Tube|Capsule)Geometry$/.test(t) && g.attributes.uv) { const U = g.attributes.uv, r = Math.max(pr.radiusTop ?? 0, pr.radiusBottom ?? 0, pr.radius ?? 0, pr.tube ?? 0, .05) * Math.max(ws.x, ws.z), h = (pr.height ?? pr.length ?? (pr.radius || .5) * 2) * ws.y, circ = Math.PI * 2 * Math.max(r, .01);
       const su = t === 'TubeGeometry' ? (pr.path ? pr.path.getLength() : 1) * Math.max(ws.x, ws.y, ws.z) : circ, sv = t === 'TubeGeometry' ? Math.PI * 2 * (pr.radius || .05) : t === 'TorusGeometry' ? Math.PI * 2 * (pr.radius || .5) : Math.max(h, .01);
       for (let i = 0; i < n; i++) { uv[i * 2] = U.getX(i) * su / scale; uv[i * 2 + 1] = U.getY(i) * sv / scale; } }
     else for (let i = 0; i < n; i++) { const x = P.getX(i) * ws.x, y = P.getY(i) * ws.y, z = P.getZ(i) * ws.z, ax = Nn ? Math.abs(Nn.getX(i)) : 0, ay = Nn ? Math.abs(Nn.getY(i)) : 1, az = Nn ? Math.abs(Nn.getZ(i)) : 0;

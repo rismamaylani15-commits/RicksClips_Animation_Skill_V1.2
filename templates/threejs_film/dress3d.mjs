@@ -7,8 +7,10 @@
 //   ctx.dress.kinds = every kind, ctx.dress.floorKinds, ctx.dress.wallKinds
 // Plan coordinates as in every set: metres, Z up, Y away from the opening camera. Materials come from the kit (relief textures and PBR metal when kit3d is on,
 // the toon colours when it is off), so one set file renders both ways. Every mesh gets a name and a role for the Blender lock.
+import { broadTree, bush as orgBush, rock as orgRock, lumpGeo } from './organic.mjs';   // 2026-12-17: real tree, bush and rock shapes
 export function makeDress(THREE, scene, B2T, toon, relief, pbr) {
   const R = s => { let a = (s >>> 0) || 1; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+  const OM = { bark: c => M('bark', c), leaves: c => M('leaves', c), rock: c => M('rock', c) };
   const mats = new Map(), M = (kind, col) => { const k = kind + col; if (!mats.has(k)) mats.set(k, kind === 'metal' ? (pbr && pbr.on ? pbr.metal('iron', { color: col }) : toon(col)) : kind === 'flat' ? toon(col) : relief(kind, col)); return mats.get(k); };
   const pick = (r, a) => a[Math.floor(r() * a.length) % a.length];
   // part helpers: local three coords (Y up), sizes in metres
@@ -35,14 +37,10 @@ export function makeDress(THREE, scene, B2T, toon, relief, pbr) {
     lantern: (g, r) => { const m = M('metal', '#3a3530'); box(g, 'base', 'metal', .18, .03, .18, m, 0, 0, 0); box(g, 'glass', 'lamp', .14, .2, .14, new THREE.MeshBasicMaterial({ color: '#ffd98a' }), 0, .03, 0, { cast: false }); part(g, 'roof', 'metal', new THREE.ConeGeometry(.13, .1, 4), m, 0, .28, 0, { ry: Math.PI / 4 }); },
     bucket: (g, r) => { cyl(g, 'body', 'metal', .16, .12, .3, M('metal', pick(r, ['#7a8290', '#6a5a4a'])), 0, 0, 0, { seg: 18 }); part(g, 'handle', 'metal', new THREE.TorusGeometry(.15, .008, 6, 18, Math.PI), M('metal', '#3a3a40'), 0, .3, 0); },
     broom: (g, r) => { box(g, 'stick', 'wood', .03, 1.3, .03, M('wood', '#a8743f'), 0, .25, 0, { rz: .25 }); part(g, 'brush', 'cloth', new THREE.ConeGeometry(.12, .3, 10), M('flat', '#c9a75a'), -.05, .15, 0, { rz: .25 }); },
-    rock: (g, r) => { const s = .2 + r() * .5, m = part(g, 'stone', 'stone', new THREE.DodecahedronGeometry(s, 1), M('rock', pick(r, ['#8a8478', '#7a7268', '#9a948a'])), 0, s * .55, 0); m.scale.set(1 + r() * .4, .55 + r() * .3, 1 + r() * .3); },
-    // 2026-12-17 (CB: "pohon, rumput, tanah, semak semak ... lebih realistis"): leafy textured clumps in three greens, dark inside, lit tips on top
-    bush: (g, r) => { const g0 = pick(r, ['#3f6a34', '#4a7238', '#36602e']); for (let i = 0; i < 9; i++) { const top = i > 4, rad = (top ? .16 : .26) + r() * .14;
-      ball(g, 'leaves', 'foliage', rad, M('leaves', top ? pick(r, ['#6a9a48', '#7aa852', '#5e8a44']) : g0), (r() - .5) * .7, (top ? .45 : .22) + r() * .2, (r() - .5) * .5); } },
-    tree: (g, r) => { const h = 2.8 + r() * 1.6, bark = M('bark', pick(r, ['#5a4232', '#4e3a2c', '#64503c'])); cyl(g, 'trunk', 'wood', .09, .17, h * .62, bark, 0, 0, 0);
-      for (let i = 0; i < 3; i++) { const a = r() * 6.28, b = cyl(g, 'branch', 'wood', .03, .06, .9, bark, Math.cos(a) * .18, h * (.38 + i * .08), Math.sin(a) * .18); b.rotation.set(Math.sin(a) * .9, 0, -Math.cos(a) * .9); }
-      for (let i = 0; i < 11; i++) { const a = r() * 6.28, d = .2 + r() * .6, top = i > 6;
-        ball(g, 'leaves', 'foliage', (top ? .45 : .6) + r() * .3, M('leaves', top ? pick(r, ['#6a9a48', '#7aa852', '#5e9044']) : pick(r, ['#3f6a34', '#4a7238', '#36602e'])), Math.cos(a) * d, h * (top ? .86 : .7) + r() * .5, Math.sin(a) * d, { seg: 14 }); } },
+    rock: (g, r) => { g.add(orgRock(THREE, OM, { seed: r() * 999, r: .2 + r() * .5, col: pick(r, ['#8a8478', '#7a7268', '#9a948a']), name: 'stone' })); },
+    // 2026-12-17 (CB: "Bentuk pohon dan semak jangan bulat"): organic.mjs shapes with the leaves, bark and rock surfaces
+    bush: (g, r) => { g.add(orgBush(THREE, OM, { seed: r() * 999, w: .7 + r() * .5 })); },
+    tree: (g, r) => { g.add(broadTree(THREE, OM, { seed: r() * 999, h: 2.8 + r() * 1.6 })); },
     flowerpot: (g, r) => { K.pot(g, r); const c = M('flat', '#4f7a3a'); for (let i = 0; i < 5; i++) { const x = (r() - .5) * .2, z = (r() - .5) * .2; box(g, 'stem', 'foliage', .015, .25, .015, c, x, .45, z); ball(g, 'flower', 'foliage', .05, M('flat', pick(r, ['#e05a6a', '#f2c230', '#f4f0e6', '#c06ad0'])), x, .72, z); } },
     plant: (g, r) => { cyl(g, 'pot', 'stone', .16, .12, .3, M('mud', '#9e5432'), 0, 0, 0); const c = M('flat', pick(r, ['#3f7a3a', '#4f8a44'])); for (let i = 0; i < 7; i++) { const a = i * .9, l = part(g, 'leaf', 'foliage', new THREE.ConeGeometry(.06, .55, 6), c, Math.cos(a) * .08, .55, Math.sin(a) * .08); l.rotation.set(Math.sin(a) * .5, 0, Math.cos(a) * .5); } },
     sign: (g, r) => { const m = M('metal', '#2b2d3a'); box(g, 'post', 'metal', .06, 1.8, .06, m, 0, 0, 0); box(g, 'board', 'wood', .9, .45, .05, M('wood', pick(r, WOODS)), 0, 1.4, 0); box(g, 'paint', 'cloth', .7, .12, .01, M('flat', pick(r, PAINT)), 0, 1.55, .03); },
@@ -105,7 +103,7 @@ export function makeGroundDetail(THREE, scene, B2T, { outdoor = true, seed = 1, 
   let s = seed * 9301 + 49297; const R = () => ((s = (s * 9301 + 49297) % 233280) / 233280), [x0, y0, x1, y1] = area;
   const kinds = outdoor
     ? [['pebble', 44, new THREE.IcosahedronGeometry(1, 0), [.025, .06], ['#8a857c', '#a39b8c', '#6e6a62', '#b5a890', '#7a6a58'], [1, .6, 1]],
-       ['stone', 18, new THREE.DodecahedronGeometry(1, 0), [.07, .18], ['#8f8a80', '#76716a', '#a59e90'], [1, .5, .8]],
+       ['stone', 18, lumpGeo(THREE, 21, { rough: .3, detail: 1, sharp: true, flat: .4 }), [.07, .18], ['#8f8a80', '#76716a', '#a59e90'], [1, .5, .8]],
        ['twig', 14, new THREE.CylinderGeometry(.006, .009, 1, 5), [.15, .35], ['#5a3f2a', '#6e4e34', '#4a3424'], 'twig'],
        ['leaf', 16, new THREE.CircleGeometry(1, 6), [.035, .06], ['#8a6a2a', '#a8842e', '#6e7a3a', '#9a5a2a'], 'flat'],
        ['can', 8, new THREE.CylinderGeometry(.033, .033, 1, 10), [.1, .12], ['#c0392b', '#b8bcc0', '#2f8a4a', '#e0b43a'], 'twig'],

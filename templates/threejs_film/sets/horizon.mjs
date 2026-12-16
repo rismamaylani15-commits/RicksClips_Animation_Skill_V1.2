@@ -9,6 +9,7 @@
 //   col: ground colour (default: the set's biggest ground surface)   reach: metres to the far edge (film.js: 1400 with the realistic sky, 380 otherwise)
 //   roads: [{ y, band: [y0, y1] }] from props.js road() (scene.userData.roads)   core: [x0, y0, x1, y1] the built set (default: its ground surfaces)
 //   seaY: the shore line (plan y), open sea beyond it to the sky (scene.userData.seaY)   set: [x0, y0, x1, y1] where the set's own props stand (default: their box); far things stand anywhere else, the road's house rows step one plot back behind it
+import { lumpGeo } from '../organic.mjs';   // 2026-12-17: far tree crowns are lumpy, not balls
 const B2T = (THREE, p) => new THREE.Vector3(p[0], p[2], -p[1]);
 export const HORIZON_OF = { street: 'town', market: 'town', city: 'city', village: 'village', farm: 'village', sawah: 'village', plantation: 'forest', forest: 'forest',
   park: 'fields', beach: 'beach', desert: 'desert', snow: 'snow', mountain: 'mountain' };
@@ -48,7 +49,7 @@ export function horizon(THREE, scene, o = {}) {
   const lists = {}, add = (geo, x, y, z, sx, sy, sz, col, ry = 0) => { (lists[geo] ||= []).push([x, y, z, sx, sy, sz, col, ry]); };
   const GRID = 70, onGrid = (x, y, r) => (kind === 'city' || kind === 'town') && Math.hypot(x, y) > 55 && [x, y].some(v => { const m = ((v % GRID) + GRID) % GRID; return m < 7 + r * .5 || m > GRID - 7 - r * .5; });
   const free = (x, y, r) => !onGrid(x, y, r) && !inSet(x, y, r + 1) && !onRoad(y, r + 1.5) && (seaY == null || y < seaY - r) && Math.hypot(x, y) < reach * .92;
-  const tree = (x, y, h, pine) => { add('trunk', x, y, 0, h * .05, h * .35, h * .05, '#4a3a2a'); if (pine) add('cone', x, y, h * .25, h * .22, h * .8, h * .22, pick(PINE)); else { const c = pick(TREE); add('ball', x, y, h * .6, h * rr(.28, .38), h * rr(.3, .4), h * rr(.28, .38), c); add('ball', x + h * rr(-.18, .18), y + h * rr(-.12, .12), h * .78, h * rr(.18, .24), h * rr(.18, .24), h * rr(.18, .24), pick(TREE)); add('ball', x + h * rr(-.2, .2), y + h * rr(-.12, .12), h * .48, h * rr(.2, .26), h * rr(.18, .22), h * rr(.2, .26), c); } };   // 2026-12-17: a lumpy crown of three, not one ball
+  const tree = (x, y, h, pine) => { add('trunk', x, y, 0, h * .05, h * .35, h * .05, '#4a3a2a'); if (pine) add('cone', x, y, h * .25, h * .22, h * .8, h * .22, pick(PINE)); else { const c = pick(TREE); add('crown', x, y, h * .6, h * rr(.28, .38), h * rr(.3, .4), h * rr(.28, .38), c); add('crown', x + h * rr(-.18, .18), y + h * rr(-.12, .12), h * .78, h * rr(.18, .24), h * rr(.18, .24), h * rr(.18, .24), pick(TREE)); add('crown', x + h * rr(-.2, .2), y + h * rr(-.12, .12), h * .48, h * rr(.2, .26), h * rr(.18, .22), h * rr(.2, .26), c); } };   // 2026-12-17: a lumpy crown of three, not one ball
   // 2026-12-17 (CB "Perbaiki kota juga, pedesaan dan latar lainya agar lebih realistis"): every far building wears a facade (windows per storey, a floor
   // band, a darker plinth, weathering) from facade(); flat roofs get a parapet and roof kit (tanks, AC boxes, stair huts), pitched roofs a chimney
   const house = (x, y, w, d, h, col, roof, ry = 0) => { add('box', x, y, 0, w, h, d, col, ry);
@@ -122,10 +123,10 @@ export function horizon(THREE, scene, o = {}) {
   ring(hillN, lim * .45, lim * .95, (x, y) => { if (seaY != null && y > seaY - 50) return false; const w = rr(120, 380), h = peaks ? rr(80, 260) : rr(25, 90); const base = new THREE.Color(gcol).multiplyScalar(peaks ? .8 : .72).getHexString();
     if (peaks) { add('cone', x, y, 0, w * .5, h, w * .5, kind === 'snow' ? '#e6edf5' : '#' + base); add('cone', x, y, h * .68, w * .17, h * .32, w * .17, '#f6f9fc'); } else add('ball', x, y, -h * .45, w, h, w * rr(.6, 1.1), '#' + base, R() * 6.28); });
   // build the instanced meshes
-  const GEO = { cap: new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0), box: new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0), roof: new THREE.ConeGeometry(.75, 1, 4).translate(0, .5, 0), cone: new THREE.ConeGeometry(1, 1, 9).translate(0, .5, 0),
+  const GEO = { crown: lumpGeo(THREE, 5, { rough: .32, detail: 2 }), cap: new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0), box: new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0), roof: new THREE.ConeGeometry(.75, 1, 4).translate(0, .5, 0), cone: new THREE.ConeGeometry(1, 1, 9).translate(0, .5, 0),
     ball: new THREE.IcosahedronGeometry(1, 2), rock: new THREE.IcosahedronGeometry(1, 0), patch: new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0), trunk: new THREE.CylinderGeometry(1, 1.3, 1, 6).translate(0, .5, 0) };
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), S = new THREE.Vector3(), c = new THREE.Color(); let far = 0;
-  for (const [k, L] of Object.entries(lists)) { const im = new THREE.InstancedMesh(GEO[k], k === 'box' ? facade(THREE) : flat('#ffffff'), L.length); im.name = 'horizon_' + k; im.userData.role = k === 'box' || k === 'roof' || k === 'cap' ? 'wall' : k === 'trunk' ? 'wood' : k === 'rock' ? 'stone' : k === 'patch' ? 'ground' : 'foliage'; im.castShadow = false; im.receiveShadow = true; im.frustumCulled = false;
+  for (const [k, L] of Object.entries(lists)) { const im = new THREE.InstancedMesh(GEO[k], k === 'box' ? facade(THREE) : flat('#ffffff'), L.length); im.name = 'horizon_' + k; im.userData.role = k === 'box' || k === 'roof' || k === 'cap' ? 'wall' : k === 'crown' ? 'foliage' : k === 'trunk' ? 'wood' : k === 'rock' ? 'stone' : k === 'patch' ? 'ground' : 'foliage'; im.castShadow = false; im.receiveShadow = true; im.frustumCulled = false;
     L.forEach(([x, y, z, sx, sy, sz, col, ry], i) => { Q.setFromEuler(E.set(0, ry, 0)); M.compose(B2T(THREE, [x, y, z]), Q, S.set(sx, sy, sz)); im.setMatrixAt(i, M); im.setColorAt(i, c.set(col)); });
     g.add(im); far += L.length; }
   if (winRows.length) { const glass = new THREE.MeshStandardMaterial({ color: '#4a5a6a', roughness: .15, metalness: .2, emissive: '#000000' }), wg = new THREE.BoxGeometry(1.2, 1.4, .08);
