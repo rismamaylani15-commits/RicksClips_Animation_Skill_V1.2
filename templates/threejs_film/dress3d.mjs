@@ -137,6 +137,7 @@ export function makeGroundDetail(THREE, scene, B2T, { outdoor = true, seed = 1, 
 // GRASS (2026-12-17, CB: "rumput ... lebih realistis"): instanced tufts of bent, tapered blades (dark at the root, light at the tip) wherever
 // the ground under them is a grass surface (relief kind 'grass' or a mesh named *grass*). Not dressing: role 'ground', never counted.
 export function makeGrass(THREE, scene, B2T, { seed = 1, area = [-12, -6, 12, 12], n = 6500 } = {}) {
+  scene.updateMatrixWorld(true);   // the set has not rendered yet: without this every ground box sits at the origin and tufts grow in front of the lens
   const grounds = []; scene.traverse(o => { if (o.isMesh && o.userData.role === 'ground') grounds.push(o); }); if (!grounds.length) return 0;
   const isGrass = o => (o.material && o.material.userData && o.material.userData.k3kind === 'grass') || /grass|lawn|meadow/.test(o.name);
   let s = seed * 7919 + 17; const R = () => ((s = (s * 9301 + 49297) % 233280) / 233280);

@@ -29,7 +29,7 @@ export function horizon(THREE, scene, o = {}) {
       b.setFromObject(m); if (b.max.x - b.min.x > 600) return; bb.union(b); any = true; });
     core = any ? [bb.min.x, -bb.max.z, bb.max.x, -bb.min.z] : [-30, -30, 30, 30]; }
   // the set itself (its props and trees): far things never stand in it, but they may stand on the set's own ground around it
-  let set = o.set; if (!set) { const bb = new THREE.Box3(), b = new THREE.Box3(); let any = false; scene.traverse(m => { if (!/^(prop|tree)_/.test(m.name) && !(m.isInstancedMesh && m.userData.objects)) return; b.setFromObject(m); if (b.isEmpty() || b.max.x - b.min.x > 120) return; bb.union(b); any = true; });
+  let set = o.set; if (!set) { const bb = new THREE.Box3(), b = new THREE.Box3(); let any = false; scene.traverse(m => { if (!m.isMesh || /^(ground|water|sky)$/.test(m.userData.role || '') || /^(horizon|ground_|sky|grass_tufts)/.test(m.name) || (m.isInstancedMesh && !m.userData.objects)) return; b.setFromObject(m);   /* every built thing of the set (2026-12-17: organic trees named tree_* alone shrank it to one grove) */ if (b.isEmpty() || b.max.x - b.min.x > 120) return; bb.union(b); any = true; });
     set = any ? [bb.min.x - 1.5, -bb.max.z - 1.5, bb.max.x + 1.5, -bb.min.z + 1.5] : core; }
   const inSet = (x, y, rx, ry = rx) => x + rx > set[0] && x - rx < set[2] && y + ry > set[1] && y - ry < set[3];
   const [cx0, cy0, cx1, cy1] = core, inCore = (x, y, m = 0) => x > cx0 - m && x < cx1 + m && y > cy0 - m && y < cy1 + m;
