@@ -1,0 +1,735 @@
+{
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "words": "voice/words.json",
+ "kit3d": true,
+ "camera": {
+  "v2": true
+ },
+ "camsafe": true,
+ "tween": {
+  "ones": true,
+  "face_frames": 0
+ },
+ "card_shade": {
+  "amount": 0,
+  "rim_amount": 0
+ },
+ "costume_shade": {
+  "keep_drawn_light": true,
+  "smooth": 40
+ },
+ "puppet_pkg": [
+  "../../templates/vector2d_characters/code",
+  "cast"
+ ],
+ "cast": {
+  "raka": {
+   "puppet": "cast:raka",
+   "height": 1.74
+  }
+ },
+ "places": {
+  "street_siang_cerah": {
+   "set": "props",
+   "demo": "street",
+   "light": "day",
+   "time": "siang",
+   "weather": "cerah",
+   "backdrop": 30,
+   "far": [
+    "town"
+   ]
+  },
+  "street_senja_cerah": {
+   "set": "props",
+   "demo": "street",
+   "light": "golden",
+   "time": "senja",
+   "weather": "cerah",
+   "backdrop": 30,
+   "far": [
+    "town"
+   ]
+  },
+  "street_malam_hujan": {
+   "set": "props",
+   "demo": "street",
+   "light": "night",
+   "time": "malam",
+   "weather": "hujan",
+   "backdrop": 30,
+   "far": [
+    "town"
+   ]
+  },
+  "street_siang_salju": {
+   "set": "props",
+   "demo": "street",
+   "light": "day",
+   "time": "siang",
+   "weather": "salju",
+   "backdrop": 30,
+   "far": [
+    "town"
+   ]
+  },
+  "village_siang_cerah": {
+   "set": "props",
+   "demo": "village",
+   "light": "day",
+   "time": "siang",
+   "weather": "cerah",
+   "backdrop": 30,
+   "far": [
+    "village"
+   ]
+  },
+  "park_siang_cerah": {
+   "set": "props",
+   "demo": "park",
+   "light": "day",
+   "time": "siang",
+   "weather": "cerah",
+   "backdrop": 30,
+   "far": [
+    "fields"
+   ]
+  },
+  "farm_pagi_cerah": {
+   "set": "props",
+   "demo": "farm",
+   "light": "morning",
+   "time": "pagi",
+   "weather": "cerah",
+   "backdrop": 30,
+   "far": [
+    "village"
+   ]
+  },
+  "forest_siang_cerah": {
+   "set": "props",
+   "demo": "forest",
+   "light": "day",
+   "time": "siang",
+   "weather": "cerah",
+   "backdrop": 30,
+   "far": [
+    "forest"
+   ]
+  },
+  "beach_siang_cerah": {
+   "set": "props",
+   "demo": "beach",
+   "light": "day",
+   "time": "siang",
+   "weather": "cerah",
+   "backdrop": 30,
+   "far": [
+    "sea"
+   ]
+  },
+  "desert_siang_cerah": {
+   "set": "props",
+   "demo": "desert",
+   "light": "day",
+   "time": "siang",
+   "weather": "cerah",
+   "backdrop": 30,
+   "far": [
+    "desert"
+   ]
+  },
+  "snow_siang_cerah": {
+   "set": "props",
+   "demo": "snow",
+   "light": "day",
+   "time": "siang",
+   "weather": "cerah",
+   "backdrop": 30,
+   "far": [
+    "snow"
+   ]
+  },
+  "mountain_siang_cerah": {
+   "set": "props",
+   "demo": "mountain",
+   "light": "day",
+   "time": "siang",
+   "weather": "cerah",
+   "backdrop": 30,
+   "far": [
+    "mountains"
+   ]
+  }
+ },
+ "props": {
+  "slip": {
+   "held_by": "raka"
+  },
+  "jar": {
+   "held_by": "raka"
+  },
+  "jar_room": {
+   "pos": [
+    1.5,
+    1.32,
+    0.95
+   ]
+  },
+  "jar_bed": {
+   "pos": [
+    0.95,
+    1.62,
+    0.8
+   ]
+  },
+  "cake": {
+   "pos": [
+    1.2,
+    1.15,
+    0.95
+   ]
+  },
+  "phone": {
+   "pos": [
+    -1.6,
+    2.9,
+    0.8
+   ]
+  }
+ },
+ "caption_keys": {
+  "maaf": "#ffd23f",
+  "toples": "#7fd3ff",
+  "toplesnya": "#7fd3ff",
+  "ibunya": "#ff8fb1",
+  "ibu": "#ff8fb1",
+  "bu": "#ff8fb1",
+  "nanti": "#ff5a4f",
+  "sibuk": "#ff5a4f",
+  "penuh": "#ffa23f",
+  "sadar": "#ffffff",
+  "ucapkan": "#6ee07a",
+  "kertas": "#ffd23f",
+  "terlambat": "#ff5a4f"
+ },
+ "moods": [
+  {
+   "at": [
+    "Bayangkan",
+    1
+   ],
+   "look": "warm"
+  },
+  {
+   "at": [
+    "benda",
+    1
+   ],
+   "look": "gold"
+  },
+  {
+   "at": [
+    "Raka",
+    1
+   ],
+   "look": "warm"
+  },
+  {
+   "at": [
+    "membentak",
+    1
+   ],
+   "look": "red"
+  },
+  {
+   "at": [
+    "lupa",
+    1
+   ],
+   "look": "blue"
+  },
+  {
+   "at": [
+    "menelepon",
+    1
+   ],
+   "look": "warm"
+  },
+  {
+   "at": [
+    "Nanti",
+    1
+   ],
+   "look": "cold"
+  },
+  {
+   "at": [
+    "Tahun",
+    2
+   ],
+   "look": "dark"
+  },
+  {
+   "at": [
+    "Lalu",
+    2
+   ],
+   "look": "cold"
+  },
+  {
+   "at": [
+    "Bukan",
+    1
+   ],
+   "look": "dark"
+  },
+  {
+   "at": [
+    "Raka",
+    3
+   ],
+   "look": "blue"
+  },
+  {
+   "at": [
+    "Dia",
+    7
+   ],
+   "look": "blue"
+  },
+  {
+   "at": [
+    "sadar",
+    1
+   ],
+   "look": "dark"
+  },
+  {
+   "at": [
+    "Jadi",
+    2
+   ],
+   "look": "warm"
+  }
+ ],
+ "title": "Micro bench",
+ "end": 120,
+ "jar_open": 99999,
+ "takes": [
+  {
+   "id": "street_siang_cerah",
+   "place": "street_siang_cerah",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      0.4,
+      -2.2,
+      1.35
+     ],
+     "aim": [
+      0.7,
+      2.5,
+      1.05
+     ],
+     "lens": 24,
+     "subject": "raka",
+     "framing": "W",
+     "hold": 0.4
+    }
+   ]
+  },
+  {
+   "id": "street_senja_cerah",
+   "place": "street_senja_cerah",
+   "stations": [
+    {
+     "at": 10,
+     "pos": [
+      0.4,
+      -2.2,
+      1.35
+     ],
+     "aim": [
+      0.7,
+      2.5,
+      1.05
+     ],
+     "lens": 24,
+     "subject": "raka",
+     "framing": "W",
+     "hold": 0.4
+    }
+   ]
+  },
+  {
+   "id": "street_malam_hujan",
+   "place": "street_malam_hujan",
+   "stations": [
+    {
+     "at": 20,
+     "pos": [
+      0.4,
+      -2.2,
+      1.35
+     ],
+     "aim": [
+      0.7,
+      2.5,
+      1.05
+     ],
+     "lens": 24,
+     "subject": "raka",
+     "framing": "W",
+     "hold": 0.4
+    }
+   ]
+  },
+  {
+   "id": "street_siang_salju",
+   "place": "street_siang_salju",
+   "stations": [
+    {
+     "at": 30,
+     "pos": [
+      0.4,
+      -2.2,
+      1.35
+     ],
+     "aim": [
+      0.7,
+      2.5,
+      1.05
+     ],
+     "lens": 24,
+     "subject": "raka",
+     "framing": "W",
+     "hold": 0.4
+    }
+   ]
+  },
+  {
+   "id": "village_siang_cerah",
+   "place": "village_siang_cerah",
+   "stations": [
+    {
+     "at": 40,
+     "pos": [
+      0.4,
+      -2.2,
+      1.35
+     ],
+     "aim": [
+      0.7,
+      2.5,
+      1.05
+     ],
+     "lens": 24,
+     "subject": "raka",
+     "framing": "W",
+     "hold": 0.4
+    }
+   ]
+  },
+  {
+   "id": "park_siang_cerah",
+   "place": "park_siang_cerah",
+   "stations": [
+    {
+     "at": 50,
+     "pos": [
+      0.4,
+      -2.2,
+      1.35
+     ],
+     "aim": [
+      0.7,
+      2.5,
+      1.05
+     ],
+     "lens": 24,
+     "subject": "raka",
+     "framing": "W",
+     "hold": 0.4
+    }
+   ]
+  },
+  {
+   "id": "farm_pagi_cerah",
+   "place": "farm_pagi_cerah",
+   "stations": [
+    {
+     "at": 60,
+     "pos": [
+      0.4,
+      -2.2,
+      1.35
+     ],
+     "aim": [
+      0.7,
+      2.5,
+      1.05
+     ],
+     "lens": 24,
+     "subject": "raka",
+     "framing": "W",
+     "hold": 0.4
+    }
+   ]
+  },
+  {
+   "id": "forest_siang_cerah",
+   "place": "forest_siang_cerah",
+   "stations": [
+    {
+     "at": 70,
+     "pos": [
+      0.4,
+      -2.2,
+      1.35
+     ],
+     "aim": [
+      0.7,
+      2.5,
+      1.05
+     ],
+     "lens": 24,
+     "subject": "raka",
+     "framing": "W",
+     "hold": 0.4
+    }
+   ]
+  },
+  {
+   "id": "beach_siang_cerah",
+   "place": "beach_siang_cerah",
+   "stations": [
+    {
+     "at": 80,
+     "pos": [
+      0.4,
+      -2.2,
+      1.35
+     ],
+     "aim": [
+      0.7,
+      2.5,
+      1.05
+     ],
+     "lens": 24,
+     "subject": "raka",
+     "framing": "W",
+     "hold": 0.4
+    }
+   ]
+  },
+  {
+   "id": "desert_siang_cerah",
+   "place": "desert_siang_cerah",
+   "stations": [
+    {
+     "at": 90,
+     "pos": [
+      0.4,
+      -2.2,
+      1.35
+     ],
+     "aim": [
+      0.7,
+      2.5,
+      1.05
+     ],
+     "lens": 24,
+     "subject": "raka",
+     "framing": "W",
+     "hold": 0.4
+    }
+   ]
+  },
+  {
+   "id": "snow_siang_cerah",
+   "place": "snow_siang_cerah",
+   "stations": [
+    {
+     "at": 100,
+     "pos": [
+      0.4,
+      -2.2,
+      1.35
+     ],
+     "aim": [
+      0.7,
+      2.5,
+      1.05
+     ],
+     "lens": 24,
+     "subject": "raka",
+     "framing": "W",
+     "hold": 0.4
+    }
+   ]
+  },
+  {
+   "id": "mountain_siang_cerah",
+   "place": "mountain_siang_cerah",
+   "stations": [
+    {
+     "at": 110,
+     "pos": [
+      0.4,
+      -2.2,
+      1.35
+     ],
+     "aim": [
+      0.7,
+      2.5,
+      1.05
+     ],
+     "lens": 24,
+     "subject": "raka",
+     "framing": "W",
+     "hold": 0.4
+    }
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "who": "raka",
+   "at": 0,
+   "place": "street_siang_cerah",
+   "pos": [
+    0.8,
+    0.0,
+    0
+   ],
+   "visible": true,
+   "look": [
+    0.5,
+    -3,
+    1.4
+   ],
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "look_full": true
+  },
+  {
+   "who": "raka",
+   "at": 10,
+   "place": "street_senja_cerah",
+   "pos": [
+    0.8,
+    0.0,
+    0
+   ]
+  },
+  {
+   "who": "raka",
+   "at": 20,
+   "place": "street_malam_hujan",
+   "pos": [
+    0.8,
+    0.0,
+    0
+   ]
+  },
+  {
+   "who": "raka",
+   "at": 30,
+   "place": "street_siang_salju",
+   "pos": [
+    0.8,
+    0.0,
+    0
+   ]
+  },
+  {
+   "who": "raka",
+   "at": 40,
+   "place": "village_siang_cerah",
+   "pos": [
+    0.8,
+    0.0,
+    0
+   ]
+  },
+  {
+   "who": "raka",
+   "at": 50,
+   "place": "park_siang_cerah",
+   "pos": [
+    0.8,
+    0.0,
+    0
+   ]
+  },
+  {
+   "who": "raka",
+   "at": 60,
+   "place": "farm_pagi_cerah",
+   "pos": [
+    0.8,
+    0.0,
+    0
+   ]
+  },
+  {
+   "who": "raka",
+   "at": 70,
+   "place": "forest_siang_cerah",
+   "pos": [
+    0.8,
+    0.0,
+    0
+   ]
+  },
+  {
+   "who": "raka",
+   "at": 80,
+   "place": "beach_siang_cerah",
+   "pos": [
+    0.8,
+    0.0,
+    0
+   ]
+  },
+  {
+   "who": "raka",
+   "at": 90,
+   "place": "desert_siang_cerah",
+   "pos": [
+    0.8,
+    0.0,
+    0
+   ]
+  },
+  {
+   "who": "raka",
+   "at": 100,
+   "place": "snow_siang_cerah",
+   "pos": [
+    0.8,
+    0.0,
+    0
+   ]
+  },
+  {
+   "who": "raka",
+   "at": 110,
+   "place": "mountain_siang_cerah",
+   "pos": [
+    0.8,
+    0.0,
+    0
+   ]
+  }
+ ],
+ "sentences": [],
+ "fx": [],
+ "kicks": []
+}

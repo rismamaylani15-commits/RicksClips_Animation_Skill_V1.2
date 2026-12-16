@@ -61,7 +61,36 @@ export function kit(THREE, scene, ctx) {
       for (const [y, w] of [[.45, 1.9], [.75, 1.5]]) { const sl = new THREE.Mesh(new THREE.PlaneGeometry(w * s, hm * .26 * s, 6, 3), sail); sl.position.set(x * s, (1.2 + hm * y) * s, .1); sl.rotation.y = Math.PI / 2; sl.castShadow = true; g.add(sl); } }
     const f = new THREE.Mesh(new THREE.PlaneGeometry(.9 * s, .6 * s), new THREE.MeshStandardMaterial({ map: flagTex(kind), side: THREE.DoubleSide })); f.position.set(-3 * s, 2.8 * s, 0); f.rotation.y = Math.PI / 2; g.add(f);
     return add(g, name, 'wood'); };
-  return { add, box, cyl, sign, flag, mat, nutmegTree, palm, ship };
+  // RUMAH PANGGUNG (Maluku stilt house): posts, a plank floor high off the ground, plank walls, shuttered windows, a front porch with a railing,
+  // a wooden ladder, and a steep gable roof of sago thatch (atap rumbia) with a thick overhang and a ridge cap. at = [x, y, ground z]; rot = facing (0 = toward -Y)
+  const stiltHouse = (name, at, { w = 4.4, d = 3.6, h = 1.8, rot = 0, wall = '#b89a6a', seed = 1 } = {}) => {
+    const g = new THREE.Group(); g.position.copy(B2T(at)); g.rotation.y = rot; g.name = name; scene.add(g);
+    const R = (() => { let s = seed * 9301 + 49297; return () => ((s = (s * 9301 + 49297) % 233280) / 233280); })();
+    const plank = ctx.relief('wood', wall, { seed: 30 + seed }), post = ctx.relief('bark', '#5a4232', { seed: 40 + seed }), floor = ctx.relief('wood', '#7a5a3a', { seed: 50 + seed }), thatch = ctx.relief('grass', '#8a7448', { seed: 60 + seed });
+    const put = (geo, mat, x, y, z, nm, role, ry = 0, rz = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.y = ry; m.rotation.z = rz; m.name = nm; m.userData.role = role; m.castShadow = true; m.receiveShadow = true; g.add(m); return m; };
+    for (let i = 0; i <= 3; i++) for (let j = 0; j <= 2; j++) put(new THREE.CylinderGeometry(.08, .1, h + .1, 8), post, -w / 2 + i * w / 3, (h + .1) / 2 - .05, -d / 2 + j * d / 2, 'stilt_post', 'wood');
+    put(new THREE.BoxGeometry(w + 1.4, .12, d + .2), floor, .0, h, -.6, 'stilt_floor', 'wood');   // the floor runs out in front: the porch
+    put(new THREE.BoxGeometry(w, 2.2, d), plank, 0, h + 1.16, 0, 'stilt_wall', 'wood');
+    for (const x of [-w / 3, w / 3]) { put(new THREE.BoxGeometry(.7, .6, .06), toon('#2a2018'), x, h + 1.3, -d / 2 - .02, 'stilt_window', 'glass'); for (const sd of [-1, 1]) put(new THREE.BoxGeometry(.36, .62, .04), ctx.relief('wood', '#5a7a5a', { seed: 70 + seed }), x + sd * .55, h + 1.3, -d / 2 - .05, 'stilt_shutter', 'wood', 0, sd * .08); }
+    put(new THREE.BoxGeometry(.85, 1.7, .06), ctx.relief('wood', '#6a4a2a', { seed: 80 + seed }), 0, h + .95, -d / 2 - .02, 'stilt_door', 'wood');
+    for (let x = -w / 2 - .6; x <= w / 2 + .6; x += .35) if (Math.abs(x) > .55) put(new THREE.BoxGeometry(.05, .75, .05), floor, x, h + .43, -d / 2 - 1.25, 'porch_rail', 'wood');
+    put(new THREE.BoxGeometry(w + 1.3, .06, .08), floor, 0, h + .8, -d / 2 - 1.25, 'porch_rail', 'wood');
+    const L = Math.hypot(h, 1.4), la = Math.atan2(1.4, h);   // the ladder from the porch down to the sand
+    for (const sd of [-1, 1]) { const r = put(new THREE.BoxGeometry(.07, L, .07), post, sd * .32, h / 2, -d / 2 - 1.3 - .7, 'ladder_rail', 'wood'); r.rotation.x = -la; }
+    for (let k = 1; k < 6; k++) { const t = k / 6; put(new THREE.BoxGeometry(.64, .04, .1), floor, 0, h * t, -d / 2 - 1.3 - 1.4 * (1 - t), 'ladder_rung', 'wood'); }
+    const rh = 1.9 + R() * .4, rw = Math.hypot(w / 2 + .6, rh), ra = Math.atan2(rh, w / 2 + .6);   // steep gable of thatch, overhanging all round
+    for (const sd of [-1, 1]) { const r = put(new THREE.BoxGeometry(rw + .2, .32, d + 1.6), thatch, sd * (w / 4 + .3), h + 2.26 + rh / 2, -.3, 'roof_thatch', 'cloth'); r.rotation.z = -sd * ra; }
+    put(new THREE.CylinderGeometry(.14, .14, d + 1.7, 8), ctx.relief('grass', '#6a5a38', { seed: 90 + seed }), 0, h + 2.32 + rh, -.3, 'roof_ridge', 'cloth').rotation.x = Math.PI / 2;
+    const gab = new THREE.Shape([new THREE.Vector2(-w / 2, 0), new THREE.Vector2(w / 2, 0), new THREE.Vector2(0, rh)]);
+    for (const z of [-d / 2 - .01, d / 2 + .01]) put(new THREE.ShapeGeometry(gab), new THREE.MeshStandardMaterial({ map: plank.map, color: '#ffffff', side: THREE.DoubleSide, roughness: .85 }), 0, h + 2.26, z, 'stilt_gable', 'wood');
+    return g; };
+  // PERAHU (an outrigger canoe): a dug-out hull, two booms and a float on one side; rests on the sand or floats
+  const canoe = (name, at, rot = 0, col = '#7a5a3a') => { const g = new THREE.Group(); g.position.copy(B2T(at)); g.rotation.y = rot; g.name = name; scene.add(g); const wd = ctx.relief('wood', col, { seed: 95 });
+    const hull = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, 4.2, 10, 1, false, 0, Math.PI), wd); hull.rotation.z = Math.PI / 2; hull.rotation.x = Math.PI; hull.position.y = .32; hull.scale.set(1, 1, .9); hull.name = 'canoe_hull'; hull.castShadow = true; g.add(hull);
+    const fl = new THREE.Mesh(new THREE.CylinderGeometry(.08, .08, 3.2, 8), wd); fl.rotation.z = Math.PI / 2; fl.position.set(0, .1, 1.4); fl.name = 'canoe_float'; g.add(fl);
+    for (const x of [-.9, .9]) { const b = new THREE.Mesh(new THREE.BoxGeometry(.06, .06, 1.6), wd); b.position.set(x, .42, .75); b.name = 'canoe_boom'; g.add(b); }
+    const paddle = new THREE.Mesh(new THREE.BoxGeometry(1.4, .03, .14), wd); paddle.position.set(.3, .45, -.05); paddle.rotation.y = .3; paddle.name = 'canoe_paddle'; g.add(paddle); return g; };
+  return { add, box, cyl, sign, flag, mat, nutmegTree, palm, ship, stiltHouse, canoe };
 }
 
 // FLYING THINGS. bursts: [{ at (frame), kind: coin|bill|paper|dust|wheat|lens, from: [x,y,z], n, dur (frames), spread, up, to? }]

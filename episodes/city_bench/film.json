@@ -1,0 +1,469 @@
+{
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "words": "voice/words.json",
+ "kit3d": true,
+ "camera": {
+  "v2": true
+ },
+ "camsafe": true,
+ "tween": {
+  "ones": true,
+  "face_frames": 0
+ },
+ "card_shade": {
+  "amount": 0,
+  "rim_amount": 0
+ },
+ "costume_shade": {
+  "keep_drawn_light": true,
+  "smooth": 40
+ },
+ "puppet_pkg": [
+  "../../templates/vector2d_characters/code",
+  "cast"
+ ],
+ "cast": {
+  "raka": {
+   "puppet": "cast:raka",
+   "height": 1.74
+  }
+ },
+ "places": {
+  "pagi_cerah": {
+   "set": "street",
+   "light": "morning",
+   "backdrop": 30,
+   "time": "pagi",
+   "weather": "cerah",
+   "far": [
+    "city",
+    "hills"
+   ]
+  },
+  "siang_mendung": {
+   "set": "street",
+   "light": "day",
+   "backdrop": 30,
+   "time": "siang",
+   "weather": "mendung",
+   "far": [
+    "city",
+    "hills"
+   ]
+  },
+  "senja_cerah": {
+   "set": "street",
+   "light": "golden",
+   "backdrop": 30,
+   "time": "senja",
+   "weather": "cerah",
+   "far": [
+    "city",
+    "hills"
+   ]
+  },
+  "malam_hujan": {
+   "set": "street",
+   "light": "night",
+   "backdrop": 30,
+   "time": "malam",
+   "weather": "hujan",
+   "far": [
+    "city",
+    "hills"
+   ]
+  },
+  "siang_salju": {
+   "set": "street",
+   "light": "day",
+   "backdrop": 30,
+   "time": "siang",
+   "weather": "cerah",
+   "far": [
+    "fields"
+   ]
+  },
+  "pagi_kabut": {
+   "set": "street",
+   "light": "morning",
+   "backdrop": 30,
+   "time": "pagi",
+   "weather": "cerah",
+   "far": [
+    "village"
+   ]
+  }
+ },
+ "props": {
+  "slip": {
+   "held_by": "raka"
+  },
+  "jar": {
+   "held_by": "raka"
+  },
+  "jar_room": {
+   "pos": [
+    1.5,
+    1.32,
+    0.95
+   ]
+  },
+  "jar_bed": {
+   "pos": [
+    0.95,
+    1.62,
+    0.8
+   ]
+  },
+  "cake": {
+   "pos": [
+    1.2,
+    1.15,
+    0.95
+   ]
+  },
+  "phone": {
+   "pos": [
+    -1.6,
+    2.9,
+    0.8
+   ]
+  }
+ },
+ "caption_keys": {
+  "maaf": "#ffd23f",
+  "toples": "#7fd3ff",
+  "toplesnya": "#7fd3ff",
+  "ibunya": "#ff8fb1",
+  "ibu": "#ff8fb1",
+  "bu": "#ff8fb1",
+  "nanti": "#ff5a4f",
+  "sibuk": "#ff5a4f",
+  "penuh": "#ffa23f",
+  "sadar": "#ffffff",
+  "ucapkan": "#6ee07a",
+  "kertas": "#ffd23f",
+  "terlambat": "#ff5a4f"
+ },
+ "moods": [
+  {
+   "at": [
+    "Bayangkan",
+    1
+   ],
+   "look": "warm"
+  },
+  {
+   "at": [
+    "benda",
+    1
+   ],
+   "look": "gold"
+  },
+  {
+   "at": [
+    "Raka",
+    1
+   ],
+   "look": "warm"
+  },
+  {
+   "at": [
+    "membentak",
+    1
+   ],
+   "look": "red"
+  },
+  {
+   "at": [
+    "lupa",
+    1
+   ],
+   "look": "blue"
+  },
+  {
+   "at": [
+    "menelepon",
+    1
+   ],
+   "look": "warm"
+  },
+  {
+   "at": [
+    "Nanti",
+    1
+   ],
+   "look": "cold"
+  },
+  {
+   "at": [
+    "Tahun",
+    2
+   ],
+   "look": "dark"
+  },
+  {
+   "at": [
+    "Lalu",
+    2
+   ],
+   "look": "cold"
+  },
+  {
+   "at": [
+    "Bukan",
+    1
+   ],
+   "look": "dark"
+  },
+  {
+   "at": [
+    "Raka",
+    3
+   ],
+   "look": "blue"
+  },
+  {
+   "at": [
+    "Dia",
+    7
+   ],
+   "look": "blue"
+  },
+  {
+   "at": [
+    "sadar",
+    1
+   ],
+   "look": "dark"
+  },
+  {
+   "at": [
+    "Jadi",
+    2
+   ],
+   "look": "warm"
+  }
+ ],
+ "title": "Micro bench",
+ "end": 120,
+ "jar_open": 99999,
+ "takes": [
+  {
+   "id": "pagi_cerah",
+   "place": "pagi_cerah",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      0,
+      -3.5,
+      9
+     ],
+     "aim": [
+      0,
+      80,
+      14
+     ],
+     "lens": 24,
+     "subject": "raka",
+     "framing": "W",
+     "hold": 0.4
+    }
+   ]
+  },
+  {
+   "id": "siang_mendung",
+   "place": "siang_mendung",
+   "stations": [
+    {
+     "at": 20,
+     "pos": [
+      0,
+      -3.5,
+      9
+     ],
+     "aim": [
+      0,
+      80,
+      14
+     ],
+     "lens": 24,
+     "subject": "raka",
+     "framing": "W",
+     "hold": 0.4
+    }
+   ]
+  },
+  {
+   "id": "senja_cerah",
+   "place": "senja_cerah",
+   "stations": [
+    {
+     "at": 40,
+     "pos": [
+      0,
+      -3.5,
+      9
+     ],
+     "aim": [
+      0,
+      80,
+      14
+     ],
+     "lens": 24,
+     "subject": "raka",
+     "framing": "W",
+     "hold": 0.4
+    }
+   ]
+  },
+  {
+   "id": "malam_hujan",
+   "place": "malam_hujan",
+   "stations": [
+    {
+     "at": 60,
+     "pos": [
+      0,
+      -3.5,
+      9
+     ],
+     "aim": [
+      0,
+      80,
+      14
+     ],
+     "lens": 24,
+     "subject": "raka",
+     "framing": "W",
+     "hold": 0.4
+    }
+   ]
+  },
+  {
+   "id": "siang_salju",
+   "place": "siang_salju",
+   "stations": [
+    {
+     "at": 80,
+     "pos": [
+      0,
+      -3.5,
+      9
+     ],
+     "aim": [
+      0,
+      80,
+      14
+     ],
+     "lens": 24,
+     "subject": "raka",
+     "framing": "W",
+     "hold": 0.4
+    }
+   ]
+  },
+  {
+   "id": "pagi_kabut",
+   "place": "pagi_kabut",
+   "stations": [
+    {
+     "at": 100,
+     "pos": [
+      0,
+      -3.5,
+      9
+     ],
+     "aim": [
+      0,
+      80,
+      14
+     ],
+     "lens": 24,
+     "subject": "raka",
+     "framing": "W",
+     "hold": 0.4
+    }
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "who": "raka",
+   "at": 0,
+   "place": "pagi_cerah",
+   "pos": [
+    0.5,
+    1.0,
+    0
+   ],
+   "visible": true,
+   "look": [
+    0.5,
+    -3,
+    1.4
+   ],
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "look_full": true
+  },
+  {
+   "who": "raka",
+   "at": 20,
+   "place": "siang_mendung",
+   "pos": [
+    0.5,
+    1.0,
+    0
+   ]
+  },
+  {
+   "who": "raka",
+   "at": 40,
+   "place": "senja_cerah",
+   "pos": [
+    0.5,
+    1.0,
+    0
+   ]
+  },
+  {
+   "who": "raka",
+   "at": 60,
+   "place": "malam_hujan",
+   "pos": [
+    0.5,
+    1.0,
+    0
+   ]
+  },
+  {
+   "who": "raka",
+   "at": 80,
+   "place": "siang_salju",
+   "pos": [
+    0.5,
+    1.0,
+    0
+   ]
+  },
+  {
+   "who": "raka",
+   "at": 100,
+   "place": "pagi_kabut",
+   "pos": [
+    0.5,
+    1.0,
+    0
+   ]
+  }
+ ],
+ "sentences": [],
+ "fx": [],
+ "kicks": []
+}
