@@ -72,10 +72,14 @@ function tweenedB(who, f) {
   // kit_patch HEAD BOUNCE (CB 2026-12-15 "kepala membesar dan mengecil seperti bola yang memantul"): on every face change AND every
   // blink the head acts like a bouncing ball: a quick squash (wider, shorter), a stretch (taller, narrower), then a damped size bounce
   // to rest in about 12 f. st.pop = 'sx,sy' head scale offsets. tween.pop scales it (default 1; a blink bounces at 0.6), 0 turns it off.
-  const FC = (R.faceCh || {})[who], PK = (R.film.tween || {}).pop ?? 1; if (PK) {
-    const ev = [...(FC || []).map(c => [c.f0, 1]), ...blinkStarts(who, R.fps).map(b => [b, .6])].filter(e => e[0] <= f && f - e[0] < 12).sort((a, b) => b[0] - a[0])[0];
-    if (ev) { const d = f - ev[0], k = ev[1] * Math.min(PK, 3), size = .08 * Math.exp(-d / 4) * Math.sin(Math.PI * (d + 1) / 4), sq = .11 * Math.exp(-d / 3) * Math.cos(Math.PI * d / 3);
-      out.pop = [(size + sq) * k, (size - sq) * k].map(v => Math.round(v * 100) / 100).join(','); }
+  const FC = faceCh(who), PK = (R.film.tween || {}).pop ?? 1; if (PK) {
+    // CB 2026-12-16: a real bouncing ball, big enough to read in a moving shot: squash about +25 % wide, stretch about +15 % tall,
+    // two smaller bounces, at rest in 18 f. The belly of a big-bellied character bounces the same way 2 frames later (out.pb).
+    const evs = [...(FC || []).map(c => [c.f0, 1]), ...blinkStarts(who, R.fps).map(b => [b, .6])];
+    const ball = lag => { const ev = evs.filter(e => e[0] <= f - lag && f - lag - e[0] < 18).sort((a, b) => b[0] - a[0])[0]; if (!ev) return null;
+      const d = f - lag - ev[0], k = ev[1] * Math.min(PK, 3), size = .1 * Math.exp(-d / 5) * Math.sin(Math.PI * (d + 1) / 4.5), sq = .17 * Math.exp(-d / 4) * Math.cos(Math.PI * d / 3.5);
+      return [(size + sq) * k, (size - sq) * k].map(v => Math.round(v * 100) / 100).join(','); };
+    const hb = ball(0), bb = ball(2); if (hb) out.pop = hb; if (bb) out.pb = bb;
   }
   // kit_patch FACE-CHANGE ACCENT (reference study 2026-12-15): on every face change the head snaps to a new tilt in 2-3 f with a small
   // overshoot and HOLDS it till the next change, the head dips a few px, and the body leans 1-2 deg two frames later, then settles.
@@ -349,12 +353,15 @@ window.held3dAll = f => {   // every generic held prop on frame f in plan metres
 };
 window.moveHand = (who, f, i = 1) => { const c = R.cards[who]; if (!c) return null; const st = tweened(who, f), h = moveHands(c.entry, st); if (!h) return null; const p = h.hands[i] || h.hands[0]; return { u: (p[0] - CARD.CX) * c.k, v: (CARD.GY - p[1]) * c.k, ang: h.ang, mirror: h.mirror }; };
 const NOPOP = fc => { const n = /^k:/.test(fc || '') ? fc.slice(2) : null; return !!(n && R.film.faces_ep && R.film.faces_ep[n] && R.film.faces_ep[n].nopop); };   // kit_patch: a blink face (faces_ep nopop) is not a face change: no head pop
+// every face change of a character (frame, the face it came from). Built once, whatever the tween settings: the head bounce, the
+// face-change accent and the face-change blink all need it (2026-12-16 fix: it used to be built only with tween.frames set).
+function faceCh(who) { return (R.faceCh ||= {})[who] ||= (() => { const out = []; let prev = null; for (const r of R.perf[who]) { const fc = r.state.face || 'standard'; if (prev !== null && fc !== prev && !(NOPOP(fc) || NOPOP(prev))) out.push({ f0: r.f0, from: prev }); prev = fc; } return out; })(); }
 function tweened0(who, f) {
   const runs = R.perf[who], st0 = perfAt(runs, f), T = R.film.tween; if (!T || !T.frames) return st0;
   const st = T.idle && !/^walk/.test(st0.pose || '') ? { ...st0, idle: Math.round(8 * Math.sin(f / (R.fps * (T.idle_s || 2.6)) * 2 * Math.PI + who.length)) / 8 * T.idle } : st0;   // optional slow sway (sample C): head and body breathe on a ~2.6 s cycle
   const C = (R.poseCh ||= {})[who] ||= (() => { const out = []; let prev = null; for (const r of runs) { const s = r.state, k = [s.pose, s.prop, s.hand, s.dir].join('|'); if (prev && k !== prev.k) out.push({ f0: r.f0, from: { pose: prev.s.pose, prop: prev.s.prop, hand: prev.s.hand } }); if (!prev || k !== prev.k) prev = { k, s }; } return out; })();
   // face: a change between two calm kit faces ("k:...") or from the standard face is eased over T.face_frames (brows slide, eyes and mouth swap half-way)
-  const FC = (R.faceCh ||= {})[who] ||= (() => { const out = []; let prev = null; for (const r of runs) { const fc = r.state.face || 'standard'; if (prev !== null && fc !== prev && !(NOPOP(fc) || NOPOP(prev))) out.push({ f0: r.f0, from: prev }); prev = fc; } return out; })();
+  const FC = faceCh(who);
   let fl = -1; for (let i = 0; i < FC.length && FC[i].f0 <= f; i++) fl = i;
   let face = {}; if (fl >= 0 && T.face_frames && f - FC[fl].f0 < T.face_frames && /^k:/.test(st.face || '')) face = { fw: { face: FC[fl].from }, fu: Math.round(EASE.inout((f - FC[fl].f0 + 1) / (T.face_frames + 1)) * 10) / 10 };
   let lo = -1; for (let i = 0; i < C.length && C[i].f0 <= f; i++) lo = i; if (lo < 0) return { ...st, ...face };
