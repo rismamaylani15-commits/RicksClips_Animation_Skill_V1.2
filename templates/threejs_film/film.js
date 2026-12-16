@@ -434,6 +434,17 @@ window.setup = async (cfg) => {
     // lamps bloom (Rick: every lamp, headlight and lens glows): a soft additive halo on each lit lens or globe, depth-tested so things in front hide it
     scene.updateMatrixWorld(true); const lamps = []; scene.traverse(o => { if (o.isMesh && o.userData.role === 'lamp' && /lens|globe/.test(o.name) && !/halo/.test(o.name)) lamps.push(o); });
     for (const o of lamps) { o.geometry.computeBoundingSphere(); const r = o.geometry.boundingSphere.radius, sp = glowSprite('#' + o.material.color.getHexString(), .6); sp.scale.setScalar(r * 9); sp.position.set(0, 0, o.geometry.type === 'CircleGeometry' ? r * 1.2 : 0); o.add(sp); }
+    // LAMPS LIGHT THE ROOM (CB 2026-12-16 "upgrade grafik ke maximal, efek cahaya seperti lampu"): every hanging globe, bulb,
+    // lantern glass and candle gets a soft halo AND a real warm point light (up to 6 per place) that lights the walls, floor and
+    // props around it; flames flicker (renderFrame). Textures get the card's full anisotropic filtering.
+    { const warm = [], flick = [], maxAn = renderer.capabilities.getMaxAnisotropy();
+      scene.traverse(o => { if (!o.isMesh) return; for (const m of [].concat(o.material)) for (const k of ['map', 'normalMap', 'roughnessMap']) if (m && m[k]) m[k].anisotropy = maxAn;
+        if (/^(lamp_globe|lamp_bulb|bulb|lantern_glass|lantern_flame|flame|candle)(_\d+)?$/.test(o.name) && o.userData.role !== 'lamp') warm.push(o); });
+      for (const o of warm) { o.geometry.computeBoundingSphere(); const r = o.geometry.boundingSphere.radius, candle = /candle|flame/.test(o.name), col = candle ? '#ffb35a' : '#ffe2a8';
+        const tip = new THREE.Vector3(0, candle ? r * .9 : 0, 0); const sp = glowSprite(col, candle ? .9 : .75); sp.scale.setScalar(candle ? .35 : r * 12); sp.position.copy(tip); o.add(sp);
+        if (flick.length < 6) { const L = new THREE.PointLight(col, candle ? 1.6 : 4.5, candle ? 3.5 : 7, 2); o.updateWorldMatrix(true, false); L.position.copy(o.localToWorld(tip.clone())); scene.add(L);
+          flick.push({ L, base: L.intensity, seed: flick.length * 1.7, candle }); } }
+      R.places[name].flick = flick; }
   }
   // one card per character (a flat plane that turns to the lens about the vertical axis only, like Rick's cut-outs)
   for (const [who, entry] of Object.entries(film.cast || {})) {
@@ -462,7 +473,7 @@ function baseLight(scene, L) {
   sky.geometry.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); sky.userData.noExport = true; scene.add(sky);
   scene.fog = new THREE.Fog(L.hor, 30, 260);                                          // fog = horizon colour, so far things sink into the sky
   scene.add(new THREE.HemisphereLight(L.amb, '#6b6258', L.ai));
-  const sun = new THREE.DirectionalLight(L.sun, L.si); sun.position.set(...L.dir).multiplyScalar(3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  const sun = new THREE.DirectionalLight(L.sun, L.si); sun.position.set(...L.dir).multiplyScalar(3); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
   Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: .5, far: 90 }); sun.shadow.bias = -.0008; sun.shadow.radius = 3; scene.add(sun);
 }
 
@@ -583,6 +594,7 @@ window.renderFrame = async (f, opt = {}) => {
   }
   await held3dUpdate(f, t, pl);   // kit_patch: the 3D held lighter, grip anchor locked on the fist
   if (pl.update) pl.update(f, t, R);
+  for (const q of pl.flick || []) q.L.intensity = q.base * (1 + (q.candle ? .14 : .03) * Math.sin(f * .9 + q.seed) + (q.candle ? .08 : .015) * Math.sin(f * 2.7 + q.seed * 2));   // flames breathe, bulbs barely
   R.placeNow = pl; const lit = applyHighlights(f, pl);
   renderLook(pl, f, t); R.frame = f;
   for (const [mt, col, em] of lit) { mt.color.copy(col); if (em) mt.emissive.copy(em); }
@@ -997,7 +1009,7 @@ if (q.get('film')) (async () => {
 // ============================================================================================================
 // 2026-12-15 (the skill owner: "Hilangkan debu dan partikel dan tidak ada blur pada latar" = remove the dust and the particles, no blur on the background):
 // the background is always sharp and no dust motes float in the air. dof and dust are forced to 0 whatever film.json, a place or a camera says.
-const LOOK = { dof: 0, bloom: 1, dust: 0, vignette: 1 }, NEVER = { dof: 0, dust: 0 };
+const LOOK = { dof: 0, bloom: 1.3, dust: 0, vignette: 1 }, NEVER = { dof: 0, dust: 0 };
 function lookCfg(pl) { const fp = R.film.post; if (fp === false) return null; const P = { ...LOOK, ...(typeof fp === 'object' ? fp : {}) }; const name = Object.keys(R.places).find(k => R.places[k] === pl); const pp = name && R.film.places[name] && R.film.places[name].post; if (pp === false) return null; return Object.assign({ ...P, ...(pp || {}) }, NEVER); }
 function initLook() {
   const W = R.W, H = R.H, mk = (w, h, o = {}) => new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, ...o });
