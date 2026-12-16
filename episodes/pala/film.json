@@ -1,0 +1,2942 @@
+{
+ "title": "Pala",
+ "end": [
+  "York",
+  2,
+  96
+ ],
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "words": "voice/words.json",
+ "kit3d": true,
+ "camera": {
+  "v2": true
+ },
+ "camsafe": true,
+ "tween": {
+  "ones": true,
+  "face_frames": 0
+ },
+ "card_shade": {
+  "amount": 0,
+  "rim_amount": 0
+ },
+ "costume_shade": {
+  "keep_drawn_light": true,
+  "smooth": 40
+ },
+ "puppet_pkg": [
+  "../../templates/vector2d_characters/code",
+  "cast"
+ ],
+ "camera_idea": {
+  "name": "The scale keeps the score",
+  "why": "The nutmeg scale tips in the first second; every win and loss after it is a swing of the same balance, until the last one: New York.",
+  "signature": "Low angle up the New York towers after a film of nutmeg trees."
+ },
+ "cast": {
+  "belanda": {
+   "puppet": "cast:belanda",
+   "height": 1.72
+  },
+  "inggris": {
+   "puppet": "cast:inggris",
+   "height": 1.76,
+   "walk_speed": 0.7
+  },
+  "courthope": {
+   "puppet": "cast:courthope",
+   "height": 1.78
+  },
+  "warga": {
+   "puppet": "cast:warga",
+   "height": 1.64
+  }
+ },
+ "places": {
+  "run": {
+   "set": "run",
+   "light": "day",
+   "time": "siang",
+   "weather": "cerah",
+   "backdrop": 30,
+   "far": [
+    "sea"
+   ]
+  },
+  "amsterdam": {
+   "set": "amsterdam",
+   "light": "day",
+   "time": "pagi",
+   "weather": "cerah",
+   "backdrop": 30,
+   "far": [
+    "forest",
+    "hills"
+   ]
+  },
+  "perjanjian": {
+   "set": "perjanjian",
+   "light": "interior",
+   "backdrop": 5.5
+  },
+  "newyork": {
+   "set": "newyork",
+   "light": "golden",
+   "time": "senja",
+   "weather": "cerah",
+   "backdrop": 30,
+   "far": [
+    "city"
+   ]
+  }
+ },
+ "props": {
+  "scale": {
+   "pos": [
+    -1.3,
+    0.8,
+    1.6
+   ]
+  },
+  "flag_run": {
+   "pos": [
+    1.6,
+    2.2,
+    2.8
+   ]
+  },
+  "ships": {
+   "pos": [
+    3,
+    34,
+    3
+   ]
+  },
+  "grave": {
+   "pos": [
+    3.2,
+    1.6,
+    0.6
+   ]
+  },
+  "grove": {
+   "pos": [
+    -5.5,
+    5.5,
+    2.2
+   ]
+  },
+  "ams_sign": {
+   "pos": [
+    0,
+    3.4,
+    2.6
+   ]
+  },
+  "flag_ams": {
+   "pos": [
+    1.8,
+    2.3,
+    2.9
+   ]
+  },
+  "mill": {
+   "pos": [
+    -4,
+    16,
+    5
+   ]
+  },
+  "map": {
+   "pos": [
+    0,
+    3.5,
+    2.1
+   ]
+  },
+  "deeds": {
+   "pos": [
+    0,
+    1.05,
+    0.85
+   ]
+  },
+  "ny_sign": {
+   "pos": [
+    -1.0,
+    2.0,
+    2.6
+   ]
+  },
+  "towers": {
+   "pos": [
+    0,
+    8.5,
+    12
+   ]
+  }
+ },
+ "run_flag": [
+  [
+   0,
+   "en"
+  ],
+  [
+   1558,
+   "nl"
+  ]
+ ],
+ "ams_flag": [
+  [
+   0,
+   "nl"
+  ],
+  [
+   1175,
+   "en"
+  ]
+ ],
+ "scale_tip": 2,
+ "grave": 901,
+ "today": 1689,
+ "fly": [
+  {
+   "at": 2,
+   "place": "run",
+   "kind": "coin",
+   "n": 24,
+   "up": 3.0,
+   "spread": 1.6,
+   "dur": 55,
+   "from": [
+    -1.8,
+    0.8,
+    1.5
+   ]
+  },
+  {
+   "at": 2,
+   "place": "run",
+   "kind": "nutmeg",
+   "n": 16,
+   "up": 2.4,
+   "spread": 1.2,
+   "dur": 50,
+   "from": [
+    -0.8,
+    0.8,
+    1.5
+   ]
+  },
+  {
+   "at": 2,
+   "place": "run",
+   "kind": "dust",
+   "n": 8,
+   "dur": 45,
+   "from": [
+    -1.3,
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "at": 364,
+   "place": "run",
+   "kind": "coin",
+   "n": 22,
+   "up": 2.6,
+   "spread": 1.4,
+   "dur": 50,
+   "from": [
+    -1.3,
+    0.8,
+    1.6
+   ]
+  },
+  {
+   "at": 711,
+   "place": "run",
+   "kind": "dust",
+   "n": 12,
+   "dur": 55,
+   "col": "#9a9a9a",
+   "from": [
+    3.6,
+    3.4,
+    1.0
+   ]
+  },
+  {
+   "at": 748,
+   "place": "run",
+   "kind": "dust",
+   "n": 10,
+   "dur": 55,
+   "col": "#9a9a9a",
+   "from": [
+    2.6,
+    3.0,
+    0.4
+   ]
+  },
+  {
+   "at": 901,
+   "place": "run",
+   "kind": "dust",
+   "n": 8,
+   "dur": 50,
+   "from": [
+    3.2,
+    1.6,
+    0.2
+   ]
+  },
+  {
+   "at": 1177,
+   "place": "amsterdam",
+   "kind": "paper",
+   "n": 22,
+   "up": 2.4,
+   "spread": 1.4,
+   "dur": 80,
+   "from": [
+    -1.6,
+    1.4,
+    1.0
+   ]
+  },
+  {
+   "at": 1175,
+   "place": "amsterdam",
+   "kind": "coin",
+   "n": 14,
+   "up": 2.0,
+   "dur": 50,
+   "from": [
+    -1.6,
+    1.4,
+    0.9
+   ]
+  },
+  {
+   "at": 1308,
+   "place": "perjanjian",
+   "kind": "paper",
+   "n": 18,
+   "up": 2.0,
+   "spread": 1.3,
+   "dur": 75,
+   "from": [
+    0,
+    1.05,
+    0.9
+   ]
+  },
+  {
+   "at": 1477,
+   "place": "perjanjian",
+   "kind": "coin",
+   "n": 24,
+   "up": 2.6,
+   "spread": 1.5,
+   "dur": 55,
+   "from": [
+    -0.6,
+    0.9,
+    1.0
+   ]
+  },
+  {
+   "at": 1477,
+   "place": "perjanjian",
+   "kind": "nutmeg",
+   "n": 14,
+   "up": 2.2,
+   "dur": 50,
+   "from": [
+    -0.6,
+    0.9,
+    1.0
+   ]
+  },
+  {
+   "at": 1613,
+   "place": "run",
+   "kind": "nutmeg",
+   "n": 20,
+   "up": 0.6,
+   "spread": 1.4,
+   "dur": 45,
+   "from": [
+    -5.5,
+    5.5,
+    3.0
+   ]
+  },
+  {
+   "at": 1671,
+   "place": "run",
+   "kind": "coin",
+   "n": 26,
+   "up": 0.8,
+   "spread": 1.3,
+   "dur": 45,
+   "from": [
+    -0.2,
+    0.4,
+    2.0
+   ]
+  },
+  {
+   "at": 1671,
+   "place": "run",
+   "kind": "dust",
+   "n": 8,
+   "dur": 45,
+   "from": [
+    -0.2,
+    0.4,
+    0.1
+   ]
+  },
+  {
+   "at": 1933,
+   "place": "newyork",
+   "kind": "lens",
+   "to": [
+    -0.836,
+    -1.211,
+    1.437
+   ],
+   "dur": 16,
+   "lines": [
+    [
+     "TUKAR BALIK?",
+     "#c0392b",
+     66
+    ],
+    [
+     "1 PALA",
+     "#6a4528",
+     110
+    ],
+    [
+     "=",
+     "#2a1a1f",
+     90
+    ],
+    [
+     "DITOLAK!",
+     "#c0392b",
+     100
+    ]
+   ],
+   "from": [
+    -0.2,
+    0.45,
+    1.3
+   ]
+  }
+ ],
+ "caption_keys": {
+  "pala": "#e8a23a",
+  "emas": "#ffd23f",
+  "banda": "#e8a23a",
+  "maluku": "#e8a23a",
+  "belanda": "#ff8a3a",
+  "inggris": "#ff5a4f",
+  "run": "#6ee07a",
+  "manhattan": "#5aa0ff",
+  "new": "#5aa0ff",
+  "york": "#5aa0ff",
+  "untung": "#6ee07a",
+  "courthope": "#ff5a4f",
+  "tewas": "#ffffff",
+  "merebutnya": "#ff5a4f",
+  "menang": "#ffd23f",
+  "jatuh": "#ff5a4f",
+  "sunyi": "#9aa8b8",
+  "mengepung": "#ff5a4f",
+  "nieuw": "#ff8a3a",
+  "amsterdam": "#ff8a3a"
+ },
+ "takes": [
+  {
+   "id": "t1_run",
+   "place": "run",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      -0.4,
+      -0.9,
+      1.75
+     ],
+     "aim": [
+      -1.3,
+      0.8,
+      1.45
+     ],
+     "lens": 24,
+     "subject": "scale",
+     "framing": "M",
+     "hold": 0.4,
+     "drift": [
+      -0.34,
+      -0.18,
+      0
+     ],
+     "shows": [
+      "belanda"
+     ]
+    },
+    {
+     "at": [
+      "New",
+      1
+     ],
+     "pos": [
+      0.04999999999999999,
+      -0.7499999999999999,
+      1.55
+     ],
+     "aim": [
+      -0.2,
+      0.4,
+      1.55
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "C",
+     "hold": 0.3,
+     "drift": [
+      0.138,
+      0.03,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "New"
+    },
+    {
+     "at": 72,
+     "pos": [
+      1.057,
+      -1.615,
+      1.55
+     ],
+     "aim": [
+      -0.2,
+      0.4,
+      1.55
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "M",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      -0.345,
+      -0.075,
+      0
+     ]
+    },
+    {
+     "at": [
+      "untung",
+      1
+     ],
+     "pos": [
+      -0.4,
+      -1.9,
+      1.45
+     ],
+     "aim": [
+      -0.4,
+      0.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      -0.48,
+      0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "untung",
+     "shows": [
+      "scale"
+     ]
+    },
+    {
+     "at": [
+      "Tahun",
+      1
+     ],
+     "pos": [
+      0,
+      -5.0,
+      1.6
+     ],
+     "aim": [
+      0,
+      6,
+      1.7
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "W",
+     "hold": 0.4,
+     "drift": [
+      0.32,
+      -0.0,
+      0
+     ],
+     "travel": 0.8,
+     "lead": 8,
+     "word": "Tahun",
+     "shows": [
+      "grove"
+     ]
+    },
+    {
+     "at": [
+      "tergila-gila",
+      1
+     ],
+     "pos": [
+      -0.3,
+      -1.8000000000000003,
+      1.45
+     ],
+     "aim": [
+      -0.3,
+      0.4,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      -0.44,
+      0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "tergila-gila",
+     "shows": [
+      "scale"
+     ]
+    },
+    {
+     "at": [
+      "pala",
+      1
+     ],
+     "pos": [
+      -1.0,
+      -0.3,
+      1.65
+     ],
+     "aim": [
+      -1.3,
+      0.8,
+      1.6
+     ],
+     "lens": 24,
+     "subject": "scale",
+     "framing": "O",
+     "hold": 0.3,
+     "drift": [
+      -0.22,
+      -0.06,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "pala"
+    },
+    {
+     "at": [
+      "mahal",
+      1
+     ],
+     "pos": [
+      0.04999999999999999,
+      -0.7499999999999999,
+      1.55
+     ],
+     "aim": [
+      -0.2,
+      0.4,
+      1.55
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "C",
+     "hold": 0.3,
+     "drift": [
+      0.138,
+      0.03,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "mahal"
+    },
+    {
+     "at": 370,
+     "pos": [
+      -0.507,
+      -1.955,
+      1.55
+     ],
+     "aim": [
+      -0.2,
+      0.4,
+      1.55
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "M",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      0.345,
+      0.075,
+      0
+     ]
+    },
+    {
+     "at": 415,
+     "pos": [
+      1.057,
+      -1.615,
+      1.55
+     ],
+     "aim": [
+      -0.2,
+      0.4,
+      1.55
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "M",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      -0.345,
+      -0.075,
+      0
+     ]
+    },
+    {
+     "at": [
+      "Kepulauan",
+      1
+     ],
+     "pos": [
+      1.2,
+      -3.6,
+      1.6
+     ],
+     "aim": [
+      3,
+      34,
+      2.4
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "W",
+     "hold": 0.4,
+     "drift": [
+      0.3196,
+      -0.0153,
+      0
+     ],
+     "travel": 0.8,
+     "lead": 8,
+     "word": "Kepulauan",
+     "shows": [
+      "ships"
+     ]
+    },
+    {
+     "at": [
+      "Kecuali",
+      1
+     ],
+     "pos": [
+      1.0,
+      -2.0,
+      1.45
+     ],
+     "aim": [
+      1.0,
+      0.7,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "courthope",
+     "framing": "W",
+     "hold": 0.4,
+     "drift": [
+      0.54,
+      -0.0,
+      0
+     ],
+     "travel": 0.55,
+     "lead": 4,
+     "word": "Kecuali",
+     "shows": [
+      "flag_run"
+     ],
+     "whip": true
+    },
+    {
+     "at": [
+      "Run",
+      1
+     ],
+     "pos": [
+      1.2,
+      -1.0,
+      0.55
+     ],
+     "aim": [
+      0.9,
+      0.6,
+      1.8
+     ],
+     "lens": 24,
+     "subject": "courthope",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      0.32,
+      0.06,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "Run",
+     "shows": [
+      "flag_run"
+     ]
+    },
+    {
+     "at": [
+      "mengepung",
+      1
+     ],
+     "pos": [
+      -1.0,
+      0.6,
+      2.0
+     ],
+     "aim": [
+      3,
+      34,
+      2.2
+     ],
+     "lens": 24,
+     "subject": "ships",
+     "framing": "O",
+     "hold": 0.4,
+     "drift": [
+      0.3177,
+      -0.0381,
+      0
+     ],
+     "travel": 0.55,
+     "lead": 4,
+     "word": "mengepung",
+     "whip": true
+    },
+    {
+     "at": [
+      "Courthope",
+      1
+     ],
+     "pos": [
+      1.1,
+      -0.5499999999999999,
+      1.55
+     ],
+     "aim": [
+      0.9,
+      0.6,
+      1.55
+     ],
+     "lens": 24,
+     "subject": "courthope",
+     "framing": "C",
+     "hold": 0.3,
+     "drift": [
+      0.138,
+      0.024,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "Courthope"
+    },
+    {
+     "at": [
+      "mati-matian",
+      1
+     ],
+     "pos": [
+      0.9,
+      -1.4,
+      1.45
+     ],
+     "aim": [
+      0.9,
+      0.6,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "courthope",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      0.4,
+      -0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "mati-matian"
+    },
+    {
+     "at": [
+      "tewas",
+      1
+     ],
+     "pos": [
+      2.9,
+      -0.7,
+      1.25
+     ],
+     "aim": [
+      3.2,
+      1.6,
+      0.6
+     ],
+     "lens": 24,
+     "subject": "grave",
+     "framing": "O",
+     "hold": 0.3,
+     "drift": [
+      0.46,
+      -0.06,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "tewas",
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t2_ams",
+   "place": "amsterdam",
+   "stations": [
+    {
+     "at": [
+      "Sementara",
+      1,
+      -6
+     ],
+     "pos": [
+      0,
+      -4.6,
+      1.6
+     ],
+     "aim": [
+      0,
+      8,
+      2.0
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "W",
+     "hold": 0.4,
+     "drift": [
+      0.32,
+      -0.0,
+      0
+     ],
+     "lead": 0,
+     "word": "Sementara",
+     "shows": [
+      "mill"
+     ]
+    },
+    {
+     "at": 962,
+     "pos": [
+      -0.56,
+      -7.75,
+      1.6
+     ],
+     "aim": [
+      0,
+      8,
+      2.0
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "W",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      3.78,
+      -0.0,
+      0
+     ],
+     "shows": [
+      "mill"
+     ]
+    },
+    {
+     "at": 1007,
+     "pos": [
+      0.56,
+      -2.71,
+      1.6
+     ],
+     "aim": [
+      0,
+      8,
+      2.0
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "M",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      -3.78,
+      0.0,
+      0
+     ],
+     "shows": [
+      "mill"
+     ]
+    },
+    {
+     "at": [
+      "Manhattan",
+      1
+     ],
+     "pos": [
+      -0.6,
+      -1.6,
+      1.6
+     ],
+     "aim": [
+      -0.2,
+      2.0,
+      1.8
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      0.72,
+      -0.08,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "Manhattan",
+     "shows": [
+      "ams_sign"
+     ]
+    },
+    {
+     "at": [
+      "Nieuw",
+      1
+     ],
+     "pos": [
+      0.4,
+      -2.2,
+      1.5
+     ],
+     "aim": [
+      0.4,
+      0.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "W",
+     "hold": 0.3,
+     "drift": [
+      0.54,
+      -0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "Nieuw",
+     "shows": [
+      "inggris",
+      "flag_ams"
+     ]
+    },
+    {
+     "at": [
+      "merebutnya",
+      1
+     ],
+     "pos": [
+      -0.15000000000000002,
+      -0.7499999999999999,
+      1.55
+     ],
+     "aim": [
+      -0.4,
+      0.4,
+      1.55
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "C",
+     "hold": 0.3,
+     "drift": [
+      -0.138,
+      -0.03,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "merebutnya",
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t3_deal",
+   "place": "perjanjian",
+   "stations": [
+    {
+     "at": [
+      "Tahun",
+      2,
+      -6
+     ],
+     "pos": [
+      0,
+      -2.1,
+      1.5
+     ],
+     "aim": [
+      0,
+      0.6,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "W",
+     "hold": 0.4,
+     "drift": [
+      0.54,
+      -0.0,
+      0
+     ],
+     "lead": 0,
+     "word": "Tahun",
+     "shows": [
+      "inggris",
+      "map"
+     ]
+    },
+    {
+     "at": 1223,
+     "pos": [
+      -0.8,
+      -2.775,
+      1.5
+     ],
+     "aim": [
+      0,
+      0.6,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "W",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      0.81,
+      -0.0,
+      0
+     ],
+     "shows": [
+      "inggris",
+      "map"
+     ]
+    },
+    {
+     "at": [
+      "berdamai",
+      1
+     ],
+     "pos": [
+      0,
+      -1.6,
+      1.4
+     ],
+     "aim": [
+      0,
+      0.8,
+      1.25
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      -0.48,
+      0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "berdamai",
+     "shows": [
+      "inggris"
+     ]
+    },
+    {
+     "at": [
+      "kesepakatan",
+      1
+     ],
+     "pos": [
+      0,
+      -0.25,
+      1.8
+     ],
+     "aim": [
+      0,
+      1.0,
+      0.85
+     ],
+     "lens": 24,
+     "subject": "deeds",
+     "framing": "O",
+     "hold": 0.3,
+     "drift": [
+      0.25,
+      -0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "kesepakatan"
+    },
+    {
+     "at": [
+      "Run",
+      3
+     ],
+     "pos": [
+      -0.75,
+      -1.65,
+      1.45
+     ],
+     "aim": [
+      -0.75,
+      0.35,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      0.4,
+      -0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "Run"
+    },
+    {
+     "at": [
+      "Manhattan",
+      2
+     ],
+     "pos": [
+      0.75,
+      -1.65,
+      1.45
+     ],
+     "aim": [
+      0.75,
+      0.35,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "inggris",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      0.4,
+      -0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "Manhattan"
+    },
+    {
+     "at": [
+      "menang",
+      1
+     ],
+     "pos": [
+      -0.5,
+      -0.7999999999999999,
+      1.55
+     ],
+     "aim": [
+      -0.75,
+      0.35,
+      1.55
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "C",
+     "hold": 0.3,
+     "drift": [
+      -0.138,
+      -0.03,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "menang"
+    },
+    {
+     "at": [
+      "Pala",
+      3
+     ],
+     "pos": [
+      -0.4,
+      -2.1,
+      1.45
+     ],
+     "aim": [
+      -0.4,
+      0.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      -0.52,
+      0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "Pala",
+     "shows": [
+      "map"
+     ],
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t4_run",
+   "place": "run",
+   "stations": [
+    {
+     "at": [
+      "Tapi",
+      1,
+      -6
+     ],
+     "pos": [
+      -0.4,
+      -2.2,
+      1.5
+     ],
+     "aim": [
+      -0.4,
+      0.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "W",
+     "hold": 0.4,
+     "drift": [
+      -0.54,
+      0.0,
+      0
+     ],
+     "lead": 0,
+     "word": "Tapi",
+     "shows": [
+      "grove"
+     ]
+    },
+    {
+     "at": [
+      "ditanam",
+      1
+     ],
+     "pos": [
+      -2.4,
+      -2.2,
+      1.6
+     ],
+     "aim": [
+      -4.0,
+      4.0,
+      1.8
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "W",
+     "hold": 0.3,
+     "drift": [
+      0.7746,
+      0.1999,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "ditanam",
+     "shows": [
+      "grove",
+      "warga"
+     ]
+    },
+    {
+     "at": [
+      "jatuh",
+      1
+     ],
+     "pos": [
+      -0.45,
+      -0.7499999999999999,
+      1.55
+     ],
+     "aim": [
+      -0.2,
+      0.4,
+      1.55
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "C",
+     "hold": 0.3,
+     "drift": [
+      0.138,
+      -0.03,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "jatuh",
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t4b_run",
+   "place": "run",
+   "stations": [
+    {
+     "at": [
+      "Hari",
+      1,
+      -6
+     ],
+     "pos": [
+      -2.4,
+      -3.4,
+      1.5
+     ],
+     "aim": [
+      -3,
+      10,
+      1.7
+     ],
+     "lens": 24,
+     "subject": "warga",
+     "framing": "W",
+     "hold": 0.4,
+     "drift": [
+      -0.3197,
+      -0.0143,
+      0
+     ],
+     "lead": 0,
+     "word": "Hari"
+    },
+    {
+     "at": [
+      "sunyi",
+      1
+     ],
+     "pos": [
+      -3.6,
+      -1.0,
+      1.45
+     ],
+     "aim": [
+      -3.6,
+      1.0,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "warga",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      0.4,
+      -0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "sunyi",
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t5_ny",
+   "place": "newyork",
+   "stations": [
+    {
+     "at": [
+      "Dan",
+      4,
+      -6
+     ],
+     "pos": [
+      0,
+      -4.6,
+      0.9
+     ],
+     "aim": [
+      0,
+      8,
+      7.5
+     ],
+     "lens": 24,
+     "subject": "towers",
+     "framing": "W",
+     "hold": 0.4,
+     "drift": [
+      0.12,
+      0,
+      0
+     ],
+     "lead": 0,
+     "word": "Dan",
+     "shows": [
+      "belanda"
+     ]
+    },
+    {
+     "at": [
+      "Sekarang",
+      1
+     ],
+     "pos": [
+      -0.2,
+      -1.9,
+      1.45
+     ],
+     "aim": [
+      -0.2,
+      0.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      -0.48,
+      0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "Sekarang",
+     "shows": [
+      "ny_sign"
+     ]
+    },
+    {
+     "at": [
+      "New",
+      2
+     ],
+     "pos": [
+      0.04999999999999999,
+      -0.6499999999999999,
+      1.55
+     ],
+     "aim": [
+      -0.2,
+      0.5,
+      1.55
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "C",
+     "hold": 0.3,
+     "drift": [
+      0.138,
+      0.03,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "New"
+    },
+    {
+     "at": [
+      "York",
+      2,
+      24
+     ],
+     "pos": [
+      -0.2,
+      -1.8,
+      1.45
+     ],
+     "aim": [
+      -0.2,
+      0.5,
+      1.4
+     ],
+     "lens": 24,
+     "subject": "belanda",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      -0.46,
+      0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "York",
+     "creep": 0.0006
+    }
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "who": "inggris",
+   "at": 0,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": 0,
+   "place": "run",
+   "pos": [
+    -0.2,
+    0.4,
+    0
+   ],
+   "look": [
+    -0.2,
+    -6,
+    1.5
+   ],
+   "pose": "m:react/backaway",
+   "face": "k:shocked",
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": 14,
+   "pose": "m:idle/A",
+   "face": "k:slyWink"
+  },
+  {
+   "who": "courthope",
+   "at": 0,
+   "place": "run",
+   "pos": [
+    0.9,
+    0.6,
+    0
+   ],
+   "look": [
+    0.9,
+    -6,
+    1.5
+   ],
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "look_full": true
+  },
+  {
+   "who": "warga",
+   "at": 0,
+   "place": "run",
+   "pos": [
+    -3.6,
+    1.0,
+    0
+   ],
+   "look": [
+    -2.8,
+    2.0,
+    0.6
+   ],
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "look_full": true
+  },
+  {
+   "who": "warga",
+   "at": [
+    "pala",
+    1
+   ],
+   "look": "belanda",
+   "face": "k:happy",
+   "look_full": true
+  },
+  {
+   "who": "warga",
+   "at": [
+    "Banda",
+    1
+   ],
+   "look": [
+    3,
+    30,
+    2
+   ],
+   "face": "k:worried",
+   "look_full": true
+  },
+  {
+   "who": "warga",
+   "at": [
+    "mengepung",
+    1
+   ],
+   "face": "k:scared"
+  },
+  {
+   "who": "warga",
+   "at": [
+    "tewas",
+    1
+   ],
+   "look": [
+    3.2,
+    1.6,
+    0.6
+   ],
+   "face": "k:sad",
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": [
+    "New",
+    1
+   ],
+   "look": [
+    -0.2,
+    -6,
+    1.5
+   ],
+   "face": "k:slyWink",
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": [
+    "untung",
+    1
+   ],
+   "pose": "m:shrug/B",
+   "face": "k:smug"
+  },
+  {
+   "who": "belanda",
+   "at": [
+    "Tahun",
+    1
+   ],
+   "look": [
+    -5.5,
+    5.5,
+    2
+   ],
+   "pose": "point_out",
+   "face": "k:excited",
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": [
+    "tergila-gila",
+    1
+   ],
+   "look": [
+    -0.2,
+    -6,
+    1.5
+   ],
+   "pose": "m:react/idea",
+   "face": "k:excited",
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": [
+    "pala",
+    1
+   ],
+   "look": [
+    -1.3,
+    0.8,
+    1.6
+   ],
+   "pose": "m:idle/B",
+   "face": "k:happy",
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": [
+    "mahal",
+    1
+   ],
+   "look": [
+    -0.2,
+    -6,
+    1.5
+   ],
+   "pose": "m:react/backaway",
+   "face": "k:shocked",
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": [
+    "Banda",
+    1
+   ],
+   "look": [
+    3,
+    30,
+    2
+   ],
+   "pose": "point_out",
+   "face": "k:proud",
+   "look_full": true
+  },
+  {
+   "who": "courthope",
+   "at": [
+    "Banda",
+    1
+   ],
+   "look": [
+    3,
+    30,
+    2
+   ],
+   "face": "k:worried",
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": [
+    "Belanda",
+    1
+   ],
+   "look": "courthope",
+   "pose": "m:idle/A",
+   "face": "k:evil",
+   "look_full": true
+  },
+  {
+   "who": "courthope",
+   "at": [
+    "Kecuali",
+    1
+   ],
+   "look": [
+    0.9,
+    -6,
+    1.5
+   ],
+   "pose": "point_out",
+   "face": "k:proud",
+   "look_full": true
+  },
+  {
+   "who": "courthope",
+   "at": [
+    "Run",
+    1
+   ],
+   "look": [
+    -3.0,
+    -2.0,
+    1.5
+   ],
+   "face": "k:smug",
+   "look_full": true
+  },
+  {
+   "who": "courthope",
+   "at": [
+    "mengepung",
+    1
+   ],
+   "look": [
+    3,
+    30,
+    2
+   ],
+   "pose": "m:react/backaway",
+   "face": "k:scared",
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": [
+    "mengepung",
+    1
+   ],
+   "look": "courthope",
+   "face": "k:smirk",
+   "look_full": true
+  },
+  {
+   "who": "courthope",
+   "at": [
+    "Courthope",
+    1,
+    -14
+   ],
+   "look": [
+    0.9,
+    -6,
+    1.5
+   ],
+   "pose": "m:idle/B",
+   "face": "k:angry",
+   "look_full": true
+  },
+  {
+   "who": "courthope",
+   "at": [
+    "mati-matian",
+    1
+   ],
+   "pose": "m:react/stomp",
+   "face": "k:furious"
+  },
+  {
+   "who": "courthope",
+   "at": [
+    "tewas",
+    1
+   ],
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "courthope",
+   "at": 932,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "warga",
+   "at": 932,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": 932,
+   "place": "amsterdam",
+   "pos": [
+    -2.8,
+    0.2,
+    0
+   ],
+   "look": [
+    0,
+    3.4,
+    2.4
+   ],
+   "pose": "m:idle/A",
+   "face": "k:happy",
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": [
+    "dunia",
+    2
+   ],
+   "pos": [
+    -0.4,
+    0.4,
+    0
+   ],
+   "walk": true,
+   "walk_pose": "m:walk/D",
+   "look": [
+    -0.4,
+    -6,
+    1.5
+   ],
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": [
+    "Manhattan",
+    1
+   ],
+   "look": [
+    -0.4,
+    -6,
+    1.5
+   ],
+   "face": "k:proud",
+   "look_full": true
+  },
+  {
+   "who": "inggris",
+   "at": 932,
+   "place": "amsterdam",
+   "visible": true,
+   "pos": [
+    4.2,
+    0.3,
+    0
+   ],
+   "look": [
+    0,
+    3.4,
+    2.4
+   ],
+   "pose": "m:idle/A",
+   "face": "k:smirk",
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": [
+    "Nieuw",
+    1
+   ],
+   "look": [
+    0,
+    3.4,
+    2.4
+   ],
+   "pose": "point_out",
+   "face": "k:proud",
+   "look_full": true
+  },
+  {
+   "who": "inggris",
+   "at": [
+    "Namanya",
+    1
+   ],
+   "pos": [
+    1.1,
+    0.6,
+    0
+   ],
+   "walk": true,
+   "walk_pose": "m:walk/D",
+   "look": [
+    -0.4,
+    0.4,
+    1.5
+   ],
+   "look_full": true
+  },
+  {
+   "who": "inggris",
+   "at": [
+    "merebutnya",
+    1
+   ],
+   "look": "belanda",
+   "pose": "point_out",
+   "face": "k:evil",
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": [
+    "merebutnya",
+    1
+   ],
+   "look": "inggris",
+   "pose": "m:react/backaway",
+   "face": "k:scared",
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": 1193,
+   "place": "perjanjian",
+   "pos": [
+    -0.75,
+    0.35,
+    0
+   ],
+   "look": "inggris",
+   "pose": "m:idle/B",
+   "face": "k:concentrate",
+   "look_full": true
+  },
+  {
+   "who": "inggris",
+   "at": 1193,
+   "place": "perjanjian",
+   "pos": [
+    0.75,
+    0.35,
+    0
+   ],
+   "look": "belanda",
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": [
+    "berdamai",
+    1
+   ],
+   "face": "k:nervousSmile"
+  },
+  {
+   "who": "inggris",
+   "at": [
+    "berdamai",
+    1
+   ],
+   "face": "k:happy"
+  },
+  {
+   "who": "belanda",
+   "at": [
+    "kesepakatan",
+    1
+   ],
+   "look": [
+    0,
+    1.05,
+    0.85
+   ],
+   "pose": "m:react/idea",
+   "face": "k:slyWink",
+   "look_full": true
+  },
+  {
+   "who": "inggris",
+   "at": [
+    "kesepakatan",
+    1
+   ],
+   "look": [
+    0,
+    1.05,
+    0.85
+   ],
+   "pose": "m:shrug/A",
+   "face": "k:smirk",
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": [
+    "Run",
+    3
+   ],
+   "look": [
+    -0.75,
+    -6,
+    1.5
+   ],
+   "pose": "point_out",
+   "face": "k:smug",
+   "look_full": true
+  },
+  {
+   "who": "inggris",
+   "at": [
+    "Manhattan",
+    2
+   ],
+   "look": [
+    0.75,
+    -6,
+    1.5
+   ],
+   "pose": "m:shrug/B",
+   "face": "k:smirk",
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": [
+    "menang",
+    1
+   ],
+   "look": [
+    -0.75,
+    -6,
+    1.5
+   ],
+   "pose": "m:react/stomp",
+   "face": "k:happy",
+   "look_full": true
+  },
+  {
+   "who": "inggris",
+   "at": [
+    "menang",
+    1
+   ],
+   "look": "belanda",
+   "face": "k:slyWink",
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": [
+    "Pala",
+    3
+   ],
+   "look": [
+    0,
+    3.5,
+    1.6
+   ],
+   "pose": "m:idle/B",
+   "face": "k:proud",
+   "look_full": true
+  },
+  {
+   "who": "inggris",
+   "at": 1558,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": 1558,
+   "place": "run",
+   "pos": [
+    -0.2,
+    0.4,
+    0
+   ],
+   "look": [
+    -0.2,
+    -6,
+    1.5
+   ],
+   "pose": "m:idle/A",
+   "face": "k:smug",
+   "look_full": true
+  },
+  {
+   "who": "warga",
+   "at": 1558,
+   "place": "run",
+   "visible": true,
+   "pos": [
+    -3.6,
+    1.0,
+    0
+   ],
+   "look": [
+    -5.5,
+    5.5,
+    2
+   ],
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": [
+    "ditanam",
+    1
+   ],
+   "look": [
+    -5.5,
+    5.5,
+    2
+   ],
+   "pose": "m:react/backaway",
+   "face": "k:worried",
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": [
+    "jatuh",
+    1
+   ],
+   "look": [
+    -0.2,
+    -6,
+    1.5
+   ],
+   "pose": "m:react/stomp",
+   "face": "k:scared",
+   "look_full": true
+  },
+  {
+   "who": "warga",
+   "at": [
+    "ditanam",
+    1
+   ],
+   "face": "k:worried"
+  },
+  {
+   "who": "warga",
+   "at": [
+    "jatuh",
+    1
+   ],
+   "look": "belanda",
+   "face": "k:shocked",
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": 1683,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "warga",
+   "at": 1683,
+   "look": [
+    0,
+    30,
+    2
+   ],
+   "pose": "m:idle/B",
+   "face": "k:tired",
+   "look_full": true
+  },
+  {
+   "who": "warga",
+   "at": [
+    "sunyi",
+    1
+   ],
+   "look": [
+    -3.6,
+    -6,
+    1.5
+   ],
+   "face": "k:sad",
+   "look_full": true
+  },
+  {
+   "who": "warga",
+   "at": [
+    "ribu",
+    1
+   ],
+   "face": "k:tired"
+  },
+  {
+   "who": "warga",
+   "at": 1798,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": 1798,
+   "place": "newyork",
+   "visible": true,
+   "pos": [
+    -0.2,
+    0.5,
+    0
+   ],
+   "look": [
+    0,
+    8.5,
+    12
+   ],
+   "pose": "m:idle/A",
+   "face": "k:shocked",
+   "look_full": true
+  },
+  {
+   "who": "inggris",
+   "at": 1798,
+   "place": "newyork",
+   "visible": true,
+   "pos": [
+    1.3,
+    0.8,
+    0
+   ],
+   "look": [
+    1.3,
+    -6,
+    1.5
+   ],
+   "pose": "m:idle/B",
+   "face": "k:smug",
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": [
+    "Sekarang",
+    1
+   ],
+   "look": [
+    -0.2,
+    -6,
+    1.5
+   ],
+   "pose": "m:react/backaway",
+   "face": "k:nervous",
+   "look_full": true
+  },
+  {
+   "who": "inggris",
+   "at": [
+    "Sekarang",
+    1
+   ],
+   "look": "belanda",
+   "pose": "m:shrug/B",
+   "face": "k:slyWink",
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": [
+    "New",
+    2
+   ],
+   "look": [
+    -0.2,
+    -6,
+    1.5
+   ],
+   "pose": "m:react/stomp",
+   "face": "k:scared",
+   "look_full": true
+  },
+  {
+   "who": "belanda",
+   "at": [
+    "York",
+    2,
+    30
+   ],
+   "look": "inggris",
+   "pose": "m:react/idea",
+   "face": "k:nervousSmile",
+   "look_full": true
+  },
+  {
+   "who": "inggris",
+   "at": [
+    "York",
+    2,
+    30
+   ],
+   "look": "belanda",
+   "pose": "m:react/backaway",
+   "face": "k:smirk",
+   "look_full": true
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Bayangkan menukar New York dengan sebuah pulau kecil di Maluku.",
+   "words": [
+    0,
+    9
+   ],
+   "subject": "belanda"
+  },
+  {
+   "text": "Dan merasa untung.",
+   "words": [
+    10,
+    12
+   ],
+   "subject": "belanda"
+  },
+  {
+   "text": "Tahun 1600-an, bangsa Eropa tergila-gila pada satu rempah: pala.",
+   "words": [
+    13,
+    21
+   ],
+   "subject": "belanda"
+  },
+  {
+   "text": "Harganya lebih mahal dari emas.",
+   "words": [
+    22,
+    26
+   ],
+   "subject": "scale"
+  },
+  {
+   "text": "Dan pala hanya tumbuh di satu tempat di dunia: Kepulauan Banda.",
+   "words": [
+    27,
+    37
+   ],
+   "subject": "belanda"
+  },
+  {
+   "text": "Belanda menguasai hampir semuanya.",
+   "words": [
+    38,
+    41
+   ],
+   "subject": "ships"
+  },
+  {
+   "text": "Kecuali satu pulau mungil bernama Run, yang dipegang Inggris.",
+   "words": [
+    42,
+    50
+   ],
+   "subject": "courthope"
+  },
+  {
+   "text": "Belanda mengepung Run bertahun-tahun.",
+   "words": [
+    51,
+    54
+   ],
+   "subject": "ships"
+  },
+  {
+   "text": "Seorang kapten Inggris, Nathaniel Courthope, bertahan mati-matian, sampai dia tewas di sana.",
+   "words": [
+    55,
+    66
+   ],
+   "subject": "courthope"
+  },
+  {
+   "text": "Sementara itu, di belahan dunia lain, Belanda punya kota kecil di sebuah pulau bernama Manhattan.",
+   "words": [
+    67,
+    81
+   ],
+   "subject": "belanda"
+  },
+  {
+   "text": "Namanya Nieuw Amsterdam.",
+   "words": [
+    82,
+    84
+   ],
+   "subject": "ams_sign"
+  },
+  {
+   "text": "Inggris merebutnya.",
+   "words": [
+    85,
+    86
+   ],
+   "subject": "inggris"
+  },
+  {
+   "text": "Tahun 1667, kedua negara berdamai dan membuat kesepakatan.",
+   "words": [
+    87,
+    94
+   ],
+   "subject": "belanda"
+  },
+  {
+   "text": "Belanda boleh menyimpan Run.",
+   "words": [
+    95,
+    98
+   ],
+   "subject": "deeds"
+  },
+  {
+   "text": "Inggris boleh menyimpan Manhattan.",
+   "words": [
+    99,
+    102
+   ],
+   "subject": "belanda"
+  },
+  {
+   "text": "Belanda merasa menang besar.",
+   "words": [
+    103,
+    106
+   ],
+   "subject": "inggris"
+  },
+  {
+   "text": "Pala ada di tangan mereka.",
+   "words": [
+    107,
+    111
+   ],
+   "subject": "belanda"
+  },
+  {
+   "text": "Tapi lama-lama, pala bisa ditanam di tempat lain.",
+   "words": [
+    112,
+    119
+   ],
+   "subject": "belanda"
+  },
+  {
+   "text": "Harganya jatuh.",
+   "words": [
+    120,
+    121
+   ],
+   "subject": "grove"
+  },
+  {
+   "text": "Hari ini, Run masih pulau sunyi dengan beberapa ribu penduduk.",
+   "words": [
+    122,
+    131
+   ],
+   "subject": "belanda"
+  },
+  {
+   "text": "Dan Manhattan?",
+   "words": [
+    132,
+    133
+   ],
+   "subject": "warga"
+  },
+  {
+   "text": "Sekarang namanya New York.",
+   "words": [
+    134,
+    137
+   ],
+   "subject": "belanda"
+  }
+ ],
+ "fx": [
+  {
+   "at": [
+    "pala",
+    1
+   ],
+   "kind": "glow",
+   "on": "belanda"
+  },
+  {
+   "at": [
+    "emas",
+    1
+   ],
+   "kind": "glow",
+   "on": "belanda"
+  },
+  {
+   "at": [
+    "Banda",
+    1
+   ],
+   "kind": "glow",
+   "on": "belanda"
+  },
+  {
+   "at": [
+    "Run",
+    1
+   ],
+   "kind": "glow",
+   "on": "courthope"
+  },
+  {
+   "at": [
+    "Courthope",
+    1
+   ],
+   "kind": "glow",
+   "on": "courthope"
+  },
+  {
+   "at": [
+    "merebutnya",
+    1
+   ],
+   "kind": "stamp_stop",
+   "on": "inggris"
+  },
+  {
+   "at": [
+    "kesepakatan",
+    1
+   ],
+   "kind": "glow",
+   "on": "belanda"
+  },
+  {
+   "at": [
+    "menang",
+    1
+   ],
+   "kind": "glow",
+   "on": "belanda"
+  },
+  {
+   "at": [
+    "jatuh",
+    1
+   ],
+   "kind": "stamp_stop",
+   "on": "belanda"
+  },
+  {
+   "at": [
+    "York",
+    2
+   ],
+   "kind": "glow",
+   "on": "belanda"
+  }
+ ],
+ "moods": [
+  {
+   "at": [
+    "Bayangkan",
+    1
+   ],
+   "look": "gold"
+  },
+  {
+   "at": [
+    "Tahun",
+    1
+   ],
+   "look": "warm"
+  },
+  {
+   "at": [
+    "Belanda",
+    1
+   ],
+   "look": "cold"
+  },
+  {
+   "at": [
+    "mengepung",
+    1
+   ],
+   "look": "red"
+  },
+  {
+   "at": [
+    "tewas",
+    1
+   ],
+   "look": "dark"
+  },
+  {
+   "at": [
+    "Sementara",
+    1
+   ],
+   "look": "warm"
+  },
+  {
+   "at": [
+    "merebutnya",
+    1
+   ],
+   "look": "red"
+  },
+  {
+   "at": [
+    "Tahun",
+    2
+   ],
+   "look": "gold"
+  },
+  {
+   "at": [
+    "Tapi",
+    1
+   ],
+   "look": "cold"
+  },
+  {
+   "at": [
+    "Hari",
+    1
+   ],
+   "look": "blue"
+  },
+  {
+   "at": [
+    "Dan",
+    4
+   ],
+   "look": "gold"
+  }
+ ],
+ "kicks": [
+  {
+   "at": [
+    "mahal",
+    1
+   ],
+   "amp": 1.2
+  },
+  {
+   "at": [
+    "mengepung",
+    1
+   ],
+   "amp": 1.5
+  },
+  {
+   "at": [
+    "tewas",
+    1
+   ],
+   "amp": 1.2
+  },
+  {
+   "at": [
+    "merebutnya",
+    1
+   ],
+   "amp": 1.5
+  },
+  {
+   "at": [
+    "menang",
+    1
+   ],
+   "amp": 1.2
+  },
+  {
+   "at": [
+    "jatuh",
+    1
+   ],
+   "amp": 1.5
+  },
+  {
+   "at": [
+    "New",
+    2
+   ],
+   "amp": 1.4
+  },
+  {
+   "at": 0,
+   "amp": 1.4
+  }
+ ],
+ "sound": []
+}
