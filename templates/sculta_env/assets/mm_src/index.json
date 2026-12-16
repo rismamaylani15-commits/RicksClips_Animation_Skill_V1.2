@@ -74,5 +74,17 @@
  "mm_wall_brick": {
   "size": 1.8,
   "desc": "brick wall (own Material Maker graph)"
+ },
+ "mm_tiles_floor": {
+  "size": 1.2,
+  "desc": "square floor tiles with grout (own Material Maker graph)"
+ },
+ "mm_paving": {
+  "size": 1.6,
+  "desc": "herringbone paving stones (own Material Maker graph)"
+ },
+ "mm_planks": {
+  "size": 1.2,
+  "desc": "wooden boards with gaps (own Material Maker graph)"
  }
 }

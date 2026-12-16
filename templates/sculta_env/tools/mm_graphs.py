@@ -88,6 +88,21 @@ def wall(kind):
     p = g.add('fbm2', noise=2, scale_x=12, scale_y=12, folds=0, iterations=6, persistence=.5, offset=0); st = g.add('noise_anisotropic', scale_x=96, scale_y=3, smoothness=1, interpolation=1)
     h = p; al = g.mix(g.colorize(p, grad((0, '#cfc8ba'), (1, '#ece6da'))), g.colorize(st, grad((0, '#a49c8e'), (.3, '#ffffff'), (1, '#ffffff'))), None, 2, .45)   # plaster with water streaks running down
     return g.finish(h, al, g.colorize(h, grad((0, '#f0f0f0'), (1, '#e0e0e0'))), FLAT(g, '#000000'), normal=.3)
+def pattern(kind):   # 2026-12-18: tiles, paving and boards (the patterned relief kinds) as Material Maker bricks graphs
+    g = G()
+    if kind == 'tiles':
+        br = g.add('bricks', pattern=0, repeat=1, rows=4, columns=4, row_offset=0, mortar=.035, bevel=.08, round=.02, corner=.05); v = g.add('perlin', scale_x=24, scale_y=24, iterations=3, persistence=.5)
+        h = g.mix(br, v, None, 4, .08); al = g.mix(g.colorize(br, grad((0, '#8a8478'), (.2, '#e4ded2'), (1, '#f2ede4')), 0), g.colorize(v, grad((0, '#c8c4bc'), (1, '#ffffff'))), None, 2, .35)
+        return g.finish(h, al, g.colorize(br, grad((0, '#e8e8e8'), (.2, '#5a5a5a'), (1, '#4a4a4a'))), FLAT(g, '#000000'), normal=.6)
+    if kind == 'paving':
+        br = g.add('bricks', pattern=2, repeat=1, rows=8, columns=4, row_offset=.5, mortar=.05, bevel=.15, round=.05, corner=.1); v = g.add('fbm2', noise=2, scale_x=10, scale_y=10, folds=0, iterations=5, persistence=.55, offset=0)
+        h = g.mix(br, v, None, 4, .3); al = g.mix(g.colorize(br, grad((0, '#5a564e'), (.2, '#9a948a'), (1, '#b2aca0')), 0), g.colorize(v, grad((0, '#7a766e'), (1, '#ffffff'))), None, 2, .5)
+        return g.finish(h, al, g.colorize(h, grad((0, '#f4f4f4'), (1, '#d0d0d0'))), FLAT(g, '#000000'), normal=.9)
+    br = g.add('bricks', pattern=0, repeat=1, rows=6, columns=1, row_offset=.5, mortar=.012, bevel=.03, round=0, corner=0)   # boards: long planks with thin gaps
+    grain = g.add('noise_anisotropic', scale_x=3, scale_y=160, smoothness=1, interpolation=1); wob = g.add('perlin', scale_x=2, scale_y=6, iterations=4, persistence=.55)
+    w = g.add('warp', mode=0, amount=.12, eps=.05); g.link(grain, 0, w, 0); g.link(wob, 0, w, 1)
+    h = g.mix(br, w, None, 2, .35); al = g.mix(g.colorize(br, grad((0, '#2a1e14'), (.1, '#8a6440'), (1, '#9a7450')), 0), g.colorize(w, grad((0, '#6a5a4a'), (1, '#ffffff'))), None, 2, .55)
+    return g.finish(h, al, g.colorize(h, grad((0, '#d8d8d8'), (1, '#a8a8a8'))), FLAT(g, '#000000'), normal=.7)
 LIST = {   # set: (graph, metres per tile, description)
   'mm_wood_new': (lambda: wood(False), 1.2, 'new planed wood'), 'mm_wood_old': (lambda: wood(True), 1.2, 'old weathered wood, cracks and grime'),
   'mm_concrete': (lambda: concrete(), 3.0, 'concrete, pits'), 'mm_concrete_dirty': (lambda: concrete(dirty=True), 3.0, 'dirty concrete'), 'mm_concrete_wet': (lambda: concrete(wet=True), 3.0, 'wet concrete'),
@@ -96,6 +111,7 @@ LIST = {   # set: (graph, metres per tile, description)
   'mm_steel': (lambda: steel(), 1.0, 'brushed steel'), 'mm_steel_dirty': (lambda: steel(dirty=True), 1.0, 'dirty steel'), 'mm_rust': (lambda: steel(rust=.55), 1.2, 'rusted steel'),
   'mm_glass': (glass, 1.5, 'glass with faint smudges'), 'mm_earth': (lambda: earth(), 3.0, 'earth with pebbles'), 'mm_earth_wet': (lambda: earth(True), 3.0, 'wet earth, mud'),
   'mm_grass_plain': (grass, 2.0, 'grass'), 'mm_fabric': (fabric, .4, 'woven cloth'), 'mm_wall_plaster': (lambda: wall('plaster'), 2.5, 'plastered wall with streaks'), 'mm_wall_brick': (lambda: wall('brick'), 1.8, 'brick wall'),
+  'mm_tiles_floor': (lambda: pattern('tiles'), 1.2, 'square floor tiles with grout'), 'mm_paving': (lambda: pattern('paving'), 1.6, 'herringbone paving stones'), 'mm_planks': (lambda: pattern('planks'), 1.2, 'wooden boards with gaps'),
 }
 os.makedirs(OUT, exist_ok=True); idx = {}
 for name, (fn, size, desc) in LIST.items():

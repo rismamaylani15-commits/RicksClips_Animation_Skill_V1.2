@@ -190,7 +190,7 @@ vec2 mcUV(){ vec3 a = abs(normalize(cross(dFdx(vMacroW), dFdy(vMacroW)))); retur
     // the new real size; scale 1.4 on a cobble = exactly the default. opts.size = absolute metres per repeat (wins).
     const LEGACY = { leaves: 1.4, rock: 1.6, asphalt: 4, paving: 1.2, sand: 4, cobble: 1.4, stone: 3.2, brick: 1.6, tile: 1.8, wood: 2.4, bark: 1.0, grass: 2.5, mud: 3, plaster: 3, concrete: 3, paint: 2.5, wallpaper: 1.6, carpet: 1.2, parquet: 1.8, metalsheet: 1.6 }, REAL = { ...LEGACY, cobble: 1.8, stone: 2.0, brick: .92 }, lg = LEGACY[kind] || 2;
     m.userData.k3scale = opts.size ?? (REAL[kind] || 2) * (opts.scale ?? lg) / lg;
-    m.userData.k3kind = kind; used.relief.push(m); return m; }
+    m.userData.k3kind = kind; m.userData.k3color = colorHex; used.relief.push(m); return m; }
 
   // ---- pbr metal ----
   function metalMaps(kind, P, seed) {

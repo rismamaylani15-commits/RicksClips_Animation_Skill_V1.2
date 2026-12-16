@@ -38,21 +38,25 @@ export function horizon(THREE, scene, o = {}) {
   // at 180 m out of the set; never below 0, so nothing the set or the far world stands on is buried. o.relief = false turns it off, a number scales it.
   const AMP = (o.relief === false ? 0 : (o.relief ?? 1)) * ({ city: 1.5, town: 2.5, houses: 4, village: 4, fields: 7, hills: 9, forest: 8, mountains: 14, desert: 6, snow: 8, sea: 3, beach: 3 }[kind] ?? 6);
   const FN = new FastNoiseLite((o.seed ?? 7) * 131); FN.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2); FN.SetFractalType(FastNoiseLite.FractalType.FBm); FN.SetFractalOctaves(4); FN.SetFrequency(.006);
+  const FW = new FastNoiseLite((o.seed ?? 7) * 17 + 3); FW.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2); FW.SetFrequency(.003);   // domain warp (by hand: the JS DomainWrap is broken)
+  const FC = new FastNoiseLite((o.seed ?? 7) * 29 + 5); FC.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2S); FC.SetFractalType(FastNoiseLite.FractalType.FBm); FC.SetFractalOctaves(3); FC.SetFrequency(.02);   // colour patches: dry, lush, bare
   const H = (x, y) => { if (!AMP) return 0; const d = Math.max(set[0] - x, x - set[2], set[1] - y, y - set[3], 0), r = Math.min(1, Math.max(0, (d - 30) / 150)), ramp = r * r * (3 - 2 * r);
     const road = roads.length ? Math.min(...roads.map(rd => Math.max(rd.band[0] - y, y - rd.band[1], 0))) : 1e9, rf = Math.min(1, Math.max(0, (road - 6) / 40)), sea = o.seaY != null ? Math.min(1, Math.max(0, (o.seaY - y - 4) / 60)) : 1;
-    return ramp * rf * sea * AMP * (FN.GetNoise(x, y) * .5 + .55); };
+    return ramp * rf * sea * AMP * (FN.GetNoise(x + 60 * FW.GetNoise(x, y), y + 60 * FW.GetNoise(y + 913, x - 377)) * .5 + .55); };
+  const tone = (x, y) => .8 + .32 * (FC.GetNoise(x, y) * .5 + .5);   // far ground brightness patch, 0.8-1.12
   g.userData.heightAt = H;
   const onRoad = (y, m = 0) => roads.some(r => y > r.band[0] - m && y < r.band[1] + m);
   let gcol = o.col; if (!gcol) { let best = 0; scene.traverse(m => { if (m.isMesh && m.name === 'ground' && m.material && m.material.color) { const bx = new THREE.Box3().setFromObject(m), a = (bx.max.x - bx.min.x) * (bx.max.z - bx.min.z); if (a > best) { best = a; gcol = '#' + m.material.color.getHexString(); } } }); }
   if (!gcol || gcol === '#ffffff') gcol = GROUND[kind] || GROUND.fields;
   const flat = c => new THREE.MeshStandardMaterial({ color: c, roughness: .95, metalness: 0 });
   // 1. GROUND to the edge: rectangles around the set, cut along every road (the road itself runs on), plus a deep under-sheet for any hole
-  const ys = [-reach, reach, cy0, cy1, ...roads.flatMap(r => r.band), ...(o.seaY != null ? [o.seaY] : [])].filter(v => v >= -reach && v <= reach).sort((a, b) => a - b), gm = flat(gcol), seaY = o.seaY;
+  const ys = [-reach, reach, cy0, cy1, ...roads.flatMap(r => r.band), ...(o.seaY != null ? [o.seaY] : [])].filter(v => v >= -reach && v <= reach).sort((a, b) => a - b), gm = flat(gcol), seaY = o.seaY; gm.vertexColors = true;
   const sea = new THREE.MeshStandardMaterial({ color: '#2f7f99', roughness: .12, metalness: .05 });
   for (let i = 0; i < ys.length - 1; i++) { const y0 = ys[i], y1 = ys[i + 1]; if (y1 - y0 < .01) continue; const ym = (y0 + y1) / 2; if (onRoad(ym) || (seaY != null && ym > seaY)) continue;
     const xs = ym > cy0 && ym < cy1 ? [[-reach, cx0], [cx1, reach]] : [[-reach, reach]];
-    for (const [x0, x1] of xs) { const sx = Math.min(140, Math.ceil((x1 - x0) / 10)), sy = Math.min(140, Math.ceil((y1 - y0) / 10)), pg = new THREE.PlaneGeometry(x1 - x0, y1 - y0, AMP ? sx : 1, AMP ? sy : 1);
-      if (AMP) { const P = pg.attributes.position, ccx = (x0 + x1) / 2; for (let i = 0; i < P.count; i++) P.setZ(i, H(ccx + P.getX(i), ym + P.getY(i))); pg.computeVertexNormals(); }
+    for (const [x0, x1] of xs) { const sx = Math.min(140, Math.ceil((x1 - x0) / 10)), sy = Math.min(140, Math.ceil((y1 - y0) / 10)), pg = new THREE.PlaneGeometry(x1 - x0, y1 - y0, sx, sy);
+      { const P = pg.attributes.position, ccx = (x0 + x1) / 2, C = new Float32Array(P.count * 3); for (let i = 0; i < P.count; i++) { const wx = ccx + P.getX(i), wy = ym + P.getY(i), t = tone(wx, wy); P.setZ(i, H(wx, wy)); C[i * 3] = t; C[i * 3 + 1] = t * (1.02 - .06 * (t - .8)); C[i * 3 + 2] = t * .96; }
+        pg.setAttribute('color', new THREE.BufferAttribute(C, 3)); pg.computeVertexNormals(); }
       const pl = new THREE.Mesh(pg, gm); pl.rotation.x = -Math.PI / 2; pl.position.copy(B2T(THREE, [(x0 + x1) / 2, ym, -.005])); pl.name = 'horizon_ground'; pl.userData.role = 'ground'; pl.receiveShadow = true; g.add(pl); } }
   if (seaY != null) { const sp = new THREE.Mesh(new THREE.PlaneGeometry(2 * reach, reach - seaY), sea); sp.rotation.x = -Math.PI / 2; sp.position.copy(B2T(THREE, [0, (seaY + reach) / 2, .03])); sp.name = 'horizon_sea'; sp.userData.role = 'water'; sp.receiveShadow = true; g.add(sp); }   // the open sea from the shore to the sky
   const under = new THREE.Mesh(new THREE.CircleGeometry(reach, 64), flat(gcol)); under.rotation.x = -Math.PI / 2; under.position.y = -.4; under.name = 'horizon_under'; under.userData.role = 'ground'; g.add(under);
