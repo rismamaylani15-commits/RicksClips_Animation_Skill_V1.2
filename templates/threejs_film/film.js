@@ -85,13 +85,13 @@ function tweenedB(who, f) {
                   [18, -.08, .14, .16], [21, -.04, .06, .08], [23, .16, -.1, -.03], [26, .04, -.02, 0], [30, 0, 0, 0]];
     const key = d => { for (let i = 1; i < BALL.length; i++) if (d <= BALL[i][0]) { const [a0, ...p] = BALL[i - 1], [a1, ...q] = BALL[i], u = (d - a0) / (a1 - a0), w = u * u * (3 - 2 * u); return p.map((v, j) => v + (q[j] - v) * w); } return [0, 0, 0]; };
     const ball = (lag, sc) => { const ev = evs.filter(e => e[0] <= f - lag && f - lag - e[0] < 30).sort((a, b) => b[0] - a[0])[0]; if (!ev) return null;
-      // CB 2026-12-17: head and belly the same, about 35 % ('Kurangi efek bola memantul ... samakan ... sekitar 35%')
+      // CB 2026-12-17: head and belly the same, 30 % for every character ('Buat Efek pantulan untuk semua karakter menjadi 30%')
       const k = ev[1] * Math.min(PK, 3) * sc; return key(f - lag - ev[0]).map(v => Math.round(v * k * 100) / 100).join(','); };
-    const hb = ball(0, .35), bb = ball(2, .35); if (hb) out.pop = hb; if (bb) out.pb = bb;
+    const hb = ball(0, .3), bb = ball(2, .3); if (hb) out.pop = hb; if (bb) out.pb = bb;
     // WALKING (CB 2026-12-16): every footfall bounces the head too, the same ball squeezed into one step (cut with the rest on 2026-12-17).
     // shortcut: the step length is walk/D's (0.55 s, 167 card px/s; legacy walks use their move time), add others when they get a speed
     if (!hb && /walk/.test(out.pose || '')) { const t = out.wd != null ? out.wd / (92 / .55) : (out.mt || f / R.fps), u = (t % .55) / .55;
-      out.pop = key(u * 30).map(v => Math.round(v * .21 * Math.min(PK, 3) * 100) / 100).join(','); if (!bb) out.pb = out.pop; }
+      out.pop = key(u * 30).map(v => Math.round(v * .18 * Math.min(PK, 3) * 100) / 100).join(','); if (!bb) out.pb = out.pop; }
   }
   // kit_patch FACE-CHANGE ACCENT (reference study 2026-12-15): on every face change the head snaps to a new tilt in 2-3 f with a small
   // overshoot and HOLDS it till the next change, the head dips a few px, and the body leans 1-2 deg two frames later, then settles.
