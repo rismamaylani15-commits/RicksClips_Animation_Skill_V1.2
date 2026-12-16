@@ -1,10 +1,10 @@
 import { track, blinkAt, reachDrop, cycle } from '../rig.mjs';
 const sin = Math.sin, PI = Math.PI;
-// A CHIN SCRATCH: hand on the chin, eyes up, foot taps, then the idea lands (pops up on the toes, finger up)
+// A CHIN SCRATCH: hand on the chin (found from the head size, so a big or low head gets it on its chin, not its nose), eyes up, foot taps, then the idea lands (pops up on the toes, finger up)
 function chin(t0, ch) {
   const t = t0 % 5, idea = track([[0, 0], [3.2, 0], [3.35, 1, 'back'], [4.6, 1], [4.9, 0]], t), tap = Math.max(0, sin(2 * PI * t * 2)) * (1 - idea);
   const P = { view: '34', dir: 1, x: 0, y: -30 * idea, feet: [{ x: -30, lift: 30 * idea }, { x: 42, lift: 30 * idea + 4 * tap, toe: 22 * tap }],
-    hands: [{ f: .2, d: .6 }, idea > .5 ? { f: .3, d: -.95, over: true, bow: .2 } : { lx: 30, ly: 300 + 4 * sin(t * 12), over: true }], head: -8 * (1 - idea) + 3 * sin(t * 1.5), face: idea > .5 ? 'k:happy' : 'k:skeptical' };
+    hands: [{ f: .2, d: .6 }, idea > .5 ? { f: .3, d: -.95, over: true, bow: .2 } : { lx: 30, ly: (ch && ch.hy != null ? ch.hy + 100 * ch.K * .74 : 300) + 4 * sin(t * 12), over: true }], head: -8 * (1 - idea) + 3 * sin(t * 1.5), face: idea > .5 ? 'k:happy' : 'k:skeptical' };
   return { ...P, cam: 0, camY: -320 };
 }
 // B PACING: walks back and forth, hands behind the back, head down thinking, turns at each end
