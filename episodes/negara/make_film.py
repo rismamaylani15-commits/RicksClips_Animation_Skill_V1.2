@@ -22,7 +22,7 @@ FACE = lambda x, y, hz=1.5, side=0.0: ([x + side, y - 1.15, hz], [x, y, hz])    
 LOW = lambda x, y, hz=1.0: ([x + .3, y - 1.6, .55], [x, y, hz])                   # a low hero angle
 LEO, FLAG, ROT, BOOTH, CANNON, SALE = [0.5, 0.4, 0], [1.4, 1.3, 0], [-1.6, 1.3, 0.5], [4.6, 0.7, 1.0], [2.8, 0.2, 0.5], [-1.6, 0.2, 1.0]
 PRINCE_BOOTH, PRINCE_WAR, PAJAK = [3.7, 0.55, 0], [2.3, 0.5, 0], [-0.5, 0.4, 0]
-DESK_L, OFFICIAL, THRONE = [-0.6, 0.4, 0], [0.6, 1.8, 0], [0, 1.25, 0]
+DESK_L, OFFICIAL, THRONE = [-0.6, 0.4, 0], [0.6, 1.8, 0], [0, 1.0, 0]
 END_CAM = ([-0.5, -1.7, 1.45], [-0.5, 0.4, 1.35])
 takes = [
   {"id": "t1_farm", "place": "ladang", "stations": [   # the most exciting moment first: the flag slams in, dust and coins fly; then the farm in 1969

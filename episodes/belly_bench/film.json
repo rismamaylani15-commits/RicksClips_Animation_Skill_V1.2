@@ -340,17 +340,17 @@
   {
    "who": "gendut",
    "at": 30,
-   "face": "k:surprised"
+   "face": "k:furious"
   },
   {
    "who": "gendut",
    "at": 75,
-   "face": "k:happy"
+   "face": "k:angry"
   },
   {
    "who": "gendut",
    "at": 120,
-   "face": "k:smug"
+   "face": "k:happy"
   }
  ],
  "sentences": [],
