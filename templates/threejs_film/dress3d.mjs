@@ -102,7 +102,7 @@ export function makeGroundDetail(THREE, scene, B2T, { outdoor = true, seed = 1, 
        ['stone', 18, new THREE.DodecahedronGeometry(1, 0), [.07, .18], ['#8f8a80', '#76716a', '#a59e90'], [1, .5, .8]],
        ['twig', 14, new THREE.CylinderGeometry(.006, .009, 1, 5), [.15, .35], ['#5a3f2a', '#6e4e34', '#4a3424'], 'twig'],
        ['leaf', 16, new THREE.CircleGeometry(1, 6), [.035, .06], ['#8a6a2a', '#a8842e', '#6e7a3a', '#9a5a2a'], 'flat'],
-       ['can', 8, new THREE.CylinderGeometry(.33, .33, 1, 10), [.1, .12], ['#c0392b', '#b8bcc0', '#2f8a4a', '#e0b43a'], 'twig'],
+       ['can', 8, new THREE.CylinderGeometry(.033, .033, 1, 10), [.1, .12], ['#c0392b', '#b8bcc0', '#2f8a4a', '#e0b43a'], 'twig'],
        ['wrapper', 10, new THREE.PlaneGeometry(1, .7), [.06, .1], ['#e8e2d6', '#d84a3a', '#3a6ad0', '#f2c230'], 'flat'],
        ['crack', 12, new THREE.PlaneGeometry(.06, 1), [.25, .6], ['#3a2e24', '#2e261f'], 'crack']]
     : [['scrap', 16, new THREE.PlaneGeometry(1, 1.3), [.06, .11], ['#fbf6e8', '#f0e8d4', '#e8eef8'], 'flat'],

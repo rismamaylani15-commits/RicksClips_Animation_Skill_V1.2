@@ -10,7 +10,8 @@ import { initPuppets, svgFor, stateKey, metrics, CARD, moveHands, moveFeet, pose
 import { lieOf } from './poses.mjs';
 import { lieLayout, placeLying } from './lie_cam.mjs';
 import { kit3dFlags, makeKit3d } from './look3d.mjs';
-import { micro, blinkStarts, body, arms } from './micro.mjs';   // 2026-12-15 phase 1 micro animation: eyes, brows, head drift and blinks
+import { micro, blinkStarts, body, arms } from './micro.mjs';
+import { makeHorizon } from './horizon.mjs';   // 2026-12-16: ground, roads and a far background to the horizon   // 2026-12-15 phase 1 micro animation: eyes, brows, head drift and blinks
 import { makeDress, countDressing, makeGroundDetail } from './dress3d.mjs';   // 2026-12-15: ctx.dress (props) + the dressing gate (60 things, 15 kinds per place)
 
 let MOTION = null;
@@ -431,6 +432,9 @@ window.setup = async (cfg) => {
     R.places[name] = { scene, L, set, update: k3.finish(renderer, built.update), anchors: built.anchors || {} };
     // DRESSING GATE (CB_RULES 11i): no empty background. At least 60 things of 15 kinds in every place (film.json places.<name>.dressing_min = [things, kinds] for a place that must stay bare, with its reason in PICTURE_PLAN.md)
     // GROUND DETAIL (default): 60+ small things on the floor (pebbles, stones, twigs, leaves outdoors; scraps, caps, screws, crumbs, coins indoors)
+    // HORIZON (CB 2026-12-16): outdoors the ground and roads run on to the horizon and the place's far background (places.<p>.far) fades into the sky
+    if (!/interior/.test(pl.light || '') && pl.far !== false) { makeHorizon(THREE, scene, { B2T: ctx.B2T, kinds: pl.far || ['hills', 'forest'], seed: [...name].reduce((h, ch) => h + ch.charCodeAt(0), 7) });
+      if (scene.fog) { scene.fog.near = Math.max(scene.fog.near, 40); scene.fog.far = 380; } }
     // CB 2026-12-16: every place holds 80 to 720 things, pebbles, stones, leaves, twigs, trash and cracks included; puddles when it rains
     if (pl.ground_detail !== false) makeGroundDetail(THREE, scene, ctx.B2T, { outdoor: !/interior/.test(pl.light || ''), seed: [...name].reduce((h, ch) => h + ch.charCodeAt(0), 0), rain: /rain/.test(pl.weather || film.weather || '') });
     { const d = countDressing(scene), min = pl.dressing_min || film.dressing_min || [80, 15], max = pl.dressing_max || film.dressing_max || 720; R.places[name].dressing = { ...d, min, max, ok: d.things >= min[0] && d.things <= max && d.kinds >= min[1] && (pl.ground_detail === false || d.ground >= 60) }; }
