@@ -76,9 +76,14 @@ function tweenedB(who, f) {
     // CB 2026-12-16: a real bouncing ball, big enough to read in a moving shot: squash about +25 % wide, stretch about +15 % tall,
     // two smaller bounces, at rest in 18 f. The belly of a big-bellied character bounces the same way 2 frames later (out.pb).
     const evs = [...(FC || []).map(c => [c.f0, 1]), ...blinkStarts(who, R.fps).map(b => [b, .6])];
-    const ball = lag => { const ev = evs.filter(e => e[0] <= f - lag && f - lag - e[0] < 18).sort((a, b) => b[0] - a[0])[0]; if (!ev) return null;
-      const d = f - lag - ev[0], k = ev[1] * Math.min(PK, 3), size = .14 * Math.exp(-d / 5.5) * Math.sin(Math.PI * (d + 1) / 4.5), sq = .3 * Math.exp(-d / 4.5) * Math.cos(Math.PI * d / 3.5);   // 2026-12-16 CB: bigger, it must read
-      return [(size + sq) * k, (size - sq) * k].map(v => Math.round(v * 100) / 100).join(','); };
+    // CB 2026-12-16 "benar-benar terlihat": a real ball bounce in held key poses, 1 s long, so every phase is on screen long enough
+    // to read: hop up stretched, fall, a big squash held 4 f, a smaller hop, a small squash, settle. Keys: [frame, sx, sy, hop]
+    // (sx, sy head scale offsets; hop in head radii, + = up). Smoothstep between keys.
+    const BALL = [[0, 0, 0, 0], [3, -.12, .22, .22], [6, -.14, .26, .38], [9, -.06, .12, .12], [11, .38, -.26, -.1], [15, .36, -.24, -.08],
+                  [18, -.08, .14, .16], [21, -.04, .06, .08], [23, .16, -.1, -.03], [26, .04, -.02, 0], [30, 0, 0, 0]];
+    const key = d => { for (let i = 1; i < BALL.length; i++) if (d <= BALL[i][0]) { const [a0, ...p] = BALL[i - 1], [a1, ...q] = BALL[i], u = (d - a0) / (a1 - a0), w = u * u * (3 - 2 * u); return p.map((v, j) => v + (q[j] - v) * w); } return [0, 0, 0]; };
+    const ball = lag => { const ev = evs.filter(e => e[0] <= f - lag && f - lag - e[0] < 30).sort((a, b) => b[0] - a[0])[0]; if (!ev) return null;
+      const k = ev[1] * Math.min(PK, 3); return key(f - lag - ev[0]).map(v => Math.round(v * k * 100) / 100).join(','); };
     const hb = ball(0), bb = ball(2); if (hb) out.pop = hb; if (bb) out.pb = bb;
   }
   // kit_patch FACE-CHANGE ACCENT (reference study 2026-12-15): on every face change the head snaps to a new tilt in 2-3 f with a small
