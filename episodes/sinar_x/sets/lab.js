@@ -38,7 +38,7 @@ export function build(THREE, scene, film, ctx) {
   box('tray', 'wood', .4, .3, .03, [-.2, 1.3, .94], '#6a4a2a'); cyl('cup', 'cloth', .04, .04, .09, [-.12, 1.25, .97], '#e8e2d6'); box('bread', 'cloth', .16, .09, .07, [-.28, 1.32, .97], '#c8964a');
   for (const xx of [-.6, 1.0]) { cyl('candle_stand', 'metal', .04, .06, .2, [xx, 1.6, .94], brass); cyl('candle', 'cloth', .02, .02, .12, [xx, 1.6, 1.14], '#f6efe0'); }
   K.sign('sign_lab', [-2.0, Bk - .08, 2.3], 1.6, .4, [['PHYSIKALISCHES INSTITUT', '#e0c070', 40]], { post: false, bg: '#2a1c12' });
-  const keep = [[0, .4, 1.6], [-1.6, 1.4, 1.0], [2.2, 1.6, .6], [.6, 1.4, .7], [0, -2.5, 2.2], [3.2, 3.0, .8]];
+  const keep = [[0, .4, 1.6], [-1.6, 1.4, 1.0], [2.2, 1.6, .6], [.6, 1.4, .7], [0, -2.5, 2.2], [3.2, 3.0, .8], [1.6, 1.8, .8], [2.0, .3, .9], [2.1, -1.1, .8], [3.0, 2.3, .8], [3.5, 1.3, 1.0]];   /* Bertha's mark and the camera lane to it */
   D.scatter({ area: [-4.4, -1.4, -2.4, 3.2], n: 9, kinds: ['shelf', 'books', 'boxes', 'jar', 'bottles', 'stool', 'crate', 'lantern', 'basket'], seed: 21, avoid: keep, gap: .6 });
   D.scatter({ area: [1.4, -1.4, 4.4, 2.6], n: 9, kinds: ['shelf', 'books', 'jar', 'bottles', 'stool', 'boxes', 'chair', 'crate', 'lantern'], seed: 22, avoid: keep, gap: .6 });
   D.scatter({ area: [-3.6, -6, 3.6, -4.2], n: 10, kinds: ['chair', 'table', 'books', 'boxes', 'shelf', 'jar', 'rug', 'lantern', 'stool', 'crate'], seed: 23, gap: 1.0 });

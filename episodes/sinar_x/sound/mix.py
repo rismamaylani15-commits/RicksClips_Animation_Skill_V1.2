@@ -22,12 +22,12 @@ cues = [  # (file, seconds, gain dB)
   ("hit_drop.wav", t("menolak"), -8), ("paper_rip.wav", t("mematenkan"), -8), ("quill_write.wav", t("Katanya"), -14),
   ("applause_audience.wav", t("semua"), -10), ("crowd_cheer.wav", t("orang"), -14), ("slam_title.wav", t("orang", 1, .35), -8)] + [("whoosh_airy.wav", s, -18) for s in sorted(set(whips + cuts))]
 END = at_s(F["end"])
-args = ["ffmpeg", "-y", "-v", "error", "-i", "../voice/voice.wav", "-i", "music_sinar.wav"] + sum([["-stream_loop", "-1", "-i", "laser_beam.wav"] for _ in hums], []) + sum([["-i", f] for f, _, _ in cues], [])
+args = ["ffmpeg", "-y", "-v", "error", "-i", "../voice/voice.wav", "-i", "music_sinar.wav"] + sum([["-i", "tube_hum.wav"] for _ in hums], []) + sum([["-i", f] for f, _, _ in cues], [])
 pad = END - W[-1]["e"] + .2
 fl = [f"[0:a]aformat=sample_rates=44100:channel_layouts=mono,apad=pad_dur={pad:.2f}[v]",
       "[1:a]aformat=sample_rates=44100:channel_layouts=mono,volume=-14dB[m]"]
 for i, (a, b) in enumerate(hums):   # the tube hums low and dark while it is on
-    fl.append(f"[{2 + i}:a]aformat=sample_rates=44100:channel_layouts=mono,atrim=0:{b - a:.2f},lowpass=f=1800,volume=-24dB,afade=t=in:d=0.3,afade=t=out:st={b - a - .4:.2f}:d=0.4,adelay={int(a * 1000)}[h{i}]")
+    fl.append(f"[{2 + i}:a]aformat=sample_rates=44100:channel_layouts=mono,atrim=0:{b - a:.2f},volume=-22dB,afade=t=in:d=0.3,afade=t=out:st={b - a - .4:.2f}:d=0.4,adelay={int(a * 1000)}[h{i}]")
 o = 2 + len(hums)
 for i, (f, s0, g) in enumerate(cues):
     fl.append(f"[{i + o}:a]aformat=sample_rates=44100:channel_layouts=mono,volume={g}dB,adelay={int(max(0, s0) * 1000)}[c{i}]")

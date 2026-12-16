@@ -21,19 +21,19 @@ wide = lambda x, y=0.4, back=3.2, z=1.35: ([x, y - min(back, 2.7), max(z, 1.3)],
 FACE = lambda x, y, hz=1.5, side=0.0: ([x + side, y - 1.9, hz], [x, y, hz - .05])
 LOW = lambda x, y, hz=1.0: ([x + .3, y - 1.6, .55], [x, y, hz])
 # marks (plan metres; the camera looks along +Y). Lab: bench x -2.8..-.4 y 1.4, plate table x .6, screen x 2.2 y 1.6, light box x 3.2 y 3.4
-RON_BENCH, RON_MID, RON_PLATE, BER_X, BER_PLATE = [-1.4, 0.55, 0], [-0.2, 0.45, 0], [-0.2, 0.9, 0], [1.9, 2.4, 0], [0.75, 1.95, 0]
+RON_BENCH, RON_MID, RON_PLATE, BER_X, BER_PLATE = [-1.4, 0.55, 0], [-0.2, 0.45, 0], [-0.2, 0.9, 0], [3.0, 2.3, 0], [0.75, 1.95, 0]
 DOK, RON_STAGE = [-0.7, 2.6, 0], [0.9, 1.5, 0.4]
 takes = [
   {"id": "t0_hook", "place": "lab", "stations": [   # the most exciting moment first: the X-ray of her own hand glows, Bertha recoils
-    cam(0, [1.5, 0.4, 1.55], [2.6, 2.9, 1.5], "M", "bertha", shows=["xray"]), cam(W("tulangmu"), *FACE(2.4, 2.5, 1.5, -0.25), "C", "bertha", "tulangmu", whip=True),
-    cam(W("hidup"), [1.4, 0.3, 1.5], [2.7, 3.0, 1.55], "M", "bertha", "hidup", shows=["xray"], whip=True)]},
+    cam(0, [3.6, 0.4, 1.55], [3.1, 2.9, 1.45], "M", "bertha", shows=["xray"]), cam(W("tulangmu"), *FACE(3.0, 2.3, 1.5, 0.2), "C", "bertha", "tulangmu", whip=True),
+    cam(W("hidup"), [3.7, 0.3, 1.5], [3.1, 3.0, 1.5], "M", "bertha", "hidup", shows=["xray"], whip=True)]},
   {"id": "t1_dark", "place": "lab", "stations": [   # 1895, the dark room: the tube in black paper, then the screen across the room lights up
     cam(W("Jerman", 1, -6), *wide(-1.0, 0.6, 3.4, 1.5), "W", "rontgen", "Jerman", lead=0, shows=["tube"]),
     cam(W("Röntgen"), *wide(-1.4, 0.55, 2.0, 1.45), "M", "rontgen", "Röntgen", shows=["tube"], whip=True),
     cam(W("tabung"), [-0.9, -0.6, 1.45], [-1.5, 1.2, 1.2], "M", "rontgen", "tabung", shows=["tube"], whip=True, lead=8),
     cam(W("Tapi"), *wide(-1.2, 0.55, 2.2, 1.45), "M", "rontgen", "Tapi", shows=["screen"], whip=True),
     cam(W("menyala"), *FACE(-1.4, 0.55, 1.55, -0.25), "C", "rontgen", "menyala", travel=1.0, hold=0.5),
-    cam(W("keluar"), [0.4, -1.4, 1.4], [0.4, 1.4, 1.1], "W", "rontgen", "keluar", shows=["tube", "screen"], travel=1.0),
+    cam(W("keluar"), [0.2, -1.6, 1.4], [-0.3, 1.3, 1.1], "W", "rontgen", "keluar", shows=["tube", "screen"], travel=1.0),
     cam(W("tahu"), *wide(-0.2, 0.45, 2.0, 1.45), "M", "rontgen", "tahu", whip=True, hold=0.5),
     cam(W("sinar"), *wide(-0.2, 0.45, 2.4, 1.45), "M", "rontgen", "sinar", shows=["screen"], whip=True),
     cam(W("diketahui"), *wide(-0.6, 0.5, 3.0, 1.5), "W", "rontgen", "diketahui", shows=["tube"], whip=True)]},
@@ -87,7 +87,7 @@ T = lambda i: starts[i]
 acts = [
   act("dokter", 0, visible=False),
   # t0 the hook: Bertha before her own bones
-  act("bertha", 0, place="lab", pos=BER_X, look="cam", pose="m:react/backaway", face="k:shocked"), act("rontgen", 0, place="lab", pos=[3.9, 1.9, 0], look="bertha", pose="m:idle/A", face="k:smirk"),
+  act("bertha", 0, place="lab", pos=BER_X, look="cam", pose="m:react/backaway", face="k:shocked"), act("rontgen", 0, place="lab", pos=[1.3, 2.7, 0], look="bertha", pose="m:idle/A", face="k:smirk"),
   act("bertha", W("tulangmu"), look="cam", face="k:scared"), act("bertha", W("hidup"), look=[3.2, 3.4, 1.55], pose="m:shrug/A", face="k:worried"),
   # t1 1895 in the dark: the tube, the screen, the unknown ray
   act("bertha", T(1), visible=False), act("rontgen", T(1), pos=RON_BENCH, look=[-1.6, 1.35, 1.1], pose="m:idle/B", face="k:concentrate"),
@@ -101,7 +101,7 @@ acts = [
   act("rontgen", T(3), pos=RON_MID, look="cam", pose="m:idle/B", face="k:smug"), act("bertha", T(3), place="lab", visible=True, pos=BER_PLATE, look="rontgen", pose="m:idle/A", face="k:worried"),
   act("rontgen", W("meminta"), look="bertha", pose="point_out", face="k:slyWink"), act("bertha", W("tangannya"), look=[0.6, 1.35, .9], face="k:nervous"),
   act("rontgen", W("Hasilnya"), look=[3.2, 3.4, 1.55], pose="m:react/idea", face="k:excited"), act("bertha", W("Hasilnya"), pos=[1.6, 1.8, 0], walk=True, walk_pose="m:walk/D", look=[3.2, 3.4, 1.55]),
-  act("bertha", W("cincin"), face="k:shocked"), act("bertha", W("kematianku", 1, -20), look="cam", pose="m:react/backaway", face="k:scared"), act("rontgen", W("kematianku"), face="k:worried"),
+  act("bertha", W("cincin"), face="k:shocked"), act("bertha", W("kematianku", 1, -20), say=[109, 112], look="cam", pose="m:react/backaway", face="k:scared"), act("rontgen", W("kematianku"), face="k:worried"),
   # t4 the world goes wild
   act("rontgen", T(4), visible=False), act("bertha", T(4), visible=False),
   act("dokter", T(4), place="rumah_sakit", visible=True, pos=DOK, look=[0, 3.4, 1.6], pose="m:idle/A", face="k:excited"),
@@ -110,7 +110,7 @@ acts = [
   # t5 Stockholm
   act("dokter", T(5), visible=False), act("rontgen", T(5), place="nobel", visible=True, pos=RON_STAGE, look="cam", pose="m:idle/A", face="k:proud"),
   act("rontgen", W("Nobel"), look=[-1.0, 1.4, 1.55], face="k:happy"), act("rontgen", W("Tapi", 2), look="cam", pose="m:idle/B", face="k:smirk"),
-  act("rontgen", W("menolak"), look=[1.4, 1.38, 1.9], look_full=True, pose="m:react/stomp", face="k:annoyed"), act("rontgen", W("Katanya"), look="cam", pose="m:shrug/A", face="k:smug"),
+  act("rontgen", W("menolak"), look=[1.4, 1.38, 1.9], look_full=True, pose="m:react/stomp", face="k:annoyed"), act("rontgen", W("Katanya"), say=[136, 140], look="cam", pose="m:shrug/A", face="k:smug"),
   act("rontgen", W("semua"), pose="point_out", face="k:happy"),
 ]
 subj = ["bertha", "rontgen", "tube", "screen", "rontgen", "rontgen", "rontgen", "rontgen", "rontgen", "rontgen", "rontgen", "bertha", "plate", "xray", "xray", "bertha", "dokter", "dokter", "medal", "patent", "rontgen"]
