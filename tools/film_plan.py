@@ -461,12 +461,28 @@ def visemes(word):
                 break
     return out or ["rest"]
 
+def _cuts(F):
+    """(frame, place) of every camera cut: the first frame of each take."""
+    try: return sorted((t["_S"][0]["_arrive"], t.get("place")) for t in camera_segments(F))
+    except Exception: return []
+def _on_cut(cuts, bf, old_place, near=12):
+    """A character that changes place or appears / leaves does it ON a camera cut, never in the middle of a shot:
+    within `near` frames of a cut it snaps to the cut; if the camera at bf is still showing its old place, it waits for the next cut."""
+    if not cuts: return bf
+    c = min(cuts, key=lambda c: abs(c[0] - bf))
+    if abs(c[0] - bf) <= near: return c[0]
+    showing = [p for f, p in cuts if f <= bf][-1:] or [None]
+    if old_place is not None and showing[0] == old_place:
+        nxt = [f for f, p in cuts if f > bf]
+        if nxt: return nxt[0]
+    return bf
 def bake_performance(F):
     """Per character: one state per frame, then run-length packed. Rules baked in (all measured on Rick or set by CB):
     face swaps 0-3 f BEFORE the word (lead varies so it never reads as machine timing), the body pose follows the face by 1 f,
     a blink covers every face swap, blinks every 0.5-2.3 s for 4 f (half, shut, shut, half), never while that character talks,
     never inside a punch hold; mouths change every 2 f across quoted words; a landed pose is dead still (no idle motion);
     position changes are fast-in / slow-settle with no overshoot; walks move at a steady pace with a step cycle."""
+    cuts = _cuts(F)
     fps = F["fps"]; end = F["_end"]; res = {}
     acts = sorted(F.get("acts", []), key=lambda a: fr(F, a["at"]))
     for who, info in F.get("cast", {}).items():
@@ -476,6 +492,7 @@ def bake_performance(F):
         st = dict(view="front", dir=1, pose="stand", face="standard", prop=None, hand=None, pos=list(mine[0].get("pos", [0, 0, 0])), visible=True, look=None, look_full=False, walk_pose=None, cling=None, place=None)
         frames = [None] * end; talk = [False] * end; punch = [False] * end; swaps = []
         keys = []                                                                # (frame, field changes)
+        cur_place = mine[0].get("place")
         for a in mine:
             t = fr(F, a["at"]); isword = not isinstance(a["at"], (int, float)) and not isinstance(a["at"], dict)
             lead = int(round(rnd((who, t, "lead"), 0, 3))) if isword and a.get("lead") is None else a.get("lead", 0)
@@ -485,7 +502,10 @@ def bake_performance(F):
                 if not first: swaps.append(tf)
             body = {k: a[k] for k in ("view", "dir", "pose", "prop", "hand", "visible", "look", "look_full", "walk_pose", "cling", "place") if k in a}
             if "place" in a and "pos" in a: body["pos"] = list(a["pos"])          # a new place: the character is simply there (no walk across a cut)
-            if body: keys.append((tf + (1 if "face" in a and not first else 0), body))   # the body follows one frame later
+            bf = tf + (1 if "face" in a and not first else 0)                     # the body follows one frame later
+            if body and not first and ("place" in a or "visible" in a): bf = _on_cut(cuts, bf, cur_place)   # no pop-in / pop-out on screen
+            if "place" in a: cur_place = a["place"]
+            if body: keys.append((bf, body))
             if "pos" in a and not first and "place" not in a: keys.append((tf + 1, dict(_move=(list(a["pos"]), a.get("walk", False), int(round(a.get("move_s", 0.5) * fps)), bool(a.get("linear"))))))
             if a.get("exit"): keys.append((tf, dict(visible=False)))
             if "say" in a:                                                       # quoted line: [first word index, last word index] in words.json
@@ -831,6 +851,17 @@ def check(F, cam=None, perf=None):
         gate("story", "named nouns not on screen within 0.5 s of their word", len(nouns_bad), not nouns_bad, len(nouns_bad) <= 1, "0", "add the noun to a station's subject/shows at its word: " + ", ".join(nouns_bad[:8]))
     else: gate("story", "sentences table", "missing", False, True, "film.json needs 'sentences' so the story gates can run", "add one row per sentence: words [first, last], subject, nouns")
     # ---------------- acting
+    pops = []                                                                  # a character appears, leaves or changes place in the middle of a shot that shows it
+    for who, runs in perf.items():
+        prev = None
+        for r in runs:
+            st_ = r["state"]; key = (bool(st_.get("visible")), st_.get("place")); f = r["f0"]
+            if prev is not None and key != prev and 0 < f < len(cam):
+                c0, c1 = cam[f - 1], cam[f]
+                if c0.get("take") == c1.get("take") and c1.get("place") in (prev[1], key[1]) and (prev[0] or key[0]): pops.append("%s f%d" % (who, f))
+            prev = key
+    gate("acting", "characters popping in or out mid-shot", len(pops), not pops, False, "0",
+         "appear, leave or change place on a camera cut (bake snaps within 12 f), or walk in / out from off screen: " + ", ".join(pops[:6]))
     changes = 0; frozen = 0.0; frozen_who = ""
     for who, runs in perf.items():
         prev = None; last_change = None
