@@ -36,7 +36,13 @@ export function makeDress(THREE, scene, B2T, toon, relief, pbr) {
     bucket: (g, r) => { cyl(g, 'body', 'metal', .16, .12, .3, M('metal', pick(r, ['#7a8290', '#6a5a4a'])), 0, 0, 0, { seg: 18 }); part(g, 'handle', 'metal', new THREE.TorusGeometry(.15, .008, 6, 18, Math.PI), M('metal', '#3a3a40'), 0, .3, 0); },
     broom: (g, r) => { box(g, 'stick', 'wood', .03, 1.3, .03, M('wood', '#a8743f'), 0, .25, 0, { rz: .25 }); part(g, 'brush', 'cloth', new THREE.ConeGeometry(.12, .3, 10), M('flat', '#c9a75a'), -.05, .15, 0, { rz: .25 }); },
     rock: (g, r) => { const s = .2 + r() * .5, m = part(g, 'stone', 'stone', new THREE.DodecahedronGeometry(s, 1), M('stone', pick(r, ['#8a8478', '#7a7268', '#9a948a'])), 0, s * .55, 0); m.scale.set(1 + r() * .4, .55 + r() * .3, 1 + r() * .3); },
-    bush: (g, r) => { const c = M('flat', pick(r, ['#4f7a3a', '#5e8a44', '#3f6a34'])); for (let i = 0; i < 4; i++) ball(g, 'leaves', 'foliage', .3 + r() * .2, c, (r() - .5) * .5, .3 + r() * .2, (r() - .5) * .4); },
+    // 2026-12-17 (CB: "pohon, rumput, tanah, semak semak ... lebih realistis"): leafy textured clumps in three greens, dark inside, lit tips on top
+    bush: (g, r) => { const g0 = pick(r, ['#3f6a34', '#4a7238', '#36602e']); for (let i = 0; i < 9; i++) { const top = i > 4, rad = (top ? .16 : .26) + r() * .14;
+      ball(g, 'leaves', 'foliage', rad, M('grass', top ? pick(r, ['#6a9a48', '#7aa852', '#5e8a44']) : g0), (r() - .5) * .7, (top ? .45 : .22) + r() * .2, (r() - .5) * .5); } },
+    tree: (g, r) => { const h = 2.8 + r() * 1.6, bark = M('bark', pick(r, ['#5a4232', '#4e3a2c', '#64503c'])); cyl(g, 'trunk', 'wood', .09, .17, h * .62, bark, 0, 0, 0);
+      for (let i = 0; i < 3; i++) { const a = r() * 6.28, b = cyl(g, 'branch', 'wood', .03, .06, .9, bark, Math.cos(a) * .18, h * (.38 + i * .08), Math.sin(a) * .18); b.rotation.set(Math.sin(a) * .9, 0, -Math.cos(a) * .9); }
+      for (let i = 0; i < 11; i++) { const a = r() * 6.28, d = .2 + r() * .6, top = i > 6;
+        ball(g, 'leaves', 'foliage', (top ? .45 : .6) + r() * .3, M('grass', top ? pick(r, ['#6a9a48', '#7aa852', '#5e9044']) : pick(r, ['#3f6a34', '#4a7238', '#36602e'])), Math.cos(a) * d, h * (top ? .86 : .7) + r() * .5, Math.sin(a) * d, { seg: 14 }); } },
     flowerpot: (g, r) => { K.pot(g, r); const c = M('flat', '#4f7a3a'); for (let i = 0; i < 5; i++) { const x = (r() - .5) * .2, z = (r() - .5) * .2; box(g, 'stem', 'foliage', .015, .25, .015, c, x, .45, z); ball(g, 'flower', 'foliage', .05, M('flat', pick(r, ['#e05a6a', '#f2c230', '#f4f0e6', '#c06ad0'])), x, .72, z); } },
     plant: (g, r) => { cyl(g, 'pot', 'stone', .16, .12, .3, M('mud', '#9e5432'), 0, 0, 0); const c = M('flat', pick(r, ['#3f7a3a', '#4f8a44'])); for (let i = 0; i < 7; i++) { const a = i * .9, l = part(g, 'leaf', 'foliage', new THREE.ConeGeometry(.06, .55, 6), c, Math.cos(a) * .08, .55, Math.sin(a) * .08); l.rotation.set(Math.sin(a) * .5, 0, Math.cos(a) * .5); } },
     sign: (g, r) => { const m = M('metal', '#2b2d3a'); box(g, 'post', 'metal', .06, 1.8, .06, m, 0, 0, 0); box(g, 'board', 'wood', .9, .45, .05, M('wood', pick(r, WOODS)), 0, 1.4, 0); box(g, 'paint', 'cloth', .7, .12, .01, M('flat', pick(r, PAINT)), 0, 1.55, .03); },
@@ -129,6 +135,25 @@ export function makeGroundDetail(THREE, scene, B2T, { outdoor = true, seed = 1, 
     mesh.name = 'ground_' + kind; mesh.userData = { role: 'detail', item: kind, count, ground: true }; mesh.castShadow = kind === 'stone'; mesh.receiveShadow = true; scene.add(mesh); n += count;
   }
   return n;
+}
+// GRASS (2026-12-17, CB: "rumput ... lebih realistis"): instanced tufts of bent, tapered blades (dark at the root, light at the tip) wherever
+// the ground under them is a grass surface (relief kind 'grass' or a mesh named *grass*). Not dressing: role 'ground', never counted.
+export function makeGrass(THREE, scene, B2T, { seed = 1, area = [-12, -6, 12, 12], n = 6500 } = {}) {
+  const grounds = []; scene.traverse(o => { if (o.isMesh && o.userData.role === 'ground') grounds.push(o); }); if (!grounds.length) return 0;
+  const isGrass = o => (o.material && o.material.userData && o.material.userData.k3kind === 'grass') || /grass|lawn|meadow/.test(o.name);
+  let s = seed * 7919 + 17; const R = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  const P = [], C = [], base = new THREE.Color('#2a4a1c'), tip = new THREE.Color('#a8c060');
+  for (let b = 0; b < 13; b++) { const a = b / 13 * 6.28 + R(), h = .14 + R() * .2, w = .01 + R() * .008, lean = .25 + R() * .45, cx = Math.cos(a), cz = Math.sin(a), ox = Math.cos(a) * .02, oz = Math.sin(a) * .02;
+    const pt = (u, side) => [ox + cx * lean * h * u * u + (-cz) * w * side * (1 - u), h * u, oz + cz * lean * h * u * u + cx * w * side * (1 - u)];
+    for (let k = 0; k < 3; k++) { const u0 = k / 3, u1 = (k + 1) / 3, q = [pt(u0, -1), pt(u0, 1), pt(u1, 1), pt(u1, -1)], col = [u0, u0, u1, u1].map(u => base.clone().lerp(tip, u));
+      for (const i of [0, 1, 2, 0, 2, 3]) { P.push(...q[i]); C.push(col[i].r, col[i].g, col[i].b); } } }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); geo.computeVertexNormals();
+  const mesh = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .85, side: THREE.DoubleSide }), n);
+  const ray = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), c = new THREE.Color(), [x0, y0, x1, y1] = area; let k = 0;
+  const tints = ['#ffffff', '#e6f0d0', '#d6e6b8', '#f0e8b8', '#c8dcb0'];
+  for (let i = 0; i < n * 3 && k < n; i++) { const x = x0 + (x1 - x0) * R(), y = y0 + (y1 - y0) * R(); ray.set(B2T([x, y, 40]), down); const hit = ray.intersectObjects(grounds, false)[0];
+    if (!hit || !isGrass(hit.object)) continue; const sc = .7 + R() * .8; m4.compose(hit.point, q.setFromEuler(e.set(0, R() * 6.28, 0)), new THREE.Vector3(sc, sc * (.8 + R() * .5), sc)); mesh.setMatrixAt(k, m4); mesh.setColorAt(k++, c.set(tints[Math.floor(R() * tints.length)])); }
+  mesh.count = k; mesh.name = 'grass_tufts'; mesh.userData = { role: 'ground' }; mesh.receiveShadow = true; scene.add(mesh); return k;
 }
 export function countDressing(scene) {
   const items = {}, names = {}; let ground = 0;

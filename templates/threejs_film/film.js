@@ -13,7 +13,7 @@ import { kit3dFlags, makeKit3d } from './look3d.mjs';
 import { micro, blinkStarts, body, arms } from './micro.mjs';
 import { makeHorizon } from './horizon.mjs';
 import * as ATM from './atmos.mjs';   // time of day, weather and the realistic sky (from the "cuaca" skill, CB 2026-12-16)   // 2026-12-16: ground, roads and a far background to the horizon   // 2026-12-15 phase 1 micro animation: eyes, brows, head drift and blinks
-import { makeDress, countDressing, makeGroundDetail } from './dress3d.mjs';   // 2026-12-15: ctx.dress (props) + the dressing gate (60 things, 15 kinds per place)
+import { makeDress, countDressing, makeGroundDetail, makeGrass } from './dress3d.mjs';   // 2026-12-15: ctx.dress (props) + the dressing gate (60 things, 15 kinds per place)
 
 let MOTION = null;
 const B2T = p => new THREE.Vector3(p[0], p[2], -p[1]);          // plan is metres, Z up, Y forward (Blender) -> three is Y up, -Z forward
@@ -85,13 +85,13 @@ function tweenedB(who, f) {
                   [18, -.08, .14, .16], [21, -.04, .06, .08], [23, .16, -.1, -.03], [26, .04, -.02, 0], [30, 0, 0, 0]];
     const key = d => { for (let i = 1; i < BALL.length; i++) if (d <= BALL[i][0]) { const [a0, ...p] = BALL[i - 1], [a1, ...q] = BALL[i], u = (d - a0) / (a1 - a0), w = u * u * (3 - 2 * u); return p.map((v, j) => v + (q[j] - v) * w); } return [0, 0, 0]; };
     const ball = (lag, sc) => { const ev = evs.filter(e => e[0] <= f - lag && f - lag - e[0] < 30).sort((a, b) => b[0] - a[0])[0]; if (!ev) return null;
-      // CB 2026-12-16: the head bounce at 50 % ('kurangin sedikit', twice), the belly stays at 65 % ('sudah benar')
+      // CB 2026-12-17: head and belly the same, about 35 % ('Kurangi efek bola memantul ... samakan ... sekitar 35%')
       const k = ev[1] * Math.min(PK, 3) * sc; return key(f - lag - ev[0]).map(v => Math.round(v * k * 100) / 100).join(','); };
-    const hb = ball(0, .5), bb = ball(2, .65); if (hb) out.pop = hb; if (bb) out.pb = bb;
-    // WALKING (CB 2026-12-16): every footfall bounces the head too, the same ball squeezed into one step, at 40 %.
+    const hb = ball(0, .35), bb = ball(2, .35); if (hb) out.pop = hb; if (bb) out.pb = bb;
+    // WALKING (CB 2026-12-16): every footfall bounces the head too, the same ball squeezed into one step (cut with the rest on 2026-12-17).
     // shortcut: the step length is walk/D's (0.55 s, 167 card px/s; legacy walks use their move time), add others when they get a speed
     if (!hb && /walk/.test(out.pose || '')) { const t = out.wd != null ? out.wd / (92 / .55) : (out.mt || f / R.fps), u = (t % .55) / .55;
-      out.pop = key(u * 30).map(v => Math.round(v * .3 * Math.min(PK, 3) * 100) / 100).join(','); if (!bb) out.pb = out.pop; }
+      out.pop = key(u * 30).map(v => Math.round(v * .21 * Math.min(PK, 3) * 100) / 100).join(','); if (!bb) out.pb = out.pop; }
   }
   // kit_patch FACE-CHANGE ACCENT (reference study 2026-12-15): on every face change the head snaps to a new tilt in 2-3 f with a small
   // overshoot and HOLDS it till the next change, the head dips a few px, and the body leans 1-2 deg two frames later, then settles.
@@ -442,6 +442,7 @@ window.setup = async (cfg) => {
     ATM.dress(THREE, scene, L);   // lamps and about two thirds of the windows lit at dusk and night, wet ground in rain, white ground in snow
     // CB 2026-12-16: every place holds 80 to 720 things, pebbles, stones, leaves, twigs, trash and cracks included; puddles when it rains
     if (pl.ground_detail !== false) makeGroundDetail(THREE, scene, ctx.B2T, { outdoor: !/interior/.test(pl.light || ''), seed: [...name].reduce((h, ch) => h + ch.charCodeAt(0), 0), rain: /rain/.test(pl.weather || film.weather || '') });
+    if (pl.grass !== false && !/interior/.test(pl.light || '')) makeGrass(THREE, scene, ctx.B2T, { seed: [...name].reduce((h, ch) => h + ch.charCodeAt(0), 0) });   // 2026-12-17: real grass tufts on grass ground
     { const d = countDressing(scene), min = pl.dressing_min || film.dressing_min || [80, 15], max = pl.dressing_max || film.dressing_max || 720; R.places[name].dressing = { ...d, min, max, ok: d.things >= min[0] && d.things <= max && d.kinds >= min[1] && (pl.ground_detail === false || d.ground >= 60) }; }
     // lamps bloom (Rick: every lamp, headlight and lens glows): a soft additive halo on each lit lens or globe, depth-tested so things in front hide it
     scene.updateMatrixWorld(true); const lamps = []; scene.traverse(o => { if (o.isMesh && o.userData.role === 'lamp' && /lens|globe/.test(o.name) && !/halo/.test(o.name)) lamps.push(o); });
@@ -612,7 +613,7 @@ window.renderFrame = async (f, opt = {}) => {
   }
   await held3dUpdate(f, t, pl);   // kit_patch: the 3D held lighter, grip anchor locked on the fist
   if (pl.update) pl.update(f, t, R);
-  ATM.tickSky(pl.scene, t); if (pl.precip) pl.precip(f, t); R.renderer.toneMappingExposure = pl.L.exposure ?? 1;   // the cloud deck drifts, rain and snow fall, exposure per time of day
+  ATM.tickSky(pl.scene, t); if (pl.precip) pl.precip(f, t); R.renderer.toneMappingExposure = (pl.L.exposure ?? 1) * 1.2; /* CB 2026-12-17 'warna latar lebih terang': the world only, the cards are not tone mapped */   // the cloud deck drifts, rain and snow fall, exposure per time of day
   for (const q of pl.flick || []) q.L.intensity = q.base * (1 + (q.candle ? .14 : .03) * Math.sin(f * .9 + q.seed) + (q.candle ? .08 : .015) * Math.sin(f * 2.7 + q.seed * 2));   // flames breathe, bulbs barely
   R.placeNow = pl; const lit = applyHighlights(f, pl);
   renderLook(pl, f, t); R.frame = f;
