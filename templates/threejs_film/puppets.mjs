@@ -25,7 +25,7 @@ function baseS(entry, view, dir) {
   if (M.faceShadow === false || entry.face_shadow === false || (spec && spec.faceShadow === false)) S.faceShadow = false;
   return { S, form, name: p, spec };
 }
-export const stateKey = (who, st) => (st.camsafe ? 'cs|' : '') + [who, st.view, st.dir, st.pose, st.face, st.mouth, st.blink, st.prop, st.hand, st.tw ? st.tw.pose + '>' + st.tw.prop + '>' + st.tw.hand + '>' + st.u : '', st.idle || '', st.mt ?? '', st.fw ? (st.fw.face || '') + '>' + st.fu : '', st.lie_art || '', st.tgt ? st.tgt.join(',') : '', st.pop || '', st.fa || '', st.mf || '', st.br || '', st.am || '', st.wd ?? ''].join('|') + (st.h3 || st.hat ? '|h3:' + (st.h3 || '') + ':' + (st.hat ? ['R', 'L'].map(k => st.hat[k] ? st.hat[k].join(',') : '').join(';') : '') : '');   // fireworks kit_patch: hand target + head pop; kit 2026-11-13: a 3D held prop on this card (h3) and prop-driven fists (hat) are their own drawings, no h3 = the same key as before
+export const stateKey = (who, st) => (st.camsafe ? 'cs|' : '') + [who, st.view, st.dir, st.pose, st.face, st.mouth, st.blink, st.prop, st.hand, st.tw ? st.tw.pose + '>' + st.tw.prop + '>' + st.tw.hand + '>' + st.u : '', st.idle || '', st.mt ?? '', st.fw ? (st.fw.face || '') + '>' + st.fu : '', st.lie_art || '', st.tgt ? st.tgt.join(',') : '', st.pop || '', st.fa || '', st.mf || '', st.br || '', st.am || '', st.wd ?? '', st.mb ? st.mb.pose + '@' + st.mb.mt + '>' + st.mb.u : ''].join('|') + (st.h3 || st.hat ? '|h3:' + (st.h3 || '') + ':' + (st.hat ? ['R', 'L'].map(k => st.hat[k] ? st.hat[k].join(',') : '').join(';') : '') : '');   // fireworks kit_patch: hand target + head pop; kit 2026-11-13: a 3D held prop on this card (h3) and prop-driven fists (hat) are their own drawings, no h3 = the same key as before
 
 // character height in rig pixels (ground to top of the bare head), so a card can be sized in metres
 const customCard = entry => { const p = entry.puppet || ''; const sp = p.startsWith('cast:') && M.castIndex && M.castIndex[p.slice(5)]; return sp && sp.card ? sp : null; };   // kit_patch (character-artist 2026-11-13): a cast spec with its own card drawer (the cat: a new body form, spec.card = { svg(st, CARD), metrics })
@@ -103,8 +103,10 @@ function moveOf(entry, st) {
   const ch0 = chOf(entry), t = st.wd != null && sty.speed ? st.wd / sty.speed : m[2] ? +m[3] : (st.mt || 0) + (m[3] ? +m[3] : 0),   /* PHASE 4: st.wd = card px walked in the world -> the cycle time, so planted feet do not slide */ flipT = (st.dir || 1) === -1, ch = st.tgt ? { ...ch0, tgt: flipT ? [-st.tgt[0], st.tgt[1]] : st.tgt } : ch0; let P = sty.pose(t, ch);   /* kit_patch: ch.tgt = film.json hand_at, projected on the card (mirrored when the card is) */ const lag = M.motion.cloth && !m[2] ? M.motion.cloth.clothLag(u => sty.pose(u, ch), t, ch) : [0, 0]; /* LIVE CLOTH 2026-11-12: follow-through of long cloth and capes (a frozen pose has none) */ const extra = P.poses ? P : null; if (P.poses) P = P.poses[0];
   if (cs && P && !P.poses) P = camsafeView(P, want, mod);
   const view = P.view || 'side'; if (st.tgt && flipT && (view === 'front' || view === 'back')) { P = sty.pose(t, { ...ch0, tgt: st.tgt }); if (P.poses) P = P.poses[0]; }
-  const P0 = P, rig = rigMove(entry, 'move/' + [id, want, st.dir || 1, cs ? 'cs' : '', st.tgt ? st.tgt.map(v => Math.round(v)).join(',') : ''].join('|'), t, P0, ch, st); P = rig.P;   // RIGBY2D: the body, arms, legs, head and view of this frame
-  return { P, ch, lag, dark: !!st.dark, lit: !!st.lit, pop: (st.pop || '0,0').split(',').map(Number), fa: (st.fa || '0,0,0').split(',').map(Number), br: (st.br || '0,0').split(',').map(Number), am: st.am ? st.am.split(',').map(Number) : null, centre: CENTRE.test(e ? e.action : mn), props: !!m[4], back: (extra || P0).back, front: (extra || P0).front, mirror: rig.mirror };
+  // PHASE 6 BLEND: st.mb = { pose, mt, u } the move this one blends out of; that move keeps playing under it while the new one fades in
+  const prev = st.mb ? moveOf(entry, { ...st, pose: st.mb.pose, mt: st.mb.mt, wd: st.mb.wd, mb: null }) : null;
+  const P0 = P, rig = rigMove(entry, 'move/' + [id, want, st.dir || 1, cs ? 'cs' : '', st.tgt ? st.tgt.map(v => Math.round(v)).join(',') : ''].join('|'), t, P0, ch, st, prev ? { name: prev.rigName, t: prev.rigT, u: st.mb.u } : null); P = rig.P;   // RIGBY2D: the body, arms, legs, head and view of this frame
+  return { P, ch, rigName: rig.name, rigT: rig.t, lag, dark: !!st.dark, lit: !!st.lit, pop: (st.pop || '0,0').split(',').map(Number), fa: (st.fa || '0,0,0').split(',').map(Number), br: (st.br || '0,0').split(',').map(Number), am: st.am ? st.am.split(',').map(Number) : null, centre: CENTRE.test(e ? e.action : mn) || !!(prev && prev.centre),   /* a blend out of a travelling move stays centred on its own x */ props: !!m[4], back: (extra || P0).back, front: (extra || P0).front, mirror: rig.mirror };
 }
 // CAMERA-SAFE VIEW (2026-11-16, CB thread "Build camera-safe 2.5D character rig"; only with film.json "camsafe": true, so older films draw as before).
 // Most library moves have a side and a front drawing only. Before this, a move seen from BEHIND drew its side drawing (face, moustache and all: the
@@ -209,11 +211,11 @@ function pFromGeo(P0, g) {
     return { pts: l.pts, curve: true, x: A[0], lift: Math.max(0, MG - 7 - A[1]), far: l.layer.endsWith('_far'), over: l.layer.startsWith('front'), behind: !l.layer.startsWith('front'), pinned0: !!f0.pts, seated0: f0.thigh != null && (f0.mix ?? 1) > .5 }; });
   return { ...P0, view: g.view, dir: g.dir, x: g.t[0], y: g.t[1], rot: g.rot, pivot: g.piv, head: g.head, arms, feet, farArmFront: true, legsBehind: false, hands: g.arms.map(() => null) };
 }
-function rigMove(entry, name, t, P, ch, st) {
+function rigMove(entry, name, t, P, ch, st, from = null) {
   const rp = rigOf(entry);
   if (mayWrite(rp, name, t)) M.rigby.writeMove(rp, name, t, MSPACE, seedGeo(P, ch, st));
-  const g = M.rigby.readMove(rp, name, t, MSPACE);
-  return { P: pFromGeo(P, g), mirror: g.mirror };
+  const g = M.rigby.readMove(rp, name, t, MSPACE, from);
+  return { P: pFromGeo(P, g), mirror: g.mirror, name, t };
 }
 // a plain pose: the key holds everything that changes its numbers (not the face)
 const poseKey = st => 'pose/' + [st.pose || 'stand', st.view || 'front', st.dir || 1, st.prop || '', st.hand || '', st.grip ? JSON.stringify(st.grip) : '', st.tw ? [st.tw.pose, st.tw.prop, st.tw.hand, st.u].join('>') : '', st.idle || '', st.hat ? JSON.stringify(st.hat) : '', st.lie_art || ''].join('|');

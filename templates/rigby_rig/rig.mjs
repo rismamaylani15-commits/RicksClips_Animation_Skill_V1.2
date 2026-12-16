@@ -130,8 +130,8 @@ export function writeMove(rp, name, time, card, geo) {
     rp.keyChain(a, t, ['thigh_' + k, 'shin_' + k, 'foot_' + k, 'toe_' + k], lg.pts.map(p => toR(card, p)), null); });
   rp.seeded++;
 }
-export function readMove(rp, name, time, card) {
-  rp.eval([[name, time]]);
+export function readMove(rp, name, time, card, from = null) {   // from = { name, t, u }: the move it blends out of (phase 6), the new one weighs u
+  rp.eval(from ? [[from.name, from.t], [name, time, from.u]] : [[name, time]]);
   const body = rp.local('body'), hips = rp.local('hips'), HW = rp.worldOf('hips'), inv = HW.inverse(), pivR = [body.x, body.y];
   const dirA = rp.att('dir') || 'right', geo = { view: rp.att('view') || 'side', dir: dirA.startsWith('left') ? -1 : 1, mirror: dirA.endsWith('_mirror'),
     piv: fromR(card, [body.x, body.y]), rot: -body.rotation, t: [hips.x, -hips.y], head: -rp.local('head').rotation, arms: [], legs: [] };

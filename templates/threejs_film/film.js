@@ -44,7 +44,14 @@ function tweenedB(who, f) {
   const st = tweened0(who, f); if (!/^m:/.test(st.pose || '')) return st;
   const MC = (R.moveCh ||= {})[who] ||= (() => { const out = []; let prev; for (const r of R.perf[who]) { if (r.state.pose !== prev) { out.push(r.f0); prev = r.state.pose; } } return out; })();
   let f0 = 0; for (const x of MC) { if (x <= f) f0 = x; else break; }
-  const T = R.film.tween || {}, out = { ...st, tw: undefined, u: undefined, idle: undefined, mt: T.ones ? (f - f0) / R.fps : Math.round((f - f0) / R.fps * 15) / 15 };   // kit_patch: "ones" = a new pose every frame (STUDIO_MOTION rule 1)
+  const T = R.film.tween || {}, out = { ...st, tw: undefined, u: undefined, idle: undefined, mt: T.ones ? (f - f0) / R.fps : Math.round((f - f0) / R.fps * 15) / 15 };
+  // PHASE 6 BLEND (state machine): every change from one move to another is a crossfade, not a cut. For tween.move_blend frames (default 10)
+  // the old move keeps playing (a walk freezes on its last step) while the new one fades in on an ease-in-out; views swap half-way.
+  const BF = T.move_blend ?? 10, i0 = MC.indexOf(f0);
+  if (BF > 0 && i0 > 0 && f - f0 < BF) { const pp = perfAt(R.perf[who], f0 - 1).pose, p0 = MC[i0 - 1];
+    if (/^m:/.test(pp || '') && pp !== st.pose) { const ue = EASE.inout((f - f0 + 1) / (BF + 1)), endT = (f0 - p0) / R.fps;
+      out.mb = { pose: pp, mt: Math.round((/^m:walk/.test(pp) ? endT : (f - p0) / R.fps) * 1000) / 1000, u: Math.round(ue * 20) / 20 };
+      if (/^m:walk/.test(pp) && R.walkCum && R.walkCum[who] && R.cards[who]) out.mb.wd = Math.round(R.walkCum[who][f0 - 1] / R.cards[who].k * 2) / 2; } }   // kit_patch: "ones" = a new pose every frame (STUDIO_MOTION rule 1)
   // kit_patch HANDS END ON THINGS: film.json "hand_at": [{ who, f0, f1, at: [x, y, z] plan metres }] -> st.tgt = that point on this frame's card, in move-rig px
   const ha = (R.film.hand_at || []).find(h => h.who === who && f >= fr(h.f0) && f <= fr(h.f1)); if (ha) out.tgt = handTarget(who, f, out.pos, ha.at);
   // kit_patch HEAD BOUNCE (CB 2026-12-15 "kepala membesar dan mengecil seperti bola yang memantul"): on every face change AND every
