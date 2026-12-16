@@ -80,6 +80,17 @@ export function body(who, f, fps = 30, still = 1) {
   return { breath: breathAt(t, s), hipX: 3 * x, lean: 1.2 * x + sway, headComp: -.7 * 1.2 * h };
 }
 
+// PHASE 3, arms: each arm on its own. The shoulder rises with the breath (and, in puppets.mjs, when the hand goes up); a resting
+// hand hangs like a pendulum: it trails the hip shift, sways a little on its own, and the elbow bend breathes.
+//   arms(who, f, fps, bd) -> [shrugL, shrugR, dxL, dyL, dxR, dyR, bowL, bowR]   (card px, bow offset)
+export function arms(who, f, fps = 30, bd = { breath: 0, hipX: 0 }) {
+  const s = seedOf(who) + 199, t = f / fps, out = [];
+  for (const i of [0, 1]) out.push(2.2 * bd.breath + .6 * vnoise(t * .7, s + i));
+  for (const i of [0, 1]) out.push(-.5 * bd.hipX * 4 + 3.5 * vnoise(t * .45, s + 10 + i), 2 * vnoise(t * .38, s + 20 + i));   // hipX is card px / 4 here
+  for (const i of [0, 1]) out.push(.09 * vnoise(t * .3, s + 30 + i));
+  return out;
+}
+
 // the frames where a blink starts (for the head bounce in film.js)
 export function blinkStarts(who, fps = 30) { const p = plan(who); return p.bf ||= p.blinks.flatMap(b => b.kind === 'double' ? [b.t, b.t + .2] : [b.t]).map(t => Math.round(t * fps)); }
 export function micro(who, f, fps = 30) {

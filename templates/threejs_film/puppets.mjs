@@ -25,7 +25,7 @@ function baseS(entry, view, dir) {
   if (M.faceShadow === false || entry.face_shadow === false || (spec && spec.faceShadow === false)) S.faceShadow = false;
   return { S, form, name: p, spec };
 }
-export const stateKey = (who, st) => (st.camsafe ? 'cs|' : '') + [who, st.view, st.dir, st.pose, st.face, st.mouth, st.blink, st.prop, st.hand, st.tw ? st.tw.pose + '>' + st.tw.prop + '>' + st.tw.hand + '>' + st.u : '', st.idle || '', st.mt ?? '', st.fw ? (st.fw.face || '') + '>' + st.fu : '', st.lie_art || '', st.tgt ? st.tgt.join(',') : '', st.pop || '', st.fa || '', st.mf || '', st.br || ''].join('|') + (st.h3 || st.hat ? '|h3:' + (st.h3 || '') + ':' + (st.hat ? ['R', 'L'].map(k => st.hat[k] ? st.hat[k].join(',') : '').join(';') : '') : '');   // fireworks kit_patch: hand target + head pop; kit 2026-11-13: a 3D held prop on this card (h3) and prop-driven fists (hat) are their own drawings, no h3 = the same key as before
+export const stateKey = (who, st) => (st.camsafe ? 'cs|' : '') + [who, st.view, st.dir, st.pose, st.face, st.mouth, st.blink, st.prop, st.hand, st.tw ? st.tw.pose + '>' + st.tw.prop + '>' + st.tw.hand + '>' + st.u : '', st.idle || '', st.mt ?? '', st.fw ? (st.fw.face || '') + '>' + st.fu : '', st.lie_art || '', st.tgt ? st.tgt.join(',') : '', st.pop || '', st.fa || '', st.mf || '', st.br || '', st.am || ''].join('|') + (st.h3 || st.hat ? '|h3:' + (st.h3 || '') + ':' + (st.hat ? ['R', 'L'].map(k => st.hat[k] ? st.hat[k].join(',') : '').join(';') : '') : '');   // fireworks kit_patch: hand target + head pop; kit 2026-11-13: a 3D held prop on this card (h3) and prop-driven fists (hat) are their own drawings, no h3 = the same key as before
 
 // character height in rig pixels (ground to top of the bare head), so a card can be sized in metres
 const customCard = entry => { const p = entry.puppet || ''; const sp = p.startsWith('cast:') && M.castIndex && M.castIndex[p.slice(5)]; return sp && sp.card ? sp : null; };   // kit_patch (character-artist 2026-11-13): a cast spec with its own card drawer (the cat: a new body form, spec.card = { svg(st, CARD), metrics })
@@ -104,7 +104,7 @@ function moveOf(entry, st) {
   if (cs && P && !P.poses) P = camsafeView(P, want, mod);
   const view = P.view || 'side'; if (st.tgt && flipT && (view === 'front' || view === 'back')) { P = sty.pose(t, { ...ch0, tgt: st.tgt }); if (P.poses) P = P.poses[0]; }
   const P0 = P, rig = rigMove(entry, 'move/' + [id, want, st.dir || 1, cs ? 'cs' : '', st.tgt ? st.tgt.map(v => Math.round(v)).join(',') : ''].join('|'), t, P0, ch, st); P = rig.P;   // RIGBY2D: the body, arms, legs, head and view of this frame
-  return { P, ch, lag, dark: !!st.dark, lit: !!st.lit, pop: (st.pop || '0,0').split(',').map(Number), fa: (st.fa || '0,0,0').split(',').map(Number), br: (st.br || '0,0').split(',').map(Number), centre: CENTRE.test(e ? e.action : mn), props: !!m[4], back: (extra || P0).back, front: (extra || P0).front, mirror: rig.mirror };
+  return { P, ch, lag, dark: !!st.dark, lit: !!st.lit, pop: (st.pop || '0,0').split(',').map(Number), fa: (st.fa || '0,0,0').split(',').map(Number), br: (st.br || '0,0').split(',').map(Number), am: st.am ? st.am.split(',').map(Number) : null, centre: CENTRE.test(e ? e.action : mn), props: !!m[4], back: (extra || P0).back, front: (extra || P0).front, mirror: rig.mirror };
 }
 // CAMERA-SAFE VIEW (2026-11-16, CB thread "Build camera-safe 2.5D character rig"; only with film.json "camsafe": true, so older films draw as before).
 // Most library moves have a side and a front drawing only. Before this, a move seen from BEHIND drew its side drawing (face, moustache and all: the
@@ -133,19 +133,22 @@ function faceMode(entry, st) {
   const view = st.view || 'front'; if (view === 'back') return 'none'; if (customCard(entry)) return 'own';
   return 'kit';
 }
-function moveArms(P, ch, xo) {
+function moveArms(P, ch, xo, am = null) {   // am: PHASE 3 micro (micro.mjs arms), null = the move as authored
   const view = P.view || 'side', dir = P.dir || 1, side = view === 'side', x = (P.x || 0) - xo, y = P.y || 0, rot = P.rot || 0, piv = P.pivot ? [P.pivot[0] - xo, P.pivot[1]] : [x, ch.hipY + y];
   const toLocal = w => { const q = rotP([w[0] - xo, w[1]], -rot, piv); return [q[0] - x, q[1] - y]; }, toW = p => rotP([p[0] + x, p[1] + y], rot, piv);
-  const shg = Array.isArray(P.shrug) ? P.shrug : [P.shrug || 0, P.shrug || 0], shY = [ch.sh[1] - shg[0], ch.sh[1] - shg[1]];   /* animator fix 6: P.shrug = shoulders hunched up (card units, one or per hand), e.g. fists on the ears */
+  const shg = (Array.isArray(P.shrug) ? P.shrug : [P.shrug || 0, P.shrug || 0]).map((v, i) => v + (am ? am[i] : 0)), shY = [ch.sh[1] - shg[0], ch.sh[1] - shg[1]];   /* animator fix 6: P.shrug = shoulders hunched up (card units, one or per hand), e.g. fists on the ears */
   const near34 = view === '34' ? (dir === 1 ? 0 : 1) : -1;   // CB 2026-11-15: 3/4 facing right = the screen-RIGHT arm goes behind the body and the screen-LEFT (near) arm hangs from the MIDDLE of the body; facing left mirrored
   const shL = side ? [[dir * 8, shY[0] + 35], [dir * 8, shY[1] + 35]]   /* CB 2026-11-15 era preview: side shoulder lower, clear of the head */ : [[-ch.sh[0], shY[0]], [ch.sh[0], shY[1]]];
   const W34 = (ch.handX ?? 120) - 14;   /* body half width */
   if (near34 >= 0) shL[near34] = [-dir * ch.sh[0], shY[near34] + 35];   // CB 2026-11-15: "a little bit more down, not too close to the head"
   const restH = side ? [[dir * 16, ch.bodyBot - 22], [dir * 16, ch.bodyBot - 22]] : [[-110, ch.bodyBot - 22], [110, ch.bodyBot - 22]]; if (near34 >= 0) { restH[near34] = [-dir * .85 * W34, ch.bodyBot - 22]; restH[1 - near34] = [dir * (W34 + 14), ch.bodyBot - 22]; }   /* CB 2026-11-15: arms on the side, not the middle */ const f = v => (+v + 0).toFixed(1), cx = CARD.CX;
   const H = (P.hands || [null, null]).map((h, i) => {
-    const sh = shL[i], s = side ? dir : (i ? 1 : -1), L = ch.armL; let hand = restH[i];
+    const sh = [...shL[i]], s = side ? dir : (i ? 1 : -1), L = ch.armL; let hand = restH[i];
     if (h && h.wx != null) hand = toLocal([h.wx, h.wy]); else if (h && h.lx != null) hand = [h.lx, h.ly]; else if (h) hand = [sh[0] + s * h.f * L, sh[1] + h.d * L];
-    const bias = h && h.bias ? h.bias : side ? [-dir * .8, .6] : [s, .6], bow = h && h.bow != null ? h.bow : .5;
+    if (am) { const k = h ? (h.wx != null || h.over ? 0 : .4) : 1;   // a hand on a target or a held thing stays put; a posed hand moves less than a hanging one
+      sh[1] -= Math.max(0, sh[1] - hand[1]) * .06;   // the shoulder lifts as the hand goes above it
+      hand = [hand[0] + am[2 + 2 * i] * k, hand[1] + am[3 + 2 * i] * k]; }
+    const bias = h && h.bias ? h.bias : side ? [-dir * .8, .6] : [s, .6], bow = (h && h.bow != null ? h.bow : .5) + (am ? am[6 + i] : 0);
     let dx = hand[0] - sh[0], dy = hand[1] - sh[1]; const d = Math.hypot(dx, dy) || 1; if (d > L) { hand = [sh[0] + dx * L / d, sh[1] + dy * L / d]; }
     const dd = Math.min(d, L), off = Math.max(.10 * L, Math.sqrt(Math.max(0, (L / 2) ** 2 - (dd / 2) ** 2)) * 1.25) * bow * 2;
     let nx = -dy / d, ny = dx / d; if (nx * bias[0] + ny * bias[1] < 0) { nx = -nx; ny = -ny; }
@@ -242,7 +245,7 @@ export function moveFeet(entry, st) {
   return mv.P.feet.map(ft => ({ x: mv.mirror ? CARD.CX - (ft.x - xo) : CARD.CX + (ft.x - xo), lift: ft.lift || 0, pinned: ft.pinned0 ?? !!ft.pts, seated: ft.seated0 ?? (ft.thigh != null && (ft.mix ?? 1) > .5) }));   // seated: the move bends this leg on a seat (rig.mjs ft.thigh)
 }
 export function moveHands(entry, st) {
-  const mv = moveOf(entry, st); if (!mv) return null; const xo = mv.centre ? (mv.P.x || 0) : 0, A = moveArms(mv.P, mv.ch, xo), oy = CARD.GY - MG;
+  const mv = moveOf(entry, st); if (!mv) return null; const xo = mv.centre ? (mv.P.x || 0) : 0, A = moveArms(mv.P, mv.ch, xo, mv.am), oy = CARD.GY - MG;
   const hs = (mv.P.held || [])[0], am = hs ? /rotate\(([-\d.]+)\)/.exec(hs.svg(0, 0)) : null;
   const obj = mv.props ? (mv.P.held || []).find(x => x.obj) : null;   // kit_patch: a held 3D object (film.json held3d): which hand, lid, flame
   return { hands: A.H.map(h => [mv.mirror ? CARD.CX - h.world[0] : CARD.CX + h.world[0], h.world[1] + oy]), ang: am ? +am[1] * (mv.mirror ? -1 : 1) : 0, mirror: mv.mirror, held_hand: hs ? hs.hand : 1, obj: obj ? { obj: obj.obj, hand: obj.hand, lid: obj.lid ?? 0, fl: obj.fl ?? 0 } : null, view: A.view, handR: 15 };   // kit 2026-11-13: + view, fist radius (data only)
@@ -257,7 +260,7 @@ export function poseHands(entry, st) {
   return { hands: { R: tf(pose.hands.R), L: tf(pose.hands.L) }, sh: { R: tf(pose.sh.R), L: tf(pose.sh.L) }, far: pose.far, gdir: pose.gdir, handR: pose.handR, view, dir };
 }
 function moveDraw(S, mv) {
-  const C = M.char2d, { P, ch } = mv, xo = mv.centre ? (P.x || 0) : 0, A = moveArms(P, ch, xo), { H, x, y, rot, piv, toW, side, dir, view } = A, cx = CARD.CX, oy = CARD.GY - MG, f = v => (+v + 0).toFixed(1), f3 = v => (+v).toFixed(4);   // PHASE 2: breath scales the upper body from the hip, hipX moves it over the weight leg
+  const C = M.char2d, { P, ch } = mv, xo = mv.centre ? (P.x || 0) : 0, A = moveArms(P, ch, xo, mv.am), { H, x, y, rot, piv, toW, side, dir, view } = A, cx = CARD.CX, oy = CARD.GY - MG, f = v => (+v + 0).toFixed(1), f3 = v => (+v).toFixed(4);   // PHASE 2: breath scales the upper body from the hip, hipX moves it over the weight leg
   S.view = view; S.dir = dir; S.noLegs = true; S.legPose = null; S.dy = oy; S.headTilt = (P.head || 0) + mv.fa[0]; S.headDy = (S.headDy || 0) + mv.fa[1]; if (mv.pop[0] || mv.pop[1]) { S.headW = (S.headW ?? 1.1) * (1 + mv.pop[0]) / (1 + mv.pop[1]); S.headK = (S.headK ?? 1.5) * (1 + mv.pop[1]); }   // kit_patch: HEAD WOBBLE, a quick head-size pop on a face change (CB_RULES s5)
   const armW = S.armW ?? (S.legW ?? 17) + 2, handR = (S.handR ?? 15) + 11, armSvg = a => `<path d="${a.d}" fill="none" stroke="${C.INK}" stroke-width="${armW}" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${a.hand[0]}" cy="${a.hand[1]}" r="${handR}" fill="${C.INK}"/>`;
   const heldSvg = mv.props ? (P.held || []).map(h => h.obj && (M.held3d || []).includes(h.obj) ? { ...h, svg: () => '' } : h).map(h => ({ over: H[h.hand].over, s: M.grips && M.grips.heldSvg ? M.grips.heldSvg(h, H, S.handR ?? 15, C.INK) : h.svg(H[h.hand].hand[0], H[h.hand].hand[1]) })) : [];   // grips.mjs: held.wrap / held.grip close the fist round the tool

@@ -10,7 +10,7 @@ import { initPuppets, svgFor, stateKey, metrics, CARD, moveHands, moveFeet, pose
 import { lieOf } from './poses.mjs';
 import { lieLayout, placeLying } from './lie_cam.mjs';
 import { kit3dFlags, makeKit3d } from './look3d.mjs';
-import { micro, blinkStarts, body } from './micro.mjs';   // 2026-12-15 phase 1 micro animation: eyes, brows, head drift and blinks
+import { micro, blinkStarts, body, arms } from './micro.mjs';   // 2026-12-15 phase 1 micro animation: eyes, brows, head drift and blinks
 import { makeDress, countDressing } from './dress3d.mjs';   // 2026-12-15: ctx.dress (props) + the dressing gate (60 things, 15 kinds per place)
 
 let MOTION = null;
@@ -69,6 +69,7 @@ function tweenedB(who, f) {
     const still = /walk|run|jog|sprint/.test(out.pose || '') ? 0 : 1, bdy = body(who, f, R.fps, still);   // PHASE 2: breath, weight shift, neck
     tilt += mc.tilt + bdy.headComp; dip += mc.nod; lean += bdy.lean;
     out.br = [Math.round(bdy.breath * 20) / 20, Math.round(bdy.hipX * 2) / 2].join(',');
+    out.am = arms(who, f, R.fps, { breath: bdy.breath, hipX: bdy.hipX / 4 }).map(v => Math.round(v * AK * 4) / 4).join(',');   // PHASE 3: shoulders, hands, elbows
     out.mf = [mc.gx, mc.gy, mc.bL, mc.bR].map(v => Math.round(v * AK * 2) / 2).join(',');
     if (!out.blink && mc.blink && !out.mouth) out.blink = mc.blink;
     out.fa = [tilt, dip, lean].map(v => Math.round(v * AK * 2) / 2).join(',');
