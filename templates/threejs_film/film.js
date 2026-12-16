@@ -83,7 +83,7 @@ function tweenedB(who, f) {
                   [18, -.08, .14, .16], [21, -.04, .06, .08], [23, .16, -.1, -.03], [26, .04, -.02, 0], [30, 0, 0, 0]];
     const key = d => { for (let i = 1; i < BALL.length; i++) if (d <= BALL[i][0]) { const [a0, ...p] = BALL[i - 1], [a1, ...q] = BALL[i], u = (d - a0) / (a1 - a0), w = u * u * (3 - 2 * u); return p.map((v, j) => v + (q[j] - v) * w); } return [0, 0, 0]; };
     const ball = lag => { const ev = evs.filter(e => e[0] <= f - lag && f - lag - e[0] < 30).sort((a, b) => b[0] - a[0])[0]; if (!ev) return null;
-      const k = ev[1] * Math.min(PK, 3); return key(f - lag - ev[0]).map(v => Math.round(v * k * 100) / 100).join(','); };
+      const k = ev[1] * Math.min(PK, 3) * .65; return key(f - lag - ev[0])   // CB 2026-12-16: 'terlalu besar, kurangin sedikit' -> 65 %.map(v => Math.round(v * k * 100) / 100).join(','); };
     const hb = ball(0), bb = ball(2); if (hb) out.pop = hb; if (bb) out.pb = bb;
   }
   // kit_patch FACE-CHANGE ACCENT (reference study 2026-12-15): on every face change the head snaps to a new tilt in 2-3 f with a small
