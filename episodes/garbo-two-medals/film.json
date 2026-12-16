@@ -1,0 +1,2238 @@
+{
+ "title": "Satu Orang, Dua Medali (Juan Pujol García, Garbo)",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "words": "voice/words.json",
+ "kit3d": true,
+ "camera": {
+  "v2": true
+ },
+ "camsafe": true,
+ "tween": {
+  "ones": true,
+  "face_frames": 0
+ },
+ "card_shade": {
+  "amount": 0,
+  "rim_amount": 0
+ },
+ "costume_shade": {
+  "keep_drawn_light": true,
+  "smooth": 40
+ },
+ "puppet_pkg": [
+  "../../templates/vector2d_characters/code",
+  "cast"
+ ],
+ "camera_idea": {
+  "name": "Two desks, one liar",
+  "why": "Every place is a desk where someone believes him: the camera always ends on Garbo's face as the one who knows; the last frame puts both enemies in one shot with him in the middle.",
+  "signature": "The two-medal push-in: from the three of them wide to Garbo's wink between two glaring enemies."
+ },
+ "cast": {
+  "garbo": {
+   "puppet": "cast:garbo",
+   "height": 1.75
+  },
+  "garbo2": {
+   "puppet": "cast:garbo_medals",
+   "height": 1.75
+  },
+  "hitler": {
+   "puppet": "cast:hitler",
+   "height": 1.72
+  },
+  "brit": {
+   "puppet": "cast:brit",
+   "height": 1.8
+  },
+  "soldier1": {
+   "puppet": "cast:soldier",
+   "height": 1.78
+  },
+  "soldier2": {
+   "puppet": "cast:soldier",
+   "height": 1.74
+  }
+ },
+ "places": {
+  "berlin": {
+   "set": "berlin_office",
+   "light": "interior",
+   "backdrop": 5.5
+  },
+  "london": {
+   "set": "london_office",
+   "light": "interior",
+   "backdrop": 5.5
+  },
+  "lisbon": {
+   "set": "lisbon_room",
+   "light": "golden",
+   "backdrop": 5.5
+  },
+  "coast": {
+   "set": "coast",
+   "light": "morning",
+   "backdrop": 12
+  }
+ },
+ "props": {
+  "iron_cross": {
+   "held_by": "hitler"
+  },
+  "medal": {
+   "held_by": "brit"
+  },
+  "letter": {
+   "held_by": "garbo"
+  },
+  "coin": {
+   "held_by": "garbo"
+  },
+  "desk": {
+   "pos": [
+    1.35,
+    1.2,
+    0.8
+   ]
+  },
+  "wallmap": {
+   "pos": [
+    -0.6,
+    3.6,
+    1.25
+   ]
+  },
+  "agents": {
+   "pos": [
+    -4.5,
+    -0.12,
+    1.55
+   ]
+  },
+  "map": {
+   "pos": [
+    -0.2,
+    1.7,
+    0.95
+   ]
+  },
+  "fleet": {
+   "pos": [
+    0,
+    90,
+    -5
+   ]
+  }
+ },
+ "takes": [
+  {
+   "id": "t1_berlin_medal",
+   "place": "berlin",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      0,
+      -2.55,
+      1.25
+     ],
+     "aim": [
+      0,
+      0.4,
+      1.3
+     ],
+     "lens": 24,
+     "subject": "hitler",
+     "framing": "W",
+     "hold": 0.4,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "shows": [
+      "garbo"
+     ]
+    },
+    {
+     "at": 20,
+     "pos": [
+      -0.45,
+      -4.762,
+      1.25
+     ],
+     "aim": [
+      0,
+      0.4,
+      1.3
+     ],
+     "lens": 24,
+     "subject": "hitler",
+     "framing": "W",
+     "hold": 0.3,
+     "travel": 0.45,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "shows": [
+      "garbo"
+     ]
+    },
+    {
+     "at": [
+      "medali",
+      1
+     ],
+     "pos": [
+      -0.32000000000000006,
+      -2.0,
+      1.35
+     ],
+     "aim": [
+      -0.24,
+      0.4,
+      1.3
+     ],
+     "lens": 24,
+     "subject": "garbo",
+     "framing": "M",
+     "hold": 0.6,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "travel": 0.55,
+     "lead": 4,
+     "word": "medali",
+     "shows": [
+      "hitler"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t2_london_no",
+   "place": "london",
+   "stations": [
+    {
+     "at": [
+      "Spanyol",
+      1
+     ],
+     "pos": [
+      0,
+      -2.55,
+      1.25
+     ],
+     "aim": [
+      0,
+      0.4,
+      1.3
+     ],
+     "lens": 24,
+     "subject": "garbo",
+     "framing": "W",
+     "hold": 0.4,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "lead": 0,
+     "word": "Spanyol",
+     "shows": [
+      "brit"
+     ]
+    },
+    {
+     "at": 168,
+     "pos": [
+      -0.45,
+      -4.762,
+      1.25
+     ],
+     "aim": [
+      0,
+      0.4,
+      1.3
+     ],
+     "lens": 24,
+     "subject": "garbo",
+     "framing": "W",
+     "hold": 0.3,
+     "travel": 0.45,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "shows": [
+      "brit"
+     ]
+    },
+    {
+     "at": [
+      "benci",
+      1
+     ],
+     "pos": [
+      -0.32000000000000006,
+      -2.0,
+      1.35
+     ],
+     "aim": [
+      -0.24,
+      0.4,
+      1.3
+     ],
+     "lens": 24,
+     "subject": "garbo",
+     "framing": "M",
+     "hold": 0.4,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "travel": 0.3,
+     "lead": 4,
+     "word": "benci",
+     "shows": [
+      "brit"
+     ],
+     "whip": true
+    },
+    {
+     "at": 281,
+     "pos": [
+      0.139,
+      -1.727,
+      1.35
+     ],
+     "aim": [
+      -0.24,
+      0.4,
+      1.3
+     ],
+     "lens": 24,
+     "subject": "garbo",
+     "framing": "M",
+     "hold": 0.3,
+     "travel": 0.45,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "shows": [
+      "brit"
+     ]
+    },
+    {
+     "at": [
+      "menolaknya",
+      1
+     ],
+     "pos": [
+      0.32000000000000006,
+      -2.0,
+      1.35
+     ],
+     "aim": [
+      0.24,
+      0.4,
+      1.3
+     ],
+     "lens": 24,
+     "subject": "brit",
+     "framing": "M",
+     "hold": 0.4,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "travel": 0.3,
+     "lead": 4,
+     "word": "menolaknya",
+     "shows": [
+      "garbo"
+     ],
+     "whip": true
+    }
+   ]
+  },
+  {
+   "id": "t3_lisbon",
+   "place": "lisbon",
+   "stations": [
+    {
+     "at": [
+      "maka",
+      1
+     ],
+     "pos": [
+      -0.32000000000000006,
+      -2.0,
+      1.35
+     ],
+     "aim": [
+      -0.24,
+      0.4,
+      1.3
+     ],
+     "lens": 24,
+     "subject": "garbo",
+     "framing": "M",
+     "hold": 0.4,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "lead": 0,
+     "word": "maka"
+    },
+    {
+     "at": 450,
+     "pos": [
+      -0.83,
+      -3.785,
+      1.35
+     ],
+     "aim": [
+      -0.24,
+      0.4,
+      1.3
+     ],
+     "lens": 24,
+     "subject": "garbo",
+     "framing": "M",
+     "hold": 0.3,
+     "travel": 0.45,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "at": [
+      "Lisabon",
+      1
+     ],
+     "pos": [
+      0.2,
+      -3.0,
+      1.5
+     ],
+     "aim": [
+      0.6,
+      1.0,
+      0.9
+     ],
+     "lens": 24,
+     "subject": "garbo",
+     "framing": "W",
+     "hold": 0.4,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "travel": 0.3,
+     "lead": 4,
+     "word": "Lisabon",
+     "shows": [
+      "desk"
+     ],
+     "whip": true
+    },
+    {
+     "at": 719,
+     "pos": [
+      0.696,
+      -2.565,
+      1.5
+     ],
+     "aim": [
+      0.6,
+      1.0,
+      0.9
+     ],
+     "lens": 24,
+     "subject": "garbo",
+     "framing": "W",
+     "hold": 0.3,
+     "travel": 0.45,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "shows": [
+      "desk"
+     ]
+    },
+    {
+     "at": [
+      "sadar",
+      1
+     ],
+     "pos": [
+      0,
+      -2.55,
+      1.25
+     ],
+     "aim": [
+      0,
+      0.4,
+      1.3
+     ],
+     "lens": 24,
+     "subject": "brit",
+     "framing": "W",
+     "hold": 0.4,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "travel": 0.3,
+     "lead": 4,
+     "word": "sadar",
+     "shows": [
+      "garbo"
+     ],
+     "whip": true
+    },
+    {
+     "at": 865,
+     "pos": [
+      -0.45,
+      -4.762,
+      1.25
+     ],
+     "aim": [
+      0,
+      0.4,
+      1.3
+     ],
+     "lens": 24,
+     "subject": "brit",
+     "framing": "W",
+     "hold": 0.3,
+     "travel": 0.45,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "shows": [
+      "garbo"
+     ]
+    },
+    {
+     "at": [
+      "mengarang",
+      1
+     ],
+     "pos": [
+      -1.0,
+      -2.2,
+      1.5
+     ],
+     "aim": [
+      -4.5,
+      -0.1,
+      1.5
+     ],
+     "lens": 24,
+     "subject": "agents",
+     "framing": "W",
+     "hold": 0.4,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "travel": 0.3,
+     "lead": 4,
+     "word": "mengarang",
+     "shows": [
+      "garbo"
+     ],
+     "whip": true
+    },
+    {
+     "at": 982,
+     "pos": [
+      -1.188,
+      -1.562,
+      1.5
+     ],
+     "aim": [
+      -4.5,
+      -0.1,
+      1.5
+     ],
+     "lens": 24,
+     "subject": "agents",
+     "framing": "W",
+     "hold": 0.3,
+     "travel": 0.45,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "shows": [
+      "garbo"
+     ]
+    },
+    {
+     "at": [
+      "membayar",
+      1
+     ],
+     "pos": [
+      -0.32000000000000006,
+      -2.0,
+      1.35
+     ],
+     "aim": [
+      -0.24,
+      0.4,
+      1.3
+     ],
+     "lens": 24,
+     "subject": "garbo",
+     "framing": "M",
+     "hold": 0.5,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "travel": 0.55,
+     "lead": 4,
+     "word": "membayar"
+    }
+   ]
+  },
+  {
+   "id": "t4_coast_fleet",
+   "place": "coast",
+   "stations": [
+    {
+     "at": [
+      "Juni",
+      1
+     ],
+     "pos": [
+      0,
+      -1.5,
+      2.2
+     ],
+     "aim": [
+      0,
+      60,
+      -2.0
+     ],
+     "lens": 24,
+     "subject": "fleet",
+     "framing": "W",
+     "hold": 0.4,
+     "creep": 5e-05,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "lead": 0,
+     "word": "Juni",
+     "shows": [
+      "soldier1"
+     ]
+    },
+    {
+     "at": 1177,
+     "pos": [
+      -0.45,
+      -1.5,
+      2.2
+     ],
+     "aim": [
+      0,
+      60,
+      -2.0
+     ],
+     "lens": 24,
+     "subject": "fleet",
+     "framing": "W",
+     "hold": 0.3,
+     "travel": 0.45,
+     "creep": 5e-05,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "shows": [
+      "soldier1"
+     ]
+    },
+    {
+     "at": [
+      "Normandia",
+      1
+     ],
+     "pos": [
+      0,
+      1.0,
+      1.9
+     ],
+     "aim": [
+      0,
+      90,
+      -4.0
+     ],
+     "lens": 24,
+     "subject": "fleet",
+     "framing": "W",
+     "hold": 0.4,
+     "creep": 5e-05,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "travel": 0.3,
+     "lead": 4,
+     "word": "Normandia",
+     "whip": true
+    }
+   ]
+  },
+  {
+   "id": "t5_berlin_map",
+   "place": "berlin",
+   "stations": [
+    {
+     "at": [
+      "Garbo",
+      2
+     ],
+     "pos": [
+      -1.7,
+      -2.0,
+      1.7
+     ],
+     "aim": [
+      0.1,
+      1.5,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "map",
+     "framing": "W",
+     "hold": 0.4,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "lead": 0,
+     "word": "Garbo",
+     "shows": [
+      "hitler"
+     ]
+    },
+    {
+     "at": [
+      "pancingan",
+      1
+     ],
+     "pos": [
+      -0.9,
+      -2.6,
+      1.35
+     ],
+     "aim": [
+      0.5,
+      0.9,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "hitler",
+     "framing": "W",
+     "hold": 0.4,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "travel": 0.3,
+     "lead": 4,
+     "word": "pancingan",
+     "shows": [
+      "map"
+     ],
+     "whip": true
+    },
+    {
+     "at": 1385,
+     "pos": [
+      -0.314,
+      -2.347,
+      1.35
+     ],
+     "aim": [
+      0.5,
+      0.9,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "hitler",
+     "framing": "W",
+     "hold": 0.3,
+     "travel": 0.45,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "shows": [
+      "map"
+     ]
+    },
+    {
+     "at": [
+      "percaya",
+      1
+     ],
+     "pos": [
+      0.30000000000000004,
+      -2.0,
+      1.35
+     ],
+     "aim": [
+      0.22499999999999998,
+      0.9,
+      1.3
+     ],
+     "lens": 24,
+     "subject": "hitler",
+     "framing": "M",
+     "hold": 0.5,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "travel": 0.3,
+     "lead": 4,
+     "word": "percaya",
+     "whip": true
+    }
+   ]
+  },
+  {
+   "id": "t6_coast_wait",
+   "place": "coast",
+   "stations": [
+    {
+     "at": [
+      "pasukannya",
+      1
+     ],
+     "pos": [
+      0,
+      -2.55,
+      1.25
+     ],
+     "aim": [
+      0,
+      0.5,
+      1.3
+     ],
+     "lens": 24,
+     "subject": "soldier1",
+     "framing": "W",
+     "hold": 0.4,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "lead": 0,
+     "word": "pasukannya",
+     "shows": [
+      "soldier2"
+     ]
+    },
+    {
+     "at": 1524,
+     "pos": [
+      -0.45,
+      -4.837,
+      1.25
+     ],
+     "aim": [
+      0,
+      0.5,
+      1.3
+     ],
+     "lens": 24,
+     "subject": "soldier1",
+     "framing": "W",
+     "hold": 0.3,
+     "travel": 0.45,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "shows": [
+      "soldier2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t7_berlin_cross",
+   "place": "berlin",
+   "stations": [
+    {
+     "at": [
+      "Jerman",
+      5
+     ],
+     "pos": [
+      0,
+      -2.55,
+      1.25
+     ],
+     "aim": [
+      0,
+      0.4,
+      1.3
+     ],
+     "lens": 24,
+     "subject": "hitler",
+     "framing": "W",
+     "hold": 0.4,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "lead": 0,
+     "word": "Jerman",
+     "shows": [
+      "garbo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t8_london_medal",
+   "place": "london",
+   "stations": [
+    {
+     "at": [
+      "Inggris",
+      4
+     ],
+     "pos": [
+      0,
+      -2.55,
+      1.25
+     ],
+     "aim": [
+      0,
+      0.4,
+      1.3
+     ],
+     "lens": 24,
+     "subject": "brit",
+     "framing": "W",
+     "hold": 0.4,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "lead": 0,
+     "word": "Inggris",
+     "shows": [
+      "garbo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t9_two_medals",
+   "place": "lisbon",
+   "stations": [
+    {
+     "at": [
+      "Satu",
+      1
+     ],
+     "pos": [
+      0,
+      -3.8,
+      1.3
+     ],
+     "aim": [
+      0,
+      0.4,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "garbo2",
+     "framing": "W",
+     "hold": 0.4,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "lead": 0,
+     "word": "Satu",
+     "shows": [
+      "hitler",
+      "brit"
+     ]
+    },
+    {
+     "at": 1725,
+     "pos": [
+      -0.45,
+      -6.95,
+      1.3
+     ],
+     "aim": [
+      0,
+      0.4,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "garbo2",
+     "framing": "W",
+     "hold": 0.3,
+     "travel": 0.45,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "shows": [
+      "hitler",
+      "brit"
+     ]
+    },
+    {
+     "at": [
+      "berperang",
+      1
+     ],
+     "pos": [
+      0,
+      -2.9,
+      1.4
+     ],
+     "aim": [
+      0,
+      0.45,
+      1.3
+     ],
+     "lens": 24,
+     "subject": "garbo2",
+     "framing": "M",
+     "hold": 0.6,
+     "creep": 0.0032,
+     "drift": [
+      0,
+      0,
+      0
+     ],
+     "travel": 0.55,
+     "lead": 4,
+     "word": "berperang",
+     "shows": [
+      "hitler",
+      "brit"
+     ]
+    }
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "who": "garbo2",
+   "at": 0,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "brit",
+   "at": 0,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "soldier1",
+   "at": 0,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "soldier2",
+   "at": 0,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "hitler",
+   "at": 0,
+   "place": "berlin",
+   "pos": [
+    0.6,
+    0.4,
+    0
+   ],
+   "look": "garbo",
+   "pose": "hold_out",
+   "prop": "iron_cross",
+   "hand": "R",
+   "face": "k:proud",
+   "look_full": true
+  },
+  {
+   "who": "garbo",
+   "at": 0,
+   "place": "berlin",
+   "pos": [
+    -0.6,
+    0.4,
+    0
+   ],
+   "look": "hitler",
+   "pose": "stand",
+   "face": "k:smug",
+   "look_full": true
+  },
+  {
+   "who": "garbo",
+   "at": [
+    "Hitler",
+    2
+   ],
+   "face": "k:slyWink"
+  },
+  {
+   "who": "hitler",
+   "at": [
+    "medali",
+    1
+   ],
+   "face": "k:happy"
+  },
+  {
+   "who": "garbo",
+   "at": [
+    "medali",
+    1
+   ],
+   "look": [
+    -0.6,
+    -6,
+    1.5
+   ],
+   "pose": "m:thumbs/A",
+   "face": "k:wink",
+   "look_full": true
+  },
+  {
+   "who": "garbo",
+   "at": [
+    "Spanyol",
+    1
+   ],
+   "place": "london",
+   "pos": [
+    -0.6,
+    0.4,
+    0
+   ],
+   "look": "brit",
+   "pose": "m:idle/B",
+   "face": "k:standard",
+   "look_full": true
+  },
+  {
+   "who": "brit",
+   "at": [
+    "Spanyol",
+    1
+   ],
+   "place": "london",
+   "visible": true,
+   "pos": [
+    0.6,
+    0.4,
+    0
+   ],
+   "look": "garbo",
+   "pose": "m:wait/C",
+   "face": "k:skeptical",
+   "look_full": true
+  },
+  {
+   "who": "garbo",
+   "at": [
+    "benci",
+    1
+   ],
+   "pose": "m:react/stomp",
+   "face": "k:furious"
+  },
+  {
+   "who": "garbo",
+   "at": [
+    "menawarkan",
+    1
+   ],
+   "pose": "hold_out",
+   "prop": "letter",
+   "hand": "R",
+   "face": "k:happy"
+  },
+  {
+   "who": "brit",
+   "at": [
+    "menolaknya",
+    1
+   ],
+   "pose": "point_out",
+   "face": "k:annoyed"
+  },
+  {
+   "who": "garbo",
+   "at": [
+    "menolaknya",
+    1
+   ],
+   "pose": "m:react/sob",
+   "face": "k:sad"
+  },
+  {
+   "who": "garbo",
+   "at": [
+    "maka",
+    1
+   ],
+   "place": "lisbon",
+   "pos": [
+    -0.6,
+    0.4,
+    0
+   ],
+   "look": [
+    -0.6,
+    -6,
+    1.5
+   ],
+   "pose": "m:react/idea",
+   "face": "k:excited",
+   "look_full": true
+  },
+  {
+   "who": "garbo",
+   "at": [
+    "melamar",
+    1
+   ],
+   "pos": [
+    0.55,
+    0.55,
+    0
+   ],
+   "look": [
+    1.2,
+    1.2,
+    0.9
+   ],
+   "pose": "m:write/A",
+   "face": "k:concentrate",
+   "look_full": true
+  },
+  {
+   "who": "garbo",
+   "at": [
+    "diterima",
+    1
+   ],
+   "pos": [
+    -0.6,
+    0.4,
+    0
+   ],
+   "look": [
+    -0.6,
+    -6,
+    1.5
+   ],
+   "pose": "m:cheer/A",
+   "face": "k:cheer",
+   "look_full": true
+  },
+  {
+   "who": "garbo",
+   "at": [
+    "Padahal",
+    1
+   ],
+   "pos": [
+    0.55,
+    0.55,
+    0
+   ],
+   "look": [
+    1.2,
+    1.2,
+    0.9
+   ],
+   "pose": "m:write/B",
+   "face": "k:smug",
+   "look_full": true
+  },
+  {
+   "who": "brit",
+   "at": [
+    "sadar",
+    1
+   ],
+   "place": "lisbon",
+   "visible": true,
+   "pos": [
+    0.6,
+    0.4,
+    0
+   ],
+   "look": "garbo",
+   "pose": "m:wave/A",
+   "face": "k:surprised",
+   "look_full": true
+  },
+  {
+   "who": "garbo",
+   "at": [
+    "sadar",
+    1
+   ],
+   "pos": [
+    -0.6,
+    0.4,
+    0
+   ],
+   "look": "brit",
+   "pose": "m:react/confused",
+   "face": "k:shocked",
+   "look_full": true
+  },
+  {
+   "who": "brit",
+   "at": [
+    "merekrutnya",
+    1
+   ],
+   "pose": "m:handshake/A",
+   "face": "k:happy"
+  },
+  {
+   "who": "garbo",
+   "at": [
+    "merekrutnya",
+    1
+   ],
+   "pose": "m:handshake/A",
+   "face": "k:happy"
+  },
+  {
+   "who": "garbo",
+   "at": [
+    "Garbo",
+    1
+   ],
+   "look": [
+    -0.6,
+    -6,
+    1.5
+   ],
+   "pose": "m:thumbs/B",
+   "face": "k:proud",
+   "look_full": true
+  },
+  {
+   "who": "brit",
+   "at": [
+    "mengarang",
+    1
+   ],
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "garbo",
+   "at": [
+    "mengarang",
+    1
+   ],
+   "pos": [
+    -2.6,
+    -0.4,
+    0
+   ],
+   "look": [
+    -4.5,
+    -0.1,
+    1.4
+   ],
+   "pose": "point_out",
+   "face": "k:excited",
+   "look_full": true
+  },
+  {
+   "who": "garbo",
+   "at": [
+    "membayar",
+    1
+   ],
+   "pos": [
+    -0.6,
+    0.4,
+    0
+   ],
+   "look": [
+    -0.6,
+    -6,
+    1.5
+   ],
+   "pose": "hold_up",
+   "prop": "coin",
+   "hand": "R",
+   "face": "k:laugh",
+   "look_full": true
+  },
+  {
+   "who": "soldier1",
+   "at": [
+    "Juni",
+    1
+   ],
+   "place": "coast",
+   "visible": true,
+   "pos": [
+    -0.8,
+    0.5,
+    0
+   ],
+   "look": [
+    0,
+    40,
+    0
+   ],
+   "pose": "m:wait/A",
+   "face": "k:worried",
+   "look_full": true
+  },
+  {
+   "who": "soldier2",
+   "at": [
+    "Juni",
+    1
+   ],
+   "place": "coast",
+   "visible": true,
+   "pos": [
+    0.8,
+    0.5,
+    0
+   ],
+   "look": [
+    0,
+    40,
+    0
+   ],
+   "pose": "m:wait/C",
+   "face": "k:worried",
+   "look_full": true
+  },
+  {
+   "who": "soldier1",
+   "at": [
+    "pasukannya",
+    1
+   ],
+   "visible": true,
+   "look": [
+    -0.8,
+    -6,
+    1.5
+   ],
+   "pose": "m:wait/C",
+   "face": "k:tired",
+   "look_full": true
+  },
+  {
+   "who": "soldier2",
+   "at": [
+    "pasukannya",
+    1
+   ],
+   "visible": true,
+   "look": "soldier1",
+   "pose": "m:sit/A",
+   "face": "k:annoyed",
+   "look_full": true
+  },
+  {
+   "who": "soldier1",
+   "at": [
+    "Berminggu-minggu",
+    1
+   ],
+   "pose": "m:sleep/A",
+   "face": "k:sleepy"
+  },
+  {
+   "who": "soldier1",
+   "at": [
+    "Jerman",
+    5
+   ],
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "soldier2",
+   "at": [
+    "Jerman",
+    5
+   ],
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "soldier2",
+   "at": [
+    "Berminggu-minggu",
+    1
+   ],
+   "pose": "m:sleep/B",
+   "face": "k:sleepy"
+  },
+  {
+   "who": "soldier1",
+   "at": [
+    "Garbo",
+    2
+   ],
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "soldier2",
+   "at": [
+    "Garbo",
+    2
+   ],
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "hitler",
+   "at": [
+    "Garbo",
+    2
+   ],
+   "place": "berlin",
+   "pos": [
+    0.75,
+    0.9,
+    0
+   ],
+   "look": [
+    -0.2,
+    1.7,
+    0.9
+   ],
+   "pose": "hold_up",
+   "prop": "letter",
+   "hand": "R",
+   "face": "k:skeptical",
+   "look_full": true
+  },
+  {
+   "who": "garbo",
+   "at": [
+    "Garbo",
+    2
+   ],
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "hitler",
+   "at": [
+    "pancingan",
+    1
+   ],
+   "look": [
+    0.75,
+    -6,
+    1.5
+   ],
+   "pose": "m:react/idea",
+   "face": "k:think",
+   "look_full": true
+  },
+  {
+   "who": "hitler",
+   "at": [
+    "percaya",
+    1
+   ],
+   "pose": "m:thumbs/A",
+   "face": "k:happy"
+  },
+  {
+   "who": "hitler",
+   "at": [
+    "Jerman",
+    5
+   ],
+   "pos": [
+    0.6,
+    0.4,
+    0
+   ],
+   "look": "garbo",
+   "pose": "hold_out",
+   "prop": "iron_cross",
+   "hand": "R",
+   "face": "k:proud",
+   "look_full": true
+  },
+  {
+   "who": "garbo",
+   "at": [
+    "Jerman",
+    5
+   ],
+   "place": "berlin",
+   "visible": true,
+   "pos": [
+    -0.6,
+    0.4,
+    0
+   ],
+   "look": "hitler",
+   "pose": "stand",
+   "face": "k:nervousSmile",
+   "look_full": true
+  },
+  {
+   "who": "garbo",
+   "at": [
+    "Salib",
+    1
+   ],
+   "look": [
+    -0.6,
+    -6,
+    1.5
+   ],
+   "face": "k:slyWink",
+   "look_full": true
+  },
+  {
+   "who": "brit",
+   "at": [
+    "Inggris",
+    4
+   ],
+   "place": "london",
+   "visible": true,
+   "pos": [
+    0.6,
+    0.4,
+    0
+   ],
+   "look": "garbo",
+   "pose": "hold_out",
+   "prop": "medal",
+   "hand": "R",
+   "face": "k:proud",
+   "look_full": true
+  },
+  {
+   "who": "garbo",
+   "at": [
+    "Inggris",
+    4
+   ],
+   "place": "london",
+   "pos": [
+    -0.6,
+    0.4,
+    0
+   ],
+   "look": "brit",
+   "pose": "stand",
+   "face": "k:happy",
+   "look_full": true
+  },
+  {
+   "who": "garbo",
+   "at": [
+    "medali",
+    3
+   ],
+   "look": [
+    -0.6,
+    -6,
+    1.5
+   ],
+   "pose": "m:thumbs/A",
+   "face": "k:wink",
+   "look_full": true
+  },
+  {
+   "who": "garbo2",
+   "at": [
+    "Satu",
+    1
+   ],
+   "place": "lisbon",
+   "visible": true,
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "look": [
+    0,
+    -6,
+    1.5
+   ],
+   "pose": "hands_hips",
+   "face": "k:proud",
+   "look_full": true
+  },
+  {
+   "who": "hitler",
+   "at": [
+    "Satu",
+    1
+   ],
+   "place": "lisbon",
+   "pos": [
+    -1.0,
+    0.6,
+    0
+   ],
+   "look": "brit",
+   "pose": "m:react/huff",
+   "face": "k:furious",
+   "look_full": true
+  },
+  {
+   "who": "brit",
+   "at": [
+    "Satu",
+    1
+   ],
+   "place": "lisbon",
+   "visible": true,
+   "pos": [
+    1.0,
+    0.6,
+    0
+   ],
+   "look": "hitler",
+   "pose": "m:react/stomp",
+   "face": "k:angry",
+   "look_full": true
+  },
+  {
+   "who": "garbo2",
+   "at": [
+    "dua",
+    1
+   ],
+   "pose": "m:cheer/B",
+   "face": "k:laugh"
+  },
+  {
+   "who": "garbo2",
+   "at": [
+    "berperang",
+    1
+   ],
+   "pose": "m:thumbs/A",
+   "face": "k:wink"
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Bayangkan, kamu menipu Hitler! Lalu Hitler malah memberimu medali!",
+   "words": [
+    0,
+    8
+   ],
+   "subject": "garbo"
+  },
+  {
+   "text": "Spanyol, awal Perang Dunia Kedua. Juan Pujol García benci Nazi.",
+   "words": [
+    9,
+    18
+   ],
+   "subject": "garbo"
+  },
+  {
+   "text": "Dia datang ke Inggris dan menawarkan diri jadi mata-mata. Inggris menolaknya.",
+   "words": [
+    19,
+    29
+   ],
+   "subject": "brit"
+  },
+  {
+   "text": "Maka dia punya ide nekat. Dia melamar jadi mata-mata Jerman, dan diterima.",
+   "words": [
+    30,
+    41
+   ],
+   "subject": "garbo"
+  },
+  {
+   "text": "Jerman mengira dia bekerja di London. Padahal dia duduk di Lisabon, menulis laporan palsu dari buku panduan wisata dan peta.",
+   "words": [
+    42,
+    61
+   ],
+   "subject": "garbo"
+  },
+  {
+   "text": "Lama-lama Inggris sadar, lalu merekrutnya. Nama sandinya: Garbo.",
+   "words": [
+    62,
+    69
+   ],
+   "subject": "garbo"
+  },
+  {
+   "text": "Dia mengarang 27 agen palsu, lengkap dengan nama, sifat dan gaji. Jerman membayar gaji mereka semua.",
+   "words": [
+    70,
+    85
+   ],
+   "subject": "garbo"
+  },
+  {
+   "text": "Juni 1944, Sekutu mendarat di Normandia.",
+   "words": [
+    86,
+    91
+   ],
+   "subject": "soldier1"
+  },
+  {
+   "text": "Garbo meyakinkan Jerman bahwa itu hanya pancingan, dan serangan utama akan datang di tempat lain.",
+   "words": [
+    92,
+    106
+   ],
+   "subject": "hitler"
+  },
+  {
+   "text": "Hitler percaya. Pasukannya tetap menunggu, berminggu-minggu.",
+   "words": [
+    107,
+    112
+   ],
+   "subject": "soldier1"
+  },
+  {
+   "text": "Jerman memberinya medali Salib Besi. Inggris juga memberinya medali.",
+   "words": [
+    113,
+    121
+   ],
+   "subject": "garbo"
+  },
+  {
+   "text": "Satu orang, dua medali, dari dua pihak yang saling berperang.",
+   "words": [
+    122,
+    131
+   ],
+   "subject": "garbo2"
+  }
+ ],
+ "fx": [
+  {
+   "at": [
+    "medali",
+    1
+   ],
+   "kind": "glow",
+   "on": "garbo"
+  },
+  {
+   "at": [
+    "benci",
+    1
+   ],
+   "kind": "stamp_stop",
+   "on": "garbo"
+  },
+  {
+   "at": [
+    "diterima",
+    1
+   ],
+   "kind": "glow",
+   "on": "garbo"
+  },
+  {
+   "at": [
+    "percaya",
+    1
+   ],
+   "kind": "glow",
+   "on": "hitler"
+  },
+  {
+   "at": [
+    "Salib",
+    1
+   ],
+   "kind": "glow",
+   "on": "garbo"
+  },
+  {
+   "at": [
+    "berperang",
+    1
+   ],
+   "kind": "glow",
+   "on": "garbo2"
+  }
+ ],
+ "moods": [
+  {
+   "at": [
+    "menipu",
+    1
+   ],
+   "look": "dark"
+  },
+  {
+   "at": [
+    "medali",
+    1
+   ],
+   "look": "gold"
+  },
+  {
+   "at": [
+    "Spanyol",
+    1
+   ],
+   "look": "cold"
+  },
+  {
+   "at": [
+    "benci",
+    1
+   ],
+   "look": "red"
+  },
+  {
+   "at": [
+    "menolaknya",
+    1
+   ],
+   "look": "red"
+  },
+  {
+   "at": [
+    "nekat",
+    1
+   ],
+   "look": "warm"
+  },
+  {
+   "at": [
+    "diterima",
+    1
+   ],
+   "look": "gold"
+  },
+  {
+   "at": [
+    "palsu",
+    1
+   ],
+   "look": "warm"
+  },
+  {
+   "at": [
+    "Garbo",
+    1
+   ],
+   "look": "spot_hero"
+  },
+  {
+   "at": [
+    "27",
+    1
+   ],
+   "look": "gold"
+  },
+  {
+   "at": [
+    "membayar",
+    1
+   ],
+   "look": "gold"
+  },
+  {
+   "at": [
+    "Normandia",
+    1
+   ],
+   "look": "cold"
+  },
+  {
+   "at": [
+    "pancingan",
+    1
+   ],
+   "look": "dark"
+  },
+  {
+   "at": [
+    "percaya",
+    1
+   ],
+   "look": "red"
+  },
+  {
+   "at": [
+    "Berminggu-minggu",
+    1
+   ],
+   "look": "blue"
+  },
+  {
+   "at": [
+    "Salib",
+    1
+   ],
+   "look": "gold"
+  },
+  {
+   "at": [
+    "medali",
+    3
+   ],
+   "look": "gold"
+  },
+  {
+   "at": [
+    "berperang",
+    1
+   ],
+   "look": "warm"
+  }
+ ],
+ "kicks": [
+  {
+   "at": [
+    "menipu",
+    1
+   ],
+   "amp": 1.2
+  },
+  {
+   "at": [
+    "medali",
+    1
+   ],
+   "amp": 1.4
+  },
+  {
+   "at": [
+    "benci",
+    1
+   ],
+   "amp": 1.5
+  },
+  {
+   "at": [
+    "menolaknya",
+    1
+   ],
+   "amp": 1.3
+  },
+  {
+   "at": [
+    "nekat",
+    1
+   ],
+   "amp": 1.2
+  },
+  {
+   "at": [
+    "diterima",
+    1
+   ],
+   "amp": 1.4
+  },
+  {
+   "at": [
+    "27",
+    1
+   ],
+   "amp": 1.3
+  },
+  {
+   "at": [
+    "Normandia",
+    1
+   ],
+   "amp": 1.5
+  },
+  {
+   "at": [
+    "percaya",
+    1
+   ],
+   "amp": 1.4
+  },
+  {
+   "at": [
+    "Salib",
+    1
+   ],
+   "amp": 1.3
+  },
+  {
+   "at": [
+    "medali",
+    3
+   ],
+   "amp": 1.3
+  },
+  {
+   "at": [
+    "berperang",
+    1
+   ],
+   "amp": 1.5
+  }
+ ],
+ "sound": []
+}
