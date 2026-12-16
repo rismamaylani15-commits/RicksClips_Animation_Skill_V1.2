@@ -15,3 +15,4 @@ Thumbs.db
 /templates/sculta_env/out/
 /templates/sculta_env/assets/glb/.*
 /templates/sculta_env/assets/textures/
+/templates/sculta_env/assets/hdri/*.hdr

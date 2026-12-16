@@ -47,7 +47,10 @@ export class SkyDome {
 // probe: where the reflection probe sits (default: middle of the set, 1.6 m up)
 export async function makeEnvironment(renderer, scene, sky, look, probe, hdriLoader) {
   const pm = new THREE.PMREMGenerator(renderer); let skyEnv;
-  if (look.hdri) { const t = await hdriLoader.loadAsync(look.hdri); t.mapping = THREE.EquirectangularReflectionMapping; skyEnv = pm.fromEquirectangular(t).texture; scene.background = t; }
+  if (look.hdri) { const t = await hdriLoader.loadAsync(look.hdri); t.mapping = THREE.EquirectangularReflectionMapping; skyEnv = pm.fromEquirectangular(t).texture; scene.environmentIntensity = look.hdri_intensity ?? 1;
+    // the photo becomes the sky dome (same mesh, same place in the post pipeline: a scene.background is drawn over the set by it)
+    sky.mesh.material = new THREE.ShaderMaterial({ uniforms: { tHdr: { value: t }, uI: { value: look.hdri_intensity ?? 1 } }, side: THREE.BackSide, depthWrite: false, fog: false,
+      vertexShader: sky.mesh.material.vertexShader, fragmentShader: 'uniform sampler2D tHdr; uniform float uI; varying vec3 vDir; void main(){ vec3 d = normalize(vDir); vec2 uv = vec2(atan(d.z, d.x) * 0.15915494 + 0.5, asin(clamp(d.y, -1.0, 1.0)) * 0.31830989 + 0.5); gl_FragColor = vec4(texture2D(tHdr, uv).rgb * uI, 1.0); }' }); }
   else { const s = new THREE.Scene(); const dome = sky.mesh.clone(); s.add(dome); const rt = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType });
     new THREE.CubeCamera(1, 1000, rt).update(renderer, s); skyEnv = pm.fromCubemap(rt.texture).texture; rt.dispose(); }
   scene.environment = skyEnv;

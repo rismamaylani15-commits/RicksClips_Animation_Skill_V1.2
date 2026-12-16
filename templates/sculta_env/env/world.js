@@ -110,6 +110,9 @@ export class World {
       if (l) { l.userData.flicker = e.seed ?? 1; l.userData.base = l.intensity; } }
   }
   async setupLook(look, spots) {
+    if (look.hdri && !/[/.]/.test(look.hdri)) {   // a name from assets/hdri/hdri.json (tools/hdri.mjs, Poly Haven CC0): its file, and its sun for the light and shadows
+      const meta = (await (await fetch(this.assetBase + 'hdri/hdri.json')).json())[look.hdri]; if (!meta) throw new Error(`unknown hdri '${look.hdri}' (node tools/hdri.mjs)`);
+      look = { ...look, hdri: this.assetBase + 'hdri/' + meta.file }; if (meta.sun && look.hdri_sun !== false) look.sun = { ...look.sun, ...meta.sun }; this.doc.look = look; }
     const r = this.renderer, s = this.scene, w = look.weather || {};
     this.sky = new SkyDome(look); s.add(this.sky.mesh); s.background = null; r.toneMappingExposure = look.exposure ?? 1; SHARED.uWet.value = w.wet ?? 0; SHARED.uWind.value = w.wind ?? 1; SHARED.uNight.value = look.preset === 'night' ? 1 : look.preset === 'dusk' ? 0.5 : 0;
     // sun: soft PCF shadows, the shadow camera fitted to the set bounds (orthographic, from the sun direction)
