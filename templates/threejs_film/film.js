@@ -11,7 +11,8 @@ import { lieOf } from './poses.mjs';
 import { lieLayout, placeLying } from './lie_cam.mjs';
 import { kit3dFlags, makeKit3d } from './look3d.mjs';
 import { micro, blinkStarts, body, arms } from './micro.mjs';
-import { makeHorizon } from './horizon.mjs';   // 2026-12-16: ground, roads and a far background to the horizon   // 2026-12-15 phase 1 micro animation: eyes, brows, head drift and blinks
+import { makeHorizon } from './horizon.mjs';
+import * as ATM from './atmos.mjs';   // time of day, weather and the realistic sky (from the "cuaca" skill, CB 2026-12-16)   // 2026-12-16: ground, roads and a far background to the horizon   // 2026-12-15 phase 1 micro animation: eyes, brows, head drift and blinks
 import { makeDress, countDressing, makeGroundDetail } from './dress3d.mjs';   // 2026-12-15: ctx.dress (props) + the dressing gate (60 things, 15 kinds per place)
 
 let MOTION = null;
@@ -415,26 +416,30 @@ window.setup = async (cfg) => {
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setPixelRatio(1); renderer.setSize(W, H);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.NeutralToneMapping ?? THREE.ACESFilmicToneMapping;
   const over = document.createElement('canvas'); over.width = W; over.height = H; stage.append(renderer.domElement, over);
-  const cam = new THREE.PerspectiveCamera(60, W / H, .05, 600);
+  const cam = new THREE.PerspectiveCamera(60, W / H, .05, 1500);   // far 1500 m: the far world reaches 1400 m with the realistic sky
   R = { cfg, dir, film, cam: camB.frames, stationRows: camB.stations || null, perf, words, fps: film.fps || camB.fps || 30, W, H, renderer, over, camera: cam, places: {}, cards: {}, tex: new Map(), place: null, frame: -1 };
   R.end = R.cam.length;
   R.h3g = (film.held3d || []).filter(h => h.grip); R.hat = (film.hand_at || []).filter(h => h.hand === 'R' || h.hand === 'L'); if (!R.hat.length) R.hat = null; if (R.h3g.length) await h3gBuild(); else R.h3g = null;   // kit 2026-11-13: generic held 3D props (held3d entries with "grip"), built once
 
   // one scene per place, built once by its set module (episode sets win over kit sets)
   for (const [name, pl] of Object.entries(film.places || {})) {
-    const scene = new THREE.Scene(), L = { ...(LIGHTS[pl.light] || LIGHTS.day), ...(pl.light_over || {}) }, set = pl.set || name;   // light_over (optional, film.json places.<name>.light_over): any of top, hor, sun, si, amb, ai, dir, tint replaces the preset's value for this place; tint is the colour laid over the character cards (white = cards keep their own colours). No key = the preset, as before
+    // TIME AND WEATHER (atmos.mjs): places.<p>.time / .weather > film "sky" > the place's light preset > the words spoken in the place > siang + cerah; "sky": false = the old presets
+    const said = R.words.filter(w => { const c = R.cam[Math.round(w.s * R.fps)]; return c && c.place === name; }).map(w => w.w).join(' '), sky = ATM.resolve(film, pl, name, said);
+    const scene = new THREE.Scene(), L = { ...ATM.light(LIGHTS, pl, sky), ...(pl.light_over || {}) }, set = pl.set || name;   // light_over (optional, film.json places.<name>.light_over): any of top, hor, sun, si, amb, ai, dir, tint replaces the preset's value for this place; tint is the colour laid over the character cards (white = cards keep their own colours). No key = the preset, as before
     const own = cfg.epSets ? cfg.epSets.includes(set + '.js') : (await fetch(dir + 'sets/' + set + '.js', { method: 'HEAD' })).ok;      // the episode's own sets/ folder wins over the kit's
     const mod = await import((own ? dir : './') + 'sets/' + set + '.js');
     const k3 = makeKit3d(THREE, scene, L, kit3dFlags(film, pl), toonMat);   // kit 2026-11-15 (look3d.mjs, PBR_FEATURES.md): opt-in real metal, relief, sky, trees; film.json "kit3d" switches them on, off = the old toon picture
-    const ctx = { THREE, B2T, film, place: pl, light: L, toon: toonMat, pbr: k3.pbr, relief: k3.relief, sky: k3.sky, trees: k3.trees, fx: k3.fx /* FX BOLT HOOK 2026-11-15: ctx.fx.bolt (fx_bolt.mjs) */ };
+    const ctx = { THREE, B2T, film, place: pl, light: L, toon: toonMat, pbr: k3.pbr, relief: k3.relief, sky: ATM.wrapSky(THREE, k3.sky, L), trees: k3.trees, fx: k3.fx /* FX BOLT HOOK 2026-11-15: ctx.fx.bolt (fx_bolt.mjs) */ };
     ctx.dress = makeDress(THREE, scene, B2T, toonMat, k3.relief, k3.pbr);
     baseLight(scene, L); const built = (await mod.build(THREE, scene, film, ctx)) || {};
     R.places[name] = { scene, L, set, update: k3.finish(renderer, built.update), anchors: built.anchors || {} };
     // DRESSING GATE (CB_RULES 11i): no empty background. At least 60 things of 15 kinds in every place (film.json places.<name>.dressing_min = [things, kinds] for a place that must stay bare, with its reason in PICTURE_PLAN.md)
     // GROUND DETAIL (default): 60+ small things on the floor (pebbles, stones, twigs, leaves outdoors; scraps, caps, screws, crumbs, coins indoors)
     // HORIZON (CB 2026-12-16): outdoors the ground and roads run on to the horizon and the place's far background (places.<p>.far) fades into the sky
-    if (!/interior/.test(pl.light || '') && pl.far !== false) { makeHorizon(THREE, scene, { B2T: ctx.B2T, kinds: pl.far || ['hills', 'forest'], seed: [...name].reduce((h, ch) => h + ch.charCodeAt(0), 7) });
-      if (scene.fog) { scene.fog.near = Math.max(scene.fog.near, 40); scene.fog.far = 380; } }
+    if (!/interior/.test(pl.light || '') && !(sky && sky.indoor) && pl.far !== false && pl.horizon !== false) { const reach = sky && sky.real ? 1400 : 380;
+      makeHorizon(THREE, scene, { B2T: ctx.B2T, kinds: pl.far || pl.horizon || ['hills', 'forest'], seed: [...name].reduce((h, ch) => h + ch.charCodeAt(0), 7), reach });
+      if (scene.fog && scene.fog.isFog) { scene.fog.near = Math.max(scene.fog.near, 60); scene.fog.far = Math.min(reach, 900); } }
+    ATM.dress(THREE, scene, L);   // lamps and about two thirds of the windows lit at dusk and night, wet ground in rain, white ground in snow
     // CB 2026-12-16: every place holds 80 to 720 things, pebbles, stones, leaves, twigs, trash and cracks included; puddles when it rains
     if (pl.ground_detail !== false) makeGroundDetail(THREE, scene, ctx.B2T, { outdoor: !/interior/.test(pl.light || ''), seed: [...name].reduce((h, ch) => h + ch.charCodeAt(0), 0), rain: /rain/.test(pl.weather || film.weather || '') });
     { const d = countDressing(scene), min = pl.dressing_min || film.dressing_min || [80, 15], max = pl.dressing_max || film.dressing_max || 720; R.places[name].dressing = { ...d, min, max, ok: d.things >= min[0] && d.things <= max && d.kinds >= min[1] && (pl.ground_detail === false || d.ground >= 60) }; }
@@ -448,14 +453,15 @@ window.setup = async (cfg) => {
       scene.traverse(o => { if (!o.isMesh) return; for (const m of [].concat(o.material)) for (const k of ['map', 'normalMap', 'roughnessMap']) if (m && m[k]) m[k].anisotropy = maxAn;
         if (/^(lamp_globe|lamp_bulb|bulb|lantern_glass|lantern_flame|flame|candle)(_\d+)?$/.test(o.name) && o.userData.role !== 'lamp') warm.push(o); });
       // STREET LAMPS (CB 2026-12-16): lit at dusk and at night (place light golden / dusk / night), dark grey glass by day
-      const dark = /night|golden|dusk/.test(pl.light || ''); scene.traverse(o => { if (!o.isMesh || o.userData.role !== 'lamp') return; let post = false; for (let q = o.parent; q; q = q.parent) if (q.userData && q.userData.item === 'lamp_post') post = true; if (!post) return;
+      const dark = !L.sky && /night|golden|dusk/.test(pl.light || '');   /* with time and weather on, atmos.mjs lights the street lamps (L.lamps); unlit by day */ scene.traverse(o => { if (!o.isMesh || o.userData.role !== 'lamp') return; let post = false; for (let q = o.parent; q; q = q.parent) if (q.userData && q.userData.item === 'lamp_post') post = true; if (!post) return;
         if (dark) { const L = new THREE.PointLight('#ffd89a', 14, 12, 2); o.updateWorldMatrix(true, false); L.position.copy(o.localToWorld(new THREE.Vector3(0, -.1, 0))); scene.add(L); flick.push({ L, base: 14, seed: flick.length * 1.7, candle: false }); }
-        else { o.material = o.material.clone(); o.material.color.set('#8a8e94'); o.children.filter(c => c.isSprite).forEach(c => (c.visible = false)); } });
+        else if (!(L.sky && L.lamps)) { o.material = o.material.clone(); o.material.color.set('#8a8e94'); o.children.filter(c => c.isSprite).forEach(c => (c.visible = false)); } });
       for (const o of warm) { o.geometry.computeBoundingSphere(); const r = o.geometry.boundingSphere.radius, candle = /candle|flame/.test(o.name), col = candle ? '#ffb35a' : '#ffe2a8';
         const tip = new THREE.Vector3(0, candle ? r * .9 : 0, 0); const sp = glowSprite(col, candle ? .9 : .75); sp.scale.setScalar(candle ? .35 : r * 12); sp.position.copy(tip); o.add(sp);
         if (flick.length < 6) { const L = new THREE.PointLight(col, candle ? 1.6 : 4.5, candle ? 3.5 : 7, 2); o.updateWorldMatrix(true, false); L.position.copy(o.localToWorld(tip.clone())); scene.add(L);
           flick.push({ L, base: L.intensity, seed: flick.length * 1.7, candle }); } }
       R.places[name].flick = flick; }
+    R.places[name].precip = ATM.precip(THREE, scene, L);   // rain streaks and splashes, or falling snow (outdoor, hujan / salju)
   }
   // one card per character (a flat plane that turns to the lens about the vertical axis only, like Rick's cut-outs)
   for (const [who, entry] of Object.entries(film.cast || {})) {
@@ -481,11 +487,12 @@ function baseLight(scene, L) {
   const sky = new THREE.Mesh(new THREE.SphereGeometry(400, 24, 16), new THREE.MeshBasicMaterial({ side: THREE.BackSide, vertexColors: true, fog: false, toneMapped: false }));
   const top = new THREE.Color(L.top), hor = new THREE.Color(L.hor), pos = sky.geometry.attributes.position, col = [];
   for (let i = 0; i < pos.count; i++) { const t = Math.max(0, Math.min(1, pos.getY(i) / 400 * 2.2)), c = hor.clone().lerp(top, Math.pow(t, .7)); col.push(c.r, c.g, c.b); }
-  sky.geometry.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); sky.userData.noExport = true; scene.add(sky);
-  scene.fog = new THREE.Fog(L.hor, 30, 260);                                          // fog = horizon colour, so far things sink into the sky
+  sky.geometry.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); sky.userData.noExport = true;
+  if (L.sky && L.sky.real && !L.sky.indoor) ATM.skyDome(THREE, scene, L); else scene.add(sky);   // REALISTIC SKY (atmos.mjs): scattering, sun or moon disc, a cloud deck that greys with the weather
+  scene.fog = L.sky && L.fogD > .01 ? new THREE.FogExp2(L.fogCol || L.hor, L.fogD) : new THREE.Fog(L.hor, 30, 260);   // weather haze (mendung, hujan, salju, kabut) is denser                                          // fog = horizon colour, so far things sink into the sky
   scene.add(new THREE.HemisphereLight(L.amb, '#6b6258', L.ai));
   const sun = new THREE.DirectionalLight(L.sun, L.si); sun.position.set(...L.dir).multiplyScalar(3); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
-  Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: .5, far: 90 }); sun.shadow.bias = -.0008; sun.shadow.radius = 3; scene.add(sun);
+  Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: .5, far: 90 }); sun.shadow.bias = -.0008; sun.shadow.radius = L.shadow_radius ?? 3; scene.add(sun);
 }
 
 async function texture(key, svg, scale) {
@@ -605,6 +612,7 @@ window.renderFrame = async (f, opt = {}) => {
   }
   await held3dUpdate(f, t, pl);   // kit_patch: the 3D held lighter, grip anchor locked on the fist
   if (pl.update) pl.update(f, t, R);
+  ATM.tickSky(pl.scene, t); if (pl.precip) pl.precip(f, t); R.renderer.toneMappingExposure = pl.L.exposure ?? 1;   // the cloud deck drifts, rain and snow fall, exposure per time of day
   for (const q of pl.flick || []) q.L.intensity = q.base * (1 + (q.candle ? .14 : .03) * Math.sin(f * .9 + q.seed) + (q.candle ? .08 : .015) * Math.sin(f * 2.7 + q.seed * 2));   // flames breathe, bulbs barely
   R.placeNow = pl; const lit = applyHighlights(f, pl);
   renderLook(pl, f, t); R.frame = f;
