@@ -7,6 +7,7 @@ export const LIB = [
   ['walk/A', 'walk', ['happy', 'eager', 'neutral', 'proud'], 2, ['side', 'front'], 'walk', 'A'],
   ['walk/B', 'walk', ['proud', 'smug', 'cool', 'bossy'], 1, ['side', 'front'], 'walk', 'B'],
   ['walk/C', 'walk', ['nervous', 'shy', 'silly', 'cold'], 2, ['34', 'front'], 'walk', 'C'],
+  ['walk/D', 'walk', ['calm', 'natural', 'real'], 2, ['side'], 'walk', 'D'],
   ['walk/sad', 'walk', ['sad', 'tired', 'defeated'], 1, ['side'], 'emo_sad', 'A'],
   ['walk/skip', 'walk', ['happy', 'in love', 'excited'], 3, ['side'], 'emo_happy', 'C'],
   ['walk/pace', 'walk', ['thinking', 'worried'], 1, ['side'], 'emo_think', 'B'],

@@ -66,6 +66,8 @@ function tweenedB(who, f) {
     // LIFE (reference): the head never stops; a slow drift of 2-3 deg and a breathing lean under every pose, a phase per character
     // MICRO (micro.mjs): eyes lead, the head follows them through a spring; slow non-repeating drift; asymmetric brows; natural blinks
     const mc = micro(who, f, R.fps), ph = [...who].reduce((h, ch) => h + ch.charCodeAt(0), 0);
+    // PHASE 4: an m: walk move walking through the world: its cycle time comes from the distance walked (card px), so the feet stay planted
+    if (/^m:walk/.test(out.pose || '') && R.cards[who]) { const cum = (R.walkCum ||= {})[who] ||= (() => { const a = [0]; for (let g = 1; g <= R.end; g++) { const p = perfAt(R.perf[who], g).pos, q = perfAt(R.perf[who], g - 1).pos; a[g] = a[g - 1] + Math.hypot(p[0] - q[0], p[1] - q[1]); } return a; })(); out.wd = Math.round(cum[f] / R.cards[who].k * 2) / 2; }
     const still = /walk|run|jog|sprint/.test(out.pose || '') ? 0 : 1, bdy = body(who, f, R.fps, still);   // PHASE 2: breath, weight shift, neck
     tilt += mc.tilt + bdy.headComp; dip += mc.nod; lean += bdy.lean;
     out.br = [Math.round(bdy.breath * 20) / 20, Math.round(bdy.hipX * 2) / 2].join(',');

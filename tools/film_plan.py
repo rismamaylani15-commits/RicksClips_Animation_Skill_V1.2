@@ -517,7 +517,8 @@ def bake_performance(F):
                 if u >= 1: st["pos"] = pos = list(b_); move = None
                 else:
                     pos = vlerp(a_, b_, u if (walk or lin) else fast_in(u)); step = int((f - m0) / (fps * 0.27)) % 2 if walk else None    # walk: a step every ~8 f (Rick stride 1.07 head widths)
-            frames[f] = dict(view=st["view"], dir=st["dir"], pose=st["pose"] if step is None else "%s%d" % (st.get("walk_pose") or "walk", step), face=st["face"], mouth=mouth if talk[f] else None,
+            # an m: walk move (walk_pose "m:walk/D") keeps its own cycle; film.js syncs it to the distance walked
+            frames[f] = dict(view=st["view"], dir=st["dir"], pose=st["pose"] if step is None else st["walk_pose"] if str(st.get("walk_pose") or "").startswith("m:") else "%s%d" % (st.get("walk_pose") or "walk", step), face=st["face"], mouth=mouth if talk[f] else None,
                              blink=None, prop=st["prop"], hand=st["hand"], pos=[round(v, 4) for v in pos], visible=st["visible"] and f >= f0, place=st.get("place"))
             walking = bool(move and move[4] and F.get("auto_view"))
             look = list(move[3]) if walking else st.get("look")                                              # a walker faces where it walks to
