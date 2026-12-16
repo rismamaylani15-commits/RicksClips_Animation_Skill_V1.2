@@ -12,6 +12,7 @@ import { lieLayout, placeLying } from './lie_cam.mjs';
 import { kit3dFlags, makeKit3d } from './look3d.mjs';
 import { micro, blinkStarts, body, arms } from './micro.mjs';
 import { makeHorizon } from './horizon.mjs';
+import { loadRealAssets, applyRealAssets } from './real_assets.mjs';   // 2026-12-18: Material Maker maps, Poly Haven HDRIs, meshoptimizer by default
 import * as ATM from './atmos.mjs';   // time of day, weather and the realistic sky (from the "cuaca" skill, CB 2026-12-16)   // 2026-12-16: ground, roads and a far background to the horizon   // 2026-12-15 phase 1 micro animation: eyes, brows, head drift and blinks
 import { makeDress, countDressing, makeGroundDetail, makeGrass } from './dress3d.mjs';   // 2026-12-15: ctx.dress (props) + the dressing gate (60 things, 15 kinds per place)
 
@@ -422,6 +423,7 @@ window.setup = async (cfg) => {
   R.h3g = (film.held3d || []).filter(h => h.grip); R.hat = (film.hand_at || []).filter(h => h.hand === 'R' || h.hand === 'L'); if (!R.hat.length) R.hat = null; if (R.h3g.length) await h3gBuild(); else R.h3g = null;   // kit 2026-11-13: generic held 3D props (held3d entries with "grip"), built once
 
   // one scene per place, built once by its set module (episode sets win over kit sets)
+  const RA = await loadRealAssets(THREE, renderer, film); if (RA.notes.length) console.log('real assets: ' + RA.notes.join(', '));
   for (const [name, pl] of Object.entries(film.places || {})) {
     // TIME AND WEATHER (atmos.mjs): places.<p>.time / .weather > film "sky" > the place's light preset > the words spoken in the place > siang + cerah; "sky": false = the old presets
     const said = R.words.filter(w => { const c = R.cam[Math.round(w.s * R.fps)]; return c && c.place === name; }).map(w => w.w).join(' '), sky = ATM.resolve(film, pl, name, said);
@@ -433,6 +435,7 @@ window.setup = async (cfg) => {
     ctx.dress = makeDress(THREE, scene, B2T, toonMat, k3.relief, k3.pbr);
     baseLight(scene, L); const built = (await mod.build(THREE, scene, film, ctx)) || {};
     R.places[name] = { scene, L, set, update: k3.finish(renderer, built.update), anchors: built.anchors || {} };
+    { const ra = await applyRealAssets(THREE, scene, RA, sky, pl); console.log(`real assets ${name}: Material Maker on ${ra.mm} materials, HDRI ${ra.hdri || 'none'}, meshoptimizer on ${ra.meshopt} meshes`); }
     // DRESSING GATE (CB_RULES 11i): no empty background. At least 60 things of 15 kinds in every place (film.json places.<name>.dressing_min = [things, kinds] for a place that must stay bare, with its reason in PICTURE_PLAN.md)
     // GROUND DETAIL (default): 60+ small things on the floor (pebbles, stones, twigs, leaves outdoors; scraps, caps, screws, crumbs, coins indoors)
     // HORIZON (CB 2026-12-16): outdoors the ground and roads run on to the horizon and the place's far background (places.<p>.far) fades into the sky

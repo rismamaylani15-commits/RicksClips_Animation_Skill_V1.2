@@ -32,10 +32,10 @@ const SHEETS = fs.existsSync(path.join(CACHE, 'sheets')) ? fs.readdirSync(path.j
 for (const need of ['char2d', 'memes', 'memes2', 'bodies', 'kit_faces']) if (!fs.existsSync(path.join(CACHE, need + '.mjs'))) { console.error(`puppet package is missing ${need}.mjs (looked in ${src.join(', ')})`); process.exit(1); }
 
 // ---- tiny static server: /kit = this folder, /ep = the episode, /puppets = the cache
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.svg': 'image/svg+xml', '.css': 'text/css' };
-const ROOTS = { kit: KIT, ep: EP, puppets: CACHE };
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.svg': 'image/svg+xml', '.css': 'text/css', '.hdr': 'application/octet-stream' };
+const ROOTS = { kit: KIT, ep: EP, puppets: CACHE, mm: path.join(KIT, '..', 'sculta_env', 'assets', 'textures'), hdri: path.join(KIT, '..', 'sculta_env', 'assets', 'hdri') };   // 2026-12-18: Material Maker maps and Poly Haven HDRIs (real_assets.mjs)
 const server = http.createServer((q, r) => {
-  const u = decodeURIComponent(q.url.split('?')[0]), m = /^\/(kit|ep|puppets)\/(.*)$/.exec(u), f = m && path.normalize(path.join(ROOTS[m[1]], m[2]));
+  const u = decodeURIComponent(q.url.split('?')[0]), m = /^\/(kit|ep|puppets|mm|hdri)\/(.*)$/.exec(u), f = m && path.normalize(path.join(ROOTS[m[1]], m[2]));
   if (!f || !f.startsWith(ROOTS[m[1]]) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end('not found'); }
   r.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream', 'cache-control': 'no-store' }); fs.createReadStream(f).pipe(r);
 });
@@ -46,7 +46,7 @@ if (has('--serve')) { console.log(`Open ${BASE}/kit/film_page.html?film=/ep/${pa
 let chromium; try { ({ chromium } = await import('playwright')); } catch { ({ chromium } = require(process.env.PLAYWRIGHT_DIR || '/opt/node-tools/node_modules/playwright')); }
 const [FW, FH] = film.size || [1080, 1920], scale = +val('--scale', has('--storyboard') ? 0.4 : 0.5), W = Math.round(FW * scale / 2) * 2, H = Math.round(FH * scale / 2) * 2;
 const browser = await chromium.launch(), page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
-page.on('console', m => { if ((m.type() === 'warning' || m.type() === 'error') && !/GL Driver Message/.test(m.text())) console.log('[page]', m.text()); }); page.on('pageerror', e => console.log('[page error]', e.message));
+page.on('console', m => { if ((m.type() === 'warning' || m.type() === 'error' || /^(real assets|dressing)/.test(m.text())) && !/GL Driver Message/.test(m.text())) console.log('[page]', m.text()); }); page.on('pageerror', e => console.log('[page error]', e.message));
 await page.goto(`${BASE}/kit/film_page.html`);
 const info = await page.evaluate(c => window.setup(c), { film: '/ep/' + path.basename(FILM), W, H, captions: !has('--no-captions'), sheets: SHEETS, rigs: fs.existsSync(path.join(EP, 'rigby')) ? fs.readdirSync(path.join(EP, 'rigby')).filter(n => n.endsWith('.rigby')) : [], epSets: fs.existsSync(path.join(EP, 'sets')) ? fs.readdirSync(path.join(EP, 'sets')) : [] });
 // DRESSING GATE (CB_RULES 11i, 2026-12-15): every place holds at least 60 things of 15 kinds (no empty background). Report: out/plan/dressing.json

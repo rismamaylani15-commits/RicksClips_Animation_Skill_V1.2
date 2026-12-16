@@ -9,7 +9,8 @@
 //   col: ground colour (default: the set's biggest ground surface)   reach: metres to the far edge (film.js: 1400 with the realistic sky, 380 otherwise)
 //   roads: [{ y, band: [y0, y1] }] from props.js road() (scene.userData.roads)   core: [x0, y0, x1, y1] the built set (default: its ground surfaces)
 //   seaY: the shore line (plan y), open sea beyond it to the sky (scene.userData.seaY)   set: [x0, y0, x1, y1] where the set's own props stand (default: their box); far things stand anywhere else, the road's house rows step one plot back behind it
-import { lumpGeo } from '../organic.mjs';   // 2026-12-17: far tree crowns are lumpy, not balls
+import { lumpGeo } from '../organic.mjs';
+import FastNoiseLite from '../vendor/FastNoiseLite.js';   // 2026-12-18: rolling far ground (FastNoiseLite), by default   // 2026-12-17: far tree crowns are lumpy, not balls
 const B2T = (THREE, p) => new THREE.Vector3(p[0], p[2], -p[1]);
 export const HORIZON_OF = { street: 'town', market: 'town', city: 'city', village: 'village', farm: 'village', sawah: 'village', plantation: 'forest', forest: 'forest',
   park: 'fields', beach: 'beach', desert: 'desert', snow: 'snow', mountain: 'mountain' };
@@ -33,6 +34,14 @@ export function horizon(THREE, scene, o = {}) {
     set = any ? [bb.min.x - 1.5, -bb.max.z - 1.5, bb.max.x + 1.5, -bb.min.z + 1.5] : core; }
   const inSet = (x, y, rx, ry = rx) => x + rx > set[0] && x - rx < set[2] && y + ry > set[1] && y - ry < set[3];
   const [cx0, cy0, cx1, cy1] = core, inCore = (x, y, m = 0) => x > cx0 - m && x < cx1 + m && y > cy0 - m && y < cy1 + m;
+  // FAR GROUND RELIEF (FastNoiseLite, 2026-12-18): OpenSimplex2 fBm, flat on the set, its roads and the sea shore, rising from 30 m to full height
+  // at 180 m out of the set; never below 0, so nothing the set or the far world stands on is buried. o.relief = false turns it off, a number scales it.
+  const AMP = (o.relief === false ? 0 : (o.relief ?? 1)) * ({ city: 1.5, town: 2.5, houses: 4, village: 4, fields: 7, hills: 9, forest: 8, mountains: 14, desert: 6, snow: 8, sea: 3, beach: 3 }[kind] ?? 6);
+  const FN = new FastNoiseLite((o.seed ?? 7) * 131); FN.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2); FN.SetFractalType(FastNoiseLite.FractalType.FBm); FN.SetFractalOctaves(4); FN.SetFrequency(.006);
+  const H = (x, y) => { if (!AMP) return 0; const d = Math.max(set[0] - x, x - set[2], set[1] - y, y - set[3], 0), r = Math.min(1, Math.max(0, (d - 30) / 150)), ramp = r * r * (3 - 2 * r);
+    const road = roads.length ? Math.min(...roads.map(rd => Math.max(rd.band[0] - y, y - rd.band[1], 0))) : 1e9, rf = Math.min(1, Math.max(0, (road - 6) / 40)), sea = o.seaY != null ? Math.min(1, Math.max(0, (o.seaY - y - 4) / 60)) : 1;
+    return ramp * rf * sea * AMP * (FN.GetNoise(x, y) * .5 + .55); };
+  g.userData.heightAt = H;
   const onRoad = (y, m = 0) => roads.some(r => y > r.band[0] - m && y < r.band[1] + m);
   let gcol = o.col; if (!gcol) { let best = 0; scene.traverse(m => { if (m.isMesh && m.name === 'ground' && m.material && m.material.color) { const bx = new THREE.Box3().setFromObject(m), a = (bx.max.x - bx.min.x) * (bx.max.z - bx.min.z); if (a > best) { best = a; gcol = '#' + m.material.color.getHexString(); } } }); }
   if (!gcol || gcol === '#ffffff') gcol = GROUND[kind] || GROUND.fields;
@@ -42,7 +51,9 @@ export function horizon(THREE, scene, o = {}) {
   const sea = new THREE.MeshStandardMaterial({ color: '#2f7f99', roughness: .12, metalness: .05 });
   for (let i = 0; i < ys.length - 1; i++) { const y0 = ys[i], y1 = ys[i + 1]; if (y1 - y0 < .01) continue; const ym = (y0 + y1) / 2; if (onRoad(ym) || (seaY != null && ym > seaY)) continue;
     const xs = ym > cy0 && ym < cy1 ? [[-reach, cx0], [cx1, reach]] : [[-reach, reach]];
-    for (const [x0, x1] of xs) { const pl = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, y1 - y0), gm); pl.rotation.x = -Math.PI / 2; pl.position.copy(B2T(THREE, [(x0 + x1) / 2, ym, -.005])); pl.name = 'horizon_ground'; pl.userData.role = 'ground'; pl.receiveShadow = true; g.add(pl); } }
+    for (const [x0, x1] of xs) { const sx = Math.min(140, Math.ceil((x1 - x0) / 10)), sy = Math.min(140, Math.ceil((y1 - y0) / 10)), pg = new THREE.PlaneGeometry(x1 - x0, y1 - y0, AMP ? sx : 1, AMP ? sy : 1);
+      if (AMP) { const P = pg.attributes.position, ccx = (x0 + x1) / 2; for (let i = 0; i < P.count; i++) P.setZ(i, H(ccx + P.getX(i), ym + P.getY(i))); pg.computeVertexNormals(); }
+      const pl = new THREE.Mesh(pg, gm); pl.rotation.x = -Math.PI / 2; pl.position.copy(B2T(THREE, [(x0 + x1) / 2, ym, -.005])); pl.name = 'horizon_ground'; pl.userData.role = 'ground'; pl.receiveShadow = true; g.add(pl); } }
   if (seaY != null) { const sp = new THREE.Mesh(new THREE.PlaneGeometry(2 * reach, reach - seaY), sea); sp.rotation.x = -Math.PI / 2; sp.position.copy(B2T(THREE, [0, (seaY + reach) / 2, .03])); sp.name = 'horizon_sea'; sp.userData.role = 'water'; sp.receiveShadow = true; g.add(sp); }   // the open sea from the shore to the sky
   const under = new THREE.Mesh(new THREE.CircleGeometry(reach, 64), flat(gcol)); under.rotation.x = -Math.PI / 2; under.position.y = -.4; under.name = 'horizon_under'; under.userData.role = 'ground'; g.add(under);
   // instanced far things: boxes (buildings), cones (roofs, pines, mountains), spheres (crowns, hills, dunes)
@@ -127,11 +138,11 @@ export function horizon(THREE, scene, o = {}) {
     ball: new THREE.IcosahedronGeometry(1, 2), rock: new THREE.IcosahedronGeometry(1, 0), patch: new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0), trunk: new THREE.CylinderGeometry(1, 1.3, 1, 6).translate(0, .5, 0) };
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), S = new THREE.Vector3(), c = new THREE.Color(); let far = 0;
   for (const [k, L] of Object.entries(lists)) { const im = new THREE.InstancedMesh(GEO[k], k === 'box' ? facade(THREE) : flat('#ffffff'), L.length); im.name = 'horizon_' + k; im.userData.role = k === 'box' || k === 'roof' || k === 'cap' ? 'wall' : k === 'crown' ? 'foliage' : k === 'trunk' ? 'wood' : k === 'rock' ? 'stone' : k === 'patch' ? 'ground' : 'foliage'; im.castShadow = false; im.receiveShadow = true; im.frustumCulled = false;
-    L.forEach(([x, y, z, sx, sy, sz, col, ry], i) => { Q.setFromEuler(E.set(0, ry, 0)); M.compose(B2T(THREE, [x, y, z]), Q, S.set(sx, sy, sz)); im.setMatrixAt(i, M); im.setColorAt(i, c.set(col)); });
+    L.forEach(([x, y, z, sx, sy, sz, col, ry], i) => { Q.setFromEuler(E.set(0, ry, 0)); M.compose(B2T(THREE, [x, y, z + H(x, y)]), Q, S.set(sx, sy, sz)); im.setMatrixAt(i, M); im.setColorAt(i, c.set(col)); });
     g.add(im); far += L.length; }
   if (winRows.length) { const glass = new THREE.MeshStandardMaterial({ color: '#4a5a6a', roughness: .15, metalness: .2, emissive: '#000000' }), wg = new THREE.BoxGeometry(1.2, 1.4, .08);
     for (const half of [0, 1]) { const part = winRows.filter((_, i) => i % 2 === half); if (!part.length) continue; const im = new THREE.InstancedMesh(wg, glass.clone(), part.length); im.name = 'horizon_window'; im.userData.role = 'glass'; im.frustumCulled = false;
-      part.forEach(([x, y, z, side], i) => { M.compose(B2T(THREE, [x, y, z + .7]), Q.identity(), S.set(1, 1, 1)); im.setMatrixAt(i, M); }); g.add(im); } }
+      part.forEach(([x, y, z, side], i) => { M.compose(B2T(THREE, [x, y, z + .7 + H(x, y)]), Q.identity(), S.set(1, 1, 1)); im.setMatrixAt(i, M); }); g.add(im); } }
   scene.add(g); const out = { kind, core, reach, far, windows: winRows.length }; scene.userData.horizon = out; return out;
 }
 
