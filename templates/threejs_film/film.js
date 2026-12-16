@@ -40,6 +40,21 @@ function cardScale(who, f) {
 }
 const tweened = (who, f) => camsafeSt(R.h3o || R.hat ? h3State(who, f, tweenedB(who, f)) : tweenedB(who, f));
 const camsafeSt = st => { if (st && R.film && R.film.camsafe) st.camsafe = 1; return st; };   // CAMERA-SAFE (2026-11-16): film.json "camsafe": true = moves draw the view the camera asks for (puppets.mjs camsafeView); off = as before   // kit 2026-11-13: generic held 3D (held3d entries with "grip") and hand_at with "hand"; a film without them gets tweenedB as before
+// LISTENING (state): while another visible character in the same place talks (its baked mouth is set), this one listens:
+// the eyes go to the speaker first, the head turns and tilts after them (a spring-like attack 0.2 s, release 0.7 s), with a slow
+// nod now and then. listenAt(who, f) -> { L 0..1, side -1|1 } (side = the speaker's screen side seen from this frame's camera).
+function listenAt(who, f) {
+  const arr = (R.listen ||= {})[who] ||= (() => {
+    const out = new Array(R.end + 1), others = Object.keys(R.perf).filter(w => w !== who); let L = 0, side = 1;
+    for (let g = 0; g <= R.end; g++) {
+      const me = perfAt(R.perf[who], g), c = R.cam[g]; let tgt = 0;
+      if (me.visible && c) for (const o of others) { const s = perfAt(R.perf[o], g); if (!s.visible || !s.mouth || (s.place || null) !== (me.place || null)) continue;
+        const fx = c.aim[0] - c.pos[0], fy = c.aim[1] - c.pos[1], d = (s.pos[0] - me.pos[0]) * fy - (s.pos[1] - me.pos[1]) * fx; side = d >= 0 ? 1 : -1; tgt = 1; break; }
+      L += (tgt - L) * (tgt > L ? 1 - Math.exp(-1 / (.2 * R.fps)) : 1 - Math.exp(-1 / (.7 * R.fps))); out[g] = { L, side };
+    }
+    return out; })();
+  return arr[Math.max(0, Math.min(R.end, f))] || { L: 0, side: 1 };
+}
 function tweenedB(who, f) {
   const st = tweened0(who, f); if (!/^m:/.test(st.pose || '')) return st;
   const MC = (R.moveCh ||= {})[who] ||= (() => { const out = []; let prev; for (const r of R.perf[who]) { if (r.state.pose !== prev) { out.push(r.f0); prev = r.state.pose; } } return out; })();
@@ -87,6 +102,10 @@ function tweenedB(who, f) {
     if (pv != null && pv > 0 && f - pv < 20) { const d = f - pv, sp = (x, k, T) => x < 0 ? 0 : Math.exp(-x / k) * Math.sin(Math.PI * x / T);
       lean += 2.2 * sp(d, 4, 6); dip -= 4 * sp(d, 3, 5); tilt += 3.5 * sp(d - 2, 4, 7); const hd = 7 * sp(d - 3, 4.5, 8); am[2] -= hd; am[4] -= hd; am[3] += .5 * hd; am[5] += .5 * hd; }
     mc.gx += gLead * (out.dir || 1);   // the eyes go first
+    const ls = listenAt(who, f), lh = listenAt(who, f - 5);   // LISTENING: eyes now, head 5 f later
+    if (ls.L > .02) { const k = out.dir || 1;   // screen side -> card side (a character facing left is drawn mirrored)
+      mc.gx = mc.gx * (1 - ls.L) + 4.5 * ls.side * k * ls.L; mc.gy *= 1 - .6 * ls.L;
+      out.ht = Math.round(.3 * lh.side * k * lh.L * 20) / 20; tilt += 3 * lh.side * k * lh.L; dip += 2.5 * lh.L * Math.max(0, Math.sin(2 * Math.PI * f / 48)) ** 4; lean += .5 * lh.side * k * lh.L; }
     out.am = am.map(v => Math.round(v * AK * 4) / 4).join(',');   // PHASE 3: shoulders, hands, elbows (+ phase 5 trail)
     out.mf = [mc.gx, mc.gy, mc.bL, mc.bR].map(v => Math.round(v * AK * 2) / 2).join(',');
     if (!out.blink && mc.blink && !out.mouth) out.blink = mc.blink;
