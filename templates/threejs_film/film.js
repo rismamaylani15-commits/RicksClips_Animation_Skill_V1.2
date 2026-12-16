@@ -439,7 +439,7 @@ window.setup = async (cfg) => {
     if (!/interior/.test(pl.light || '') && !(sky && sky.indoor) && pl.far !== false && pl.horizon !== false) { const reach = sky && sky.real ? 1400 : 380;
       makeHorizon(THREE, scene, { B2T: ctx.B2T, kinds: pl.far || pl.horizon || ['hills', 'forest'], seed: [...name].reduce((h, ch) => h + ch.charCodeAt(0), 7), reach });
       if (scene.fog && scene.fog.isFog) { scene.fog.near = Math.max(scene.fog.near, 60); scene.fog.far = Math.min(reach, 900); } }
-    ATM.dress(THREE, scene, L);   // lamps and about two thirds of the windows lit at dusk and night, wet ground in rain, white ground in snow
+    ATM.dress(THREE, scene, L); scene.traverse(o => { if (o.material && o.material.userData && o.material.userData.lit) o.material.userData.lit.value = L.lamps || 0; });   // far facades: windows lit at dusk and night   // lamps and about two thirds of the windows lit at dusk and night, wet ground in rain, white ground in snow
     // CB 2026-12-16: every place holds 80 to 720 things, pebbles, stones, leaves, twigs, trash and cracks included; puddles when it rains
     if (pl.ground_detail !== false) makeGroundDetail(THREE, scene, ctx.B2T, { outdoor: !/interior/.test(pl.light || ''), seed: [...name].reduce((h, ch) => h + ch.charCodeAt(0), 0), rain: /rain/.test(pl.weather || film.weather || '') });
     if (pl.grass !== false && !/interior/.test(pl.light || '')) makeGrass(THREE, scene, ctx.B2T, { seed: [...name].reduce((h, ch) => h + ch.charCodeAt(0), 0) });   // 2026-12-17: real grass tufts on grass ground

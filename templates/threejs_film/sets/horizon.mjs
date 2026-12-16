@@ -46,9 +46,14 @@ export function horizon(THREE, scene, o = {}) {
   const under = new THREE.Mesh(new THREE.CircleGeometry(reach, 64), flat(gcol)); under.rotation.x = -Math.PI / 2; under.position.y = -.4; under.name = 'horizon_under'; under.userData.role = 'ground'; g.add(under);
   // instanced far things: boxes (buildings), cones (roofs, pines, mountains), spheres (crowns, hills, dunes)
   const lists = {}, add = (geo, x, y, z, sx, sy, sz, col, ry = 0) => { (lists[geo] ||= []).push([x, y, z, sx, sy, sz, col, ry]); };
-  const free = (x, y, r) => !inSet(x, y, r + 1) && !onRoad(y, r + 1.5) && (seaY == null || y < seaY - r) && Math.hypot(x, y) < reach * .92;
+  const GRID = 70, onGrid = (x, y, r) => (kind === 'city' || kind === 'town') && Math.hypot(x, y) > 55 && [x, y].some(v => { const m = ((v % GRID) + GRID) % GRID; return m < 7 + r * .5 || m > GRID - 7 - r * .5; });
+  const free = (x, y, r) => !onGrid(x, y, r) && !inSet(x, y, r + 1) && !onRoad(y, r + 1.5) && (seaY == null || y < seaY - r) && Math.hypot(x, y) < reach * .92;
   const tree = (x, y, h, pine) => { add('trunk', x, y, 0, h * .05, h * .35, h * .05, '#4a3a2a'); if (pine) add('cone', x, y, h * .25, h * .22, h * .8, h * .22, pick(PINE)); else { const c = pick(TREE); add('ball', x, y, h * .6, h * rr(.28, .38), h * rr(.3, .4), h * rr(.28, .38), c); add('ball', x + h * rr(-.18, .18), y + h * rr(-.12, .12), h * .78, h * rr(.18, .24), h * rr(.18, .24), h * rr(.18, .24), pick(TREE)); add('ball', x + h * rr(-.2, .2), y + h * rr(-.12, .12), h * .48, h * rr(.2, .26), h * rr(.18, .22), h * rr(.2, .26), c); } };   // 2026-12-17: a lumpy crown of three, not one ball
-  const house = (x, y, w, d, h, col, roof, ry = 0) => { add('box', x, y, 0, w, h, d, col, ry); if (roof) add('roof', x, y, h, Math.max(w, d) * .75, h * .45, Math.max(w, d) * .75, roof, ry + Math.PI / 4); else add('box', x, y, h, w * 1.02, .3, d * 1.02, '#5a5048', ry); };
+  // 2026-12-17 (CB "Perbaiki kota juga, pedesaan dan latar lainya agar lebih realistis"): every far building wears a facade (windows per storey, a floor
+  // band, a darker plinth, weathering) from facade(); flat roofs get a parapet and roof kit (tanks, AC boxes, stair huts), pitched roofs a chimney
+  const house = (x, y, w, d, h, col, roof, ry = 0) => { add('box', x, y, 0, w, h, d, col, ry);
+    if (roof) { add('roof', x, y, h, Math.max(w, d) * .75, h * .45, Math.max(w, d) * .75, roof, ry + Math.PI / 4); if (R() < .5) add('cap', x + w * rr(-.25, .25), y + d * rr(-.2, .2), h, .5, h * .45 + .9, .5, '#6a5a50', ry); }
+    else { add('cap', x, y, h, w * 1.02, .45, d * 1.02, '#5a5048', ry); if (h > 7) for (let i = 0, n = Math.floor(rr(1, 4)); i < n; i++) add('cap', x + w * rr(-.3, .3), y + d * rr(-.3, .3), h + .4, rr(1, 3), rr(.8, 2.4), rr(1, 3), pick(['#8a8a86', '#9a958c', '#6e6a64', '#b0aca4']), ry); } };
   const winRows = []; // window glass on the road-facing fronts (lit at night by atmos.mjs: role glass)
   // 2. BUILDINGS ALONG EVERY ROAD (town, city, village): the street goes on with its houses, both sides, to the haze
   if (['town', 'city', 'village'].includes(kind)) for (const r of roads) for (const side of [-1, 1]) for (const dir of [-1, 1]) {
@@ -62,6 +67,11 @@ export function horizon(THREE, scene, o = {}) {
   // 3. FAR LAYERS by kind
   const ring = (n, r0, r1, fn) => { for (let t = 0, k = 0; t < n * 4 && k < n; t++) { const a = R() * 6.283, d = Math.sqrt(rr(r0 * r0, r1 * r1)), x = Math.cos(a) * d, y = Math.sin(a) * d; if (fn(x, y, d) !== false) k++; } };
   const lim = reach * .9;
+  // CITY AND TOWN STREETS (2026-12-17): a grid of asphalt avenues with pavements every 70 m out of the set, kept clear of buildings (onGrid), street trees
+  if (kind === 'city' || kind === 'town') for (let v = GRID; v < lim; v += GRID) for (const sv of [-v, v]) for (const ax of [0, 1]) {
+    const at = (u, z, w, l, h, col) => ax ? add('patch', u, sv, z, l, h, w, col) : add('patch', sv, u, z, w, h, l, col);
+    for (const [u0, u1] of [[-lim, -55], [55, lim]]) { const um = (u0 + u1) / 2, L = u1 - u0; at(um, 0, 14, L, .03, '#8a8680'); at(um, .01, 9, L, .03, '#45474c');
+      for (let u = u0; u < u1; u += rr(14, 22)) for (const sd of [-5.6, 5.6]) { const px = ax ? u : sv + sd, py = ax ? sv + sd : u; if (Math.hypot(px, py) < reach * .85 && !inSet(px, py, 3)) tree(px, py, rr(5, 8), false); } } }
   if (kind === 'town' || kind === 'city') {
     ring(kind === 'city' ? 900 : 600, 15, lim, (x, y, d) => { const w = rr(10, 24); if (!free(x, y, w)) return false; const h = kind === 'city' ? rr(12, 40) * (1 + (d < 500 ? R() * 2.5 : R())) : rr(5, 14) * (R() < .1 ? 2.2 : 1); house(x, y, w, rr(10, 24), h, pick(kind === 'city' ? CITY : WALLS), kind === 'town' && R() < .4 ? pick(['#7a3a2a', '#5a3a30', '#6a4030']) : null, R() * .3); });
     ring(260, 15, lim * .8, (x, y) => { if (!free(x, y, 3)) return false; tree(x, y, rr(6, 11), R() < .3); }); }
@@ -112,14 +122,37 @@ export function horizon(THREE, scene, o = {}) {
   ring(hillN, lim * .45, lim * .95, (x, y) => { if (seaY != null && y > seaY - 50) return false; const w = rr(120, 380), h = peaks ? rr(80, 260) : rr(25, 90); const base = new THREE.Color(gcol).multiplyScalar(peaks ? .8 : .72).getHexString();
     if (peaks) { add('cone', x, y, 0, w * .5, h, w * .5, kind === 'snow' ? '#e6edf5' : '#' + base); add('cone', x, y, h * .68, w * .17, h * .32, w * .17, '#f6f9fc'); } else add('ball', x, y, -h * .45, w, h, w * rr(.6, 1.1), '#' + base, R() * 6.28); });
   // build the instanced meshes
-  const GEO = { box: new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0), roof: new THREE.ConeGeometry(.75, 1, 4).translate(0, .5, 0), cone: new THREE.ConeGeometry(1, 1, 9).translate(0, .5, 0),
+  const GEO = { cap: new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0), box: new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0), roof: new THREE.ConeGeometry(.75, 1, 4).translate(0, .5, 0), cone: new THREE.ConeGeometry(1, 1, 9).translate(0, .5, 0),
     ball: new THREE.IcosahedronGeometry(1, 2), rock: new THREE.IcosahedronGeometry(1, 0), patch: new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0), trunk: new THREE.CylinderGeometry(1, 1.3, 1, 6).translate(0, .5, 0) };
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), S = new THREE.Vector3(), c = new THREE.Color(); let far = 0;
-  for (const [k, L] of Object.entries(lists)) { const im = new THREE.InstancedMesh(GEO[k], flat('#ffffff'), L.length); im.name = 'horizon_' + k; im.userData.role = k === 'box' || k === 'roof' ? 'wall' : k === 'trunk' ? 'wood' : k === 'rock' ? 'stone' : k === 'patch' ? 'ground' : 'foliage'; im.castShadow = false; im.receiveShadow = true; im.frustumCulled = false;
+  for (const [k, L] of Object.entries(lists)) { const im = new THREE.InstancedMesh(GEO[k], k === 'box' ? facade(THREE) : flat('#ffffff'), L.length); im.name = 'horizon_' + k; im.userData.role = k === 'box' || k === 'roof' || k === 'cap' ? 'wall' : k === 'trunk' ? 'wood' : k === 'rock' ? 'stone' : k === 'patch' ? 'ground' : 'foliage'; im.castShadow = false; im.receiveShadow = true; im.frustumCulled = false;
     L.forEach(([x, y, z, sx, sy, sz, col, ry], i) => { Q.setFromEuler(E.set(0, ry, 0)); M.compose(B2T(THREE, [x, y, z]), Q, S.set(sx, sy, sz)); im.setMatrixAt(i, M); im.setColorAt(i, c.set(col)); });
     g.add(im); far += L.length; }
   if (winRows.length) { const glass = new THREE.MeshStandardMaterial({ color: '#4a5a6a', roughness: .15, metalness: .2, emissive: '#000000' }), wg = new THREE.BoxGeometry(1.2, 1.4, .08);
     for (const half of [0, 1]) { const part = winRows.filter((_, i) => i % 2 === half); if (!part.length) continue; const im = new THREE.InstancedMesh(wg, glass.clone(), part.length); im.name = 'horizon_window'; im.userData.role = 'glass'; im.frustumCulled = false;
       part.forEach(([x, y, z, side], i) => { M.compose(B2T(THREE, [x, y, z + .7]), Q.identity(), S.set(1, 1, 1)); im.setMatrixAt(i, M); }); g.add(im); } }
   scene.add(g); const out = { kind, core, reach, far, windows: winRows.length }; scene.userData.horizon = out; return out;
+}
+
+// A building facade drawn in the shader from the world position: a window every 2.4 m along the wall and every 3 m up (from 1 m), glass that varies
+// from dark to sky-bright per window, a floor band under each storey, a darker plinth and dirt toward the ground. Walls only (roofs stay plain).
+function facade(THREE) {
+  const m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .9, metalness: 0 }); m.userData.lit = { value: 0 };   // lit: 0 day .. 1 night (film.js sets it from the place's lamps)
+  m.onBeforeCompile = sh => { sh.uniforms.uLit = m.userData.lit;
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFWP; varying vec3 vFWN;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nmat4 fM = modelMatrix;\n#ifdef USE_INSTANCING\nfM = modelMatrix * instanceMatrix;\n#endif\nvFWP = (fM * vec4(transformed, 1.0)).xyz; vFWN = normalize(mat3(fM) * objectNormal);');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uLit; varying vec3 vFWP; varying vec3 vFWN; float fh(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }')
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        if (abs(vFWN.y) < .5) {
+          float hz = dot(vFWP.xz, normalize(vec2(-vFWN.z, vFWN.x))), u = fract(hz / 2.4), v = fract((vFWP.y - 1.0) / 3.0); vec2 cell = vec2(floor(hz / 2.4), floor((vFWP.y - 1.0) / 3.0));
+          float win = step(.2, u) * step(u, .8) * step(.22, v) * step(v, .82) * step(1.0, vFWP.y), r = fh(cell + floor(vFWP.xz * .01));
+          vec3 glass = mix(vec3(.16, .2, .25), vec3(.55, .65, .76), r * r), frame = diffuseColor.rgb * .78;
+          float rim = win * (1.0 - step(.24, u) * step(u, .76) * step(.26, v) * step(v, .78));
+          diffuseColor.rgb = mix(diffuseColor.rgb, glass, win * (1.0 - rim)); diffuseColor.rgb = mix(diffuseColor.rgb, frame, rim);
+          diffuseColor.rgb *= 1.0 - .14 * step(v, .06) * step(1.0, vFWP.y);
+          totalEmissiveRadiance += win * (1.0 - rim) * step(.35, fh(cell * 1.7 + 3.1)) * uLit * mix(vec3(1.0, .78, .45), vec3(.85, .9, 1.0), step(.8, r)) * 1.4;   // about two thirds lit at night, warm and a few cool
+          diffuseColor.rgb *= mix(.72, 1.0, smoothstep(0.0, 1.0, vFWP.y)) * mix(.9, 1.0, smoothstep(0.0, 4.0, vFWP.y)) * (.94 + .1 * fh(floor(vFWP.xz * .5)));
+        }`);
+  };
+  return m;
 }
