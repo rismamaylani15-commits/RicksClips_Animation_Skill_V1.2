@@ -19,7 +19,14 @@ cues = [  # (file, seconds, gain dB)
   ("crunch.wav", t("tambah"), -8), ("crunch.wav", t("tambah", 1, .25), -9), ("crowd_cheer.wav", t("Hidangan"), -18), ("crunch.wav", t("chips"), -8), ("sparkle_burst.wav", t("chips"), -14), ("crunch.wav", t("keripik"), -8),
   ("hit_drop.wav", t("masalah"), -8), ("whoosh_airy.wav", t("puluhan"), -12), ("book_open.wav", t("buku"), -11), ("quill_write.wav", t("menulis"), -12), ("page_turn.wav", t("resep"), -10), ("fry.wav", t("digoreng"), -16),
   ("hit_drop.wav", t("menemukan"), -11), ("rise_tension.wav", t("terkenal") - 4.0, -12), ("bass_drum_orchestral.wav", t("terkenal"), -6), ("braam_brass.wav", t("terkenal"), -10), ("crowd_cheer.wav", t("terkenal", 1, .2), -16),
-  ("whoosh_plank.wav", lens - .05, -9), ("slam_title.wav", lens + .7, -6), ("hit_drop.wav", lens + .72, -8)] + [("whoosh_airy.wav", s, -18) for s in sorted(set(whips) - set(cuts))]   # scene changes: no transition sound (CB 2026-12-18: the 3 s wind gust there sounded bad)
+  ("whoosh_plank.wav", lens - .05, -9), ("slam_title.wav", lens + .7, -6), ("hit_drop.wav", lens + .72, -8)] + [("woosh_whip.wav", s - .1, -19) for s in sorted(set(whips) - set(cuts))] + [("woosh_scene.wav", s - .3, -14) for s in cuts]   # scene changes: the wind woosh peaking on the cut (CB 2026-12-18)
+# sounds that follow the hands (CB 2026-12-18): a knife tap on every chop stroke, a crunch on every bite
+for k in F.get("held3d", []):
+    if k["obj"] == "knife":
+        for w in k["tip_at"][::2]: cues.append(("knock_table.wav", w["f0"] / 30 + .05, -17))
+for f0, f1 in [(t("minta"), t("Sekarang") - .3), (t("Sekarang") - .27, t("Tapi", 2) - .1)]:
+    x = f0 + .72
+    while x < f1: cues.append(("crunch.wav", x, -11)); x += 1.6
 END = at_s(F["end"])
 args = ["ffmpeg", "-y", "-v", "error", "-i", "../voice/voice.wav", "-i", "music_kripik.wav"] + sum([["-i", f] for f, _, _ in cues], [])
 pad = END - W[-1]["e"] + .2

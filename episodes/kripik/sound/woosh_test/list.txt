@@ -1,0 +1,5 @@
+file 'w1_heavy.n.wav'
+file 'w2_low.n.wav'
+file 'w3_dash.n.wav'
+file 'w4_synth.n.wav'
+file 'w5_old_gust.n.wav'

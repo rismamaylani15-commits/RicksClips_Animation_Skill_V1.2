@@ -22,7 +22,7 @@ FACE = lambda x, y, hz=1.5, side=0.0: ([x + side, y - 1.9, hz], [x, y, hz - .05]
 LOW = lambda x, y, hz=1.0: ([x + .3, y - 1.6, .55], [x, y, hz])
 # marks (plan metres; the camera looks along +Y). Kitchen: work table x -.35..1.35 y 1.25, range x -1.6 y 3.0, pass shelf x 2.7 y 3.3.
 # Dining room: the diner's table x .4 y 1.1 (plate at y .85), menu easel x -1.4 y 2.2. Outside: the house front at y 6, the town sign x -2.6 y 1.2.
-CRUM, CRUM_K, TAMU, PEL, PEEK, KIT = [0.5, 1.95, 0], [-0.6, 2.05, 0], [0.4, 1.5, 0], [1.35, 0.8, 0], [-1.7, 1.7, 0], [0.3, 1.95, 0]
+CRUM, CRUM_K, TAMU, PEL, PEEK, KIT = [0.5, 1.98, 0], [-0.7, 2.9, 0], [0.4, 1.5, 0], [1.35, 0.8, 0], [-1.7, 1.7, 0], [0.3, 1.95, 0]
 PEL_IN, PEL_PASS, ANAK = [3.3, 1.7, 0], [2.4, 2.6, 0], [0.0, 1.7, 0]
 PLATE_LOW = ([0.75, 0.25, 1.05], [0.4, 0.85, 0.8])   # a low close look at the plate, the diner out of frame above
 takes = [
@@ -39,15 +39,15 @@ takes = [
   {"id": "t3_complain", "place": "ruang_makan", "stations": [   # the diner complains: too thick
     cam(frame_of(W("Pelanggan", 1, -8)), *wide(0.4, 1.5, 2.4, 1.45), "M", "tamu", None, lead=0, shows=["plate"])]},
   {"id": "t4_thinner", "place": "dapur", "stations": [
-    cam(frame_of(W("Crum", 2, -8)), *wide(0.6, 1.9, 2.4, 1.45), "M", "crum", None, lead=0, shows=["board"]), cam(W("tipis"), [0.7, 0.1, 1.45], [0.5, 1.2, 0.95], "O", "board", "tipis", whip=True)]},
+    cam(frame_of(W("Crum", 2, -8)), *wide(0.6, 1.9, 2.4, 1.45), "M", "crum", None, lead=0, shows=["board"]), cam(W("tipis"), [0.7, 0.1, 1.45], [0.5, 1.76, 0.8], "O", "board", "tipis", whip=True)]},
   {"id": "t5_back2", "place": "ruang_makan", "stations": [
     cam(frame_of(W("Dikembalikan", 2, -8)), *wide(0.6, 1.3, 2.8, 1.4), "M", "tamu", None, lead=0, shows=["plate"])]},
   {"id": "t6_revenge", "place": "dapur", "stations": [   # Crum loses his patience: paper-thin, fried hard, salted, fork-proof; the plate goes out
     cam(frame_of(W("Crum", 3, -8)), *FACE(0.5, 1.95, 1.5, -0.2), "C", "crum", None, lead=0),
-    cam(frame_of(W("setipis", 1, -12)), [0.7, 0.2, 1.4], [0.5, 1.2, 0.95], "O", "board", None, whip=True, lead=0),
+    cam(frame_of(W("setipis", 1, -12)), [0.7, 0.2, 1.4], [0.5, 1.76, 0.8], "O", "board", None, whip=True, lead=0),
     cam(W("menggorengnya"), [-0.9, 0.9, 1.7], [-1.3, 2.9, 1.1], "M", "kettle", "menggorengnya", shows=["kettle"], whip=True),
     cam(W("garam"), *wide(0.6, 1.9, 2.6, 1.45), "M", "crum", "garam", shows=["salt"], whip=True),
-    cam(frame_of(W("menusuknya", 1, -14)), [0.75, 0.35, 1.35], [0.5, 1.15, 0.95], "M", "board", None, shows=["board", "crum"], whip=True, lead=0),
+    cam(frame_of(W("menusuknya", 1, -14)), [0.75, 0.35, 1.35], [0.5, 1.76, 0.8], "M", "board", None, shows=["board", "crum"], whip=True, lead=0),
     cam(frame_of(W("Piring", 1, -10)), [1.6, -0.8, 1.6], [2.4, 2.6, 1.2], "W", "pelayan", None, shows=["pass"], whip=True, lead=0)]},
   {"id": "t7_hall", "place": "ruang_makan", "stations": [   # Crum peeks; the plate comes back empty; more please; the menu; everyone eats
     cam(frame_of(W("Crum", 4, -8)), *wide(-1.7, 1.7, 2.4, 1.45), "M", "crum", None, lead=0),
@@ -99,37 +99,37 @@ acts = [
   act("crum", 0, place="dapur", pos=CRUM, look="cam", pose="m:react/stomp", face="k:furious"), act("crum", W("kesal"), look="cam", face="k:furious"),
   act("crum", T(TK["t1_out"]), visible=False),
   # the kitchen: chopping, frying, the plate comes back through the pass
-  act("crum", T(TK["t2_kitchen"]), visible=True, pos=CRUM, look=[0.5, 1.15, 0.95], pose="m:idle/A", face="k:concentrate"),
-  act("crum", W("sibuk"), pos=CRUM_K, walk=True, walk_pose="m:walk/D", look=[-1.3, 2.9, 1.1], face="k:happy"),
+  act("crum", T(TK["t2_kitchen"]), visible=True, pos=CRUM, look=[0.5, 1.76, 0.8], pose="stand", face="k:concentrate"),
+  act("crum", W("sibuk"), pos=CRUM_K, walk=True, walk_pose="m:walk/D", look=[-1.3, 2.95, 1.1], pose="stand", face="k:happy"),
   act("pelayan", T(TK["t2_kitchen"]), place="dapur", visible=True, pos=PEL_IN, look=[2.6, 3.3, 1.2], pose="m:idle/A", face="k:nervous"),
-  act("pelayan", W("sepiring"), pos=PEL_PASS, walk=True, walk_pose="m:walk/D", look=[2.6, 3.3, 1.2]), act("crum", W("dikembalikan"), look="pelayan", face="k:skeptical"),
+  act("pelayan", W("sepiring"), pos=PEL_PASS, walk=True, walk_pose="m:serve/A+props", look=[2.6, 3.3, 1.2]), act("crum", W("dikembalikan"), look="pelayan", face="k:skeptical"),
   # the diner complains
   act("crum", T(TK["t3_complain"]), visible=False), act("pelayan", T(TK["t3_complain"]), place="ruang_makan", pos=PEL, look="tamu", face="k:worried"),
   act("tamu", T(TK["t3_complain"]), place="ruang_makan", visible=True, pos=TAMU, look="pelayan", pose="point_out", face="k:annoyed"), act("tamu", W("tebal"), look="cam"),
   # Crum cuts thinner
-  act("tamu", T(TK["t4_thinner"]), visible=False), act("pelayan", T(TK["t4_thinner"]), visible=False), act("crum", T(TK["t4_thinner"]), visible=True, pos=CRUM, look=[0.5, 1.15, 0.95], pose="m:idle/A", face="k:annoyed"),
+  act("tamu", T(TK["t4_thinner"]), visible=False), act("pelayan", T(TK["t4_thinner"]), visible=False), act("crum", T(TK["t4_thinner"]), visible=True, pos=CRUM, look=[0.5, 1.76, 0.8], pose="stand", face="k:annoyed"),
   # back again: still too thick, says the diner
   act("crum", T(TK["t5_back2"]), visible=False), act("tamu", T(TK["t5_back2"]), visible=True, pos=TAMU, look="pelayan", pose="m:idle/B", face="k:skeptical"), act("pelayan", T(TK["t5_back2"]), visible=True, pos=PEL, look="tamu", pose="m:idle/A", face="k:nervous"),
   act("tamu", W("Masih"), look="cam", pose="point_out", face="k:smug", say=[KEYS.index("masih"), KEYS.index("tebal", KEYS.index("masih"))]),
   # the revenge, the fork test, the plate goes out
-  act("tamu", T(TK["t6_revenge"]), visible=False), act("pelayan", T(TK["t6_revenge"]), place="dapur", visible=True, pos=PEL_PASS, look=[2.6, 3.3, 1.2], pose="m:idle/A", face="k:nervous"), act("crum", T(TK["t6_revenge"]), visible=True, pos=CRUM, look="cam", pose="m:react/stomp", face="k:furious"),
-  act("crum", W("setipis"), look=[0.5, 1.15, 0.95], pose="m:idle/A", face="k:concentrate"),
-  act("crum", W("menggorengnya"), pos=CRUM_K, walk=True, walk_pose="m:walk/D", look=[-1.3, 2.9, 1.1], face="k:evil"),
-  act("crum", W("garam"), pos=CRUM, walk=True, walk_pose="m:walk/D", look=[1.25, 1.05, 1.0], face="k:evil"),
-  act("crum", W("menusuknya", 1, -14), look=[0.5, 1.15, 0.95], pose="m:idle/B", face="k:smirk"), act("crum", W("garpu"), look=[2.6, 3.3, 1.2]), act("pelayan", W("Piring"), look="crum", face="k:worried"), act("crum", W("pikirnya"), look="cam", face="k:slyWink"),
-    act("pelayan", W("keluar", 1, -6), pos=PEL_IN, walk=True, walk_pose="m:walk/D", look=[4.4, 1.0, 1.2]), act("crum", W("dikirim"), look="pelayan", face="k:smirk"),
+  act("tamu", T(TK["t6_revenge"]), visible=False), act("pelayan", T(TK["t6_revenge"]), place="dapur", visible=True, pos=PEL_PASS, look=[2.6, 3.3, 1.2], pose="m:idle/A", face="k:nervous"), act("pelayan", W("Piring", 1, -12), pose="m:serve/B+props"), act("crum", T(TK["t6_revenge"]), visible=True, pos=CRUM, look="cam", pose="m:react/stomp", face="k:furious"),
+  act("crum", W("mengiris", 2, -6), look=[0.5, 1.76, 0.8], pose="stand", face="k:concentrate"),
+  act("crum", W("menggorengnya"), pos=CRUM_K, walk=True, walk_pose="m:walk/D", look=[-1.3, 2.95, 1.1], pose="stand", face="k:evil"),
+  act("crum", W("garam"), pos=CRUM, walk=True, walk_pose="m:walk/D", look=[0.6, 1.8, 1.0], pose="stand", face="k:evil"),
+  act("crum", W("menusuknya", 1, -14), look=[0.5, 1.76, 0.8], pose="stand", face="k:smirk"), act("crum", W("bisa"), look=[-1.3, 2.95, 1.1]), act("pelayan", W("garpu"), look="crum"), act("crum", W("garpu"), look=[2.6, 3.3, 1.2]), act("pelayan", W("dikirim"), look=[4.4, 1.0, 1.2]), act("pelayan", W("Piring"), look="crum", face="k:worried"), act("crum", W("pikirnya"), look="cam", face="k:slyWink"),
+    act("pelayan", W("keluar", 1, -6), pos=PEL_IN, walk=True, walk_pose="m:serve/B+props", look=[4.4, 1.0, 1.2]), act("crum", W("dikirim"), look="pelayan", face="k:smirk"),
   # the hall: Crum peeks, the plate comes back empty, more please, the menu, everyone eats
   act("crum", T(TK["t7_hall"]), place="ruang_makan", pos=PEEK, look="tamu", pose="m:idle/A", face="k:smirk"), act("crum", W("marah"), look="cam", face="k:evil"),
   act("tamu", T(TK["t7_hall"]), visible=True, pos=TAMU, look=[0.4, 0.85, 0.8], pose="m:idle/B", face="k:skeptical"), act("pelayan", T(TK["t7_hall"]), place="ruang_makan", visible=True, pos=PEL, look="tamu", pose="m:idle/A", face="k:nervous"),
   act("tamu", W("kembali"), look="pelayan", face="k:happy"), act("crum", W("kosong"), look="tamu", pose="m:react/backaway", face="k:shocked"),
-  act("tamu", W("tambah"), look="cam", pose="m:shrug/A", face="k:excited"), act("pelayan", W("tambah"), face="k:surprised"),
-  act("crum", W("menu"), look=[-1.4, 2.15, 1.5], face="k:proud"), act("tamu", W("Orang"), look="cam", pose="m:idle/B", face="k:laugh"), act("pelayan", W("Orang"), look="tamu", face="k:happy"), act("crum", W("Orang"), look="cam", face="k:happy"),
+  act("tamu", W("minta"), look="cam", pose="m:eat_chip/A+props", face="k:happy"), act("pelayan", W("tambah"), face="k:surprised"),
+  act("crum", W("menu"), look=[-1.4, 2.15, 1.5], face="k:proud"), act("tamu", W("Orang"), look="cam", pose="m:eat_chip/A+props", face="k:happy"), act("pelayan", W("Orang"), look="tamu", face="k:happy"), act("crum", W("Orang"), look="cam", face="k:happy"),
   # today: a kid with a bag of chips; then the problem
   act("crum", T(TK["t8_today"]), visible=False), act("tamu", T(TK["t8_today"]), visible=False), act("pelayan", T(TK["t8_today"]), visible=False),
-  act("anak", T(TK["t8_today"]), place="modern", visible=True, pos=ANAK, look="cam", pose="m:idle/B", face="k:happy"), act("anak", W("keripik"), look=[0, 1.0, .65], face="k:excited"),
+  act("anak", T(TK["t8_today"]), place="modern", visible=True, pos=ANAK, look="cam", pose="m:eat_chip/B+props", face="k:happy"),
   act("anak", W("Tapi", 2), look="cam", pose="m:idle/A", face="k:worried"),
   # England, 1817: the cookbook
-  act("anak", T(TK["t9_england"]), visible=False), act("kitchiner", T(TK["t9_england"]), place="inggris", visible=True, pos=KIT, look=[0.3, 1.2, 0.82], pose="m:idle/A", face="k:concentrate"),
+  act("anak", T(TK["t9_england"]), visible=False), act("kitchiner", T(TK["t9_england"]), place="inggris", visible=True, pos=KIT, look=[0.3, 1.2, 0.82], pose="m:write/A+props", face="k:concentrate"),
   act("kitchiner", W("digoreng", 1, -12), look="cam", pose="point_out", face="k:smug"),
   # the end: not the inventor, but famous
   act("kitchiner", T(TK["t10_end"]), visible=False), act("crum", T(TK["t10_end"]), place="dapur", visible=True, pos=CRUM, look=[2.6, 2.9, 1.2], pose="m:shrug/B", face="k:nervousSmile"),
@@ -147,17 +147,31 @@ sents, a = [], 0
 for i, w in enumerate(WORDS):
     if w["w"][-1] in ".?" or i == len(WORDS) - 1: sents.append((" ".join(x["w"] for x in WORDS[a:i + 1]), a, i)); a = i + 1
 fly = [
-  dict(at=4, place="dapur", kind="salt", from_=[1.2, 1.1, 1.2], n=60, up=2.4, spread=1.4, dur=70), dict(at=8, place="dapur", kind="chip", from_=[0.6, 1.15, 1.0], n=26, up=2.6, spread=1.6, dur=80),
-  dict(at=F("kesabaran"), place="dapur", kind="chip", from_=[0.6, 1.15, 1.0], n=14, up=2.0, spread=1.2, dur=60),
+  dict(at=4, place="dapur", kind="salt", from_=[1.2, 1.1, 1.2], n=60, up=2.4, spread=1.4, dur=70), dict(at=8, place="dapur", kind="chip", from_=[0.6, 1.76, 1.0], n=26, up=2.6, spread=1.6, dur=80),
+  dict(at=F("kesabaran"), place="dapur", kind="chip", from_=[0.6, 1.76, 1.0], n=14, up=2.0, spread=1.2, dur=60),
   dict(at=F("garam"), place="dapur", kind="salt", from_=[1.2, 1.1, 1.25], n=70, up=2.2, spread=1.2, dur=70),
   dict(at=F("tambah"), place="ruang_makan", kind="chip", from_=[0.4, 0.85, 1.0], n=18, up=2.2, spread=1.3, dur=70),
-  dict(at=F("garpu", 1, -4), place="dapur", kind="salt", from_=[0.5, 1.15, 0.98], n=24, up=1.2, spread=.5, dur=40),
+  dict(at=F("garpu", 1, -4), place="dapur", kind="salt", from_=[0.5, 1.76, 0.98], n=24, up=1.2, spread=.5, dur=40),
   dict(at=F("Orang"), place="ruang_makan", kind="chip", from_=[0.4, 0.85, 1.1], n=30, up=2.6, spread=1.6, dur=80),
   dict(at=F("keripik", 1, 6), place="modern", kind="chip", from_=[0.0, 1.0, 0.8], n=24, up=2.0, spread=1.2, dur=70),
   dict(at=F("terkenal"), place="dapur", kind="chip", from_=[0.5, 1.4, 1.6], n=36, up=2.6, spread=1.8, dur=80),
   dict(at=F("terkenal", 1, 20), place="dapur", kind="lens", from_=[0.5, 1.6, 1.5], to=[0.5, 0.64, 1.49], dur=24, lines=[["PENEMU?", "#2a1a1f", 96], ["BUKAN.", "#c8302e", 110], ["TERKENAL?", "#2a1a1f", 80], ["YA!", "#2a9a3a", 130]]),
 ]
 for b in fly: b["from"] = b.pop("from_")
+# HANDS ON TOOLS (CB 2026-12-18: "gerakan karakter saat makan minum atau menggunakan alat ... harus realistis"): the tool is in the fist and its working end lands on
+# what it works on (held3d + tip_at), the arm solved to it; chopping = the knife edge down on the board and up again every 6 frames
+BOARD_DOWN, BOARD_UP = [0.5, 1.8, 0.81], [0.5, 1.8, 0.95]
+def strokes(f0, f1, down, up, step=6):
+    return [{"f0": f, "f1": f + step // 2 - 1, "at": down if (f - f0) // step % 2 == 0 else up, "ramp": [2, 2]} for f in range(f0, f1, step // 2)]
+CHOP = [[T(TK["t2_kitchen"]), F("sibuk") - 4], [F("mengiris") - 4, F("tipis") + 10], [F("mengiris", 2) - 4, F("kertas") + 6]]
+held3d = [dict(who="crum", obj="knife", module="sets/tools.js", builder="buildKnife", grip="point", hand="R", when="always", f0=a - 4, f1=b + 4, tip_at=strokes(a, b, BOARD_DOWN, BOARD_UP)) for a, b in CHOP]
+KETTLE_IN, KETTLE_UP = [-1.25, 2.95, 1.15], [-1.25, 2.95, 1.3]
+SALT_HI, SALT_LO = [0.6, 1.8, 1.15], [0.6, 1.8, 1.03]
+CHIP_HIT, CHIP_UP = [0.45, 1.8, 0.815], [0.45, 1.8, 0.95]
+fry_on = [[F("sibuk") + 30, T(TK["t3_complain"]) - 2], [F("menggorengnya") + 30, F("lalu", 2) - 2]]
+held3d += [dict(who="crum", obj="skimmer", module="sets/tools.js", builder="buildSkimmer", grip="point", hand="R", when="always", f0=a - 4, f1=b + 4, tip_at=strokes(a, b, KETTLE_IN, KETTLE_UP, 16)) for a, b in fry_on]
+held3d += [dict(who="crum", obj="shaker", module="sets/tools.js", builder="buildShaker", grip="raise", hand="R", when="always", f0=F("garam") + 24, f1=F("sekali") + 20, tip_at=strokes(F("garam") + 28, F("sekali") + 16, SALT_LO, SALT_HI, 8))]
+held3d += [dict(who="crum", obj="fork", module="sets/tools.js", builder="buildFork", grip="point", hand="R", when="always", f0=F("menusuknya", 1, -12), f1=F("garpu", 1, 14), tip_at=strokes(F("menusuknya", 1, -8), F("garpu", 1, 10), CHIP_HIT, CHIP_UP, 10))]
 film = {
   "title": "Kripik Kentang", "end": W("terkenal", 1, 75), "fps": 30, "size": [1080, 1920], "words": "voice/words.json", "kit3d": True,
   "camera": {"v2": True}, "camsafe": True, "tween": {"ones": True, "face_frames": 0}, "card_shade": {"amount": 0, "rim_amount": 0}, "costume_shade": {"keep_drawn_light": True, "smooth": 40},
@@ -165,7 +179,7 @@ film = {
   "camera_idea": {"name": "Ping-pong of plates", "why": "Every return of the plate is a cut between the hall and the kitchen; the thinner the slice, the closer the lens.", "signature": "The empty plate, then the diner asking for more."},
   "cast": {"anak": {"puppet": "cast:anak", "height": 1.25}, "crum": {"puppet": "cast:crum", "height": 1.78, "walk_speed": 0.9}, "tamu": {"puppet": "cast:tamu", "height": 1.72}, "pelayan": {"puppet": "cast:pelayan", "height": 1.74}, "kitchiner": {"puppet": "cast:kitchiner", "height": 1.7}},
   "places": {"luar": {"set": "luar", "light": "day", "time": "siang", "weather": "cerah", "far": ["forest", "hills"], "backdrop": 12}, "modern": {"set": "modern", "light": "interior", "backdrop": 5.5}, "dapur": {"set": "dapur", "light": "interior", "backdrop": 5.5}, "ruang_makan": {"set": "ruang_makan", "light": "interior", "backdrop": 5.5}, "inggris": {"set": "inggris", "light": "interior", "backdrop": 5.5}},
-  "props": {"sign": {"pos": [-2.6, 1.2, 1.2]}, "house": {"pos": [0, 8, 3]}, "pass": {"pos": [2.6, 3.3, 1.2]}, "fork": {"pos": [0.6, 0.82, 0.8]}, "menu": {"pos": [-1.4, 2.15, 1.5]}, "bag": {"pos": [0, 0.95, 0.7]}, "board": {"pos": [0.5, 1.15, 0.95]}, "kettle": {"pos": [-1.3, 2.95, 1.15]}, "salt": {"pos": [1.25, 1.05, 1.0]}, "plate": {"pos": [0.4, 0.85, 0.82]}, "book": {"pos": [0.3, 1.2, 0.82]}},
+  "props": {"sign": {"pos": [-2.6, 1.2, 1.2]}, "house": {"pos": [0, 8, 3]}, "pass": {"pos": [2.6, 3.3, 1.2]}, "fork": {"pos": [0.6, 0.82, 0.8]}, "menu": {"pos": [-1.4, 2.15, 1.5]}, "bag": {"pos": [0, 0.95, 0.7]}, "board": {"pos": [0.5, 1.76, 0.8]}, "kettle": {"pos": [-1.3, 2.95, 1.15]}, "salt": {"pos": [1.25, 1.3, 1.0]}, "plate": {"pos": [0.4, 0.85, 0.82]}, "book": {"pos": [0.3, 1.2, 0.82]}},
   "slices": [[0, 2], [T(TK["t2_kitchen"]), 0], [F("tipis"), 1], [F("setipis"), 2]],
   "chop": [[T(TK["t2_kitchen"]), F("sibuk")], [F("mengiris") - 4, F("tipis") + 10], [F("mengiris", 2) - 4, F("kertas") + 6]], "frying": [[F("sibuk"), T(TK["t3_complain"])], [F("menggorengnya"), F("lalu", 2)]],
   "pass": [[0, "none"], [F("dikembalikan") - 6, "fries"], [T(TK["t3_complain"]), "none"], [F("Piring", 1, -12), "chips"], [F("keluar", 1, 10), "none"]],
@@ -174,7 +188,7 @@ film = {
   "caption_keys": {"amerika": "#5aa0ff", "restoran": "#ffd23f", "mewah": "#ffd23f", "dapur": "#ff8a3a", "dikembalikan": "#ff5a4f", "menggorengnya": "#ff8a3a", "menu": "#ffd23f", "sekarang": "#5aa0ff", "buku": "#c58bff", "kesal": "#ff5a4f", "koki": "#ffd23f", "crum": "#ffd23f", "george": "#ffd23f", "saratoga": "#5aa0ff", "1853": "#5aa0ff", "kentang": "#e9b24a", "goreng": "#e9b24a", "tebal": "#ff8a3a",
                    "tipis": "#6ee07a", "setipis": "#6ee07a", "kertas": "#ffffff", "kesabaran": "#ff5a4f", "garam": "#ffffff", "garpu": "#aaaaaa", "marah": "#ff5a4f", "kosong": "#6ee07a", "tambah": "#6ee07a",
                    "chips": "#e9b24a", "keripik": "#e9b24a", "masalah": "#ff5a4f", "inggris": "#c58bff", "resep": "#c58bff", "menemukan": "#ff8a3a", "terkenal": "#ffd23f"},
-  "takes": takes, "acts": acts, "fly": fly,
+  "takes": takes, "acts": acts, "fly": fly, "held3d": held3d,
   "sentences": [{"text": t, "words": [a, b], "subject": live_subject(int(WORDS[a]["s"] * 30) + 6)} for t, a, b in sents],
   "fx": [{"at": W(w, n), "kind": k, "on": o} for w, n, k, o in [("kesal", 1, "stamp_stop", "crum"), ("kesabaran", 1, "stamp_stop", "crum"), ("kosong", 1, "glow", "crum"), ("Chips", 1, "glow", "crum"), ("masalah", 1, "stamp_stop", "crum"), ("terkenal", 1, "glow", "crum")]],
   "moods": [{"at": W(w, n), "look": l} for w, n, l in [("Bayangkan", 1, "warm"), ("Saratoga", 1, "gold"), ("koki", 2, "warm"), ("kesabaran", 1, "dark"), ("Tapi", 1, "gold"), ("Puluhan", 1, "cold"), ("Jadi", 2, "warm")]],
