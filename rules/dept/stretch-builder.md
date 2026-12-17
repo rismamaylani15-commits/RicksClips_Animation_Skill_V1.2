@@ -1,4 +1,4 @@
-# CB RULES for the stretch-builder (GENERATED 2026-12-16 by tools/slice_rules.py from CB_RULES.md; do not edit)
+# CB RULES for the stretch-builder (GENERATED 2026-12-17 by tools/slice_rules.py from CB_RULES.md; do not edit)
 CB_RULES.md is the master and wins. This file holds the rules that touch your job. Read it instead of the whole book. If a rule you need seems missing, grep CB_RULES.md for the word; do not read it top to bottom.
 
 ## RULE NO. 1: MAKE A RICK-QUALITY VIDEO. If this fails, everything is wrong.
@@ -87,6 +87,8 @@ Why: Rule No. 1 makes Rick the floor, and a floor alone makes a copy. The old st
 - [ ] Exaggerate the idea as a funny prop or scale, not as random effects.
 
 ## 6. Camera, transitions, effects, sound
+
+- **NO WIND GUST ON A SCENE CHANGE (CB 2026-12-18: "Ada suara yang kurang enak ... pada saat scene berpindah"; "Hilangkan hembusan angin setiap ganti scene").** A cut between takes (a change of scene or place) carries no transition sound: no whoosh, gust, swish or riser placed on the cut. Music and the action SFX carry the cut. A short whoosh may only ride a real whip pan inside one take. Reason: the 3 s `whoosh_airy` gust on every cut sounded bad, and a short swish reads as a record scratch.
 - [ ] CAMERA: FLY, LAND, REST, FLY AGAIN (CB 2026-11-13 evening on the bomber armor animatic: "the camera movement is not what rick clips do", "too many cuts and just short camera fly, ricks clips have longer camere fly and stop then move. our move constant but in small moves only"; then "camere stops often. but i think it mean is mostly constaty moing not cuting frame if is not ncessary only when it change to another different location. also transition in object thats introduce a new scenen is is alos good to have"). ONE continuous camera that flies, lands, rests while the picture itself changes (acting, an effect, a board filling), and flies again, without cutting the frame. A cut or blend comes only when the story goes to a different location, and a transition THROUGH AN OBJECT that introduces the new scene is wanted there. The numbers (flying and rest shares, flight lengths, the first flight by 1 s, long flights attached to a moving thing or a set line) are section 11h, measured on all 26 of his films; they replace the one-film numbers of 2026-11-11 to 2026-11-13 ("moves 88-100 %", "rests 20-29 %"). This line replaces CAMERA MOVEMENT, ALWAYS and the camera bullets of RICK CAMERA AND SET BUILD.
 - [ ] Shot size follows the story: wide for places and group beats, close for lines, reactions, hands and hero objects, medium for the rest. ("camera need to match story some wide some closed")
 - [ ] Real viewpoints with depth: low and close, POV, over the shoulder; a new angle each shot. Faces above the caption line. Wides: characters at least a third of frame height, floor at most a third. No back view of the subject.
