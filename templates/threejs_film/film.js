@@ -127,6 +127,7 @@ function tweenedB(who, f) {
     out.mf = [mc.gx, mc.gy, mc.bL, mc.bR].map(v => Math.round(v * AK * 2) / 2).join(',');
     if (!out.blink && mc.blink && !out.mouth) out.blink = mc.blink;
     out.fa = [tilt, dip, lean].map(v => Math.round(v * AK * 2) / 2).join(',');
+    if (/furious/.test(out.face || '')) out.sp = (f % 24) / 24;   // FURIOUS (CB 2026-12-17): steam puffs out of the ears, a 0.8 s cycle
     // the new face lands inside a quick blink (half, shut, half), so the swap reads as a thought, not a sticker change
     const lc = FC2.filter(c => c.f0 <= f).pop(), bd = lc ? f - lc.f0 : -1; if (bd >= 0 && bd < 3 && !out.blink) out.blink = bd === 1 ? 'closed' : 'half';
   }

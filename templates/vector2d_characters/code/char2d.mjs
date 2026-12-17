@@ -496,11 +496,15 @@ const KNEE = (a, k, b, r = side ? 48 : 34) => { const f = v => v.toFixed(1), u =
     defs.push(`<filter id="${fid}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>`);
     front.push(`<g clip-path="url(#${hc})"><path d="${hd}" fill="#c9c9ce"/><path d="${hd}" fill="#ffffff" filter="url(#${fid})" transform="translate(${ox},${oy}) scale(1)"/></g>`);
   }
+  { const FD = typeof S.face === 'string' ? FACES[S.face.replace(/^k:/, '')] : S.face && (S.face.fx ? S.face : FACES[S.face.expr]);   // FURIOUS (CB 2026-12-17): the face goes red, chin up to the brow
+    if (FD && (FD.fx || []).includes('redFace') && view !== 'back') { const gid = 'rf' + (GID++), hc2 = clip(defs, hd);
+      defs.push(`<linearGradient id="${gid}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e2402e" stop-opacity=".75"/><stop offset=".7" stop-color="#e8553f" stop-opacity=".55"/><stop offset="1" stop-color="#ee6a4f" stop-opacity=".2"/></linearGradient>`);
+      front.push(`<g clip-path="url(#${hc2})"><path d="${hd}" fill="url(#${gid})"/></g>`); } }
   if (S.extraDefs) defs.push(S.extraDefs);
   const headInkAt = front.length;
   const fx = cx + turn * R * (side ? .4 : .5), ey = hy + (S.eyeY ?? -14);
   { const FK = S.faceK ?? (side ? 1.2 : 1.3), fcy = ey + 18, fxs = side ? fx - dir * 8 : fx;   // CB 2026-11-11: eyes, brows and mouth bigger (x1.3 around the face centre)
-    front.push(`<g transform="translate(${fxs.toFixed(1)},${fcy.toFixed(1)}) scale(${FK}) translate(${(-fxs).toFixed(1)},${(-fcy).toFixed(1)})">${faceKit(S.face, fx, ey, turn, S.mouthY, view, { cx, hy }).join('')}</g>`); }   // views hook (2026-11-10): a drawn face slides to the facing side and narrows a little, like the rig's own face kit, so 3/4 and side read as turned
+    front.push(`<g transform="translate(${fxs.toFixed(1)},${fcy.toFixed(1)}) scale(${FK}) translate(${(-fxs).toFixed(1)},${(-fcy).toFixed(1)})">${faceKit(S.face, fx, ey, turn, S.mouthY, view, { cx, hy, R, steamT: S.steamT }).join('')}</g>`); }   // views hook (2026-11-10): a drawn face slides to the facing side and narrows a little, like the rig's own face kit, so 3/4 and side read as turned
   if (S.faceExtras) { const fe = S.faceExtras({ ...ctx, fx, ey, hy, R, cx }); front.push(!turn || !S.slideExtras ? fe.join('') : `<g transform="translate(${(turn * R * (side ? .34 : .42)).toFixed(1)},0) translate(${cx},0) scale(${(1 - .22 * at).toFixed(3)},1) translate(${-cx},0)">${fe.join('')}</g>`); }   // same slide as a drawn face, so muzzles, beards and glasses turn with the head
   if (S.hat) front.push(...S.hat({ ...ctx, cx, fx, hy, R }));
   front.splice(headInkAt, 0, inkRing(HP, LINE * 1.12 / K, { seed: 5, wob: 0, nib: .2, thin: .55, thick: 1.2, light: INKL, per: 32, extra: [-INKL[0] * .47, .9, .9] })   /* CB 2026-11-11 22:00: cleaner lines, no wobble */);   // CB 2026-11-11: thicker line under the face (chin)
@@ -577,6 +581,10 @@ export const EXT = {
     vein: ({ cx, hy }) => { const x = cx + 58, y = hy - 62, a = (dx1, dy1, dx2, dy2) => `<path d="M${x + dx1},${y + dy1} Q${x + (dx1 + dx2) * .2},${y + (dy1 + dy2) * .2} ${x + dx2},${y + dy2}" fill="none" stroke="${RED}" stroke-width="5" stroke-linecap="round"/>`; return [a(-4, -14, -4, -4), a(-14, -4, -4, -4), a(4, -14, 4, -4), a(14, -4, 4, -4), a(-4, 14, -4, 4), a(-14, 4, -4, 4), a(4, 14, 4, 4), a(14, 4, 4, 4)]; },
     redMarks: ({ cx, hy }) => [[118, -60, 132, -74], [126, -38, 145, -42], [126, -16, 144, -8], [-118, -60, -132, -74], [-126, -38, -145, -42]].map(([a, b, c, d]) => `<path d="M${cx + a},${hy + b} L${cx + c},${hy + d}" stroke="${RED}" stroke-width="5.5" stroke-linecap="round"/>`),
     steam: ({ cx, hy }) => { const puff = (x, y, s) => { const d = smooth([[x - 18 * s, y + 4 * s], [x - 14 * s, y - 10 * s], [x - 2 * s, y - 15 * s], [x + 12 * s, y - 12 * s], [x + 19 * s, y - 1 * s], [x + 12 * s, y + 11 * s], [x - 3 * s, y + 13 * s], [x - 14 * s, y + 11 * s]]); return P(d, '#e9e6ee', INK, 3.4); }; return [puff(cx - 118, hy - 8, 1.1), puff(cx - 140, hy - 34, .7), puff(cx + 118, hy - 8, 1.1), puff(cx + 140, hy - 34, .7)]; },
+    // FURIOUS (CB 2026-12-17): steam puffs out of both ears, rising, growing and fading over a 0.8 s cycle (steamT 0-1 from film.js; static 0.3)
+    earSteam: ({ cx, hy, R = 100, steamT = .3 }) => [-1, 1].flatMap(s => [0, 1 / 3, 2 / 3].map(o => { const u = (steamT + o) % 1, x = cx + s * (R * .8 + 14 + 46 * u), y = hy + 6 - 110 * u, k = .45 + .85 * u;
+      const d = smooth([[x - 18 * k, y + 4 * k], [x - 14 * k, y - 10 * k], [x - 2 * k, y - 15 * k], [x + 12 * k, y - 12 * k], [x + 19 * k, y - 1 * k], [x + 12 * k, y + 11 * k], [x - 3 * k, y + 13 * k], [x - 14 * k, y + 11 * k]]);
+      return `<g opacity="${(1 - u * u).toFixed(2)}">${P(d, '#f2f0f4', INK, 3)}</g>`; })),
     blush: ({ fx, ey, dx }) => [-1, 1].flatMap(s => [ell(fx + s * (dx + 12), ey + 20, 15, 8, '#f39aac'), ...[-6, 0, 6].map(t => `<path d="M${fx + s * (dx + 12) + t - 2},${ey + 23} l4,-7" stroke="#e0607a" stroke-width="2" stroke-linecap="round"/>`)]),
     tears: ({ fx, ey, dx }) => [-1, 1].map(s => `<path d="M${fx + s * dx},${ey + 8} Q${fx + s * (dx + 4)},${ey + 40} ${fx + s * (dx + 2)},${ey + 76}" fill="none" stroke="${BLUE}" stroke-width="9" stroke-linecap="round" opacity=".95"/>`),
     joyTears: ({ fx, ey, dx }) => [drop(fx - dx - 22, ey - 4, 6), drop(fx + dx + 22, ey - 4, 6)],

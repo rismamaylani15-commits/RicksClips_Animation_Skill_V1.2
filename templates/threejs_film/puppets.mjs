@@ -29,7 +29,7 @@ function baseS(entry, view, dir) {
   if (M.faceShadow === false || entry.face_shadow === false || (spec && spec.faceShadow === false)) S.faceShadow = false;
   return { S, form, name: p, spec };
 }
-export const stateKey = (who, st) => (st.camsafe ? 'cs|' : '') + [who, st.view, st.dir, st.pose, st.face, st.mouth, st.blink, st.prop, st.hand, st.tw ? st.tw.pose + '>' + st.tw.prop + '>' + st.tw.hand + '>' + st.u : '', st.idle || '', st.mt ?? '', st.fw ? (st.fw.face || '') + '>' + st.fu : '', st.lie_art || '', st.tgt ? st.tgt.join(',') : '', st.pop || '', st.fa || '', st.mf || '', st.br || '', st.am || '', st.wd ?? '', st.ht || '', st.pb || '', st.mb ? st.mb.pose + '@' + st.mb.mt + '>' + st.mb.u : ''].join('|') + (st.h3 || st.hat ? '|h3:' + (st.h3 || '') + ':' + (st.hat ? ['R', 'L'].map(k => st.hat[k] ? st.hat[k].join(',') : '').join(';') : '') : '');   // fireworks kit_patch: hand target + head pop; kit 2026-11-13: a 3D held prop on this card (h3) and prop-driven fists (hat) are their own drawings, no h3 = the same key as before
+export const stateKey = (who, st) => (st.camsafe ? 'cs|' : '') + [who, st.view, st.dir, st.pose, st.face, st.mouth, st.blink, st.prop, st.hand, st.tw ? st.tw.pose + '>' + st.tw.prop + '>' + st.tw.hand + '>' + st.u : '', st.idle || '', st.mt ?? '', st.fw ? (st.fw.face || '') + '>' + st.fu : '', st.lie_art || '', st.tgt ? st.tgt.join(',') : '', st.pop || '', st.fa || '', st.mf || '', st.br || '', st.am || '', st.wd ?? '', st.ht || '', st.pb || '', st.sp ?? '', st.mb ? st.mb.pose + '@' + st.mb.mt + '>' + st.mb.u : ''].join('|') + (st.h3 || st.hat ? '|h3:' + (st.h3 || '') + ':' + (st.hat ? ['R', 'L'].map(k => st.hat[k] ? st.hat[k].join(',') : '').join(';') : '') : '');   // fireworks kit_patch: hand target + head pop; kit 2026-11-13: a 3D held prop on this card (h3) and prop-driven fists (hat) are their own drawings, no h3 = the same key as before
 
 // character height in rig pixels (ground to top of the bare head), so a card can be sized in metres
 const customCard = entry => { const p = entry.puppet || ''; const sp = p.startsWith('cast:') && M.castIndex && M.castIndex[p.slice(5)]; return sp && sp.card ? sp : null; };   // kit_patch (character-artist 2026-11-13): a cast spec with its own card drawer (the cat: a new body form, spec.card = { svg(st, CARD), metrics })
@@ -302,7 +302,7 @@ function moveDraw(S, mv) {
 // A cast character (castkit spec). Its sheet gives the hat, hair, beard, costume and held things; the rig gives the face, mouth, blink and pose.
 // "standard" (or no face) = the character's own kit face from its sheet. With pose "stand" it keeps its own arms, so a sword or a staff stays in the hand it was drawn in.
 function castSvg(entry, st, S, spec, name) {
-  S.face = microFace(rigFace(entry, st, S.face), st);
+  S.face = microFace(rigFace(entry, st, S.face), st); S.steamT = st.sp;
   const shape = S.head, V = c => ({ cx: c.cx, hy: c.hy, R: 100, view: c.view, dir: c.dir, turn: c.turn }), tv = spec.hair && st.view === 'side', th = tv ? turnedHair(spec.hair, shape, st.view, st.dir || 1) : null;
   S.slideExtras = true;
   S.hairBack = c => [...(spec.headBack ? spec.headBack(V(c)) : []), ...(spec.hair && !tv ? M.memes2.hairFor(spec.hair, c.cx, c.hy, shape).back : [])];
@@ -332,7 +332,7 @@ export function svgFor(entry, st) {
   { const mv = moveOf(entry, st); if (mv) st = { ...st, view: mv.P.view || 'side', dir: mv.P.dir || 1, tw: undefined, _mv: mv }; }
   const view = st.view || 'front', dir = st.dir || 1, { S, name, spec } = baseS(entry, view, dir);
   if (spec) return castSvg(entry, st, S, spec, name);
-  S.face = microFace(rigFace(entry, st, S.face), st);
+  S.face = microFace(rigFace(entry, st, S.face), st); S.steamT = st.sp;
   const key = S.hairKey, shape = S.head;                       // a body form with its own hair (lady, elder, baby): turned in the side view, over the head from behind
   if (key && view === 'side') S.faceExtras = turnedHair(key, shape, view, dir);
   if (key && view === 'back') { S.face = { expr: 'standard' }; S.hairBack = q => M.memes2.hairFor(key, q.cx, q.hy, shape).back; S.faceExtras = backHair(key, shape); }

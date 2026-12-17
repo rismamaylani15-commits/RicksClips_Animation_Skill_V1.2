@@ -35,6 +35,7 @@ FACES.tired = { eyes: 'lidHalf', brows: [[-3, -2, 1], [-3, -2, 1]], mouth: 'flat
 // REFERENCE FACES (CB 2026-12-15, "pergantian ekspresi masih seperti meme"): the studied reference acts with SMALL faces. Small eyes
 // (lid, half lid, dot, round), thin brows that carry most of the change, small mouths, and no stickers round the head (no vein, red
 // marks, steam, sweat drops, sparkles, shock lines). Every kit face name is kept; only its parts are calmed. Tears and blush stay.
+// FURIOUS ONLY (CB 2026-12-17): 'furious' is the one face with a red face (redFace) and steam from the ears (earSteam); 'angry' stays a plain glare.
 Object.assign(FACES, {
   standard: { eyes: 'lid', brows: [[0, 1, 1], [3, -1, 4]], mouth: 'lens' },
   open: { eyes: 'oval', brows: [[3, 0, 3], [4, -1, 4]], mouth: 'lens' },
@@ -55,7 +56,7 @@ Object.assign(FACES, {
   nervous: { eyes: 'dot', brows: [[5, -6, 2], [5, -6, 2]], mouth: 'flat' },
   crying: { eyes: 'closed', brows: [[5, -9, 2], [5, -9, 2]], mouth: 'frown', fx: ['tears'] },
   teary: { eyes: 'tearful', brows: [[6, -8, 2], [6, -8, 2]], mouth: 'frown' },
-  furious: { eyes: 'angry', brows: [[-7, 14, -2, 1.2], [-7, 14, -2, 1.2]], mouth: 'teeth', teethW: 18, teethH: 7 },   // clenched teeth
+  furious: { eyes: 'angry', brows: [[-7, 14, -2, 1.2], [-7, 14, -2, 1.2]], mouth: 'teeth', teethW: 18, teethH: 7, fx: ['redFace', 'earSteam'] },   // clenched teeth; CB 2026-12-17: only the truly furious face goes red with steam from the ears
   annoyed: { eyes: 'lidHalf', brows: [[-4, 5, 0], [-3, 5, 0]], mouth: 'flat' },
   frustrated: { eyes: 'lidHalf', brows: [[0, 7, 0], [0, 7, 0]], mouth: 'wavy', wavyW: 14 },
   skeptical: { eyes: ['lidHalf', 'lid'], brows: [[-4, 4, 0], [10, -3, 6]], mouth: 'smirk' },
