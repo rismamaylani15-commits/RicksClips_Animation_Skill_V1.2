@@ -28,6 +28,8 @@ Why it exists: on the armor film about 14 of CB's 23 notes were "the thing the v
 12. A ROW IS NOT A CAMERA STATION (CB_RULES 11a 2b). The rows say what must be seen on each word. The camera-director then plans a few flowing moves per stretch that pass through several rows; never one camera stop per row.
 
 ## The table
+> **PROCESS RULE (CB 2026-12-18, CB_RULES section 5):** in "what we see", write every action as its STEPS, start -> middle -> end, with the doer, the thing and the path (e.g. "waiter picks the plate of chips off the pass -> walks with it on his hand across the hall -> sets it in front of the diner -> diner looks down at it"), never only the result.
+
 | # | job (+ STILLNESS / FLASHBACK / DREAM) | exact words (the landing word in CAPS) | sec | what we see: doer + thing + result (one action on the landing word) | shown: CLOSE / IN SCENE / NOT SHOWN, and why in this story | light: visible source + change since last beat | depth: near-lens prop / far world | feeling on the word | acted gag (who, gag, mechanism) | effect or gag from this story | piece + what changes |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 
