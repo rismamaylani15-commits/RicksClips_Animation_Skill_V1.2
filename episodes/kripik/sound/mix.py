@@ -14,12 +14,12 @@ cues = [  # (file, seconds, gain dB)
   ("knife_slice.wav", t("mengiris"), -10), ("knife_slice.wav", t("mengiris", 1, .35), -10), ("knife_slice.wav", t("tipis"), -10), ("plate_ceramic.wav", t("dikembalikan", 2), -9), ("knock_table.wav", t("masih"), -9),
   ("bass_drum_orchestral.wav", t("kesabaran"), -7), ("pot_clang.wav", t("kesabaran", 1, .1), -9), ("gasp_breath.wav", t("habis"), -13),
   ("knife_slice.wav", t("mengiris", 2), -9), ("knife_slice.wav", t("mengiris", 2, .2), -9), ("knife_slice.wav", t("kentang", 2), -9), ("knife_slice.wav", t("setipis"), -9), ("sparkle_burst.wav", t("kertas"), -14),
-  ("fry.wav", t("menggorengnya"), -10), ("water_sizzle.wav", t("keras"), -12), ("salt.wav", t("garam"), -8), ("salt.wav", t("banyak"), -10), ("knock_table.wav", t("garpu"), -10), ("laugh_person.wav", t("pikirnya"), -14),
+  ("fry.wav", t("menggorengnya"), -10), ("water_sizzle.wav", t("keras"), -12), ("salt.wav", t("garam"), -8), ("salt.wav", t("banyak"), -10), ("knock_table.wav", t("garpu"), -10), ("plate_ceramic.wav", t("menusuknya"), -12), ("knife_slice.wav", t("sedang"), -11), ("knife_slice.wav", t("sedang", 1, .3), -11), ("step_tile.wav", t("sepiring"), -13), ("sparkle_burst.wav", t("menu"), -14), ("crowd_cheer.wav", t("restoran", 1, -.1), -22), ("laugh_person.wav", t("pikirnya"), -14),
   ("step_tile.wav", t("dikirim"), -12), ("step_tile.wav", t("dikirim", 1, .45), -12), ("rise_tension.wav", t("kosong") - 3.0, -14), ("plate_ceramic.wav", t("kosong"), -7), ("gasp_breath.wav", t("kosong", 1, .1), -8),
   ("crunch.wav", t("tambah"), -8), ("crunch.wav", t("tambah", 1, .25), -9), ("crowd_cheer.wav", t("Hidangan"), -18), ("crunch.wav", t("chips"), -8), ("sparkle_burst.wav", t("chips"), -14), ("crunch.wav", t("keripik"), -8),
   ("hit_drop.wav", t("masalah"), -8), ("whoosh_airy.wav", t("puluhan"), -12), ("book_open.wav", t("buku"), -11), ("quill_write.wav", t("menulis"), -12), ("page_turn.wav", t("resep"), -10), ("fry.wav", t("digoreng"), -16),
   ("hit_drop.wav", t("menemukan"), -11), ("rise_tension.wav", t("terkenal") - 4.0, -12), ("bass_drum_orchestral.wav", t("terkenal"), -6), ("braam_brass.wav", t("terkenal"), -10), ("crowd_cheer.wav", t("terkenal", 1, .2), -16),
-  ("whoosh_plank.wav", lens - .05, -9), ("slam_title.wav", lens + .7, -6), ("hit_drop.wav", lens + .72, -8)] + [("whoosh_airy.wav", s, -18) for s in sorted(set(whips + cuts))]
+  ("whoosh_plank.wav", lens - .05, -9), ("slam_title.wav", lens + .7, -6), ("hit_drop.wav", lens + .72, -8)] + [("whoosh_airy.wav", s, -18) for s in sorted(set(whips) - set(cuts))]   # scene changes: no transition sound (CB 2026-12-18: the 3 s wind gust there sounded bad)
 END = at_s(F["end"])
 args = ["ffmpeg", "-y", "-v", "error", "-i", "../voice/voice.wav", "-i", "music_kripik.wav"] + sum([["-i", f] for f, _, _ in cues], [])
 pad = END - W[-1]["e"] + .2

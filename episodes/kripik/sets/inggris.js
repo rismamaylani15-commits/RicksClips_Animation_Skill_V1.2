@@ -13,7 +13,8 @@ export function build(THREE, scene, film, ctx) {
   x.font = '16px Georgia, serif'; for (let i = 0; i < 9; i++) { x.fillStyle = '#6a5a40'; x.fillRect(30, 90 + i * 26, 196 - (i % 3) * 30, 3); x.fillRect(286, 110 + i * 26, 196 - (i % 4) * 25, 3); }
   x.fillStyle = '#8a2a1a'; x.font = 'italic 18px Georgia, serif'; x.fillText('...cut in shavings, thin,', 384, 350); x.fillText('fry in lard...', 384, 372);
   const pt = new THREE.CanvasTexture(pc); pt.colorSpace = THREE.SRGBColorSpace;
-  const book = new THREE.Mesh(new THREE.BoxGeometry(.56, .02, .42), [wood, wood, new THREE.MeshStandardMaterial({ map: pt, roughness: .85 }), wood, wood, wood]); book.position.copy(B2T([.3, 1.2, .8])); book.name = 'cookbook'; book.castShadow = true; scene.add(book);
+  const book = new THREE.Mesh(new THREE.BoxGeometry(.56, .02, .42), wood); book.position.copy(B2T([.3, 1.2, .835])); book.name = 'cookbook'; book.castShadow = true; scene.add(book);
+  const page = new THREE.Mesh(new THREE.PlaneGeometry(.54, .4), new THREE.MeshStandardMaterial({ map: pt, roughness: .85 })); page.rotation.x = -Math.PI / 2; page.position.copy(B2T([.3, 1.2, .847])); page.name = 'cookbook_page'; scene.add(page);   // its own plane: the wood relief re-maps the UVs of the box
   cyl('ink_pot', 'glass', .04, .04, .06, [.85, 1.45, .79], '#1a1a2a'); const quill = box('quill', 'cloth', .02, .3, .01, [.9, 1.42, .88], '#f4f0e6'); quill.rotation.x = .6;
   for (const xx of [-.3, .95]) { cyl('candle_stand', 'metal', .04, .06, .18, [xx, 1.55, .79], brass); cyl('candle', 'cloth', .02, .02, .14, [xx, 1.55, .97], '#f6efe0'); }
   // shelves of books along the back wall

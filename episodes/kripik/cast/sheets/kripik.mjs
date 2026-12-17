@@ -13,4 +13,6 @@ export const CAST = [
     'sidePart', { col: '#4a3020' }),
   withFace(withHair({ name: 'kitchiner', label: 'William Kitchiner (1817)', form: 'standard', size: 'standard', coat: '#2a3a2a', outfit: 'victorianGent', outfitPal: { a: '#2a3a2a', b: '#f2ede2', c: '#6a4a2a' }, face: 'standard', hairCol: '#dcdcdc' },
     'baldTufts', { col: '#dcdcdc' }), { acc: ['roundGlasses'] }),
+  withHair({ name: 'anak', label: 'A kid today', form: 'kid', size: 'standard', coat: '#3a7ac8', outfit: 'hoodie', outfitPal: { a: '#3a7ac8', b: '#f2f2f2', c: '#2a2a30' }, face: 'standard', hairCol: '#2a1a10' },
+    'curlyCrop', { col: '#2a1a10' }),
 ];

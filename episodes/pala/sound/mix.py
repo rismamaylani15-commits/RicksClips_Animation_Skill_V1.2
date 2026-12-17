@@ -21,7 +21,7 @@ cues = [  # (file, seconds, gain dB)  2026-12-17: fewer whooshes, real waves, sh
   ("rise_tension.wav", t("New", 2) - 4.3, -13), ("car_horn_honk.wav", t("Sekarang", 1, .2), -16),
   ("bass_drum_orchestral.wav", t("New", 2), -5), ("braam_brass.wav", t("New", 2), -9), ("gasp_breath.wav", t("New", 2, .1), -8),
   # the surprise: the card flies at the lens and slaps on it
-  ("whoosh_stick.wav", lens - .05, -9), ("slam_title.wav", lens + .5, -5), ("hit_drop.wav", lens + .52, -7)] + [("whoosh_airy.wav", s, -18) for s in sorted(set(whips + cuts))]
+  ("whoosh_stick.wav", lens - .05, -9), ("slam_title.wav", lens + .5, -5), ("hit_drop.wav", lens + .52, -7)] + [("whoosh_airy.wav", s, -18) for s in sorted(set(whips) - set(cuts))]   # scene changes are silent (CB 2026-12-18)
 END = F["end"] if isinstance(F["end"], int) else at_s(F["end"])
 sea = [(0, t("Sementara") - .2), (t("Tapi") - .2, t("Dan", 4) - .2)]; city0 = t("Dan", 4) - .2
 args = ["ffmpeg", "-y", "-v", "error", "-i", "../voice/voice.wav", "-i", "music_pala.wav",

@@ -28,6 +28,10 @@ export function build(THREE, scene, film, ctx) {
   D.prop('chair', [.4, 1.75, 0], { rot: Math.PI, seed: 5 });
   box('sideboard', 'wood', 1.6, .5, .9, [-.9, Bk - .3, 0], wood); for (let i = 0; i < 4; i++) cyl('decanter', 'glass', .05, .04, .22, [-1.5 + i * .4, Bk - .3, .9], new THREE.MeshPhysicalMaterial({ color: ['#a84a2a', '#d8c070', '#6a2a3a', '#e8f0f4'][i], transmission: .6, roughness: .05, transparent: true, opacity: .7 }));
   K.sign('sign_hall', [1.6, Bk - .08, 2.4], 1.8, .42, [["MOON'S LAKE HOUSE", '#e8c870', 44]], { post: false, bg: '#2a1610' });
+  // the menu board on an easel by the wall: the new star dish appears on it (film key "menu_at": frame)
+  box('easel_leg', 'wood', .05, .05, 1.6, [-1.75, 2.25, 0], wood); box('easel_leg', 'wood', .05, .05, 1.6, [-1.05, 2.25, 0], wood);
+  const menuOld = K.sign('menu_board', [-1.4, 2.15, .95], .9, 1.1, [['MENU', '#f2e6c8', 70], ['Oysters', '#e8dcc0', 34], ['Roast Duck', '#e8dcc0', 34], ['Fried Potatoes', '#e8dcc0', 34]], { post: false, bg: '#1e2a22' });
+  const menuNew = K.sign('menu_board_new', [-1.4, 2.13, .95], .9, 1.1, [['MENU', '#f2e6c8', 70], ['Oysters', '#e8dcc0', 34], ['Roast Duck', '#e8dcc0', 34], ['SARATOGA', '#ffd23f', 50], ['CHIPS!', '#ffd23f', 58]], { post: false, bg: '#1e2a22' });
   const keep = [...KEEP, [.4, 1.1, .9], [.4, -1.0, 1.2], [-1.2, .5, .7], [1.6, .4, .7]];
   D.scatter({ area: [-4.4, -1.4, -2.2, 3.0], n: 8, kinds: ['plant', 'chair', 'flowerpot', 'stool', 'frame', 'lantern', 'basket', 'bottles'], seed: 61, avoid: keep, gap: .7 });
   D.scatter({ area: [2.2, -1.4, 4.4, 3.0], n: 8, kinds: ['plant', 'chair', 'flowerpot', 'stool', 'lantern', 'bottles', 'jar', 'rug'], seed: 62, avoid: keep, gap: .7 });
@@ -36,5 +40,6 @@ export function build(THREE, scene, film, ctx) {
   D.wall({ from: [2.4, Bk - .05], to: [4.6, Bk - .05], z: 1.7, n: 2, kinds: ['frame', 'frame'], face: -1, seed: 65 });
   const fly = makeFly(THREE, scene, ctx, (film.fly || []).filter(b => b.place === 'ruang_makan'));
   return { anchors: { plate: [.4, .85, .82], fork: [.62, .82, .8], chandelier: [.4, 1.2, H - .7] },
-    update(f) { let k = 'fries'; for (const [a, v] of film.plate || []) if (f >= a) k = v; for (const [n, g] of Object.entries(F)) g.visible = n === k; fly.update(f); } };
+    update(f) { const ma = film.menu_at ?? 1e9; menuOld.visible = f < ma; menuNew.visible = f >= ma;
+      let k = 'fries'; for (const [a, v] of film.plate || []) if (f >= a) k = v; for (const [n, g] of Object.entries(F)) g.visible = n === k; fly.update(f); } };
 }

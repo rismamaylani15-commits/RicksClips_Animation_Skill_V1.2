@@ -38,6 +38,10 @@
   "signature": "The empty plate, then the diner asking for more."
  },
  "cast": {
+  "anak": {
+   "puppet": "cast:anak",
+   "height": 1.25
+  },
   "crum": {
    "puppet": "cast:crum",
    "height": 1.78,
@@ -57,6 +61,22 @@
   }
  },
  "places": {
+  "luar": {
+   "set": "luar",
+   "light": "day",
+   "time": "siang",
+   "weather": "cerah",
+   "far": [
+    "forest",
+    "hills"
+   ],
+   "backdrop": 12
+  },
+  "modern": {
+   "set": "modern",
+   "light": "interior",
+   "backdrop": 5.5
+  },
   "dapur": {
    "set": "dapur",
    "light": "interior",
@@ -74,6 +94,48 @@
   }
  },
  "props": {
+  "sign": {
+   "pos": [
+    -2.6,
+    1.2,
+    1.2
+   ]
+  },
+  "house": {
+   "pos": [
+    0,
+    8,
+    3
+   ]
+  },
+  "pass": {
+   "pos": [
+    2.6,
+    3.3,
+    1.2
+   ]
+  },
+  "fork": {
+   "pos": [
+    0.6,
+    0.82,
+    0.8
+   ]
+  },
+  "menu": {
+   "pos": [
+    -1.4,
+    2.15,
+    1.5
+   ]
+  },
+  "bag": {
+   "pos": [
+    0,
+    0.95,
+    0.7
+   ]
+  },
   "board": {
    "pos": [
     0.5,
@@ -128,6 +190,54 @@
    2
   ]
  ],
+ "chop": [
+  [
+   287,
+   346
+  ],
+  [
+   530,
+   566
+  ],
+  [
+   748,
+   800
+  ]
+ ],
+ "frying": [
+  [
+   346,
+   443
+  ],
+  [
+   805,
+   854
+  ]
+ ],
+ "pass": [
+  [
+   0,
+   "none"
+  ],
+  [
+   415,
+   "fries"
+  ],
+  [
+   443,
+   "none"
+  ],
+  [
+   1005,
+   "chips"
+  ],
+  [
+   1056,
+   "none"
+  ]
+ ],
+ "fork_stab": 943,
+ "menu_at": 1268,
  "plate": [
   [
    0,
@@ -138,7 +248,7 @@
    "thin"
   ],
   [
-   1007,
+   1058,
    "chips"
   ],
   [
@@ -147,6 +257,15 @@
   ]
  ],
  "caption_keys": {
+  "amerika": "#5aa0ff",
+  "restoran": "#ffd23f",
+  "mewah": "#ffd23f",
+  "dapur": "#ff8a3a",
+  "dikembalikan": "#ff5a4f",
+  "menggorengnya": "#ff8a3a",
+  "menu": "#ffd23f",
+  "sekarang": "#5aa0ff",
+  "buku": "#c58bff",
   "kesal": "#ff5a4f",
   "koki": "#ffd23f",
   "crum": "#ffd23f",
@@ -261,85 +380,64 @@
    ]
   },
   {
-   "id": "t1_hall",
-   "place": "ruang_makan",
+   "id": "t1_out",
+   "place": "luar",
    "stations": [
     {
      "at": 125,
      "pos": [
-      0.4,
-      -2.6,
-      1.9
+      -1.4,
+      -1.6,
+      1.5
      ],
      "aim": [
-      0.4,
-      1.6,
-      1.4
+      -2.6,
+      1.2,
+      1.2
      ],
      "lens": 24,
-     "subject": "tamu",
+     "subject": "sign",
      "framing": "W",
      "hold": 0.4,
      "drift": [
-      -1.84,
-      0.0,
+      -1.288,
+      -0.552,
       0
      ],
      "lead": 0,
      "shows": [
-      "plate"
+      "sign"
      ]
     },
     {
-     "at": 155,
+     "at": [
+      "1853",
+      1
+     ],
      "pos": [
-      -0.16,
-      -3.65,
-      1.9
+      0.0,
+      -4.5,
+      2.2
      ],
      "aim": [
-      0.4,
-      1.6,
-      1.4
+      0.0,
+      6.0,
+      3.0
      ],
      "lens": 24,
-     "subject": "tamu",
+     "subject": "house",
      "framing": "W",
-     "hold": 0.2,
-     "travel": 1.0,
+     "hold": 0.3,
      "drift": [
-      1.26,
-      -0.0,
-      0
-     ],
-     "shows": [
-      "plate"
-     ]
-    },
-    {
-     "at": 200,
-     "pos": [
-      0.96,
-      -1.97,
-      1.9
-     ],
-     "aim": [
-      0.4,
-      1.6,
-      1.4
-     ],
-     "lens": 24,
-     "subject": "tamu",
-     "framing": "M",
-     "hold": 0.2,
-     "travel": 1.0,
-     "drift": [
-      -1.26,
+      -0.736,
       0.0,
       0
      ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "1853",
      "shows": [
-      "plate"
+      "house"
      ]
     },
     {
@@ -348,29 +446,29 @@
       1
      ],
      "pos": [
+      0.8,
       0.4,
-      -1.2000000000000002,
-      1.45
+      1.9
      ],
      "aim": [
-      0.4,
-      1.4,
-      1.0
+      0.0,
+      6.0,
+      2.9
      ],
      "lens": 24,
-     "subject": "tamu",
-     "framing": "M",
-     "hold": 0.3,
+     "subject": "house",
+     "framing": "W",
+     "hold": 0.4,
      "drift": [
-      -1.196,
-      0.0,
+      -1.8215,
+      -0.2602,
       0
      ],
-     "travel": 0.5,
+     "travel": 1.2,
      "lead": 4,
      "word": "restoran",
      "shows": [
-      "plate"
+      "house"
      ],
      "creep": 0.0006
     }
@@ -384,7 +482,7 @@
      "at": 287,
      "pos": [
       0.5,
-      -0.8000000000000003,
+      -0.7000000000000002,
       1.45
      ],
      "aim": [
@@ -397,7 +495,7 @@
      "framing": "M",
      "hold": 0.4,
      "drift": [
-      -1.242,
+      -1.196,
       0.0,
       0
      ],
@@ -431,72 +529,44 @@
      "shows": [
       "kettle"
      ],
+     "travel": 0.5
+    },
+    {
+     "at": 382,
+     "pos": [
+      1.6,
+      -0.8,
+      1.6
+     ],
+     "aim": [
+      2.4,
+      2.6,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "pelayan",
+     "framing": "W",
+     "hold": 0.3,
+     "drift": [
+      -1.564,
+      0.368,
+      0
+     ],
+     "lead": 0,
+     "shows": [
+      "pass"
+     ],
      "travel": 0.5,
      "creep": 0.0006
     }
    ]
   },
   {
-   "id": "t3_back1",
+   "id": "t3_complain",
    "place": "ruang_makan",
    "stations": [
     {
-     "at": 371,
-     "pos": [
-      0.9,
-      -1.5000000000000002,
-      1.4
-     ],
-     "aim": [
-      0.9,
-      1.2,
-      1.0
-     ],
-     "lens": 24,
-     "subject": "pelayan",
-     "framing": "M",
-     "hold": 0.4,
-     "drift": [
-      -1.242,
-      0.0,
-      0
-     ],
-     "lead": 0,
-     "shows": [
-      "plate"
-     ]
-    },
-    {
-     "at": 401,
-     "pos": [
-      0.1,
-      -2.175,
-      1.4
-     ],
-     "aim": [
-      0.9,
-      1.2,
-      1.0
-     ],
-     "lens": 24,
-     "subject": "pelayan",
-     "framing": "W",
-     "hold": 0.2,
-     "travel": 1.0,
-     "drift": [
-      0.81,
-      -0.0,
-      0
-     ],
-     "shows": [
-      "plate"
-     ]
-    },
-    {
-     "at": [
-      "mengeluh",
-      1
-     ],
+     "at": 443,
      "pos": [
       0.4,
       -0.8999999999999999,
@@ -510,43 +580,16 @@
      "lens": 24,
      "subject": "tamu",
      "framing": "M",
-     "hold": 0.3,
+     "hold": 0.4,
      "drift": [
       -1.104,
       0.0,
       0
      ],
-     "travel": 0.5,
-     "lead": 10,
-     "word": "mengeluh"
-    },
-    {
-     "at": [
-      "tebal",
-      1
+     "lead": 0,
+     "shows": [
+      "plate"
      ],
-     "pos": [
-      0.45,
-      -0.7,
-      1.4
-     ],
-     "aim": [
-      0.4,
-      1.1,
-      1.05
-     ],
-     "lens": 24,
-     "subject": "plate",
-     "framing": "M",
-     "hold": 0.3,
-     "drift": [
-      0.828,
-      0.023,
-      0
-     ],
-     "travel": 0.5,
-     "lead": 14,
-     "word": "tebal",
      "creep": 0.0006
     }
    ]
@@ -556,7 +599,36 @@
    "place": "dapur",
    "stations": [
     {
-     "at": 526,
+     "at": 515,
+     "pos": [
+      0.6,
+      -0.5,
+      1.45
+     ],
+     "aim": [
+      0.6,
+      1.9,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "crum",
+     "framing": "M",
+     "hold": 0.4,
+     "drift": [
+      -1.104,
+      0.0,
+      0
+     ],
+     "lead": 0,
+     "shows": [
+      "board"
+     ]
+    },
+    {
+     "at": [
+      "tipis",
+      1
+     ],
      "pos": [
       0.7,
       0.1,
@@ -570,44 +642,15 @@
      "lens": 24,
      "subject": "board",
      "framing": "O",
-     "hold": 0.4,
-     "drift": [
-      -0.506,
-      -0.092,
-      0
-     ],
-     "lead": 0
-    },
-    {
-     "at": [
-      "tipis",
-      1
-     ],
-     "pos": [
-      0.5,
-      -0.7000000000000002,
-      1.45
-     ],
-     "aim": [
-      0.5,
-      1.9,
-      1.0
-     ],
-     "lens": 24,
-     "subject": "crum",
-     "framing": "M",
      "hold": 0.3,
      "drift": [
-      1.196,
-      -0.0,
+      0.506,
+      0.092,
       0
      ],
      "travel": 0.5,
      "lead": 4,
      "word": "tipis",
-     "shows": [
-      "board"
-     ],
      "creep": 0.0006
     }
    ]
@@ -643,32 +686,30 @@
      ]
     },
     {
-     "at": [
-      "Masih",
-      1
-     ],
+     "at": 600,
      "pos": [
-      0.6000000000000001,
-      -0.34999999999999987,
-      1.45
+      -0.2,
+      -2.075,
+      1.4
      ],
      "aim": [
-      0.4,
-      1.55,
-      1.4
+      0.6,
+      1.3,
+      1.0
      ],
      "lens": 24,
      "subject": "tamu",
-     "framing": "C",
-     "hold": 0.3,
+     "framing": "W",
+     "hold": 0.2,
+     "travel": 1.0,
      "drift": [
-      0.532,
-      0.056,
+      0.81,
+      -0.0,
       0
      ],
-     "travel": 0.5,
-     "lead": 10,
-     "word": "Masih",
+     "shows": [
+      "plate"
+     ],
      "creep": 0.0006
     }
    ]
@@ -753,22 +794,22 @@
       1
      ],
      "pos": [
-      -0.4,
-      -0.7000000000000002,
-      1.45
+      -0.9,
+      0.9,
+      1.7
      ],
      "aim": [
-      -0.4,
-      2.0,
-      1.0
+      -1.3,
+      2.9,
+      1.1
      ],
      "lens": 24,
-     "subject": "crum",
+     "subject": "kettle",
      "framing": "M",
      "hold": 0.3,
      "drift": [
-      1.242,
-      -0.0,
+      0.92,
+      0.184,
       0
      ],
      "travel": 0.5,
@@ -810,97 +851,69 @@
      ]
     },
     {
-     "at": 908,
+     "at": 937,
      "pos": [
-      1.4,
-      -1.35,
-      1.45
-     ],
-     "aim": [
-      0.6,
-      1.9,
-      1.0
-     ],
-     "lens": 24,
-     "subject": "crum",
-     "framing": "W",
-     "hold": 0.2,
-     "travel": 1.0,
-     "drift": [
-      -0.78,
-      0.0,
-      0
-     ],
-     "shows": [
-      "salt"
-     ]
-    },
-    {
-     "at": [
-      "pikirnya",
-      1
-     ],
-     "pos": [
-      0.7,
-      0.050000000000000044,
-      1.5
+      0.75,
+      0.35,
+      1.35
      ],
      "aim": [
       0.5,
-      1.95,
-      1.45
+      1.15,
+      0.95
      ],
      "lens": 24,
-     "subject": "crum",
-     "framing": "C",
+     "subject": "board",
+     "framing": "M",
      "hold": 0.3,
      "drift": [
-      -0.532,
-      -0.056,
+      -0.368,
+      -0.115,
       0
      ],
+     "lead": 0,
+     "shows": [
+      "board",
+      "crum"
+     ],
+     "travel": 0.5
+    },
+    {
+     "at": 1007,
+     "pos": [
+      1.6,
+      -0.8,
+      1.6
+     ],
+     "aim": [
+      2.4,
+      2.6,
+      1.2
+     ],
+     "lens": 24,
+     "subject": "pelayan",
+     "framing": "W",
+     "hold": 0.3,
+     "drift": [
+      1.564,
+      -0.368,
+      0
+     ],
+     "lead": 0,
+     "shows": [
+      "pass"
+     ],
      "travel": 0.5,
-     "lead": 4,
-     "word": "pikirnya",
      "creep": 0.0006
     }
    ]
   },
   {
-   "id": "t7_empty",
+   "id": "t7_hall",
    "place": "ruang_makan",
    "stations": [
     {
-     "at": 1009,
-     "pos": [
-      0.4,
-      -1.4000000000000001,
-      1.45
-     ],
-     "aim": [
-      0.4,
-      1.3,
-      1.0
-     ],
-     "lens": 24,
-     "subject": "tamu",
-     "framing": "W",
-     "hold": 0.4,
-     "drift": [
-      1.242,
-      -0.0,
-      0
-     ],
-     "lead": 0,
-     "shows": [
-      "plate"
-     ]
-    },
-    {
-     "at": [
-      "menunggu",
-      1
-     ],
+     "at": 1058,
      "pos": [
       -1.7,
       -0.7,
@@ -914,35 +927,56 @@
      "lens": 24,
      "subject": "crum",
      "framing": "M",
-     "hold": 0.3,
+     "hold": 0.4,
      "drift": [
-      -1.104,
-      0.0,
+      1.104,
+      -0.0,
       0
      ],
-     "travel": 0.5,
-     "lead": 4,
-     "word": "menunggu"
+     "lead": 0
+    },
+    {
+     "at": 1088,
+     "pos": [
+      -2.5,
+      -1.3,
+      1.45
+     ],
+     "aim": [
+      -1.7,
+      1.7,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "crum",
+     "framing": "W",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      0.72,
+      -0.0,
+      0
+     ]
     },
     {
      "at": 1149,
      "pos": [
-      0.45,
-      -0.7,
-      1.4
+      0.75,
+      0.25,
+      1.05
      ],
      "aim": [
       0.4,
-      1.1,
-      1.05
+      0.85,
+      0.8
      ],
      "lens": 24,
      "subject": "plate",
-     "framing": "M",
+     "framing": "O",
      "hold": 0.3,
      "drift": [
-      0.828,
-      0.023,
+      0.276,
+      0.161,
       0
      ],
      "lead": 0,
@@ -977,169 +1011,149 @@
      "word": "tambah",
      "shows": [
       "plate"
+     ]
+    },
+    {
+     "at": 1262,
+     "pos": [
+      -0.9,
+      0.2,
+      1.5
+     ],
+     "aim": [
+      -1.4,
+      2.15,
+      1.5
+     ],
+     "lens": 24,
+     "subject": "menu",
+     "framing": "O",
+     "hold": 0.3,
+     "drift": [
+      0.897,
+      0.23,
+      0
+     ],
+     "lead": 0,
+     "shows": [
+      "menu"
+     ],
+     "travel": 0.5
+    },
+    {
+     "at": [
+      "Orang",
+      1
+     ],
+     "pos": [
+      0.6,
+      -1.3000000000000003,
+      1.45
+     ],
+     "aim": [
+      0.6,
+      1.4,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "tamu",
+     "framing": "W",
+     "hold": 0.3,
+     "drift": [
+      1.242,
+      -0.0,
+      0
+     ],
+     "travel": 0.5,
+     "lead": 4,
+     "word": "Orang",
+     "shows": [
+      "plate"
      ],
      "creep": 0.0006
     }
    ]
   },
   {
-   "id": "t8_famous",
-   "place": "dapur",
+   "id": "t8_today",
+   "place": "modern",
    "stations": [
     {
-     "at": 1238,
+     "at": 1375,
      "pos": [
-      0.5,
-      -0.8000000000000003,
-      1.45
+      0.2,
+      -1.4,
+      1.2
      ],
      "aim": [
-      0.5,
-      1.9,
-      1.0
+      0.0,
+      1.4,
+      0.9
      ],
      "lens": 24,
-     "subject": "crum",
+     "subject": "anak",
      "framing": "M",
      "hold": 0.4,
      "drift": [
-      1.242,
-      -0.0,
-      0
-     ],
-     "lead": 0,
-     "shows": [
-      "board"
-     ]
-    },
-    {
-     "at": 1268,
-     "pos": [
-      -0.3,
-      -1.475,
-      1.45
-     ],
-     "aim": [
-      0.5,
-      1.9,
-      1.0
-     ],
-     "lens": 24,
-     "subject": "crum",
-     "framing": "W",
-     "hold": 0.2,
-     "travel": 1.0,
-     "drift": [
-      0.81,
-      -0.0,
-      0
-     ],
-     "shows": [
-      "board"
-     ]
-    },
-    {
-     "at": [
-      "Saratoga",
-      2
-     ],
-     "pos": [
-      0.8,
-      -0.5,
-      1.45
-     ],
-     "aim": [
-      0.8,
-      1.9,
-      1.0
-     ],
-     "lens": 24,
-     "subject": "crum",
-     "framing": "W",
-     "hold": 0.3,
-     "drift": [
-      -1.104,
-      0.0,
-      0
-     ],
-     "travel": 0.5,
-     "lead": 10,
-     "word": "Saratoga"
-    },
-    {
-     "at": 1415,
-     "pos": [
-      0.7,
-      0.2,
-      1.4
-     ],
-     "aim": [
-      0.5,
-      1.2,
-      0.95
-     ],
-     "lens": 24,
-     "subject": "board",
-     "framing": "O",
-     "hold": 0.3,
-     "drift": [
-      0.46,
+      1.288,
       0.092,
       0
      ],
      "lead": 0,
-     "travel": 0.5
-    },
-    {
-     "at": 1445,
-     "pos": [
-      0.546,
-      0.356,
-      1.4
-     ],
-     "aim": [
-      0.5,
-      1.2,
-      0.95
-     ],
-     "lens": 24,
-     "subject": "board",
-     "framing": "M",
-     "hold": 0.2,
-     "travel": 1.0,
-     "drift": [
-      0.3,
-      0.06,
-      0
+     "shows": [
+      "bag"
      ]
     },
     {
-     "at": [
-      "masalah",
-      1
-     ],
+     "at": 1415,
      "pos": [
-      0.35,
-      0.050000000000000044,
-      1.5
+      0.3,
+      -0.4,
+      1.0
      ],
      "aim": [
-      0.5,
-      1.95,
-      1.45
+      0.0,
+      1.2,
+      0.75
      ],
      "lens": 24,
-     "subject": "crum",
+     "subject": "bag",
+     "framing": "M",
+     "hold": 0.3,
+     "drift": [
+      0.736,
+      0.138,
+      0
+     ],
+     "lead": 0,
+     "shows": [
+      "anak"
+     ],
+     "travel": 0.5
+    },
+    {
+     "at": 1456,
+     "pos": [
+      0.1,
+      -0.19999999999999996,
+      1.15
+     ],
+     "aim": [
+      0.0,
+      1.7,
+      1.0999999999999999
+     ],
+     "lens": 24,
+     "subject": "anak",
      "framing": "C",
      "hold": 0.3,
      "drift": [
       0.532,
-      -0.042,
+      0.028,
       0
      ],
+     "lead": 0,
      "travel": 0.5,
-     "lead": 10,
-     "word": "masalah",
      "creep": 0.0006
     }
    ]
@@ -1410,6 +1424,17 @@
    "look_full": true
   },
   {
+   "who": "anak",
+   "at": 0,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
    "who": "crum",
    "at": 0,
    "place": "dapur",
@@ -1453,53 +1478,8 @@
    "look_full": true
   },
   {
-   "who": "tamu",
-   "at": 125,
-   "place": "ruang_makan",
-   "visible": true,
-   "pos": [
-    0.4,
-    1.5,
-    0
-   ],
-   "look": [
-    0.4,
-    -6,
-    1.5
-   ],
-   "pose": "m:idle/B",
-   "face": "k:smug",
-   "look_full": true
-  },
-  {
-   "who": "tamu",
-   "at": [
-    "mewah",
-    1
-   ],
-   "look": [
-    0.4,
-    0.85,
-    0.8
-   ],
-   "face": "k:skeptical",
-   "look_full": true
-  },
-  {
-   "who": "tamu",
-   "at": 287,
-   "visible": false,
-   "look": [
-    0,
-    50,
-    1
-   ],
-   "look_full": true
-  },
-  {
    "who": "crum",
    "at": 287,
-   "place": "dapur",
    "visible": true,
    "pos": [
     0.5,
@@ -1533,11 +1513,61 @@
     2.9,
     1.1
    ],
+   "face": "k:happy",
+   "look_full": true
+  },
+  {
+   "who": "pelayan",
+   "at": 287,
+   "place": "dapur",
+   "visible": true,
+   "pos": [
+    3.3,
+    1.7,
+    0
+   ],
+   "look": [
+    2.6,
+    3.3,
+    1.2
+   ],
+   "pose": "m:idle/A",
+   "face": "k:nervous",
+   "look_full": true
+  },
+  {
+   "who": "pelayan",
+   "at": [
+    "sepiring",
+    1
+   ],
+   "pos": [
+    2.4,
+    2.6,
+    0
+   ],
+   "walk": true,
+   "walk_pose": "m:walk/D",
+   "look": [
+    2.6,
+    3.3,
+    1.2
+   ],
    "look_full": true
   },
   {
    "who": "crum",
-   "at": 371,
+   "at": [
+    "dikembalikan",
+    1
+   ],
+   "look": "pelayan",
+   "face": "k:skeptical",
+   "look_full": true
+  },
+  {
+   "who": "crum",
+   "at": 443,
    "visible": false,
    "look": [
     0,
@@ -1547,8 +1577,21 @@
    "look_full": true
   },
   {
+   "who": "pelayan",
+   "at": 443,
+   "place": "ruang_makan",
+   "pos": [
+    1.35,
+    0.8,
+    0
+   ],
+   "look": "tamu",
+   "face": "k:worried",
+   "look_full": true
+  },
+  {
    "who": "tamu",
-   "at": 371,
+   "at": 443,
    "place": "ruang_makan",
    "visible": true,
    "pos": [
@@ -1557,47 +1600,26 @@
     0
    ],
    "look": "pelayan",
-   "pose": "m:idle/B",
-   "face": "k:annoyed",
-   "look_full": true
-  },
-  {
-   "who": "pelayan",
-   "at": 371,
-   "place": "ruang_makan",
-   "visible": true,
-   "pos": [
-    1.35,
-    0.8,
-    0
-   ],
-   "look": "tamu",
-   "pose": "m:idle/A",
-   "face": "k:nervous",
-   "look_full": true
-  },
-  {
-   "who": "tamu",
-   "at": [
-    "mengeluh",
-    1
-   ],
-   "look": "pelayan",
    "pose": "point_out",
    "face": "k:annoyed",
    "look_full": true
   },
   {
-   "who": "pelayan",
+   "who": "tamu",
    "at": [
     "tebal",
     1
    ],
-   "face": "k:worried"
+   "look": [
+    0.4,
+    -6,
+    1.5
+   ],
+   "look_full": true
   },
   {
    "who": "tamu",
-   "at": 526,
+   "at": 515,
    "visible": false,
    "look": [
     0,
@@ -1608,7 +1630,7 @@
   },
   {
    "who": "pelayan",
-   "at": 526,
+   "at": 515,
    "visible": false,
    "look": [
     0,
@@ -1619,7 +1641,7 @@
   },
   {
    "who": "crum",
-   "at": 526,
+   "at": 515,
    "visible": true,
    "pos": [
     0.5,
@@ -1633,20 +1655,6 @@
    ],
    "pose": "m:idle/A",
    "face": "k:annoyed",
-   "look_full": true
-  },
-  {
-   "who": "crum",
-   "at": [
-    "tipis",
-    1
-   ],
-   "look": [
-    0.5,
-    -6,
-    1.5
-   ],
-   "face": "k:skeptical",
    "look_full": true
   },
   {
@@ -1721,12 +1729,20 @@
   {
    "who": "pelayan",
    "at": 671,
-   "visible": false,
-   "look": [
-    0,
-    50,
-    1
+   "place": "dapur",
+   "visible": true,
+   "pos": [
+    2.4,
+    2.6,
+    0
    ],
+   "look": [
+    2.6,
+    3.3,
+    1.2
+   ],
+   "pose": "m:idle/A",
+   "face": "k:nervous",
    "look_full": true
   },
   {
@@ -1807,22 +1823,90 @@
   {
    "who": "crum",
    "at": [
-    "pikirnya",
+    "menusuknya",
     1,
-    -20
+    -14
+   ],
+   "look": [
+    0.5,
+    1.15,
+    0.95
+   ],
+   "pose": "m:idle/B",
+   "face": "k:smirk",
+   "look_full": true
+  },
+  {
+   "who": "crum",
+   "at": [
+    "garpu",
+    1
+   ],
+   "look": [
+    2.6,
+    3.3,
+    1.2
+   ],
+   "look_full": true
+  },
+  {
+   "who": "pelayan",
+   "at": [
+    "Piring",
+    1
+   ],
+   "look": "crum",
+   "face": "k:worried",
+   "look_full": true
+  },
+  {
+   "who": "crum",
+   "at": [
+    "pikirnya",
+    1
    ],
    "look": [
     0.5,
     -6,
     1.5
    ],
-   "pose": "m:idle/B",
    "face": "k:slyWink",
    "look_full": true
   },
   {
+   "who": "pelayan",
+   "at": [
+    "keluar",
+    1,
+    -6
+   ],
+   "pos": [
+    3.3,
+    1.7,
+    0
+   ],
+   "walk": true,
+   "walk_pose": "m:walk/D",
+   "look": [
+    4.4,
+    1.0,
+    1.2
+   ],
+   "look_full": true
+  },
+  {
    "who": "crum",
-   "at": 1009,
+   "at": [
+    "dikirim",
+    1
+   ],
+   "look": "pelayan",
+   "face": "k:smirk",
+   "look_full": true
+  },
+  {
+   "who": "crum",
+   "at": 1058,
    "place": "ruang_makan",
    "pos": [
     -1.7,
@@ -1835,8 +1919,22 @@
    "look_full": true
   },
   {
+   "who": "crum",
+   "at": [
+    "marah",
+    1
+   ],
+   "look": [
+    -1.7,
+    -6,
+    1.5
+   ],
+   "face": "k:evil",
+   "look_full": true
+  },
+  {
    "who": "tamu",
-   "at": 1009,
+   "at": 1058,
    "visible": true,
    "pos": [
     0.4,
@@ -1854,7 +1952,8 @@
   },
   {
    "who": "pelayan",
-   "at": 1009,
+   "at": 1058,
+   "place": "ruang_makan",
    "visible": true,
    "pos": [
     1.35,
@@ -1874,20 +1973,6 @@
    ],
    "look": "pelayan",
    "face": "k:happy",
-   "look_full": true
-  },
-  {
-   "who": "crum",
-   "at": [
-    "marah",
-    1
-   ],
-   "look": [
-    -1.7,
-    -6,
-    1.5
-   ],
-   "face": "k:evil",
    "look_full": true
   },
   {
@@ -1925,8 +2010,72 @@
    "face": "k:surprised"
   },
   {
+   "who": "crum",
+   "at": [
+    "menu",
+    1
+   ],
+   "look": [
+    -1.4,
+    2.15,
+    1.5
+   ],
+   "face": "k:proud",
+   "look_full": true
+  },
+  {
    "who": "tamu",
-   "at": 1238,
+   "at": [
+    "Orang",
+    1
+   ],
+   "look": [
+    0.4,
+    -6,
+    1.5
+   ],
+   "pose": "m:idle/B",
+   "face": "k:laugh",
+   "look_full": true
+  },
+  {
+   "who": "pelayan",
+   "at": [
+    "Orang",
+    1
+   ],
+   "look": "tamu",
+   "face": "k:happy",
+   "look_full": true
+  },
+  {
+   "who": "crum",
+   "at": [
+    "Orang",
+    1
+   ],
+   "look": [
+    -1.7,
+    -6,
+    1.5
+   ],
+   "face": "k:happy",
+   "look_full": true
+  },
+  {
+   "who": "crum",
+   "at": 1375,
+   "visible": false,
+   "look": [
+    0,
+    50,
+    1
+   ],
+   "look_full": true
+  },
+  {
+   "who": "tamu",
+   "at": 1375,
    "visible": false,
    "look": [
     0,
@@ -1937,7 +2086,7 @@
   },
   {
    "who": "pelayan",
-   "at": 1238,
+   "at": 1375,
    "visible": false,
    "look": [
     0,
@@ -1947,69 +2096,55 @@
    "look_full": true
   },
   {
-   "who": "crum",
-   "at": 1238,
-   "place": "dapur",
+   "who": "anak",
+   "at": 1375,
+   "place": "modern",
+   "visible": true,
    "pos": [
-    0.5,
-    1.95,
+    0.0,
+    1.7,
     0
    ],
    "look": [
-    0.5,
+    0.0,
     -6,
     1.5
    ],
    "pose": "m:idle/B",
-   "face": "k:proud",
-   "look_full": true
-  },
-  {
-   "who": "crum",
-   "at": [
-    "Saratoga",
-    2
-   ],
-   "look": [
-    -1.3,
-    2.9,
-    1.1
-   ],
-   "pose": "point_out",
    "face": "k:happy",
    "look_full": true
   },
   {
-   "who": "crum",
+   "who": "anak",
    "at": [
-    "Sekarang",
+    "keripik",
     1
    ],
    "look": [
-    0.5,
+    0,
+    1.0,
+    0.65
+   ],
+   "face": "k:excited",
+   "look_full": true
+  },
+  {
+   "who": "anak",
+   "at": [
+    "Tapi",
+    2
+   ],
+   "look": [
+    0.0,
     -6,
     1.5
    ],
-   "face": "k:proud",
-   "look_full": true
-  },
-  {
-   "who": "crum",
-   "at": [
-    "masalah",
-    1
-   ],
-   "look": [
-    2.6,
-    2.9,
-    1.2
-   ],
    "pose": "m:idle/A",
-   "face": "k:nervous",
+   "face": "k:worried",
    "look_full": true
   },
   {
-   "who": "crum",
+   "who": "anak",
    "at": 1510,
    "visible": false,
    "look": [
@@ -2068,6 +2203,7 @@
   {
    "who": "crum",
    "at": 1701,
+   "place": "dapur",
    "visible": true,
    "pos": [
     0.5,
@@ -2172,31 +2308,45 @@
    ]
   },
   {
-   "at": 1343,
+   "at": 969,
    "place": "dapur",
-   "kind": "chip",
-   "n": 40,
-   "up": 2.8,
-   "spread": 2.0,
-   "dur": 90,
+   "kind": "salt",
+   "n": 24,
+   "up": 1.2,
+   "spread": 0.5,
+   "dur": 40,
    "from": [
     0.5,
-    1.4,
-    1.6
+    1.15,
+    0.98
    ]
   },
   {
-   "at": 1626,
-   "place": "inggris",
-   "kind": "paper",
-   "n": 10,
-   "up": 1.8,
-   "spread": 1.0,
+   "at": 1318,
+   "place": "ruang_makan",
+   "kind": "chip",
+   "n": 30,
+   "up": 2.6,
+   "spread": 1.6,
+   "dur": 80,
+   "from": [
+    0.4,
+    0.85,
+    1.1
+   ]
+  },
+  {
+   "at": 1433,
+   "place": "modern",
+   "kind": "chip",
+   "n": 24,
+   "up": 2.0,
+   "spread": 1.2,
    "dur": 70,
    "from": [
-    0.3,
-    1.2,
-    1.0
+    0.0,
+    1.0,
+    0.8
    ]
   },
   {
@@ -2267,7 +2417,7 @@
     9,
     12
    ],
-   "subject": "tamu"
+   "subject": "sign"
   },
   {
    "text": "Di sebuah restoran mewah, koki bernama George Crum sedang sibuk di dapur.",
@@ -2275,7 +2425,7 @@
     13,
     24
    ],
-   "subject": "tamu"
+   "subject": "house"
   },
   {
    "text": "Lalu sepiring kentang goreng dikembalikan.",
@@ -2283,7 +2433,7 @@
     25,
     29
    ],
-   "subject": "tamu"
+   "subject": "pelayan"
   },
   {
    "text": "Pelanggan mengeluh kentangnya terlalu tebal.",
@@ -2299,7 +2449,7 @@
     35,
     38
    ],
-   "subject": "tamu"
+   "subject": "crum"
   },
   {
    "text": "Dikembalikan lagi.",
@@ -2347,7 +2497,7 @@
     71,
     74
    ],
-   "subject": "tamu"
+   "subject": "pelayan"
   },
   {
    "text": "Crum menunggu pelanggan itu marah.",
@@ -2355,7 +2505,7 @@
     75,
     79
    ],
-   "subject": "tamu"
+   "subject": "crum"
   },
   {
    "text": "Tapi piringnya kembali kosong.",
@@ -2363,7 +2513,7 @@
     80,
     83
    ],
-   "subject": "plate"
+   "subject": "crum"
   },
   {
    "text": "Dan pelanggan itu minta tambah.",
@@ -2371,7 +2521,7 @@
     84,
     88
    ],
-   "subject": "tamu"
+   "subject": "plate"
   },
   {
    "text": "Hidangan itu jadi menu andalan restoran.",
@@ -2379,7 +2529,7 @@
     89,
     94
    ],
-   "subject": "crum"
+   "subject": "tamu"
   },
   {
    "text": "Orang menyebutnya Saratoga Chips.",
@@ -2387,7 +2537,7 @@
     95,
     98
    ],
-   "subject": "crum"
+   "subject": "tamu"
   },
   {
    "text": "Sekarang kita mengenalnya sebagai keripik kentang.",
@@ -2395,7 +2545,7 @@
     99,
     104
    ],
-   "subject": "crum"
+   "subject": "anak"
   },
   {
    "text": "Tapi ada satu masalah.",
@@ -2403,7 +2553,7 @@
     105,
     108
    ],
-   "subject": "crum"
+   "subject": "anak"
   },
   {
    "text": "Puluhan tahun sebelum itu, sebuah buku masak di Inggris sudah menulis resep kentang yang diiris tipis lalu digoreng.",

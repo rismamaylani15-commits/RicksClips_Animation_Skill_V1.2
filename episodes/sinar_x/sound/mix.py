@@ -20,7 +20,7 @@ cues = [  # (file, seconds, gain dB)
   ("crowd_cheer.wav", t("heboh"), -16), ("page_turn.wav", t("heboh", 1, .1), -10), ("paper_rip.wav", t("Dokter"), -14), ("camera_shutter.wav", t("tubuh"), -10),
   ("applause_audience.wav", t("Nobel"), -12), ("braam_brass.wav", t("Nobel") - .05, -14), ("gem_sparkle.wav", t("pertama"), -13),
   ("hit_drop.wav", t("menolak"), -8), ("paper_rip.wav", t("mematenkan"), -8), ("quill_write.wav", t("Katanya"), -14),
-  ("applause_audience.wav", t("semua"), -10), ("crowd_cheer.wav", t("orang"), -14), ("slam_title.wav", t("orang", 1, .35), -8)] + [("whoosh_airy.wav", s, -18) for s in sorted(set(whips + cuts))]
+  ("applause_audience.wav", t("semua"), -10), ("crowd_cheer.wav", t("orang"), -14), ("slam_title.wav", t("orang", 1, .35), -8)] + [("whoosh_airy.wav", s, -18) for s in sorted(set(whips) - set(cuts))]   # scene changes are silent (CB 2026-12-18)
 END = at_s(F["end"])
 args = ["ffmpeg", "-y", "-v", "error", "-i", "../voice/voice.wav", "-i", "music_sinar.wav"] + sum([["-i", "tube_hum.wav"] for _ in hums], []) + sum([["-i", f] for f, _, _ in cues], [])
 pad = END - W[-1]["e"] + .2
