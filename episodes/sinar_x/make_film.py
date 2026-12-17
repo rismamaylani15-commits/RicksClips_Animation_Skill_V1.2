@@ -137,7 +137,7 @@ film = {
   "caption_keys": {"tulangmu": "#e8f4ff", "tulang": "#e8f4ff", "hidup": "#6ee07a", "röntgen": "#ffd23f", "tabung": "#7ae0b0", "kertas": "#aaaaaa", "hitam": "#aaaaaa", "layar": "#5aff7a", "menyala": "#5aff7a",
                    "sinar": "#5aff7a", "x": "#5aff7a", "diketahui": "#c58bff", "bertha": "#ff8ab0", "cincin": "#ffd23f", "kematianku": "#ff5a4f", "heboh": "#ff8a3a", "dokter": "#5aa0ff", "membedah": "#ff5a4f",
                    "nobel": "#ffd23f", "menolak": "#ff5a4f", "mematenkan": "#ff5a4f", "semua": "#6ee07a", "orang": "#6ee07a"},
-  "takes": takes, "acts": acts,
+  "takes": takes, "acts": acts, "fly": fly,
   "sentences": [{"text": t, "words": [a, b], "subject": subj[i] if i < len(subj) else "rontgen"} for i, (t, a, b) in enumerate(sents)],
   "fx": [{"at": W(w, n), "kind": k, "on": o} for w, n, k, o in [("menyala", 1, "glow", "rontgen"), ("sinar", 1, "glow", "rontgen"), ("Hasilnya", 1, "glow", "bertha"), ("kematianku", 1, "glow", "bertha"), ("heboh", 1, "stamp_stop", "dokter"), ("Nobel", 1, "glow", "rontgen"), ("menolak", 1, "stamp_stop", "rontgen"), ("semua", 1, "glow", "rontgen")]],
   "moods": [{"at": W(w, n), "look": l} for w, n, l in [("Bayangkan", 1, "cold"), ("Jerman", 1, "dark"), ("menyala", 1, "cold"), ("Berminggu-minggu", 1, "warm"), ("Lalu", 1, "warm"), ("Hasilnya", 1, "cold"), ("kematianku", 1, "dark"), ("Dunia", 1, "warm"), ("Röntgen", 2, "gold"), ("Katanya", 1, "gold")]],
