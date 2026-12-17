@@ -85,11 +85,11 @@ export function makeDress(THREE, scene, B2T, toon, relief, pbr) {
     const t = fps.filter(f => TABLE.test(f[4])).map(f => [rectDist(x, y, f), f]).sort((a, b) => a[0] - b[0])[0]; if (!t || t[0] > 1.0) return null; const f = t[1];
     const cx = (f[0] + f[2]) / 2, cy = (f[1] + f[3]) / 2, e = [[f[0] - .22, y, -1, 0], [f[2] + .22, y, 1, 0], [x, f[1] - .22, 0, -1], [x, f[3] + .22, 0, 1]].map(([px, py, nx, ny]) => [Math.hypot(px - x, py - y), Math.min(Math.max(px, f[0] - .22), f[2] + .22), Math.min(Math.max(py, f[1] - .22), f[3] + .22), nx, ny]).sort((a, b) => a[0] - b[0])[0];
     const px = e[3] ? e[1] : Math.min(Math.max(x, f[0] + .15), f[2] - .15), py = e[4] ? e[2] : Math.min(Math.max(y, f[1] + .15), f[3] - .15);
-    return { at: [px, py], rot: Math.atan2(-e[3], e[4]) + Math.PI };   // + PI: the seat front faces the table, the back away from it (CB 2026-12-18: they were reversed)
+    return { at: [px, py], rot: Math.atan2(-e[3], e[4]) };   // seat front (local +z) toward the table
   }
   function prop(kind, at, o = {}) {
     if (!K[kind]) throw new Error('dress: unknown kind "' + kind + '" (kinds: ' + Object.keys(K).join(', ') + ')');
-    if (kind === 'chair' && o.fit !== false) { const fps = footprints(); if (fps.some(f => TABLE.test(f[4]) && inRect(at[0], at[1], f, .18))) { const s = seatAtTable(at[0], at[1], fps); if (s) { at = [s.at[0], s.at[1], at[2] ?? 0]; o = { ...o, rot: s.rot }; } } }   // a chair placed inside a table is pushed out to its edge
+    if (kind === 'chair' && o.fit !== false) { const fps = footprints(); const s = seatAtTable(at[0], at[1], fps); if (s) { at = [s.at[0], s.at[1], at[2] ?? 0]; o = { ...o, rot: s.rot }; } }   // CB 2026-12-18 ("Posisi kursi dekat meja terbalik"): a chair within 1 m of a table always sits at its edge facing it, whatever rot was given
     const g = new THREE.Group(); g.userData.item = kind; g.name = kind; K[kind](g, R((o.seed ?? 1) * 7919 + kind.length * 104729));
     g.position.copy(B2T(at)); g.rotation.y = o.rot ?? 0; if (o.scale) g.scale.setScalar(o.scale); (o.parent || scene).add(g); return g;
   }
