@@ -26,6 +26,8 @@ for (const s of src) { const sd = path.join(s, 'sheets'); if (fs.existsSync(s) &
 { const MS = path.join(KIT, '..', 'motion_styles'); if (fs.existsSync(path.join(MS, 'library.mjs'))) { fs.mkdirSync(path.join(CACHE, 'motion', 'moves'), { recursive: true });
     for (const n of ['library.mjs', 'rig.mjs', 'cloth_live.mjs'].filter(n => fs.existsSync(path.join(MS, n)))) fs.writeFileSync(path.join(CACHE, 'motion', n), fs.readFileSync(path.join(MS, n), 'utf8').replaceAll("'../vector2d_characters/code/", "'../"));
     for (const n of fs.readdirSync(path.join(MS, 'moves')).filter(n => n.endsWith('.mjs'))) fs.copyFileSync(path.join(MS, 'moves', n), path.join(CACHE, 'motion', 'moves', n)); } }
+// episode moves (<episode>/moves/*.mjs, 2026-12-18): a film's own moves (eating, serving, tools) sit next to the library ones and are called the same way, m:<file>/<style>
+if (fs.existsSync(path.join(EP, 'moves'))) for (const n of fs.readdirSync(path.join(EP, 'moves')).filter(n => n.endsWith('.mjs'))) fs.copyFileSync(path.join(EP, 'moves', n), path.join(CACHE, 'motion', 'moves', n));
 // RIGBY2D (2026-12-15): the Rigby2D runtime and the character rig module, served next to the character package (puppets.mjs needs both)
 for (const d of ['rigby2d_core', 'rigby_rig']) fs.cpSync(path.join(KIT, '..', d), path.join(CACHE, d), { recursive: true });
 const SHEETS = fs.existsSync(path.join(CACHE, 'sheets')) ? fs.readdirSync(path.join(CACHE, 'sheets')).sort() : [];
