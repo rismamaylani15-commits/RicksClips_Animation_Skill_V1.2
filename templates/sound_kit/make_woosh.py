@@ -1,7 +1,7 @@
 # Scene-change "woooss": a wind rush passing the lens. Pink noise through a band that opens and climbs as the air rushes in, peaks, then falls
-# and closes (a gentle doppler), a soft low body under it, panned left to right, 1.3 s, no tones. Writes woosh_scene.wav (stereo, 44.1 kHz).
+# and closes (a gentle doppler), a soft low body under it, panned left to right, no tones. Scene change: 1.0 s (peak at 0.42 s); whip pan: 0.7 s. Writes woosh_scene.wav (stereo, 44.1 kHz).
 import sys, numpy as np, soundfile as sf, scipy.signal as ss
-SR, D = 44100, float(sys.argv[2]) if len(sys.argv) > 2 else 1.3; n = int(SR * D); t = np.arange(n) / SR; rng = np.random.default_rng(11)
+SR, D = 44100, float(sys.argv[2]) if len(sys.argv) > 2 else 1.0; n = int(SR * D); t = np.arange(n) / SR; rng = np.random.default_rng(11)
 w = rng.normal(0, 1, n + 8192); b, a = ss.butter(1, 1200 / (SR / 2)); pink = ss.lfilter(b, a, w) * .6 + w * .15   # breathy, not hissy
 u = t / D; peak = .42; env = np.where(u < peak, (u / peak) ** 1.8, ((1 - u) / (1 - peak)) ** 1.3)   # rushes in, falls away slower
 fc = 350 + 2200 * np.where(u < peak, (u / peak) ** 1.4, 1 - .75 * ((u - peak) / (1 - peak)))   # the band climbs, then drops (doppler)
