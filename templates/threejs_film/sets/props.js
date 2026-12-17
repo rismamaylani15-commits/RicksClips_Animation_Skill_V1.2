@@ -225,7 +225,7 @@ export function makeProps(THREE, scene, ctx, opt = {}) {
     if (kind === 'chair' && !o.raw && !(at[2] > 0) && tbls.length) {
       const near = tbls.filter(q => q[3] < 3).map(q => [Math.hypot(at[0] - q[0], at[1] - q[1]), q]).sort((p, q) => p[0] - q[0])[0];
       if (near && near[0] < 6) { const t = near[1], base = t[4] ?? Math.atan2(at[1] - t[1], at[0] - t[0]), ang = base + [0, .9, -.9][t[3]]; t[4] = base; t[3]++;   // up to 3 chairs a table, fanned round its open side
-        at = [t[0] + Math.cos(ang) * (t[2] * .6 + .28), t[1] + Math.sin(ang) * (t[2] * .6 + .28), 0]; rot = Math.atan2(t[0] - at[0], -(t[1] - at[1])); } }
+        at = [t[0] + Math.cos(ang) * (t[2] * .6 + .28), t[1] + Math.sin(ang) * (t[2] * .6 + .28), 0]; rot = Math.atan2(t[0] - at[0], -(t[1] - at[1])) + Math.PI; } }   // + PI: the seat front faces the table, the back away from it (CB 2026-12-18: they were reversed)
     if (/table|desk|counter|bench/.test(kind) && !(at[2] > 0)) tbls.push([at[0], at[1], d.size, 0, null]);   // [x, y, size, chairs so far, the side the first chair took]
     if ((kind === 'tree' || kind === 'pine') && ctx.trees && ctx.trees.on && ctx.place && ctx.place.leafy_trees) { tally[kind] = (tally[kind] || 0) + 1; return ctx.trees.tree({ kind: kind === 'pine' ? 'cypress' : pick(['oak', 'oak', 'olive']), at, height: kind === 'pine' ? rr(7, 11) : rr(5, 8), seed: Math.floor(R() * 1e6), parent: o.parent }); }   // kit3d leaf-card trees (film.json "kit3d": { "trees": true }): thousands of leaves, the real forest read
     if (!o.code && scultaKinds().has(kind)) {   // CB 2026-12-13 ("pembuatan benda benda 3d menggunakan sculta"): the kind is in the Sculta library (SRC/LIB at the end of this file): its detailed model wins; o.code = true keeps the code-built one
