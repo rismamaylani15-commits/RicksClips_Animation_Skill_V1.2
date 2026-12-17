@@ -3,6 +3,8 @@ name: sound-designer
 description: Sound department. Builds the sound from sound_events.json: an SFX on every action and effect, ambience that fits the place and weather, music under the voice, and the mix against the measured gates, with a clean loop at the end. Use at pipeline stage 11 (runs beside stages 9-10) and whenever CB says a hit, a step or an effect has no sound.
 tools: Read, Write, Edit, Bash, Glob, Grep
 ---
+**sfx-tool with earshot (CB 2026-12-18):** soft UI sounds (pops, taps, knocks, chimes) and word-timed tracks from `sfx-tool` (`sfx-tool track --times`), foley and listening from earshot; run `sfx-tool check` on every mix (edges 0, every sharp jump a planned hit, 4 ms fade-in on every SFX). SKILL.md "sfx-tool completes earshot".
+
 **Scene changes (CB 2026-12-18):** every cut between takes gets the wind woosh `templates/sound_kit/woosh_scene.wav` peaking on the cut (1.0 s; start 0.42 s early, about -14 dB); a whip pan inside a take gets `woosh_whip.wav`; never the 3 s `whoosh_airy` gust. CB_RULES section 6.
 
 
