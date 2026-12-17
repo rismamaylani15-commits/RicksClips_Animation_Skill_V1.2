@@ -69,8 +69,27 @@ export function makeDress(THREE, scene, B2T, toon, relief, pbr) {
   };
   const FLOOR = ['crate', 'barrel', 'sack', 'pot', 'jar', 'bottles', 'books', 'chair', 'table', 'stool', 'shelf', 'lantern', 'bucket', 'broom', 'rock', 'bush', 'flowerpot', 'plant', 'sign', 'rug', 'basket', 'boxes', 'toolbox', 'wheel', 'fence', 'bench', 'mailbox', 'hydrant', 'bin', 'logs', 'haybale', 'cone', 'planks', 'tire', 'umbrella', 'lamp_post'];
   const WALL = ['poster', 'frame', 'wall_clock', 'curtain', 'pipe', 'vent'];
+  // FOOTPRINTS (CB 2026-12-18: "Perbaiki letak kursi yang dekat dengan meja"): what already stands on the floor, as plan rectangles [x0, y0, x1, y1, name],
+  // so a scattered thing never lands inside a table, a counter or another prop, and a chair beside a table is pulled to its edge, facing it
+  const SKIP = /^(ground|floor|wall|ceiling|sky|horizon|lamp_|window|path|lake|grass|rug|carpet)/i, TABLE = /table|desk|counter/i;
+  function footprints() {
+    scene.updateMatrixWorld(true); const out = [], bb = new THREE.Box3();
+    for (const o of scene.children) { if (!(o.isMesh || o.isGroup) || o.isInstancedMesh || SKIP.test(o.name || '') || /ground|water|sky/.test(o.userData.role || '')) continue;
+      bb.setFromObject(o); if (bb.isEmpty()) continue; const x0 = bb.min.x, x1 = bb.max.x, y0 = -bb.max.z, y1 = -bb.min.z;
+      if (x1 - x0 > 3 || y1 - y0 > 3 || bb.max.y < .05 || bb.min.y > 1.4) continue; out.push([x0, y0, x1, y1, o.name || o.userData.item || '']); }
+    return out; }
+  const inRect = (x, y, f, m) => x > f[0] - m && x < f[2] + m && y > f[1] - m && y < f[3] + m;
+  const rectDist = (x, y, f) => Math.hypot(Math.max(f[0] - x, 0, x - f[2]), Math.max(f[1] - y, 0, y - f[3]));
+  // a chair within 1 m of a table: its seat goes 0.22 m out from the nearest table edge, square to it, and it turns to face the table (seat front = local +z)
+  function seatAtTable(x, y, fps) {
+    const t = fps.filter(f => TABLE.test(f[4])).map(f => [rectDist(x, y, f), f]).sort((a, b) => a[0] - b[0])[0]; if (!t || t[0] > 1.0) return null; const f = t[1];
+    const cx = (f[0] + f[2]) / 2, cy = (f[1] + f[3]) / 2, e = [[f[0] - .22, y, -1, 0], [f[2] + .22, y, 1, 0], [x, f[1] - .22, 0, -1], [x, f[3] + .22, 0, 1]].map(([px, py, nx, ny]) => [Math.hypot(px - x, py - y), Math.min(Math.max(px, f[0] - .22), f[2] + .22), Math.min(Math.max(py, f[1] - .22), f[3] + .22), nx, ny]).sort((a, b) => a[0] - b[0])[0];
+    const px = e[3] ? e[1] : Math.min(Math.max(x, f[0] + .15), f[2] - .15), py = e[4] ? e[2] : Math.min(Math.max(y, f[1] + .15), f[3] - .15);
+    return { at: [px, py], rot: Math.atan2(-e[3], e[4]) };   // face the table: local +z toward the table's centre side
+  }
   function prop(kind, at, o = {}) {
     if (!K[kind]) throw new Error('dress: unknown kind "' + kind + '" (kinds: ' + Object.keys(K).join(', ') + ')');
+    if (kind === 'chair' && o.fit !== false) { const fps = footprints(); if (fps.some(f => TABLE.test(f[4]) && inRect(at[0], at[1], f, .18))) { const s = seatAtTable(at[0], at[1], fps); if (s) { at = [s.at[0], s.at[1], at[2] ?? 0]; o = { ...o, rot: s.rot }; } } }   // a chair placed inside a table is pushed out to its edge
     const g = new THREE.Group(); g.userData.item = kind; g.name = kind; K[kind](g, R((o.seed ?? 1) * 7919 + kind.length * 104729));
     g.position.copy(B2T(at)); g.rotation.y = o.rot ?? 0; if (o.scale) g.scale.setScalar(o.scale); (o.parent || scene).add(g); return g;
   }
@@ -79,7 +98,10 @@ export function makeDress(THREE, scene, B2T, toon, relief, pbr) {
     while (out.length < n && tries++ < n * 60) {
       const x = area[0] + r() * (area[2] - area[0]), y = area[1] + r() * (area[3] - area[1]);
       if (avoid.some(a => Math.hypot(x - a[0], y - a[1]) < a[2]) || placed.some(p => Math.hypot(x - p[0], y - p[1]) < gap)) continue;
-      placed.push([x, y]); out.push(prop(kinds[(start + out.length) % kinds.length], [x, y, z], { rot: rot ? r() * Math.PI * 2 : 0, seed: seed * 100 + out.length }));
+      const kind = kinds[(start + out.length) % kinds.length], fps = z < .05 ? footprints() : []; let at = [x, y], rr = rot ? r() * Math.PI * 2 : 0;
+      if (kind === 'chair') { const s2 = seatAtTable(x, y, fps); if (s2) { at = s2.at; rr = s2.rot; } }
+      if (fps.some(f => inRect(at[0], at[1], f, .22) && !(kind === 'chair' && TABLE.test(f[4]) && !inRect(at[0], at[1], f, 0)))) continue;   // never inside another thing (a chair may stand at a table's edge)
+      placed.push(at); out.push(prop(kind, [at[0], at[1], z], { rot: rr, seed: seed * 100 + out.length, fit: false }));
     }
     return out;
   }

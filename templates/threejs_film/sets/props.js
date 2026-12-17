@@ -17,7 +17,7 @@ import { broadTree, pineTree, bush as orgBush, rock as orgRock } from '../organi
 export function makeProps(THREE, scene, ctx, opt = {}) {
   const { B2T, toon } = ctx; let s = (opt.seed ?? 1) * 9301 + 49297;
   const R = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }, pick = a => a[Math.floor(R() * a.length)], rr = (a, b) => a + R() * (b - a);
-  const tally = {}, taken = [];   // taken: [x, y, r] circles already used on the floor
+  const tally = {}, taken = [], tbls = [];   // taken: [x, y, r] circles already used on the floor
 
   // ---- surface patterns (canvas textures): edges are what make a frame read as detailed
   const texC = new Map();
@@ -220,6 +220,13 @@ export function makeProps(THREE, scene, ctx, opt = {}) {
   // ---- placing
   function place(kind, at, rot = 0, o = {}) {
     const d = D[kind]; if (!d) { console.warn('props.js: unknown prop ' + kind); return null; }
+    // CB 2026-12-18 ("Perbaiki letak kursi yang dekat dengan meja"): a chair goes to the nearest table, desk, counter or bench (within 6 m, at most 3 a table),
+    // pulls up just off its edge and turns its seat to face it, so no chair stands alone in a room or inside a table; o.raw keeps the given spot. Every table-like thing placed on the floor is remembered for the chairs after it.
+    if (kind === 'chair' && !o.raw && !(at[2] > 0) && tbls.length) {
+      const near = tbls.filter(q => q[3] < 3).map(q => [Math.hypot(at[0] - q[0], at[1] - q[1]), q]).sort((p, q) => p[0] - q[0])[0];
+      if (near && near[0] < 6) { const t = near[1], base = t[4] ?? Math.atan2(at[1] - t[1], at[0] - t[0]), ang = base + [0, .9, -.9][t[3]]; t[4] = base; t[3]++;   // up to 3 chairs a table, fanned round its open side
+        at = [t[0] + Math.cos(ang) * (t[2] * .6 + .28), t[1] + Math.sin(ang) * (t[2] * .6 + .28), 0]; rot = Math.atan2(t[0] - at[0], -(t[1] - at[1])); } }
+    if (/table|desk|counter|bench/.test(kind) && !(at[2] > 0)) tbls.push([at[0], at[1], d.size, 0, null]);   // [x, y, size, chairs so far, the side the first chair took]
     if ((kind === 'tree' || kind === 'pine') && ctx.trees && ctx.trees.on && ctx.place && ctx.place.leafy_trees) { tally[kind] = (tally[kind] || 0) + 1; return ctx.trees.tree({ kind: kind === 'pine' ? 'cypress' : pick(['oak', 'oak', 'olive']), at, height: kind === 'pine' ? rr(7, 11) : rr(5, 8), seed: Math.floor(R() * 1e6), parent: o.parent }); }   // kit3d leaf-card trees (film.json "kit3d": { "trees": true }): thousands of leaves, the real forest read
     if (!o.code && scultaKinds().has(kind)) {   // CB 2026-12-13 ("pembuatan benda benda 3d menggunakan sculta"): the kind is in the Sculta library (SRC/LIB at the end of this file): its detailed model wins; o.code = true keeps the code-built one
       const { group: g } = buildSculta(THREE, { kind, toon, name: kind }); g.name = 'prop_' + kind; g.position.copy(B2T(at)); g.rotation.y = rot;
