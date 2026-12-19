@@ -8,7 +8,7 @@ import * as THREE from 'three';
 import { SHARED } from './materials.js';
 
 // character cards test themselves against the scene depth (no cards in it), so they can be drawn after AO, over the finished set
-export const CARD_DEPTH = { tSceneDepth: { value: null }, uRes: { value: new THREE.Vector2(720, 1280) } };
+export const CARD_DEPTH = { tSceneDepth: { value: null }, uRes: { value: new THREE.Vector2(720, 1280) }, uNear: { value: 0.1 }, uFar: { value: 1000 } };
 export const CARD_LAYER = 1;
 
 // two depth maps: the set (layer 0, every opaque surface) and the character cards (layer 1, alpha-tested, occluded by the set)
@@ -19,7 +19,7 @@ export class DepthPrepass {
     CARD_DEPTH.tSceneDepth.value = this.rt.depthTexture; CARD_DEPTH.uRes.value.set(w, h);
   }
   render(renderer, scene, camera, hide, cards = []) {
-    const prev = { rt: renderer.getRenderTarget(), mask: camera.layers.mask };
+    const prev = { rt: renderer.getRenderTarget(), mask: camera.layers.mask }; CARD_DEPTH.uNear.value = camera.near; CARD_DEPTH.uFar.value = camera.far;
     hide.forEach(o => (o.userData._v = o.visible, o.visible = false));
     scene.overrideMaterial = this.mat; renderer.setRenderTarget(this.rt); renderer.clear(); renderer.render(scene, camera); scene.overrideMaterial = null;
     // cards draw with depthTest off (that also stops depth writes): switch it on while writing their depth

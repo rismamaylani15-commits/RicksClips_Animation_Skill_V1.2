@@ -1,0 +1,234 @@
+{
+ "version": 1,
+ "name": "occlusion_test",
+ "look": {
+  "sky": [
+   "#7fb0e6",
+   "#e6eef5"
+  ],
+  "sun": {
+   "elevation": 52,
+   "azimuth": 35,
+   "color": "#fff4e0",
+   "intensity": 3.2
+  },
+  "fog": [
+   "#c9d8e6",
+   0.006
+  ],
+  "exposure": 1,
+  "grade": "neutral",
+  "weather": {
+   "clouds": 0.38
+  },
+  "atmos": {
+   "mist": 0.25,
+   "height": 0.1,
+   "shafts": 0.25,
+   "dof": 0
+  },
+  "preset": "day",
+  "hdri": "spruit_sunrise"
+ },
+ "objects": [
+  {
+   "id": "floor0",
+   "asset": "ground_paving",
+   "pos": [
+    -20,
+    -0.01,
+    -20
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "floor1",
+   "asset": "ground_paving",
+   "pos": [
+    0,
+    -0.01,
+    -20
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "floor2",
+   "asset": "ground_paving",
+   "pos": [
+    -20,
+    -0.01,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "floor3",
+   "asset": "ground_paving",
+   "pos": [
+    0,
+    -0.01,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "table",
+   "asset": "table",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "wall",
+   "asset": "wall",
+   "pos": [
+    0.5,
+    0,
+    -0.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "id": "back",
+   "rig": "../characters/cowboy.rigby",
+   "anim": "idle",
+   "pos": [
+    -1.5,
+    0,
+    -0.45
+   ],
+   "dir": 0,
+   "height": 1.75,
+   "loop": true,
+   "clips": [
+    {
+     "anim": "walk",
+     "at": 0,
+     "loop": true
+    }
+   ]
+  },
+  {
+   "id": "front",
+   "rig": "../characters/cowboy.rigby",
+   "anim": "idle",
+   "pos": [
+    1.5,
+    0,
+    0.75
+   ],
+   "dir": 180,
+   "height": 1.75,
+   "loop": true,
+   "clips": [
+    {
+     "anim": "walk",
+     "at": 0,
+     "loop": true
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "shots": [
+   {
+    "start": 0,
+    "end": 3.05,
+    "type": "static",
+    "from": {
+     "pos": [
+      0,
+      1.1,
+      5.5
+     ],
+     "target": [
+      0,
+      0.8,
+      0
+     ],
+     "fov": 40
+    },
+    "handheld": 0
+   },
+   {
+    "start": 3.05,
+    "end": 6,
+    "type": "static",
+    "from": {
+     "pos": [
+      4.2,
+      1.1,
+      4.2
+     ],
+     "target": [
+      0,
+      0.8,
+      -0.3
+     ],
+     "fov": 40
+    },
+    "handheld": 0
+   }
+  ]
+ },
+ "optimized": true
+}

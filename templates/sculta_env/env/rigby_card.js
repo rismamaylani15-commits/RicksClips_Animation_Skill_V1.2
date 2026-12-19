@@ -45,16 +45,23 @@ export class RigbyCard {
     this.tex = new THREE.CanvasTexture(this.canvas); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.anisotropy = 4;
     // card geometry: rig origin (root, on the floor) is the group origin
     const geo = new THREE.PlaneGeometry(bw * this.mpu, bh * this.mpu); geo.translate((this.bounds[0] + bw / 2) * this.mpu, (this.bounds[1] + bh / 2) * this.mpu, 0);
+    this.rootDepth = { value: 0 }; this.slack = { value: spec.depth_slack ?? 0.06 }; this.bodyP = { value: new THREE.Vector3() }; this.bodyN = { value: new THREE.Vector3() };
     this.mat = new THREE.MeshStandardMaterial({ map: this.tex, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 1, metalness: 0, depthTest: false });
     this.mat.onBeforeCompile = (sh) => {
-      Object.assign(sh.uniforms, CARD_DEPTH);
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tSceneDepth; uniform vec2 uRes;')
-        // hidden behind the set? (the card is drawn with no depth buffer, after AO)
-        .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n if (gl_FragCoord.z > texture2D(tSceneDepth, gl_FragCoord.xy / uRes).x + 0.00001) discard;')
+      Object.assign(sh.uniforms, CARD_DEPTH, { uRootDepth: this.rootDepth, uSlack: this.slack, uBodyP: this.bodyP, uBodyN: this.bodyN });
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tSceneDepth; uniform vec2 uRes; uniform float uNear, uFar, uRootDepth, uSlack; uniform vec3 uBodyP, uBodyN;\nfloat rigbyDist(float d) { return -(uNear * uFar) / ((uFar - uNear) * d - uFar); }')
+        // hidden behind the set? Not by the card plane (it turns to the camera, so beside a wall seen at an angle half of it
+        // would go into the wall) but by the character's own body plane: upright, along its walking direction (the rigs are
+        // drawn in profile), at most 0.4 m from the depth of its middle, and flat (one depth) when that plane is seen edge-on.
+        // The set hides it only where a surface is nearer than that by more than uSlack (the card has no depth buffer, after AO)
+        .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n vec3 rr = normalize(-vViewPosition); float nd = dot(rr, uBodyN), bodyD = uRootDepth;\n if (abs(nd) > 0.05) bodyD = uRootDepth + clamp(-(rr * dot(uBodyP, uBodyN) / nd).z - uRootDepth, -0.4, 0.4) * smoothstep(0.15, 0.4, abs(nd));\n if (rigbyDist(texture2D(tSceneDepth, gl_FragCoord.xy / uRes).x) < bodyD - uSlack) discard;')
         .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n reflectedLight.directSpecular = vec3(0.0); reflectedLight.indirectSpecular = vec3(0.0);');   // no shine on a drawn character
     };
-    this.mat.customProgramCacheKey = () => 'rigbyMatte';
+    this.mat.customProgramCacheKey = () => 'rigbyMatteBodyPlane';
     this.card = new THREE.Mesh(geo, this.mat); this.card.receiveShadow = false; this.card.layers.set(CARD_LAYER);   // drawn by the cards pass, after AO
+    // the character's depth from the camera that draws it, at mid body: set just before each draw (depth prepass and cards pass)
+    this.card.onBeforeRender = (r, sc, cam) => { this.bodyP.value.copy(this.group.position).setY(this.group.position.y + this.height * 0.5).applyMatrix4(cam.matrixWorldInverse); this.rootDepth.value = -this.bodyP.value.z;
+      this.bodyN.value.set(-this.dirV.z, 0, this.dirV.x).transformDirection(cam.matrixWorldInverse); };
     // shadow caster: same picture, faces the sun, writes only into the shadow map
     this.caster = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
     this.caster.castShadow = true; this.caster.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: this.tex, alphaTest: 0.5, side: THREE.DoubleSide });
