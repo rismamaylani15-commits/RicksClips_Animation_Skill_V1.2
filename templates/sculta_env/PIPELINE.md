@@ -43,6 +43,27 @@ github.com/godotengine/godot-builds (check SHA512-SUMS.txt), Material Maker sour
   (jumps outside cuts), the camera or a character inside an object or the camera under the ground, objects through each other (tree crowns may mingle),
   frame time, resolution. Writes `<out>.qc.json`. Tested on a broken scene: a floating building and a camera inside a store both stop the render.
 
+## Rigby2D + three.js hybrid character pipeline (2026-12-19, phases 1-10, each tested before the next)
+The character is a Rigby2D rig drawn by its own runtime into a card in the three.js world; every part below is a file
+with its test (`node tests/<test>`; the browser ones start Chromium themselves).
+
+| Phase | What | Where | Test |
+|---|---|---|---|
+| 1 adapter | animation data apart from the renderer: pose at frame / fps, `drawSkeletonGeometry` (regions, meshes, deform, IK, skins, draw order, clipping), events in (t0, t1], drawn bounds | `env/rigby_adapter.js`, `env/rigby_card.js` | `card_phase1.mjs` |
+| 2 ground | the card never sinks: lifted by the lowest drawn point, a hop stays in the air | `env/rigby_card.js` | `ground_phase2.mjs` |
+| 3 camera | CharacterBounds (pose now + up to 2 s ahead, within the shot) and CameraFramingController: aim at the silhouette's middle, pull back horizontally, at most 2.4 m/s, stop 0.3 m before the set and widen the lens; follow shots keep their character, `frame: [ids]` any shot | `env/framing.js`, `env/camera.js` | `frame_phase3.mjs` |
+| 4 depth | DepthOcclusionController: each fragment tested in metres against the character's body plane (along its walk, max 0.4 m from its middle, one depth edge-on), `depth_slack` 6 cm; alpha-tested edges | `env/rigby_card.js`, `env/atmos.js` | `occlusion_phase4.mjs` |
+| 5 feet, shadow | FootContactController: planted feet (pure in t), foot lock, legs raised onto uneven ground by their IK, raycast floor; silhouette shadow from a caster in the body plane, contact shadows under each foot | `env/feet.js`, `env/rigby_card.js`, `env/world.js` | `feet_phase5.mjs`, `shadow_phase5.mjs` |
+| 6 colour | ColorMatchController: a white probe ball at the chest drawn with every light (sun + shadow, HDRI, lamps) gives the card's light; ground sets saturation and contrast; highlights roll off under bloom (`highlight`, `color_match`) | `env/colormatch.js` | `color_phase6.mjs` |
+| 7 world | terrain, Sculta assets, Material Maker, meshoptimizer, HDRI with the character: the quality gate over every frame | `scenes/valley.json` | `world_phase7.mjs` |
+| 8 frame QC | ten questions per frame per character, report `<out>.frameqc.json` with timestamps, stop on FAIL, `--frames` re-renders flagged frames | `env/frameqc.js`, `render.mjs` | `frameqc_phase8.mjs` |
+| 9 sequence | four-shot test sequence; foot events saved with the render (`<out>.events.json`); footsteps, fall and ambience mixed by FFmpeg at -16 LUFS | `scenes/make_hybrid_test.mjs`, `tools/foley.py` | both gates 0 FAIL |
+| 10 final | `node render.mjs scenes/hybrid_test.json --size 1920x1080 --fps 30 --final --out out/x.mp4 && python3 tools/foley.py out/x.mp4 --fall 8.27` | | both gates, ffprobe |
+
+Honest limits: the shadow is the silhouette of a flat card (shadow map) plus contact shadows, not a volumetric shadow;
+the card turns to the camera around Y, so feet seen from a moving camera shift a little in depth; no part-by-part
+occlusion (one body plane for the whole character); slot tint RGB is not drawn (alpha is).
+
 ## Next phases (not built yet)
 1. Height maps exported from the graphs (parallax), per-material detail tiers for close objects.
 2. A small control page for the phone: story text in, scene preview stills, render button, video out.
