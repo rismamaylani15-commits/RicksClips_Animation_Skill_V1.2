@@ -1,0 +1,2287 @@
+{
+ "version": 1,
+ "name": "street_mm",
+ "look": {
+  "sky": [
+   "#7fb0e6",
+   "#e6eef5"
+  ],
+  "sun": {
+   "elevation": 52,
+   "azimuth": 35,
+   "color": "#fff4e0",
+   "intensity": 3.2
+  },
+  "fog": [
+   "#c9d8e6",
+   0.006
+  ],
+  "exposure": 1,
+  "grade": "neutral",
+  "weather": {
+   "clouds": 0.38
+  },
+  "atmos": {
+   "mist": 0.25,
+   "height": 0.1,
+   "shafts": 0.25,
+   "dof": 2.5
+  },
+  "preset": "day",
+  "hdri": "quarry"
+ },
+ "objects": [
+  {
+   "id": "ground_paving_1",
+   "asset": "ground_paving",
+   "pos": [
+    -20,
+    -0.01,
+    -20
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "concrete": {
+     "texture": "mm_paving"
+    }
+   }
+  },
+  {
+   "id": "ground_paving_2",
+   "asset": "ground_paving",
+   "pos": [
+    20,
+    -0.01,
+    -20
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "concrete": {
+     "texture": "mm_paving"
+    }
+   }
+  },
+  {
+   "id": "ground_paving_3",
+   "asset": "ground_paving",
+   "pos": [
+    -20,
+    -0.01,
+    20
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "concrete": {
+     "texture": "mm_paving"
+    }
+   }
+  },
+  {
+   "id": "ground_paving_4",
+   "asset": "ground_paving",
+   "pos": [
+    20,
+    -0.01,
+    20
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "concrete": {
+     "texture": "mm_paving"
+    }
+   }
+  },
+  {
+   "id": "road_5",
+   "asset": "road",
+   "pos": [
+    -18,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid",
+   "material": {
+    "asphalt": {
+     "texture": "mm_asphalt"
+    }
+   }
+  },
+  {
+   "id": "road_6",
+   "asset": "road",
+   "pos": [
+    -14,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid",
+   "material": {
+    "asphalt": {
+     "texture": "mm_asphalt"
+    }
+   }
+  },
+  {
+   "id": "road_7",
+   "asset": "road",
+   "pos": [
+    -10,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid",
+   "material": {
+    "asphalt": {
+     "texture": "mm_asphalt"
+    }
+   }
+  },
+  {
+   "id": "road_8",
+   "asset": "road",
+   "pos": [
+    -6,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid",
+   "material": {
+    "asphalt": {
+     "texture": "mm_asphalt"
+    }
+   }
+  },
+  {
+   "id": "road_9",
+   "asset": "road",
+   "pos": [
+    -2,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid",
+   "material": {
+    "asphalt": {
+     "texture": "mm_asphalt"
+    }
+   }
+  },
+  {
+   "id": "road_10",
+   "asset": "road",
+   "pos": [
+    2,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid",
+   "material": {
+    "asphalt": {
+     "texture": "mm_asphalt"
+    }
+   }
+  },
+  {
+   "id": "road_11",
+   "asset": "road",
+   "pos": [
+    6,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid",
+   "material": {
+    "asphalt": {
+     "texture": "mm_asphalt"
+    }
+   }
+  },
+  {
+   "id": "road_12",
+   "asset": "road",
+   "pos": [
+    10,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid",
+   "material": {
+    "asphalt": {
+     "texture": "mm_asphalt"
+    }
+   }
+  },
+  {
+   "id": "road_13",
+   "asset": "road",
+   "pos": [
+    14,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid",
+   "material": {
+    "asphalt": {
+     "texture": "mm_asphalt"
+    }
+   }
+  },
+  {
+   "id": "road_14",
+   "asset": "road",
+   "pos": [
+    18,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid",
+   "material": {
+    "asphalt": {
+     "texture": "mm_asphalt"
+    }
+   }
+  },
+  {
+   "id": "sidewalk_15",
+   "asset": "sidewalk",
+   "pos": [
+    -18,
+    0,
+    -5.25
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid",
+   "material": {
+    "concrete": {
+     "texture": "mm_paving"
+    },
+    "curb": {
+     "texture": "mm_concrete"
+    }
+   }
+  },
+  {
+   "id": "sidewalk_16",
+   "asset": "sidewalk",
+   "pos": [
+    -14,
+    0,
+    -5.25
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid",
+   "material": {
+    "concrete": {
+     "texture": "mm_paving"
+    },
+    "curb": {
+     "texture": "mm_concrete"
+    }
+   }
+  },
+  {
+   "id": "sidewalk_17",
+   "asset": "sidewalk",
+   "pos": [
+    -10,
+    0,
+    -5.25
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid",
+   "material": {
+    "concrete": {
+     "texture": "mm_paving"
+    },
+    "curb": {
+     "texture": "mm_concrete"
+    }
+   }
+  },
+  {
+   "id": "sidewalk_18",
+   "asset": "sidewalk",
+   "pos": [
+    -6,
+    0,
+    -5.25
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid",
+   "material": {
+    "concrete": {
+     "texture": "mm_paving"
+    },
+    "curb": {
+     "texture": "mm_concrete"
+    }
+   }
+  },
+  {
+   "id": "sidewalk_19",
+   "asset": "sidewalk",
+   "pos": [
+    -2,
+    0,
+    -5.25
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid",
+   "material": {
+    "concrete": {
+     "texture": "mm_paving"
+    },
+    "curb": {
+     "texture": "mm_concrete"
+    }
+   }
+  },
+  {
+   "id": "sidewalk_20",
+   "asset": "sidewalk",
+   "pos": [
+    2,
+    0,
+    -5.25
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid",
+   "material": {
+    "concrete": {
+     "texture": "mm_paving"
+    },
+    "curb": {
+     "texture": "mm_concrete"
+    }
+   }
+  },
+  {
+   "id": "sidewalk_21",
+   "asset": "sidewalk",
+   "pos": [
+    6,
+    0,
+    -5.25
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid",
+   "material": {
+    "concrete": {
+     "texture": "mm_paving"
+    },
+    "curb": {
+     "texture": "mm_concrete"
+    }
+   }
+  },
+  {
+   "id": "sidewalk_22",
+   "asset": "sidewalk",
+   "pos": [
+    10,
+    0,
+    -5.25
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid",
+   "material": {
+    "concrete": {
+     "texture": "mm_paving"
+    },
+    "curb": {
+     "texture": "mm_concrete"
+    }
+   }
+  },
+  {
+   "id": "sidewalk_23",
+   "asset": "sidewalk",
+   "pos": [
+    14,
+    0,
+    -5.25
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid",
+   "material": {
+    "concrete": {
+     "texture": "mm_paving"
+    },
+    "curb": {
+     "texture": "mm_concrete"
+    }
+   }
+  },
+  {
+   "id": "sidewalk_24",
+   "asset": "sidewalk",
+   "pos": [
+    18,
+    0,
+    -5.25
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid",
+   "material": {
+    "concrete": {
+     "texture": "mm_paving"
+    },
+    "curb": {
+     "texture": "mm_concrete"
+    }
+   }
+  },
+  {
+   "id": "sidewalk_25",
+   "asset": "sidewalk",
+   "pos": [
+    -18,
+    0,
+    5.25
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore",
+   "material": {
+    "concrete": {
+     "texture": "mm_paving"
+    },
+    "curb": {
+     "texture": "mm_concrete"
+    }
+   }
+  },
+  {
+   "id": "sidewalk_26",
+   "asset": "sidewalk",
+   "pos": [
+    -14,
+    0,
+    5.25
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore",
+   "material": {
+    "concrete": {
+     "texture": "mm_paving"
+    },
+    "curb": {
+     "texture": "mm_concrete"
+    }
+   }
+  },
+  {
+   "id": "sidewalk_27",
+   "asset": "sidewalk",
+   "pos": [
+    -10,
+    0,
+    5.25
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore",
+   "material": {
+    "concrete": {
+     "texture": "mm_paving"
+    },
+    "curb": {
+     "texture": "mm_concrete"
+    }
+   }
+  },
+  {
+   "id": "sidewalk_28",
+   "asset": "sidewalk",
+   "pos": [
+    -6,
+    0,
+    5.25
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore",
+   "material": {
+    "concrete": {
+     "texture": "mm_paving"
+    },
+    "curb": {
+     "texture": "mm_concrete"
+    }
+   }
+  },
+  {
+   "id": "sidewalk_29",
+   "asset": "sidewalk",
+   "pos": [
+    -2,
+    0,
+    5.25
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore",
+   "material": {
+    "concrete": {
+     "texture": "mm_paving"
+    },
+    "curb": {
+     "texture": "mm_concrete"
+    }
+   }
+  },
+  {
+   "id": "sidewalk_30",
+   "asset": "sidewalk",
+   "pos": [
+    2,
+    0,
+    5.25
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore",
+   "material": {
+    "concrete": {
+     "texture": "mm_paving"
+    },
+    "curb": {
+     "texture": "mm_concrete"
+    }
+   }
+  },
+  {
+   "id": "sidewalk_31",
+   "asset": "sidewalk",
+   "pos": [
+    6,
+    0,
+    5.25
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore",
+   "material": {
+    "concrete": {
+     "texture": "mm_paving"
+    },
+    "curb": {
+     "texture": "mm_concrete"
+    }
+   }
+  },
+  {
+   "id": "sidewalk_32",
+   "asset": "sidewalk",
+   "pos": [
+    10,
+    0,
+    5.25
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore",
+   "material": {
+    "concrete": {
+     "texture": "mm_paving"
+    },
+    "curb": {
+     "texture": "mm_concrete"
+    }
+   }
+  },
+  {
+   "id": "sidewalk_33",
+   "asset": "sidewalk",
+   "pos": [
+    14,
+    0,
+    5.25
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore",
+   "material": {
+    "concrete": {
+     "texture": "mm_paving"
+    },
+    "curb": {
+     "texture": "mm_concrete"
+    }
+   }
+  },
+  {
+   "id": "sidewalk_34",
+   "asset": "sidewalk",
+   "pos": [
+    18,
+    0,
+    5.25
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore",
+   "material": {
+    "concrete": {
+     "texture": "mm_paving"
+    },
+    "curb": {
+     "texture": "mm_concrete"
+    }
+   }
+  },
+  {
+   "id": "apartment_35",
+   "asset": "apartment",
+   "pos": [
+    -16.8,
+    0,
+    -10.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "brick": {
+     "texture": "mm_wall_brick"
+    },
+    "brick_dark": {
+     "texture": "mm_bricks"
+    },
+    "stone_trim": {
+     "texture": "mm_stone_natural"
+    }
+   }
+  },
+  {
+   "id": "apartment_36",
+   "asset": "apartment",
+   "pos": [
+    -8.4,
+    0,
+    -10.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "brick": {
+     "texture": "mm_wall_brick"
+    },
+    "brick_dark": {
+     "texture": "mm_bricks"
+    },
+    "stone_trim": {
+     "texture": "mm_stone_natural"
+    }
+   }
+  },
+  {
+   "id": "apartment_37",
+   "asset": "apartment",
+   "pos": [
+    0,
+    0,
+    -10.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "brick": {
+     "texture": "mm_wall_brick"
+    },
+    "brick_dark": {
+     "texture": "mm_bricks"
+    },
+    "stone_trim": {
+     "texture": "mm_stone_natural"
+    }
+   }
+  },
+  {
+   "id": "apartment_38",
+   "asset": "apartment",
+   "pos": [
+    8.4,
+    0,
+    -10.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "brick": {
+     "texture": "mm_wall_brick"
+    },
+    "brick_dark": {
+     "texture": "mm_bricks"
+    },
+    "stone_trim": {
+     "texture": "mm_stone_natural"
+    }
+   }
+  },
+  {
+   "id": "apartment_39",
+   "asset": "apartment",
+   "pos": [
+    16.8,
+    0,
+    -10.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "brick": {
+     "texture": "mm_wall_brick"
+    },
+    "brick_dark": {
+     "texture": "mm_bricks"
+    },
+    "stone_trim": {
+     "texture": "mm_stone_natural"
+    }
+   }
+  },
+  {
+   "id": "apartment_40",
+   "asset": "apartment",
+   "pos": [
+    -12.6,
+    0,
+    10.5
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "brick": {
+     "texture": "mm_wall_brick"
+    },
+    "brick_dark": {
+     "texture": "mm_bricks"
+    },
+    "stone_trim": {
+     "texture": "mm_stone_natural"
+    }
+   }
+  },
+  {
+   "id": "apartment_41",
+   "asset": "apartment",
+   "pos": [
+    -4.2,
+    0,
+    10.5
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "brick": {
+     "texture": "mm_wall_brick"
+    },
+    "brick_dark": {
+     "texture": "mm_bricks"
+    },
+    "stone_trim": {
+     "texture": "mm_stone_natural"
+    }
+   }
+  },
+  {
+   "id": "apartment_42",
+   "asset": "apartment",
+   "pos": [
+    4.2,
+    0,
+    10.5
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "brick": {
+     "texture": "mm_wall_brick"
+    },
+    "brick_dark": {
+     "texture": "mm_bricks"
+    },
+    "stone_trim": {
+     "texture": "mm_stone_natural"
+    }
+   }
+  },
+  {
+   "id": "apartment_43",
+   "asset": "apartment",
+   "pos": [
+    12.6,
+    0,
+    10.5
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "brick": {
+     "texture": "mm_wall_brick"
+    },
+    "brick_dark": {
+     "texture": "mm_bricks"
+    },
+    "stone_trim": {
+     "texture": "mm_stone_natural"
+    }
+   }
+  },
+  {
+   "id": "building_44",
+   "asset": "building",
+   "pos": [
+    -13,
+    0,
+    -24
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1.6,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "brick": {
+     "texture": "mm_wall_brick"
+    },
+    "stone_trim": {
+     "texture": "mm_stone_natural"
+    },
+    "door_wood": {
+     "texture": "mm_wood_old"
+    }
+   }
+  },
+  {
+   "id": "building_45",
+   "asset": "building",
+   "pos": [
+    -4,
+    0,
+    -24
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1.6,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "brick": {
+     "texture": "mm_wall_brick"
+    },
+    "stone_trim": {
+     "texture": "mm_stone_natural"
+    },
+    "door_wood": {
+     "texture": "mm_wood_old"
+    }
+   }
+  },
+  {
+   "id": "building_46",
+   "asset": "building",
+   "pos": [
+    5,
+    0,
+    -24
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1.6,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "brick": {
+     "texture": "mm_wall_brick"
+    },
+    "stone_trim": {
+     "texture": "mm_stone_natural"
+    },
+    "door_wood": {
+     "texture": "mm_wood_old"
+    }
+   }
+  },
+  {
+   "id": "building_47",
+   "asset": "building",
+   "pos": [
+    14,
+    0,
+    -24
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1.6,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "brick": {
+     "texture": "mm_wall_brick"
+    },
+    "stone_trim": {
+     "texture": "mm_stone_natural"
+    },
+    "door_wood": {
+     "texture": "mm_wood_old"
+    }
+   }
+  },
+  {
+   "id": "apartment_48",
+   "asset": "apartment",
+   "pos": [
+    27,
+    0,
+    -3
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "brick": {
+     "texture": "mm_wall_brick"
+    },
+    "brick_dark": {
+     "texture": "mm_bricks"
+    },
+    "stone_trim": {
+     "texture": "mm_stone_natural"
+    }
+   }
+  },
+  {
+   "id": "building_49",
+   "asset": "building",
+   "pos": [
+    27,
+    0,
+    5.5
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1.4,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "brick": {
+     "texture": "mm_wall_brick"
+    },
+    "stone_trim": {
+     "texture": "mm_stone_natural"
+    },
+    "door_wood": {
+     "texture": "mm_wood_old"
+    }
+   }
+  },
+  {
+   "id": "building_50",
+   "asset": "building",
+   "pos": [
+    -27,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1.2,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "brick": {
+     "texture": "mm_wall_brick"
+    },
+    "stone_trim": {
+     "texture": "mm_stone_natural"
+    },
+    "door_wood": {
+     "texture": "mm_wood_old"
+    }
+   }
+  },
+  {
+   "id": "lamp_post_51",
+   "asset": "lamp_post",
+   "pos": [
+    -14,
+    0,
+    -4.4
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "lamp_post_52",
+   "asset": "lamp_post",
+   "pos": [
+    -6,
+    0,
+    -4.4
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "lamp_post_53",
+   "asset": "lamp_post",
+   "pos": [
+    2,
+    0,
+    -4.4
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "lamp_post_54",
+   "asset": "lamp_post",
+   "pos": [
+    10,
+    0,
+    -4.4
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "lamp_post_55",
+   "asset": "lamp_post",
+   "pos": [
+    18,
+    0,
+    -4.4
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "lamp_post_56",
+   "asset": "lamp_post",
+   "pos": [
+    -10,
+    0,
+    4.4
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "lamp_post_57",
+   "asset": "lamp_post",
+   "pos": [
+    -2,
+    0,
+    4.4
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "lamp_post_58",
+   "asset": "lamp_post",
+   "pos": [
+    6,
+    0,
+    4.4
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "lamp_post_59",
+   "asset": "lamp_post",
+   "pos": [
+    14,
+    0,
+    4.4
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "tree_oak_60",
+   "asset": "tree_oak",
+   "pos": [
+    -18,
+    0,
+    -5.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "tree_oak_61",
+   "asset": "tree_oak",
+   "pos": [
+    -10,
+    0,
+    -5.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "tree_oak_62",
+   "asset": "tree_oak",
+   "pos": [
+    -2,
+    0,
+    -5.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "tree_oak_63",
+   "asset": "tree_oak",
+   "pos": [
+    6,
+    0,
+    -5.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "tree_oak_64",
+   "asset": "tree_oak",
+   "pos": [
+    14,
+    0,
+    -5.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "tree_oak_65",
+   "asset": "tree_oak",
+   "pos": [
+    -14,
+    0,
+    5.7
+   ],
+   "rot": [
+    0,
+    140,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "tree_oak_66",
+   "asset": "tree_oak",
+   "pos": [
+    -6,
+    0,
+    5.7
+   ],
+   "rot": [
+    0,
+    140,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "tree_oak_67",
+   "asset": "tree_oak",
+   "pos": [
+    2,
+    0,
+    5.7
+   ],
+   "rot": [
+    0,
+    140,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "tree_oak_68",
+   "asset": "tree_oak",
+   "pos": [
+    10,
+    0,
+    5.7
+   ],
+   "rot": [
+    0,
+    140,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "bollard_69",
+   "asset": "bollard",
+   "pos": [
+    -3,
+    0.15,
+    -4.35
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "bollard_70",
+   "asset": "bollard",
+   "pos": [
+    -1.9,
+    0.15,
+    -4.35
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "bollard_71",
+   "asset": "bollard",
+   "pos": [
+    -0.8,
+    0.15,
+    -4.35
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "bollard_72",
+   "asset": "bollard",
+   "pos": [
+    0.3,
+    0.15,
+    -4.35
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "bench_73",
+   "asset": "bench",
+   "pos": [
+    -6,
+    0.15,
+    -6.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "bench_74",
+   "asset": "bench",
+   "pos": [
+    6,
+    0.15,
+    -6.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "trash_bin_75",
+   "asset": "trash_bin",
+   "pos": [
+    -4.6,
+    0.15,
+    -6.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "mailbox_76",
+   "asset": "mailbox",
+   "pos": [
+    3.4,
+    0.15,
+    -6.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "street_sign_77",
+   "asset": "street_sign",
+   "pos": [
+    9.6,
+    0.15,
+    -4.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "hydrant_78",
+   "asset": "hydrant",
+   "pos": [
+    1.2,
+    0.15,
+    4.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "trash_bin_79",
+   "asset": "trash_bin",
+   "pos": [
+    -6.4,
+    0.15,
+    4.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "bush_80",
+   "asset": "bush",
+   "pos": [
+    -10.6,
+    0.15,
+    6.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "fore"
+  },
+  {
+   "id": "manhole_81",
+   "asset": "manhole",
+   "pos": [
+    -1.5,
+    0,
+    1.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "manhole_82",
+   "asset": "manhole",
+   "pos": [
+    9,
+    0,
+    -1.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "car_83",
+   "asset": "car",
+   "pos": [
+    2.5,
+    0,
+    -3
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "car_84",
+   "asset": "car",
+   "pos": [
+    -9,
+    0,
+    3
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid",
+   "material": {
+    "car_paint": {
+     "color": "#2d5f8a"
+    }
+   }
+  },
+  {
+   "id": "car_85",
+   "asset": "car",
+   "pos": [
+    13,
+    0,
+    -3
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "back",
+   "material": {
+    "car_paint": {
+     "color": "#d8c9a0"
+    }
+   }
+  },
+  {
+   "id": "crate_86",
+   "asset": "crate",
+   "pos": [
+    10.5,
+    0.15,
+    -6.3
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "crate_87",
+   "asset": "crate",
+   "pos": [
+    11.2,
+    0.15,
+    -6.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "crate_88",
+   "asset": "crate",
+   "pos": [
+    11.9,
+    0.15,
+    -6.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "plant_89",
+   "asset": "plant",
+   "pos": [
+    -1,
+    0.15,
+    -6.3
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.3,
+    1.3,
+    1.3
+   ],
+   "layer": "mid"
+  },
+  {
+   "id": "plant_90",
+   "asset": "plant",
+   "pos": [
+    1.4,
+    0.15,
+    -6.3
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.3,
+    1.3,
+    1.3
+   ],
+   "layer": "mid"
+  }
+ ],
+ "characters": [],
+ "camera": {
+  "shots": [
+   {
+    "start": 0,
+    "end": 6,
+    "type": "dolly",
+    "from": {
+     "pos": [
+      -15,
+      1.6,
+      1.4
+     ],
+     "target": [
+      6,
+      3.4,
+      -0.6
+     ],
+     "fov": 46
+    },
+    "to": {
+     "pos": [
+      -11.5,
+      1.55,
+      1
+     ],
+     "target": [
+      7,
+      3.2,
+      -0.9
+     ],
+     "fov": 44
+    }
+   }
+  ]
+ }
+}
