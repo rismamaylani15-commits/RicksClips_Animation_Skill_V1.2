@@ -138,7 +138,7 @@ export class World {
     // GTAO's depth/normal pass uses an override material: shadow-caster cards, the sky dome and particles must stay out of it
     const aoRender = ao.render.bind(ao);
     ao.render = (...x) => { const hid = [...this.casters, this.sky.mesh, ...this.effects], vis = hid.map(o => o.visible); hid.forEach(o => (o.visible = false)); aoRender(...x); hid.forEach((o, i) => (o.visible = vis[i])); };
-    comp.addPass(new CardsPass(this.scene, this.camera));   // characters after AO
+    comp.addPass(new CardsPass(this.scene, this.camera, this.cards));   // characters after AO
     this.depth = new DepthPrepass(w, h); const at = new ShaderPass(AtmosShader); const u = at.uniforms;
     u.tDepth.value = this.depth.rt.depthTexture; u.tCardDepth.value = this.depth.cardRt.depthTexture; u.uRes.value.set(w, h); u.uSunC.value = lin(look.sun.color); u.uFogC.value = lin(look.fog[0]); u.uSunDir.value = this.sunDir;
     u.uDensity.value = look.fog[1]; u.uHeight.value = a.height ?? 0.12; u.uMist.value = a.mist ?? 0.5; u.uShafts.value = a.shafts ?? 0.35; u.uAperture.value = a.dof ?? 0; u.uInk.value = a.ink ?? 0; this.atmos = at; comp.addPass(at);

@@ -5,6 +5,7 @@
 // Depth comes from a prepass that writes every opaque surface, and character cards with their own alpha test,
 // so a character keeps its exact silhouette in focus and in haze.
 import * as THREE from 'three';
+import { matchCards } from './colormatch.js';
 import { SHARED } from './materials.js';
 
 // character cards test themselves against the scene depth (no cards in it), so they can be drawn after AO, over the finished set
@@ -30,9 +31,10 @@ export class DepthPrepass {
 
 // draws the character cards (layer 1) over the composited image; placed after GTAO so the set's AO never prints on a character
 export class CardsPass {
-  constructor(scene, camera) { this.scene = scene; this.camera = camera; this.enabled = true; this.needsSwap = false; this.clear = false; this.renderToScreen = false; }
+  constructor(scene, camera, cards = []) { this.scene = scene; this.camera = camera; this.cards = cards; this.enabled = true; this.needsSwap = false; this.clear = false; this.renderToScreen = false; }
   setSize() {}
   render(renderer, writeBuffer, readBuffer) {
+    matchCards(renderer, readBuffer, this.scene, this.camera, this.cards);   // colour match: each card's light read from the world around it, this frame (env/colormatch.js)
     const mask = this.camera.layers.mask, ac = renderer.autoClear; this.camera.layers.set(CARD_LAYER); renderer.autoClear = false;
     renderer.setRenderTarget(readBuffer); renderer.render(this.scene, this.camera); renderer.autoClear = ac; this.camera.layers.mask = mask;
   }

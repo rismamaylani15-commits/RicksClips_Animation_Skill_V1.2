@@ -17,7 +17,7 @@ await page.waitForFunction(() => window.READY || window.ERRORS, null, { timeout:
 const R = await page.evaluate(async ({ t, w, h }) => {
   const E = window.ENV, THREE = E.THREE, cv = E.world.renderer.domElement, c = E.chars[0];
   for (const ps of E.world.composer.passes) { if (ps.constructor.name === 'UnrealBloomPass') ps.enabled = false; const u = ps.uniforms || ps.material?.uniforms; if (u?.uMist) { u.uMist.value = 0; u.uDensity.value = 0; u.uShafts.value = 0; } }
-  c.mat.color.setRGB(0, 0, 0); c.mat.emissive.setRGB(1, 0, 0);
+  c.mat.color.setRGB(0, 0, 0); c.mat.emissive.setRGB(1, 0, 0); c.match.amount.value = 0;
   const shot = async (hide) => { const u = c.update.bind(c); c.update = (...a) => { u(...a); c.group.visible = !hide; }; window.renderAt(t, 1 / 30); delete c.update;
     const bmp = await createImageBitmap(await (await fetch(cv.toDataURL())).blob()), oc = new OffscreenCanvas(w, h), g = oc.getContext('2d'); g.drawImage(bmp, 0, 0); return g.getImageData(0, 0, w, h).data; };
   const A = await shot(false), N = await shot(true), lum = (a, i) => 0.3 * a[4 * i] + 0.59 * a[4 * i + 1] + 0.11 * a[4 * i + 2];

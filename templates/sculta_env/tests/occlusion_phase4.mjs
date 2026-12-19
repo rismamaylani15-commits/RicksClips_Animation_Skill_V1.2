@@ -20,7 +20,7 @@ const measure = (t) => page.evaluate(async (T) => { const THREE = window.ENV.THR
     for (const c of E.chars) { const u = c.update.bind(c); c.update = (...a) => { u(...a); c.group.visible = !c.hidden; }; }
     window.renderAt(T.t, 1 / 30); const url = cv.toDataURL(); (window.SHOTS ||= []).push(url); for (const c of E.chars) delete c.update;
     const bmp = await createImageBitmap(await (await fetch(url)).blob()), oc = new OffscreenCanvas(bmp.width, bmp.height), g = oc.getContext('2d'); g.drawImage(bmp, 0, 0); return g.getImageData(0, 0, bmp.width, bmp.height).data; };
-  for (const c of E.chars) { c.mat.color.setRGB(0, 0, 0); c.mat.emissive.setRGB(1, 0, 0); }
+  for (const c of E.chars) { c.mat.color.setRGB(0, 0, 0); c.mat.emissive.setRGB(1, 0, 0); c.match.amount.value = 0; }
   for (const ps of E.world.composer.passes) { if (ps.constructor.name === 'UnrealBloomPass') ps.enabled = false; const u = ps.uniforms || ps.material?.uniforms; if (u?.uMist) { u.uMist.value = 0; u.uDensity.value = 0; u.uShafts.value = 0; } }   // no glow or haze over the masks   // cards flat red, so a white face on a white wall still reads
   const diff = (a, b) => { const m = new Uint8Array(a.length / 4); for (let i = 0; i < m.length; i++) m[i] = Math.max(Math.abs(a[4 * i] - b[4 * i]), Math.abs(a[4 * i + 1] - b[4 * i + 1]), Math.abs(a[4 * i + 2] - b[4 * i + 2])) > 30 ? 1 : 0; return m; };
   const red = (a) => { const m = new Uint8Array(a.length / 4); for (let i = 0; i < m.length; i++) m[i] = a[4 * i] > 170 && a[4 * i + 1] < 90 && a[4 * i + 2] < 90 ? 1 : 0; return m; };   // card pixels (shadows are not red)
