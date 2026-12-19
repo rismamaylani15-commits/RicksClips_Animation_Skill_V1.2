@@ -27,8 +27,8 @@ export class RigbyAdapter {
   travel(c, lt) { const d = c.a.duration, x0 = this.rootX(c.a, 0);
     if (!c.loop) return this.rootX(c.a, Math.min(lt, d)) - x0;
     return Math.floor(lt / d) * (this.rootX(c.a, d) - x0) + this.rootX(c.a, lt % d) - x0; }
-  /** Pose the rig at t; returns { c, at (clip time), dist, rootX }. */
-  sample(t) { const s = this.clipAt(t), at = this.local(s.c, s.lt); this.poseAt(s.c.a, at); return { ...s, at, rootX: this.pose.world[0].tx }; }
+  /** Pose the rig at t; returns { c, at (clip time), dist, rootX, low: lowest drawn point (rig units, 0 = floor) }. */
+  sample(t) { const s = this.clipAt(t), at = this.local(s.c, s.lt); this.poseAt(s.c.a, at); return { ...s, at, rootX: this.pose.world[0].tx, low: this.bounds()[1] }; }
   /** emit(image, blend, positions, uvs, triangles, light, dark) for every drawn piece of the current pose, in draw order. */
   geometry(emit) { drawSkeletonGeometry(this.sk, this.pose, this.lookup, emit, { cache: this.cache }); }
   /** [minX, minY, maxX, maxY] of everything drawn in the current pose (rig units, Y up). */
