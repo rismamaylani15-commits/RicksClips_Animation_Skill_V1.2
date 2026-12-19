@@ -15,7 +15,7 @@ const chars = await Promise.all((doc.characters || []).map(c => RigbyCard.load(n
 if (doc.terrain) { const { heightAt } = await import('./terrain.js'); for (const c of chars) c.ground = (x, z) => heightAt(doc.terrain, x, z); }   // characters walk on the FastNoiseLite ground
 else { const rc = new THREE.Raycaster(), o = new THREE.Vector3(), down = new THREE.Vector3(0, -1, 0);   // no terrain: the floor is whatever set surface is under the foot
   for (const c of chars) c.ground = (x, z) => { rc.set(o.set(x, c.position.y + 0.5, z), down); rc.far = 3;   // from knee height down: a table top above the foot is never the floor
-    const h = rc.intersectObject(world.root, true).find(h => h.object.visible && h.face && h.face.normal.y > -0.2); return h ? h.point.y : c.base.y; }; }
+    const h = rc.intersectObject(world.root, true).find(h => h.object.visible && h.face && h.face.normal.y > -0.2 && !/grass|flower|blade|petal|leaf/.test(h.object.name));   /* grass tips are not the floor */ return h ? h.point.y : c.base.y; }; }
 for (const c of chars) { world.scene.add(c.group); world.cards.push(c.card); world.casters.push(c.caster); }
 const cine = new CineCamera(world.camera, doc.camera.shots, id => chars.find(c => c.spec.id === id) || null);
 // order: environment time -> characters (pose, root motion) -> camera (may follow them) -> render focused on the shot's subject

@@ -17735,7 +17735,7 @@
     "start": 3,
     "end": 7,
     "type": "follow",
-    "blend": 1,
+    "blend": 2,
     "follow": "cowboy",
     "offset": [
      -1.5,

@@ -19,5 +19,5 @@ for (let x = -9; x <= 9; x += 3.1) { const z = 4.2 - x * .1; b.place('fence', { 
 const RIG = '../characters/cowboy.rigby', y0 = heightAt(T, -4, 1.3);
 b.addCharacter('cowboy', RIG, { pos: [-4, y0, 1.3], dir: 90, clips: [{ anim: 'walk', at: 0, loop: true }, { anim: 'idle', at: 5.5, loop: true }] });
 b.shot({ start: 0, end: 3, type: 'dolly', from: { pos: [-14, 7, 22], target: [0, 2, -10], fov: 42 }, to: { pos: [-8, 3.2, 12], target: [-2, 1.2, 0], fov: 38 } });
-b.shot({ start: 3, end: 7, type: 'follow', blend: 1, follow: 'cowboy', offset: [-1.5, 1.4, 5.5], look: [0, 1.0, 0], lead: .6, fov: 34 });
+b.shot({ start: 3, end: 7, type: 'follow', blend: 2, follow: 'cowboy', offset: [-1.5, 1.4, 5.5], look: [0, 1.0, 0], lead: .6, fov: 34 });
 fs.writeFileSync(path.join(HERE, 'valley.json'), b.save()); console.log('valley.json:', n, 'objects on the terrain');
