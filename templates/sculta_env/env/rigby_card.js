@@ -116,7 +116,7 @@ export class RigbyCard {
     // the other foot raised onto higher ground by its leg IK; no body part goes below the ground; a hop stays in the air (env/feet.js)
     const g = this.ground || (() => this.base.y), r0 = this.foot.at(t); this.time = t;
     const prev = this.position.clone(); this.position.copy(this.base).addScaledVector(this.dirV, r0.s.dist * this.mpu + r0.lock);
-    const { s, feet, events, y } = standOnGround(this.foot, t, this.position, this.dirV, g), { rootX } = s; this.footEvents = events;   // legs bent by IK onto the ground
+    const { s, feet, events, y } = standOnGround(this.foot, t, this.position, this.dirV, g), { rootX } = s; this.footEvents = events; this.lastFeet = feet;   // legs bent by IK onto the ground
     this.floorY = g(this.position.x, this.position.z); this.position.y = y; this.lift = y - this.floorY;
     // how far the planted feet are from the ground under them (null while no foot is down: a hop), for the quality gate
     const gaps = feet.map(f => ({ f, gap: y + f.y * this.mpu - g(this.position.x + this.dirV.x * f.x * this.mpu, this.position.z + this.dirV.z * f.x * this.mpu) }));

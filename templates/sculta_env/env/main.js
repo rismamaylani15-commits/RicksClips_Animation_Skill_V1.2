@@ -23,5 +23,6 @@ window.stepAt = (t, dt = 1 / 30) => { world.update(t); for (const c of chars) c.
 window.renderAt = (t, dt = 1 / 30) => { window.stepAt(t, dt);
   return world.render(world.camera.position.distanceTo(cine.state.target), cine.blur); };
 window.ENV = { THREE, world, chars, cine, doc, catalog, builder: SceneBuilder.load(catalog, doc), stats: world.stats };
-window.runQC = async (o = {}) => (await import('./qc.js')).runQC({ THREE, world, chars, cine, doc, catalog, W, H, ...o });   // the quality gate (env/qc.js)
+window.runQC = async (o = {}) => (await import('./qc.js')).runQC({ THREE, world, chars, cine, doc, catalog, W, H, ...o });
+window.runFrameQC = async (o = {}) => { const m = await import('./frameqc.js'), problems = m.runFrameQC({ THREE, world, chars, cine, W, H, ...o }); return { problems, summary: m.summarise(problems) }; };   // per-frame character checks (env/frameqc.js)   // the quality gate (env/qc.js)
 window.DURATION = cine.duration(); window.READY = true;
