@@ -51,7 +51,7 @@ export function horizon(THREE, scene, o = {}) {
   const flat = c => new THREE.MeshStandardMaterial({ color: c, roughness: .95, metalness: 0 });
   // 1. GROUND to the edge: rectangles around the set, cut along every road (the road itself runs on), plus a deep under-sheet for any hole
   const ys = [-reach, reach, cy0, cy1, ...roads.flatMap(r => r.band), ...(o.seaY != null ? [o.seaY] : [])].filter(v => v >= -reach && v <= reach).sort((a, b) => a - b), gm = flat(gcol), seaY = o.seaY; gm.vertexColors = true;
-  const sea = new THREE.MeshStandardMaterial({ color: '#2f7f99', roughness: .12, metalness: .05 });
+  const sea = new THREE.MeshStandardMaterial({ color: '#2378ac', roughness: .2, metalness: 0 });   // 2026-12-19: bluer; wind.mjs adds the ripple and glints
   for (let i = 0; i < ys.length - 1; i++) { const y0 = ys[i], y1 = ys[i + 1]; if (y1 - y0 < .01) continue; const ym = (y0 + y1) / 2; if (onRoad(ym) || (seaY != null && ym > seaY)) continue;
     const xs = ym > cy0 && ym < cy1 ? [[-reach, cx0], [cx1, reach]] : [[-reach, reach]];
     for (const [x0, x1] of xs) { const sx = Math.min(140, Math.ceil((x1 - x0) / 10)), sy = Math.min(140, Math.ceil((y1 - y0) / 10)), pg = new THREE.PlaneGeometry(x1 - x0, y1 - y0, sx, sy);

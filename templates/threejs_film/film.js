@@ -12,6 +12,7 @@ import { lieLayout, placeLying } from './lie_cam.mjs';
 import { kit3dFlags, makeKit3d } from './look3d.mjs';
 import { micro, blinkStarts, body, arms } from './micro.mjs';
 import { makeHorizon } from './horizon.mjs';
+import { WIND, applyWind } from './wind.mjs';   // 2026-12-19: foliage and cloth in the wind, water with waves and glints, by default
 import { loadRealAssets, applyRealAssets } from './real_assets.mjs';   // 2026-12-18: Material Maker maps, Poly Haven HDRIs, meshoptimizer by default
 import * as ATM from './atmos.mjs';   // time of day, weather and the realistic sky (from the "cuaca" skill, CB 2026-12-16)   // 2026-12-16: ground, roads and a far background to the horizon   // 2026-12-15 phase 1 micro animation: eyes, brows, head drift and blinks
 import { makeDress, countDressing, makeGroundDetail, makeGrass } from './dress3d.mjs';   // 2026-12-15: ctx.dress (props) + the dressing gate (60 things, 15 kinds per place)
@@ -466,6 +467,8 @@ window.setup = async (cfg) => {
         if (flick.length < 6) { const L = new THREE.PointLight(col, candle ? 1.6 : 4.5, candle ? 3.5 : 7, 2); o.updateWorldMatrix(true, false); L.position.copy(o.localToWorld(tip.clone())); scene.add(L);
           flick.push({ L, base: L.intensity, seed: flick.length * 1.7, candle }); } }
       R.places[name].flick = flick; }
+    { const indoor = /interior/.test(pl.light || '') || !!(sky && sky.indoor), k = film.wind === false || pl.wind === false ? 0 : +(pl.wind ?? film.wind ?? 1), w = applyWind(THREE, scene, { k, indoor });   // WIND (default, CB 2026-12-19): film.json "wind" / places.<p>.wind (0 or false = still)
+      R.places[name].windK = k; console.log(`wind ${name}: ${w.foliage} foliage, ${w.cloth} cloth, ${w.water} water meshes`); }
     R.places[name].precip = ATM.precip(THREE, scene, L);   // rain streaks and splashes, or falling snow (outdoor, hujan / salju)
   }
   // one card per character (a flat plane that turns to the lens about the vertical axis only, like Rick's cut-outs)
@@ -619,6 +622,7 @@ window.renderFrame = async (f, opt = {}) => {
   }
   await held3dUpdate(f, t, pl);   // kit_patch: the 3D held lighter, grip anchor locked on the fist
   if (pl.update) pl.update(f, t, R);
+  WIND.t.value = t; WIND.k.value = pl.windK ?? 0;
   ATM.tickSky(pl.scene, t); if (pl.precip) pl.precip(f, t); R.renderer.toneMappingExposure = (pl.L.exposure ?? 1) * 1.2; /* CB 2026-12-17 'warna latar lebih terang': the world only, the cards are not tone mapped */   // the cloud deck drifts, rain and snow fall, exposure per time of day
   for (const q of pl.flick || []) q.L.intensity = q.base * (1 + (q.candle ? .14 : .03) * Math.sin(f * .9 + q.seed) + (q.candle ? .08 : .015) * Math.sin(f * 2.7 + q.seed * 2));   // flames breathe, bulbs barely
   R.placeNow = pl; const lit = applyHighlights(f, pl);
