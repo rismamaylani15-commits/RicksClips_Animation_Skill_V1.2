@@ -1,0 +1,659 @@
+{
+ "title": "Interaction bench",
+ "end": 800,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "words": "voice/words.json",
+ "kit3d": true,
+ "camera": {
+  "v2": true
+ },
+ "camsafe": true,
+ "tween": {
+  "ones": true,
+  "face_frames": 0
+ },
+ "card_shade": {
+  "amount": 0,
+  "rim_amount": 0
+ },
+ "costume_shade": {
+  "keep_drawn_light": true,
+  "smooth": 40
+ },
+ "puppet_pkg": [
+  "../../templates/vector2d_characters/code",
+  "cast"
+ ],
+ "auto_say": false,
+ "cast": {
+  "crum": {
+   "puppet": "cast:crum",
+   "height": 1.78,
+   "walk_speed": 0.9
+  }
+ },
+ "places": {
+  "bench": {
+   "set": "bench",
+   "light": "interior",
+   "backdrop": 5.5
+  }
+ },
+ "props": {},
+ "takes": [
+  {
+   "id": "t0_hammer",
+   "place": "bench",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      -1.0,
+      -0.35,
+      1.5
+     ],
+     "aim": [
+      -1.05,
+      1.9,
+      1.02
+     ],
+     "lens": 24,
+     "subject": "crum",
+     "framing": "M",
+     "hold": 0.4,
+     "drift": [
+      0.15,
+      0.05,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t1_mug",
+   "place": "bench",
+   "stations": [
+    {
+     "at": 150,
+     "pos": [
+      -0.30000000000000004,
+      -0.35,
+      1.5
+     ],
+     "aim": [
+      -0.35000000000000003,
+      1.9,
+      1.02
+     ],
+     "lens": 24,
+     "subject": "crum",
+     "framing": "M",
+     "hold": 0.4,
+     "drift": [
+      0.15,
+      0.05,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t2_apple",
+   "place": "bench",
+   "stations": [
+    {
+     "at": 250,
+     "pos": [
+      0.4,
+      -0.35,
+      1.5
+     ],
+     "aim": [
+      0.35000000000000003,
+      1.9,
+      1.02
+     ],
+     "lens": 24,
+     "subject": "crum",
+     "framing": "M",
+     "hold": 0.4,
+     "drift": [
+      0.15,
+      0.05,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t3_pen",
+   "place": "bench",
+   "stations": [
+    {
+     "at": 345,
+     "pos": [
+      1.0,
+      -0.35,
+      1.5
+     ],
+     "aim": [
+      0.95,
+      1.9,
+      1.02
+     ],
+     "lens": 24,
+     "subject": "crum",
+     "framing": "M",
+     "hold": 0.4,
+     "drift": [
+      0.15,
+      0.05,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t4_knife",
+   "place": "bench",
+   "stations": [
+    {
+     "at": 450,
+     "pos": [
+      1.65,
+      -0.35,
+      1.5
+     ],
+     "aim": [
+      1.5999999999999999,
+      1.9,
+      1.02
+     ],
+     "lens": 24,
+     "subject": "crum",
+     "framing": "M",
+     "hold": 0.4,
+     "drift": [
+      0.15,
+      0.05,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t5_box",
+   "place": "bench",
+   "stations": [
+    {
+     "at": 555,
+     "pos": [
+      2.3,
+      -0.35,
+      1.5
+     ],
+     "aim": [
+      2.25,
+      1.9,
+      1.02
+     ],
+     "lens": 24,
+     "subject": "crum",
+     "framing": "M",
+     "hold": 0.4,
+     "drift": [
+      0.15,
+      0.05,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t6_cart",
+   "place": "bench",
+   "stations": [
+    {
+     "at": 690,
+     "pos": [
+      2.9,
+      -0.35,
+      1.5
+     ],
+     "aim": [
+      2.85,
+      1.9,
+      1.02
+     ],
+     "lens": 24,
+     "subject": "crum",
+     "framing": "M",
+     "hold": 0.4,
+     "drift": [
+      0.15,
+      0.05,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "who": "crum",
+   "at": 0,
+   "place": "bench",
+   "pos": [
+    -0.9,
+    1.98,
+    0
+   ],
+   "pose": "stand",
+   "face": "k:concentrate",
+   "look": [
+    -1.15,
+    -3,
+    1.0
+   ],
+   "look_full": true,
+   "visible": true
+  },
+  {
+   "who": "crum",
+   "at": 150,
+   "place": "bench",
+   "pos": [
+    -0.2,
+    1.98,
+    0
+   ],
+   "pose": "stand",
+   "face": "k:concentrate",
+   "look": [
+    -0.45,
+    -3,
+    1.0
+   ],
+   "look_full": true,
+   "visible": true
+  },
+  {
+   "who": "crum",
+   "at": 250,
+   "place": "bench",
+   "pos": [
+    0.5,
+    1.98,
+    0
+   ],
+   "pose": "stand",
+   "face": "k:concentrate",
+   "look": [
+    0.25,
+    -3,
+    1.0
+   ],
+   "look_full": true,
+   "visible": true
+  },
+  {
+   "who": "crum",
+   "at": 345,
+   "place": "bench",
+   "pos": [
+    1.1,
+    1.98,
+    0
+   ],
+   "pose": "stand",
+   "face": "k:concentrate",
+   "look": [
+    0.8500000000000001,
+    -3,
+    1.0
+   ],
+   "look_full": true,
+   "visible": true
+  },
+  {
+   "who": "crum",
+   "at": 450,
+   "place": "bench",
+   "pos": [
+    1.75,
+    1.98,
+    0
+   ],
+   "pose": "stand",
+   "face": "k:concentrate",
+   "look": [
+    1.5,
+    -3,
+    1.0
+   ],
+   "look_full": true,
+   "visible": true
+  },
+  {
+   "who": "crum",
+   "at": 555,
+   "place": "bench",
+   "pos": [
+    2.4,
+    1.98,
+    0
+   ],
+   "pose": "stand",
+   "face": "k:concentrate",
+   "look": [
+    2.15,
+    -3,
+    1.0
+   ],
+   "look_full": true,
+   "visible": true
+  },
+  {
+   "who": "crum",
+   "at": 690,
+   "place": "bench",
+   "pos": [
+    3.0,
+    1.98,
+    0
+   ],
+   "pose": "stand",
+   "face": "k:concentrate",
+   "look": [
+    2.75,
+    -3,
+    1.0
+   ],
+   "look_full": true,
+   "visible": true
+  }
+ ],
+ "interact": [
+  {
+   "who": "crum",
+   "obj": "hammer",
+   "preset": "hammer",
+   "module": "sets/iprops.js",
+   "builder": "buildHammer",
+   "hand": "R",
+   "at": [
+    -1.25,
+    1.78,
+    0.9
+   ],
+   "from": 0,
+   "until": 149,
+   "rest_yaw": 0,
+   "steps": [
+    {
+     "do": "grab",
+     "f": 24
+    },
+    {
+     "do": "strike",
+     "f": 62,
+     "on": [
+      -1.08,
+      1.78,
+      0.985
+     ],
+     "n": 3,
+     "every": 20
+    },
+    {
+     "do": "put",
+     "f": 132,
+     "to": [
+      -1.25,
+      1.78,
+      0.9
+     ]
+    }
+   ]
+  },
+  {
+   "who": "crum",
+   "obj": "mug",
+   "preset": "cup",
+   "module": "sets/iprops.js",
+   "builder": "buildMug",
+   "hand": "R",
+   "at": [
+    -0.36,
+    1.78,
+    0.9
+   ],
+   "from": 150,
+   "until": 249,
+   "steps": [
+    {
+     "do": "grab",
+     "f": 172
+    },
+    {
+     "do": "inspect",
+     "f": 190,
+     "n": 40,
+     "turns": 0.5
+    },
+    {
+     "do": "put",
+     "f": 236,
+     "to": [
+      -0.36,
+      1.78,
+      0.9
+     ]
+    }
+   ]
+  },
+  {
+   "who": "crum",
+   "obj": "apple",
+   "preset": "apple",
+   "module": "sets/iprops.js",
+   "builder": "buildApple",
+   "hand": "R",
+   "at": [
+    0.34,
+    1.78,
+    0.9
+   ],
+   "from": 250,
+   "until": 344,
+   "steps": [
+    {
+     "do": "grab",
+     "f": 268
+    },
+    {
+     "do": "inspect",
+     "f": 284,
+     "n": 46,
+     "turns": 1
+    },
+    {
+     "do": "put",
+     "f": 334,
+     "to": [
+      0.34,
+      1.78,
+      0.9
+     ]
+    }
+   ]
+  },
+  {
+   "who": "crum",
+   "obj": "pen",
+   "preset": "pen",
+   "module": "sets/iprops.js",
+   "builder": "buildPen",
+   "hand": "R",
+   "at": [
+    0.98,
+    1.78,
+    0.9
+   ],
+   "from": 345,
+   "until": 449,
+   "steps": [
+    {
+     "do": "grab",
+     "f": 365
+    },
+    {
+     "do": "cut",
+     "f": 385,
+     "on": [
+      0.82,
+      1.76,
+      0.903
+     ],
+     "along": [
+      0.1,
+      0,
+      0
+     ],
+     "n": 4,
+     "every": 8
+    },
+    {
+     "do": "put",
+     "f": 444,
+     "to": [
+      0.98,
+      1.78,
+      0.9
+     ]
+    }
+   ]
+  },
+  {
+   "who": "crum",
+   "obj": "knife",
+   "preset": "knife",
+   "module": "sets/iprops.js",
+   "builder": "buildKnife",
+   "hand": "R",
+   "at": [
+    1.38,
+    1.71,
+    0.93
+   ],
+   "from": 450,
+   "until": 554,
+   "steps": [
+    {
+     "do": "grab",
+     "f": 470
+    },
+    {
+     "do": "cut",
+     "f": 490,
+     "on": [
+      1.4,
+      1.81,
+      0.946
+     ],
+     "along": [
+      0.12,
+      0,
+      0
+     ],
+     "n": 4,
+     "every": 9
+    },
+    {
+     "do": "put",
+     "f": 553,
+     "to": [
+      1.38,
+      1.71,
+      0.93
+     ]
+    }
+   ]
+  },
+  {
+   "who": "crum",
+   "obj": "box",
+   "preset": "box",
+   "module": "sets/iprops.js",
+   "builder": "buildBox",
+   "at": [
+    2.4,
+    1.78,
+    0.9
+   ],
+   "from": 555,
+   "until": 689,
+   "steps": [
+    {
+     "do": "open",
+     "f": 575,
+     "n": 14,
+     "deg": 105
+    },
+    {
+     "do": "close",
+     "f": 605,
+     "n": 10
+    },
+    {
+     "do": "grab",
+     "f": 630
+    },
+    {
+     "do": "put",
+     "f": 672,
+     "to": [
+      2.62,
+      1.78,
+      0.9
+     ]
+    }
+   ]
+  },
+  {
+   "who": "crum",
+   "obj": "cart",
+   "preset": "toy_cart",
+   "module": "sets/iprops.js",
+   "builder": "buildCart",
+   "at": [
+    2.86,
+    1.78,
+    0.9
+   ],
+   "from": 690,
+   "until": 799,
+   "rest_yaw": 0,
+   "steps": [
+    {
+     "do": "push",
+     "f": 712,
+     "f1": 760,
+     "to": [
+      3.14,
+      1.78,
+      0.9
+     ]
+    }
+   ]
+  }
+ ],
+ "sentences": [],
+ "moods": [],
+ "sound": [],
+ "fx": []
+}

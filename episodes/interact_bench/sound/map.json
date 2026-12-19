@@ -1,0 +1,8 @@
+{ "hammer:impact": { "wav": "kit/hammer_nail.wav", "db": -6, "max": 0.7 },
+  "pen:cut": { "wav": "kit/pencil_write.wav", "db": -16, "max": 0.25 },
+  "knife:cut": { "wav": "kit/knife_chop.wav", "db": -8 },
+  "set_down": { "wav": "kit/set_down.wav", "db": -9 },
+  "grab": { "wav": "kit/whoosh_cloth.wav", "db": -24, "max": 0.3 },
+  "open": { "wav": "kit/lid_open.wav", "db": -12, "max": 0.6 },
+  "box:impact": { "wav": "kit/lid_close.wav", "db": -8, "max": 0.6 },
+  "scrape_start": { "wav": "kit/cart_roll.wav", "db": -10 } }

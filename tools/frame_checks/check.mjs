@@ -33,7 +33,7 @@ frames.sort((a, b) => a[0] - b[0]);
 if (!frames.length) { console.log('frame_checks: no camera rest in the asked frames, nothing to check.'); process.exit(0); }
 
 // ---- held things (never count as "covering a face"): generic held 3D props and props with held_by
-const heldNames = [...new Set([...(film.held3d || []).map(h => h.obj), ...Object.entries(film.props || {}).filter(([, p]) => p && p.held_by).map(([k]) => k)].filter(Boolean))].map(s => String(s).replace(/[^a-z0-9_]/gi, '.'));
+const heldNames = [...new Set([...(film.held3d || []).map(h => h.obj), ...(film.interact || []).map(h => h.obj), ...Object.entries(film.props || {}).filter(([, p]) => p && p.held_by).map(([k]) => k)].filter(Boolean))].map(s => String(s).replace(/[^a-z0-9_]/gi, '.'));
 const cfg = { frames, heldNames, crops: has('--no-crops') ? 0 : +val('--crops', 12), skipName: val('--skip', 'sky|dome|cone|beam|haze|fog|dust|glow|halo|smoke|spark|cloud|backdrop|mote|rain|snow'),
   headOut: .02, headFull: +val('--head-full', .97), bodyLo: .15, bodyHi: .85, faceEps: .03, footTol: +val('--foot-tol', .04), footReach: +val('--foot-reach', .25), footUp: .5, footDown: 3, moveEps: .002, minBad: +val('--min-bad', 4),
   sitPose: val('--sit-pose', 'sit|chair|bench|stool|seat|perch'), seatTol: +val('--seat-tol', .06), seatReach: .6, pairDist: +val('--pair-dist', .35), pairOverlap: +val('--pair-overlap', .25), slideSpeed: +val('--slide-speed', .012), slideFail: +val('--slide-fail', .03), smallFig: +val('--small-fig', .12), soleUp: 12, handTol: +val('--hand-tol', .06),

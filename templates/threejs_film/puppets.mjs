@@ -321,9 +321,9 @@ function castSvg(entry, st, S, spec, name) {
   { const pp = (st.pop || '0,0,0').split(',').map(Number); if (pp[0] || pp[1] || pp[2]) { S.headW = (S.headW ?? 1.1) * (1 + pp[0]) / (1 + pp[1]); S.headDy = (S.headDy || 0) - 100 * (S.headK ?? 1.5) * (.45 * pp[1] + (pp[2] || 0)); S.headK = (S.headK ?? 1.5) * (1 + pp[1]); } }   // HEAD BOUNCE (film.js)
   const pose = applyPose(S, st, poseEnv(entry, st, { INK: M.char2d.INK, headK: K, hy, dropProps: false, grip: M.grips && M.grips.grip }));
   if (fa[2]) { pose.rot = (pose.rot || 0) + fa[2] * (st.dir || 1); pose.dy = pose.dy || 0; }
-  if (pose0 && !st.prop) { S.arms = ownArms; S.props = ownProps; }
+  if (pose0 && !st.prop && !st.hat) { S.arms = ownArms; S.props = ownProps; }   // a hand target (hat: a held 3D prop, a reach) needs the solved arms, not the sheet's
   const r = M.char2d.drawCharacter(S), body = r.body.replace(/<ellipse [^>]*opacity="\.18"\/>/, '');
-  const over = pose.over.length && !(pose0 && !st.prop) ? `<g transform="translate(0,${S.dy})">${pose.over.join('')}</g>` : '';
+  const over = pose.over.length && !(pose0 && !st.prop && !st.hat) ? `<g transform="translate(0,${S.dy})">${pose.over.join('')}</g>` : '';
   const tf = pose.rot || pose.dy ? ` transform="translate(0,${pose.dy}) rotate(${pose.rot},${CARD.CX},${CARD.GY})"` : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${CARD.W}" height="${CARD.H}" viewBox="0 0 ${CARD.W} ${CARD.H}"><defs>${r.defs}</defs><g${tf}>${pose.under && pose.under.length ? `<g transform="translate(0,${S.dy || 0})">${pose.under.join('')}</g>` : ''}${body}${over}</g></svg>`;
 }

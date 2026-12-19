@@ -12,7 +12,8 @@ import { lieLayout, placeLying } from './lie_cam.mjs';
 import { kit3dFlags, makeKit3d } from './look3d.mjs';
 import { micro, blinkStarts, body, arms } from './micro.mjs';
 import { makeHorizon } from './horizon.mjs';
-import { WIND, applyWind } from './wind.mjs';   // 2026-12-19: foliage and cloth in the wind, water with waves and glints, by default
+import { WIND, applyWind } from './wind.mjs';
+import { compileInteract, tipAt, reachW, trail } from './interact.mjs';   // 2026-12-19: character-prop interaction (rest, reach, grab, strike, cut, inspect, open, push), compiled into held3d   // 2026-12-19: foliage and cloth in the wind, water with waves and glints, by default
 import { loadRealAssets, applyRealAssets } from './real_assets.mjs';   // 2026-12-18: Material Maker maps, Poly Haven HDRIs, meshoptimizer by default
 import * as ATM from './atmos.mjs';   // time of day, weather and the realistic sky (from the "cuaca" skill, CB 2026-12-16)   // 2026-12-16: ground, roads and a far background to the horizon   // 2026-12-15 phase 1 micro animation: eyes, brows, head drift and blinks
 import { makeDress, countDressing, makeGroundDetail, makeGrass } from './dress3d.mjs';   // 2026-12-15: ctx.dress (props) + the dressing gate (60 things, 15 kinds per place)
@@ -255,6 +256,7 @@ function h3Hands(who, st) {   // both fists of a card in card px, the same for p
 }
 function h3On(hd, f) {
   if ((hd.f0 != null && f < fr(hd.f0)) || (hd.f1 != null && f > fr(hd.f1))) return false; const w = hd.when ?? 'prop', place = R.cam[f].place;
+  if (hd.holds && !hd.holds.some(([a, b]) => f >= fr(a) && (b == null || f <= fr(b)))) return false;   // interact: only while in the hand
   for (const who of hd.with ? [hd.who, hd.with] : [hd.who]) { if (!R.cards[who]) return false; const s = tweened0(who, f); if (!s.visible || (s.place && s.place !== place) || lieOf(s)) return false;
     if (w === 'prop' ? s.prop !== hd.obj : Array.isArray(w) ? !w.includes(s.pose) : false) return false; }
   return true;
@@ -262,6 +264,7 @@ function h3On(hd, f) {
 // the FIRST entry in the list that is on for a character and an object wins (a two-man carry listed before each man's own hold; a special window listed before the general line); two entries for two different hands both stay (a paddle in each fist)
 const h3Live = (E, f) => h3On(E.hd, f) && !R.h3o.some(P => P.i < E.i && P.hd.obj === E.hd.obj && [P.hd.who, P.hd.with].some(w => w && (w === E.hd.who || w === E.hd.with)) && !(P.hd.hand && E.hd.hand && P.hd.hand !== E.hd.hand) && h3On(P.hd, f));
 function h3Tip(E, f) {   // the tip_at window that is on at frame f: { T (three.js world), w 0..1 }
+  if (E.hd.tip_keys) { const r = tipAt(E.tk ||= E.hd.tip_keys.map(k => [fr(k[0]), k[1], k[2], k[3]]), f); if (r) return { T: B2T(r.at), w: r.w }; }   // interact: a tool path (wind-up, strike, contact, recoil)
   for (const k of E.hd.tip_at || []) { const f0 = fr(k.f0 ?? 0), f1 = fr(k.f1 ?? k.f0 ?? R.end), [ri, ro] = k.ramp || [4, 6], w = f < f0 ? (ri ? h3sm(1 - (f0 - f) / ri) : 0) : f > f1 ? (ro ? h3sm(1 - (f - f1) / ro) : 0) : 1; if (w <= 0) continue;
     const pl = R.places[R.cam[f].place], an = typeof k.at === 'string' ? pl && pl.anchors[k.at] : k.at, at = typeof an === 'function' ? an(f) : an; if (!at) { if (!k._w) { k._w = 1; console.warn('film.js held3d tip_at: no anchor "' + k.at + '" in this place'); } continue; }
     return { T: B2T(at), w }; }
@@ -283,13 +286,14 @@ function h3Layout(E, f) {   // two-hand kinds: where the object stands and where
       out = { obj: M, origin, q, s, fists: [{ who: hd.who, hand: 'R', p: at(M.pair[0], sp), shaft: Zq }, { who: hd.who, hand: 'L', p: at(M.pair[0], -sp), shaft: Zq }, { who: hd.with, hand: 'R', p: at(M.pair[1], -sp), shaft: Zq }, { who: hd.with, hand: 'L', p: at(M.pair[1], sp), shaft: Zq }], need: (M.pair[1].x - M.pair[0].x) * s, dist }; }
   } else if (HA && !K.men) {   // box: in front of ONE bearer, turned the way his body is turned, its two side anchors for his two fists
     const D = HA.dir, F = HA.view === 'back' ? FA.n.clone().negate() : HA.view === 'side' ? FA.ex.clone().multiplyScalar(D) : HA.view === '34' ? FA.n.clone().multiplyScalar(.82).addScaledVector(FA.ex, .57 * D).normalize() : FA.n.clone();
-    F.y = 0; F.normalize(); const X = up.clone().cross(F).normalize(), q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, up, F)); if (hd.yaw) q.multiply(new THREE.Quaternion().setFromAxisAngle(up, hd.yaw * Math.PI / 180)); if (hd.pitch) q.multiply(new THREE.Quaternion().setFromAxisAngle(h3V(1, 0, 0), hd.pitch * Math.PI / 180));   // "pitch": the top tips forward (toward the way he faces) by that many degrees
+    F.y = 0; F.normalize(); const X = up.clone().cross(F).normalize(), q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, up, F)); if (hd.yaw) q.multiply(new THREE.Quaternion().setFromAxisAngle(up, (h3Num(hd.yaw, f) || 0) * Math.PI / 180)); if (hd.pitch) q.multiply(new THREE.Quaternion().setFromAxisAngle(h3V(1, 0, 0), hd.pitch * Math.PI / 180));   // "pitch": the top tips forward (toward the way he faces) by that many degrees
     const m2 = [(HA.px.R[0] + HA.px.L[0]) / 2, (HA.px.R[1] + HA.px.L[1]) / 2], ctr = FA.W(m2).addScaledVector(F, (mid.z - M.bb.min.z) * s + (hd.fwd ?? .02)); if (hd.lift_m) ctr.y += hd.lift_m;
     // kit_patch RAY_FWD (s6 builder 2026-11-15, goldrush camp; opt-in, a film without the key is unchanged): "ray_fwd": metres = the box comes that far toward the lens ALONG THE CAMERA RAY
     // through the hands' midpoint, so a pan held by its rim sits in FRONT of the body (never half inside the belly) and its midpoint stays on the fists on screen (no sideways slide; the spread only scales).
     if (hd.ray_fwd) ctr.addScaledVector(ctr.clone().sub(FA.cp).normalize(), -hd.ray_fwd);
     const origin = ctr.clone().sub(mid.clone().multiplyScalar(s).applyQuaternion(q)), aw = M.pair.map(a => origin.clone().add(a.clone().multiplyScalar(s).applyQuaternion(q)));
     out = { obj: M, origin, q, s, fists: [{ who: hd.who, hand: 'R', p: aw[0], shaft: up }, { who: hd.who, hand: 'L', p: aw[1], shaft: up }] }; }
+  if (out && E.hd.reach) { const BL = h3Blend(E, f); if (BL) { out.origin.lerp(BL.P.origin, BL.w); out.q.slerp(BL.P.q, BL.w); for (const [i, x] of out.fists.entries()) if (x.who === hd.who) x.p = out.origin.clone().add(M.pair[i % 2].clone().multiplyScalar(s).applyQuaternion(out.q)); } }   // interact: lifted off / set down on its surface, the fists on its anchors all the way
   C.set(E.key, out); return out;
 }
 function h3Hat(E, who, f, st) {   // the fists this prop drives on this card, in card px: { R: [x, y], L: [x, y] } or null
@@ -297,16 +301,31 @@ function h3Hat(E, who, f, st) {   // the fists this prop drives on this card, in
   if (K.two) { const L = h3Layout(E, f); if (!L) return null; const CF = h3Frame(who, f, st), hat = {}; for (const x of L.fists) if (x.who === who) hat[x.hand] = r5(CF.toCard(x.p)); return hat; }
   const TP = h3Tip(E, f); if (!TP || who !== hd.who) return null; const H = h3Hands(who, st); if (!H) return null;
   const CF = h3Frame(who, f, st), hand = hd.hand || (st.hand === 'L' ? 'L' : 'R'), Hn = H.px[hand], M = E.main, d = M.tip ? M.tip.distanceTo(M.A) * E.s : 0, Tpx = CF.toCard(TP.T), Tp = CF.W(Tpx), wv = TP.T.clone().sub(Tp);
+  if (hd.aim === false) { const q = h3Q(CF, h3Ang(hd, f, H.gdir[hand]), hd, f), o = ['tip', 'tip2'].map(k => M.pt(k)).filter(Boolean).map(t => t.clone().sub(M.A).multiplyScalar(E.s).applyQuaternion(q)).sort((u, v) => u.y - v.y)[0], px2 = CF.toCard(TP.T.clone().sub(o));   // interact "aim": false (hammer): the angle keys turn the tool, and the striking face that points DOWN lands on the point
+    return { [hand]: r5([Hn[0] + (px2[0] - Hn[0]) * TP.w, Hn[1] + (px2[1] - Hn[1]) * TP.w]) }; }
   let dir = CF.W(Hn).sub(Tp); if (dir.length() < .02 && H.sh) dir = CF.W(H.sh[hand]).sub(Tp); if (dir.length() < 1e-4) dir.copy(CF.ey).negate(); dir.normalize();
   const b = wv.dot(dir), disc = b * b - wv.lengthSq() + d * d, r = disc >= 0 ? b + Math.sqrt(disc) : Math.max(0, b), px = CF.toCard(Tp.clone().addScaledVector(dir, r));   // the fist sits on the line from the point toward the hand, one tip length from the point
   return { [hand]: r5([Hn[0] + (px[0] - Hn[0]) * TP.w, Hn[1] + (px[1] - Hn[1]) * TP.w]) };
 }
 function h3State(who, f, st) {   // the drawn state of a card that holds a generic 3D prop: no flat prop (h3), fists where the prop needs them (hat)
   let out = st;
-  for (const E of R.h3o || []) { const hd = E.hd; if ((hd.who !== who && hd.with !== who) || !h3Live(E, f)) continue; if (out === st) out = { ...st, h3: 1 }; const hat = h3Hat(E, who, f, st); if (hat) out.hat = { ...(out.hat || {}), ...hat }; }
+  for (const E of R.h3o || []) { const hd = E.hd; if (hd.who !== who || !hd.reach) continue;   // interact CARRY first: it is the hand's resting place the tool strokes and reaches start from
+    for (const r of h3Reach(E)) { if (r.at !== 'carry') continue; const w = reachW(r, f); if (w <= 0) continue; const H = h3Hands(who, st); if (!H) break; const CF = h3Frame(who, f, st), h = CF.c.entry.height || 1.7;
+      for (const hand of r.hands) { const sg = Math.sign(H.px[hand][0] - CARD.CX) || (hand === 'R' ? -1 : 1), px = CF.toCard(CF.p.clone().addScaledVector(CF.ey, h * .62).addScaledVector(CF.ex, sg * h * .17)), nat = H.px[hand];
+        if (out === st) out = { ...st }; out.hat = { ...(out.hat || {}), [hand]: [Math.round((nat[0] + (px[0] - nat[0]) * w) * 2) / 2, Math.round((nat[1] + (px[1] - nat[1]) * w) * 2) / 2] }; } } }
+  for (const E of R.h3o || []) { const hd = E.hd; if ((hd.who !== who && hd.with !== who) || !h3Live(E, f)) continue; if (out === st) out = { ...st }; out.h3 = 1; const hat = h3Hat(E, who, f, hd.from_interact ? out : st);   /* interact props start from the carry hold; older held3d keeps its own natural hand */ if (hat) out.hat = { ...(out.hat || {}), ...hat }; }
+  for (const E of R.h3o || []) { const hd = E.hd; if (hd.who !== who || !hd.reach) continue; const held = h3Live(E, f), K = H3_KIND[hd.grip] || H3_KIND.pole; if (held && K.two) continue;   // interact REACH: the hand goes to the prop (two-hand held props move their own fists, h3Layout)
+    for (const r of h3Reach(E)) { if (r.at === 'carry') continue; const w = reachW(r, f); if (w <= 0) continue; const H = h3Hands(who, st); if (!H) break; const CF = h3Frame(who, f, st);
+      for (const hand of r.hands) { let px;
+        if (r.at === 'handle') { const hw = h3HandleW(E, f); if (!hw) continue; px = CF.toCard(hw); }
+        else if (r.at === 'face') { const sg = Math.sign(H.px[hand][0] - CARD.CX) || (hand === 'R' ? -1 : 1), m = CF.c.m; px = [CARD.CX + sg * m.headPx * .8, m.hy + m.headPx * .45]; }
+        else { const P = h3RestAt(E, r.at === 'rest' ? f : r.f); if (!P) continue; px = CF.toCard(h3AnchorW(P, hand, E)); }
+        const nat = (out.hat && out.hat[hand]) || H.px[hand]; if (out === st) out = { ...st }; out.hat = { ...(out.hat || {}), [hand]: [Math.round((nat[0] + (px[0] - nat[0]) * w) * 2) / 2, Math.round((nat[1] + (px[1] - nat[1]) * w) * 2) / 2] }; } } }
   for (const h of R.hat || []) { if (h.who !== who || f < fr(h.f0) || f > fr(h.f1 ?? h.f0) || /^m:/.test(st.pose || '')) continue; const CF = h3Frame(who, f, st), q = CF.toCard(B2T(h.at)); if (out === st) out = { ...st }; out.hat = { ...(out.hat || {}), [h.hand]: [Math.round(q[0] * 2) / 2, Math.round(q[1] * 2) / 2] }; }   // hand_at with "hand": "R" | "L" on a PLAIN pose
   return out;
 }
+const h3Ang = (hd, f, gdir) => { const K = H3_KIND[hd.grip] || H3_KIND.pole; let a = h3Num(hd.angle, f) ?? K.angle; if (gdir < 0 && !K.fixed) a = 180 - a; return a; };   // the screen angle of the long axis, mirrored to the hand's side
+const h3Q = (CF, a, hd, f) => { const r = a * Math.PI / 180, q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(CF.ex, CF.ey, CF.n)).multiply(new THREE.Quaternion().setFromAxisAngle(h3V(0, 0, 1), Math.atan2(-Math.cos(r), -Math.sin(r)))); const yaw = h3Num(hd.yaw, f) || 0; if (yaw) q.multiply(new THREE.Quaternion().setFromAxisAngle(h3V(0, 1, 0), yaw * Math.PI / 180)); return q; };
 function h3gPose(E, f) {   // where the prop and its fists are on frame f (three.js world), or null when it is not held
   const hd = h3Eff(E, f), K = H3_KIND[hd.grip] || H3_KIND.pole; if (!h3Live(E, f)) return null;
   const fistOf = (who, hand, p, shaft, wrap) => { const st = tweened(who, f), H = h3Hands(who, st), CF = h3Frame(who, f, st); if (!H) return null; const hp = CF.W(H.px[hand]);
@@ -327,28 +346,72 @@ function h3gPose(E, f) {   // where the prop and its fists are on frame f (three
     else q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(up.clone().cross(F).normalize(), up, F)); }
   else { let a = h3Num(hd.angle, f) ?? K.angle;
     if (st.tw && st.u != null && st.u < 1 && E.hd.by_pose) { const o0 = E.hd.by_pose[st.tw.pose], h0 = o0 ? { ...E.hd, ...o0 } : E.hd, K0 = H3_KIND[h0.grip] || H3_KIND.pole; if (!K0.facing && !K0.two) { const a0 = h3Num(h0.angle, f) ?? K0.angle; a = a0 + (a - a0) * st.u; } }   // the prop swings with the pose in-between, never snaps
-    if (gdir < 0 && !K.fixed) a = 180 - a; const r = a * Math.PI / 180;
+    if (gdir < 0 && !K.fixed) a = 180 - a; if (hd.mass && !h3Tip(E, f)) { const tr = h3Trail(E, who, f, hand); a += hd.grip === 'hang' ? -tr : tr; } const r = a * Math.PI / 180;
     q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(CF.ex, CF.ey, CF.n)).multiply(new THREE.Quaternion().setFromAxisAngle(h3V(0, 0, 1), Math.atan2(-Math.cos(r), -Math.sin(r)))); }
-  { const yaw = (hd.yaw || 0) + (hd.face === 'out' && gdir < 0 ? 180 : 0); if (yaw) q.multiply(new THREE.Quaternion().setFromAxisAngle(up, yaw * Math.PI / 180)); }   // "face": "out" = a thing whose working end is its +X (a gun barrel) turns to the side the hand is on
+  { const yaw = (h3Num(hd.yaw, f) || 0) + (hd.face === 'out' && gdir < 0 ? 180 : 0); if (yaw) q.multiply(new THREE.Quaternion().setFromAxisAngle(up, yaw * Math.PI / 180)); }   // "face": "out" = a thing whose working end is its +X (a gun barrel) turns to the side the hand is on
   const TP = h3Tip(E, f); let gap = null, aimed = 0;
-  if (TP) { const aim = TP.T.clone().sub(G), L = aim.length(); if (L > 1e-4) { aim.normalize(); let X = aim.clone().cross(CF.n); if (X.lengthSq() < 1e-4) X = CF.ex.clone(); X.normalize(); const Z = X.clone().cross(aim).normalize(); q.slerp(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, aim, Z)), TP.w); gap = +(L - (M.tip ? M.tip.distanceTo(M.A) * s : 0)).toFixed(4); aimed = TP.w; } }
-  const A = hd.anchor !== E.hd.anchor ? (M.pt(hd.anchor || 'grip') || M.A) : M.A, origin = G.clone().sub(A.clone().multiplyScalar(s).applyQuaternion(q)), shaft = h3V(0, 1, 0).applyQuaternion(q);   // by_pose may name another hand point
-  return { obj: M, origin, q, s, far, gap, aimed, hand, G, fists: [{ who, hand, p: G, shaft, wrap: K.wrap, CF, r: tw != null ? r0 : r0 * lam, sh: H.sh ? CF.W(H.sh[hand]) : null, far, gap: 0 }] };
+  let Gd = G, sD = s, rk = 1;
+  if (TP && hd.from_interact) {   // interact: the working end lands ON the 3D target: the fist slides along its camera ray (still seen on the card's fist) to the depth where the tool, at its true size, reaches the point
+    const u = Wh.clone().sub(CF.cp).normalize(), l0 = G.distanceTo(CF.cp); let lT;
+    if (hd.aim === false) { const o = ['tip', 'tip2'].map(k => M.pt(k)).filter(Boolean).map(t => t.clone().sub(M.A).multiplyScalar(s0).applyQuaternion(q)).sort((a, b) => a.y - b.y)[0]; lT = o ? TP.T.clone().sub(o).sub(CF.cp).dot(u) : l0; }
+    else { const L = M.tip ? M.tip.distanceTo(M.A) * s0 : 0, c = TP.T.clone().sub(CF.cp), b = c.dot(u), disc = b * b - c.lengthSq() + L * L; lT = disc >= 0 ? [b - Math.sqrt(disc), b + Math.sqrt(disc)].sort((x, y) => Math.abs(x - l0) - Math.abs(y - l0))[0] : b; }
+    const l = l0 + (lT - l0) * TP.w; Gd = CF.cp.clone().addScaledVector(u, l); sD = s + (s0 - s) * TP.w; rk = l / l0; }
+  if (TP && hd.aim !== false) { const aim = TP.T.clone().sub(Gd), L = aim.length(); if (L > 1e-4) { aim.normalize(); let X = aim.clone().cross(CF.n); if (X.lengthSq() < 1e-4) X = CF.ex.clone(); X.normalize(); const Z = X.clone().cross(aim).normalize(); q.slerp(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, aim, Z)), TP.w); gap = +(L - (M.tip ? M.tip.distanceTo(M.A) * sD : 0)).toFixed(4); aimed = TP.w; } }
+  let sB = sD; { const BL = E.hd.reach && h3Blend(E, f); if (BL) { const RP = BL.P, Ar = RP.origin.clone().add(M.A.clone().multiplyScalar(RP.s).applyQuaternion(RP.q)), seq = RP.s * Gd.distanceTo(CF.cp) / Math.max(.05, Ar.distanceTo(CF.cp)); q.slerp(RP.q, BL.w); sB = sD + (seq - sD) * BL.w; } }   // interact: turns from how it lay to how it is held (and back), the grip locked on the fist; seq keeps its size on screen
+  const A = hd.anchor !== E.hd.anchor ? (M.pt(hd.anchor || 'grip') || M.A) : M.A, origin = Gd.clone().sub(A.clone().multiplyScalar(sB).applyQuaternion(q)), shaft = h3V(0, 1, 0).applyQuaternion(q);   // by_pose may name another hand point
+  return { obj: M, origin, q, s: sB, far, gap, aimed, hand, G: Gd, fists: [{ who, hand, p: Gd, shaft, wrap: K.wrap, CF, r: (tw != null ? r0 : r0 * lam) * rk, sh: H.sh ? CF.W(H.sh[hand]) : null, far, gap: 0 }] };
 }
-function h3Fist() {   // the round ink fist of the cast as a 3D thing (grips.mjs wrapFist): palm, thumb lobe over the shaft, three creases across it, a soft shine
+// ---- interact (interact.mjs): the prop at rest on a surface, the hand reaching it, inertia
+const h3Reach = E => E.rc ||= E.hd.reach.map(r => ({ ...r, f: fr(r.f), f1: r.f1 != null ? fr(r.f1) : undefined }));
+function h3RestAt(E, f) {   // where the prop lies on frame f ({ obj, origin, q, s } in three.js world) or null: its bottom ON the plan height "at"[2], its middle over at[0..1]
+  for (const r of E.hd.rest || []) { if ((r.f0 != null && f < fr(r.f0)) || (r.f1 != null && f > fr(r.f1))) continue; let at = r.at;
+    if (r.path) { const K = r.path.map(k => [fr(k[0]), k[1]]); at = K[K.length - 1][1]; for (let i = 0; i < K.length - 1; i++) if (f <= K[i + 1][0]) { const u = h3sm((f - K[i][0]) / Math.max(1, K[i + 1][0] - K[i][0])); at = K[i][1].map((v, j) => v + (K[i + 1][1][j] - v) * u); break; } }
+    const M = E.main, s = E.s, q = new THREE.Quaternion().setFromAxisAngle(h3V(0, 1, 0), (r.yaw || 0) * Math.PI / 180);
+    if ((r.lay || E.hd.lay) === 'side') q.multiply(new THREE.Quaternion().setFromAxisAngle(h3V(0, 0, 1), -Math.PI / 2));   // lying down: its long axis (+Y) along the surface
+    const bb = M.bb.clone().applyMatrix4(new THREE.Matrix4().compose(h3V(0, 0, 0), q, h3V(s, s, s))), T = B2T(at);
+    return { obj: M, origin: h3V(T.x - (bb.min.x + bb.max.x) / 2, T.y - bb.min.y, T.z - (bb.min.z + bb.max.z) / 2), q, s }; }
+  return null;
+}
+function h3HandleW(E, f) {   // the lid's handle (builder handle_obj inside its hinge) in the world on frame f, the hinge turned by the "open" keys
+  const P = h3RestAt(E, f), o = P && P.obj.o; if (!o || !o.handle_obj || !o.hinge) return null; const ax = { x: h3V(1, 0, 0), y: h3V(0, 1, 0), z: h3V(0, 0, 1) }[o.hinge_axis || 'x'];
+  const loc = o.handle_obj.position.clone().applyAxisAngle(ax, -(h3Num(E.hd.open, f) || 0) * Math.PI / 180).add(o.hinge.position); return P.origin.clone().add(loc.multiplyScalar(P.s).applyQuaternion(P.q));
+}
+const h3AnchorW = (P, hand, E) => { const two = (H3_KIND[E.hd.grip] || {}).two, a = two ? P.obj.pair[hand === 'R' ? 0 : 1] : P.obj.A; return P.origin.clone().add(a.clone().multiplyScalar(P.s).applyQuaternion(P.q)); };
+function h3Blend(E, f) {   // how far the held prop is still (or already) at its rest pose: the grab and put reaches, { w, P }
+  let best = null; for (const r of h3Reach(E)) { if (r.at) continue; const w = reachW(r, f); if (w > 0 && (!best || w > best.w)) { const P = h3RestAt(E, r.f); if (P) best = { w, P }; } } return best;
+}
+function h3Trail(E, who, f, hand) {   // degrees the prop trails the hand (mass, interact.mjs trail), from the fist's sideways path over the last 16 frames
+  const x = []; for (let j = 0; j < 18; j++) { const g = Math.max(0, f - j), st = tweened(who, g), H = h3Hands(who, st); x.push(H ? H.px[hand][0] * R.cards[who].k : (x[j - 1] ?? 0)); }
+  const acc = []; for (let k = 1; k < 17; k++) acc.push(x[k - 1] - 2 * x[k] + x[k + 1]); return trail(acc, E.hd.mass, E.hd.grip === 'hang');
+}
+function h3Fist(style = 'power') {   // the round ink fist of the cast as a 3D thing (grips.mjs wrapFist), shaped by the grip style (interact.mjs STYLES); spin: +x = along the shaft, +y = the knuckle side
   const ink = new THREE.MeshBasicMaterial({ color: '#2a1a1f', toneMapped: false, side: THREE.DoubleSide }), crm = new THREE.MeshBasicMaterial({ color: '#594852', toneMapped: false, side: THREE.DoubleSide }), shm = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .22, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
-  const g = new THREE.Group(); g.name = 'held3d_fist'; g.userData.noExport = true; const spin = new THREE.Group(); spin.name = 'fist_wrap'; g.add(spin);
-  const palm = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), ink); palm.name = 'fist_palm'; palm.scale.set(1, 1, .92); g.add(palm);   // nearly round, so the fist closes over the FRONT of a thick handle too
-  const thumb = new THREE.Mesh(new THREE.SphereGeometry(.5, 18, 12), ink); thumb.name = 'fist_thumb'; thumb.position.set(.55, -.55, .3); thumb.scale.set(1, 1, .8); spin.add(thumb);   // spin: +x = along the shaft, +y = the knuckle side
-  for (const u of [-.42, 0, .42]) { const m = new THREE.Mesh(new THREE.BoxGeometry(.1, .8, .02), crm); m.name = 'fist_crease'; m.position.set(u * 1.03, .51, .92 * Math.sqrt(Math.max(.05, 1 - u * u - .26)) + .03); m.rotation.z = -u * .06; spin.add(m); }
-  const sh = new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(h3V(-.5, -.62, 0), h3V(-.3, -.86, 0), h3V(.05, -.78, 0)), 10, .065, 5), shm); sh.name = 'fist_shine'; sh.position.z = .62; sh.scale.z = .2; sh.renderOrder = 3; spin.add(sh);
-  for (const m of [palm, thumb]) m.castShadow = false; return { g, spin, ink, crm };
+  const g = new THREE.Group(); g.name = 'held3d_fist'; g.userData.noExport = true; g.userData.style = style; const spin = new THREE.Group(); spin.name = 'fist_wrap'; g.add(spin);
+  const PS = { power: [1, 1, .92], cyl: [1, 1, .92], hook: [1, 1.05, .9], sphere: [1.08, 1.08, .8], pinch: [.78, .78, .78], flat: [1.05, 1.1, .45] }[style] || [1, 1, .92];
+  const palm = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), ink); palm.name = 'fist_palm'; palm.scale.set(...PS); g.add(palm);   // nearly round, so the fist closes over the FRONT of a thick handle too
+  const ball = (r, x, y, z, nm) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 12), ink); m.name = nm; m.position.set(x, y, z); m.scale.set(1, 1, .8); m.castShadow = false; spin.add(m); return m; };
+  const crease = (x, y, z, len, rz = 0) => { const m = new THREE.Mesh(new THREE.BoxGeometry(.1, len, .02), crm); m.name = 'fist_crease'; m.position.set(x, y, z); m.rotation.z = rz; spin.add(m); };
+  if (style === 'pinch') { ball(.3, .92, -.3, .28, 'fist_thumb'); ball(.27, .92, .3, .28, 'fist_index'); }   // finger and thumb tips meet ON the thing
+  else if (style === 'sphere') { ball(.48, -.62, -.52, .3, 'fist_thumb'); for (const a of [-.5, 0, .5]) { const m = new THREE.Mesh(new THREE.TorusGeometry(.78, .035, 4, 14, 1.1), crm); m.name = 'fist_crease'; m.position.z = .45; m.rotation.z = Math.PI / 2 - .55 + a; spin.add(m); } }   // fingers cupped round the ball, fanned
+  else if (style === 'flat') { ball(.38, -.72, -.3, .15, 'fist_thumb'); for (const u of [-.45, -.15, .15, .45]) crease(u, .35, .44, .7); }   // palm flat on a face, four fingers along it
+  else { if (style !== 'hook') ball(.5, style === 'cyl' ? .15 : .55, style === 'cyl' ? -.75 : -.55, style === 'cyl' ? .45 : .3, 'fist_thumb');   // hook: the thumb stays out of sight, fingers over the handle
+    for (const u of style === 'power' ? [-.42, 0, .42] : [-.5, -.17, .17, .5]) crease(u * 1.03, .51, .92 * Math.sqrt(Math.max(.05, 1 - u * u - .26)) + .03, .8, -u * .06); }
+  const sh = new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(h3V(-.5, -.62, 0), h3V(-.3, -.86, 0), h3V(.05, -.78, 0)), 10, .065, 5), shm); sh.name = 'fist_shine'; sh.position.z = .62 * PS[2]; sh.scale.z = .2; sh.renderOrder = 3; spin.add(sh);
+  palm.castShadow = false; return { g, spin, ink, crm };
+}
+const h3Hinge = (E, o, f) => { if (o.hinge && E.hd.open) o.hinge.rotation[o.hinge_axis || 'x'] = -(h3Num(E.hd.open, f) || 0) * Math.PI / 180; };   // interact open / close: the builder's "hinge" turns
+function h3Contact(E, f) {   // the prop at rest with hands ON it (push, or the frames of a reach at full weight): fists for the 3D overlay, like a held prop's
+  const hd = E.hd, out = []; if (!hd.reach) return out;
+  for (const r of h3Reach(E)) { if (reachW(r, f) < .98 || r.at === 'face') continue; const P = h3RestAt(E, r.at === 'rest' || r.at === 'handle' ? f : r.f); if (!P) continue; const hw = r.at === 'handle' ? h3HandleW(E, f) : null; if (r.at === 'handle' && !hw) continue; const st = tweened(hd.who, f), H = h3Hands(hd.who, st); if (!H) continue; const CF = h3Frame(hd.who, f, st);
+    for (const hand of r.hands) { const p = hw || h3AnchorW(P, hand, E), hp = CF.W(H.px[hand]); out.push({ who: hd.who, hand, p, shaft: h3V(0, 1, 0).applyQuaternion(P.q), wrap: (H3_KIND[hd.grip] || {}).wrap, CF, r: H.r * CF.k * (hd.fist ?? 1), sh: H.sh ? CF.W(H.sh[hand]) : null, far: !!H.far[hand], armEnd: hp, gap: +hp.distanceTo(CF.W(CF.toCard(p))).toFixed(4) }); } }
+  return out;
 }
 function h3gUpdate(f, t, pl) {
   for (const E of R.h3o || []) {
-    const P = h3gPose(E, f); for (const M of [E.main, E.flip]) if (M) M.g.visible = !!P && P.obj === M; let n = 0;
-    if (P) { const g = P.obj.g, o = P.obj.o; if (g.parent !== pl.scene) pl.scene.add(g); g.position.copy(P.origin); g.quaternion.copy(P.q); g.scale.setScalar(P.s); if (o.setFlame) o.setFlame(E.hd.flame ?? true, t, E.hd.level); if (o.setLid && E.hd.lid != null) o.setLid(h3Num(E.hd.lid, f));
-      for (const x of P.fists) { const F = E.fists[n] ||= h3Fist(); n++; if (F.g.parent !== pl.scene) pl.scene.add(F.g); F.g.visible = !(x.gap > x.r * 1.5); const CF = x.CF;   // an arm that cannot reach its anchor gets no fist there (a fist with no arm would float): move the mark, held3dAll / --held gives the gap
+    let P = h3gPose(E, f); for (const M of [E.main, E.flip]) if (M) M.g.visible = !!P && P.obj === M; let n = 0;
+    if (!P && E.hd.rest && R.cards[E.hd.who] && [undefined, R.cam[f].place].includes(tweened0(E.hd.who, f).place)) { const RP = h3RestAt(E, f); if (RP) P = { ...RP, fists: h3Contact(E, f), rest: 1 }; if (P) P.obj.g.visible = true; }   // interact: lying on its surface (or pushed along it)
+    if (P) { h3Hinge(E, P.obj.o, f); const g = P.obj.g, o = P.obj.o; if (g.parent !== pl.scene) pl.scene.add(g); g.position.copy(P.origin); g.quaternion.copy(P.q); g.scale.setScalar(P.s); if (o.setFlame) o.setFlame(E.hd.flame ?? true, t, E.hd.level); if (o.setLid && E.hd.lid != null) o.setLid(h3Num(E.hd.lid, f));
+      for (const x of P.fists) { const F = E.fists[n] ||= h3Fist(E.hd.style); n++; if (F.g.parent !== pl.scene) pl.scene.add(F.g); F.g.visible = !(x.gap > x.r * 1.5); const CF = x.CF;   // an arm that cannot reach its anchor gets no fist there (a fist with no arm would float): move the mark, held3dAll / --held gives the gap
         if (!F.g.visible && !E.warned) { E.warned = 1; console.warn(`film.js held3d: ${x.who}'s ${x.hand} hand cannot reach the ${E.hd.obj} at frame ${f} (${(x.gap * 100).toFixed(0)} cm short): move the mark or turn him to it`); }
         F.g.position.copy(x.p); F.g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(CF.ex, CF.ey, CF.n)); F.g.scale.setScalar(x.r);
         // the creases cross the shaft; the knuckles are on the side away from the forearm (grips.mjs kn)
@@ -366,6 +429,24 @@ window.held3dAll = f => {   // every generic held prop on frame f in plan metres
       anchors, fists: P.fists.map(x => ({ who: x.who, hand: x.hand, at: h3P(x.p), px: (project(x.p) || []).map(v => +v.toFixed(4)), r: +x.r.toFixed(4), far: x.far, gap: x.gap })) }); }
   return out;
 };
+// interact (interact.mjs): every interaction prop on frame f for tools/interact_check: how it is (held / rest / none), its world box and anchors, the tool tip and its
+// target, the fists with their gaps, the character's height and how far the prop is off the card's plane. Plan metres (Z up). interactEvents(): every contact with its frame.
+window.interactAll = f => {
+  f = Math.max(0, Math.min(R.end - 1, f)); const out = []; if (!R.h3o) return out; setCamera(R.cam[f]);
+  for (const E of R.h3o) { const hd = E.hd; if (!hd.from_interact) continue; const s0 = tweened0(hd.who, f); if (!R.cards[hd.who] || !s0.visible || (s0.place && s0.place !== R.cam[f].place)) continue;
+    let P = h3gPose(E, f), state = P ? 'held' : 'none'; if (!P) { const RP = h3RestAt(E, f); if (RP) { P = { ...RP, fists: h3Contact(E, f) }; state = 'rest'; } } if (!P) continue;
+    const M = P.obj, W = v => P.origin.clone().add(v.clone().multiplyScalar(P.s).applyQuaternion(P.q)), box = M.bb.clone().applyMatrix4(new THREE.Matrix4().compose(P.origin, P.q, h3V(P.s, P.s, P.s)));
+    const st = tweened(hd.who, f), CF = h3Frame(hd.who, f, st), grip = W(M.A), tk = hd.tip_keys ? tipAt(E.tk ||= hd.tip_keys.map(k => [fr(k[0]), k[1], k[2], k[3]]), f) : null;
+    let rw = 0; for (const r of hd.reach ? h3Reach(E) : []) if (!r.at || r.at === 'rest') rw = Math.max(rw, reachW(r, f));
+    out.push({ f, who: hd.who, obj: hd.obj, preset: hd.preset, kind: hd.grip, style: hd.style, hand: P.hand || hd.hand || null, state, reach_w: +rw.toFixed(3), mass: hd.mass, size: hd.size || null,
+      box: [h3P(box.min), h3P(box.max)].map(p => p), long: +Math.max(...M.bb.getSize(h3V(0, 0, 0)).toArray()).toFixed(4) * E.s, scale_drawn: +P.s.toFixed(4), scale: E.s,
+      grip: h3P(grip), tip: M.tip ? h3P(hd.aim === false && M.o.tip2 ? [W(M.tip), W(M.o.tip2)].sort((u, v) => u.y - v.y)[0] : W(M.tip)) : null,   /* aim false: the face that points down */ tip_target: tk && tk.hit ? tk.at : null, shaft: h3P(h3V(0, 1, 0).applyQuaternion(P.q).add(h3V(0, 0, 0))), q: P.q.toArray().map(v => +v.toFixed(5)),
+      height: R.cards[hd.who].entry.height || 1.7, off_plane: +grip.clone().sub(CF.p).dot(h3V(CF.n.x, 0, CF.n.z).normalize()).toFixed(4),   /* level distance: the card leans to the lens, the body stands upright */ view: (h3Hands(hd.who, st) || {}).view || null,
+      fists: (P.fists || []).map(x => ({ hand: x.hand, at: h3P(x.p), r: +x.r.toFixed(4), gap: x.gap })) }); }
+  return out;
+};
+window.cardState = (who, f) => tweened(who, f);   // the state a card is drawn from on frame f (debug and checks)
+window.interactEvents = () => (R.film._iev || []).map(e => ({ ...e, f: fr(e.f) }));
 window.moveHand = (who, f, i = 1) => { const c = R.cards[who]; if (!c) return null; const st = tweened(who, f), h = moveHands(c.entry, st); if (!h) return null; const p = h.hands[i] || h.hands[0]; return { u: (p[0] - CARD.CX) * c.k, v: (CARD.GY - p[1]) * c.k, ang: h.ang, mirror: h.mirror }; };
 const NOPOP = fc => { const n = /^k:/.test(fc || '') ? fc.slice(2) : null; return !!(n && R.film.faces_ep && R.film.faces_ep[n] && R.film.faces_ep[n].nopop); };   // kit_patch: a blink face (faces_ep nopop) is not a face change: no head pop
 // every face change of a character (frame, the face it came from). Built once, whatever the tween settings: the head bounce, the
@@ -389,6 +470,7 @@ const getJSON = async u => { const r = await fetch(u); if (!r.ok) throw new Erro
 
 window.setup = async (cfg) => {
   const dir = cfg.film.replace(/[^/]*$/, ''), film = await getJSON(cfg.film);
+  if (film.interact) { const ci = compileInteract(film.interact); film.held3d = [...(film.held3d || []).filter(h => !h.from_interact), ...ci.held3d]; film._iev = ci.events; }   // interact.mjs: the steps become held3d entries with rest, reach, tip_keys, open
   const [camB, perf] = await Promise.all([getJSON(dir + 'out/plan/camera_baked.json'), getJSON(dir + 'out/plan/performance_baked.json')]);
   const words = await getJSON(dir + (film.words || 'voice/words.json')).catch(() => []);
   words.forEach(w => w._k = w.w.replace(/^[ .,?!"';:-]+|[ .,?!"';:-]+$/g, '').toLowerCase());
