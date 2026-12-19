@@ -7,11 +7,20 @@
 //   the feet grounds it where the sun shadow is thin
 // - motion: the animation's root motion moves the card along `dir`, so planted feet stay planted on the floor
 import * as THREE from 'three';
-import { Skeleton, Pose } from '../../rigby2d_core/core/index.js';
+import { Skeleton } from '../../rigby2d_core/core/index.js';
+import { RigbyAdapter } from './rigby_adapter.js';
 import { unzip } from '../../rigby2d_core/editor/zip.js';
 import { CARD_DEPTH, CARD_LAYER } from './atmos.js';
 
 const PX = 900;   // canvas height in pixels for the character's full pose range
+const BLEND = { additive: 'lighter', multiply: 'multiply', screen: 'screen' };
+// canvas transform taking image pixels (u*W, v*H) at three vertices onto three canvas points
+function affine(g, s, d) {
+  const sx1 = s[2] - s[0], sy1 = s[3] - s[1], sx2 = s[4] - s[0], sy2 = s[5] - s[1], dx1 = d[2] - d[0], dy1 = d[3] - d[1], dx2 = d[4] - d[0], dy2 = d[5] - d[1];
+  const den = sx1 * sy2 - sx2 * sy1; if (Math.abs(den) < 1e-9) return false;
+  const a = (dx1 * sy2 - dx2 * sy1) / den, c = (dx2 * sx1 - dx1 * sx2) / den, b = (dy1 * sy2 - dy2 * sy1) / den, dd = (dy2 * sx1 - dy1 * sx2) / den;
+  g.setTransform(a, b, c, dd, d[0] - a * s[0] - c * s[1], d[1] - b * s[0] - dd * s[1]); return true;
+}
 
 export class RigbyCard {
   static async load(url, spec) {
@@ -21,15 +30,14 @@ export class RigbyCard {
     return new RigbyCard(sk, images, spec);
   }
   constructor(sk, images, spec) {
-    this.sk = sk; this.images = images; this.spec = spec; this.pose = new Pose(sk); this.rootIndex = 0;
-    this.clips = (spec.clips || [{ anim: spec.anim || 'idle', at: 0, loop: spec.loop !== false }]).map(c => ({ ...c, a: this.anim(c.anim) }));
+    this.sk = sk; this.images = images; this.spec = spec;
+    this.rig = new RigbyAdapter(sk, images, spec.clips || [{ anim: spec.anim || 'idle', at: 0, loop: spec.loop !== false }]);
+    this.clips = this.rig.clips;
     // bounds of every pose the clips reach, root motion removed, so the canvas never clips a limb
-    const b = [Infinity, Infinity, -Infinity, -Infinity], setup = [Infinity, -Infinity];
-    const grow = (a, t, into) => { this.poseAt(a, t); const rx = this.pose.world[0].tx;
-      for (const q of this.pose.quads(sk)) for (const [x, y] of q.positions) { into[0] = Math.min(into[0], x - rx); into[1] = Math.min(into[1], y); into[2] = Math.max(into[2], x - rx); into[3] = Math.max(into[3], y); } };
-    for (const c of this.clips) for (let i = 0; i <= 24; i++) grow(c.a, c.a.duration * i / 24, b);
-    const s0 = [Infinity, Infinity, -Infinity, -Infinity]; this.pose.reset(sk); this.pose.updateWorld(sk);
-    for (const q of this.pose.quads(sk)) for (const [, y] of q.positions) { s0[1] = Math.min(s0[1], y); s0[3] = Math.max(s0[3], y); }
+    const b = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const c of this.clips) for (let i = 0; i <= 24; i++) { const rx = this.rig.rootX(c.a, c.a.duration * i / 24), q = this.rig.bounds();
+      b[0] = Math.min(b[0], q[0] - rx); b[1] = Math.min(b[1], q[1]); b[2] = Math.max(b[2], q[2] - rx); b[3] = Math.max(b[3], q[3]); }
+    this.rig.setup(); const s0 = this.rig.bounds();
     const pad = 20; this.bounds = [b[0] - pad, Math.min(b[1], 0) - pad, b[2] + pad, b[3] + pad];
     this.mpu = (spec.height || 1.75) / (s0[3] - Math.min(0, s0[1]));   // metres per rig unit: setup pose height = character height
     const bw = this.bounds[2] - this.bounds[0], bh = this.bounds[3] - this.bounds[1]; this.ppu = PX / bh;
@@ -59,31 +67,33 @@ export class RigbyCard {
     this.base = new THREE.Vector3(...(spec.pos || [0, 0, 0])); this.dirV = new THREE.Vector3(Math.cos(THREE.MathUtils.degToRad(spec.dir || 0)), 0, -Math.sin(THREE.MathUtils.degToRad(spec.dir || 0)));
     this.position = this.base.clone(); this.velocity = new THREE.Vector3(); this.height = h; this.group.position.copy(this.base);
   }
-  anim(name) { const a = this.sk.animations.find(x => x.name === name); if (!a) throw new Error(`rig has no animation '${name}': ${this.sk.animations.map(x => x.name).join(', ')}`); return a; }
-  poseAt(a, t) { this.pose.reset(this.sk); this.pose.apply(this.sk, a, t, 1); this.pose.updateWorld(this.sk); }
-  rootX(a, t) { this.poseAt(a, t); return this.pose.world[0].tx; }
-  // clip active at t, its local time, and root-motion distance (rig units) accumulated since t = 0
-  clipAt(t) {
-    let dist = 0, cur = this.clips[0];
-    for (let i = 0; i < this.clips.length; i++) { const c = this.clips[i], next = this.clips[i + 1]; if (t < c.at) break; cur = c;
-      if (next && t >= next.at) dist += this.travel(c, next.at - c.at); }
-    const lt = Math.max(0, t - cur.at); return { c: cur, lt, dist: dist + this.travel(cur, lt) };
+  /** Draw the current pose into the card canvas: regions as one picture each, meshes and clipped pieces per triangle. */
+  draw(rx) {
+    const g = this.ctx, k = this.ppu, ox = -this.bounds[0], oy = this.bounds[3], src = new Array(6), dst = new Array(6);
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    // shortcut: slot tint RGB and dark tint are not drawn (alpha is), when a rig keys colours tint through a second pass
+    this.rig.geometry((img, blend, P, U, T, light) => {
+      const W = img.width, H = img.height, X = (i) => (P[2 * i] - rx + ox) * k, Y = (i) => (oy - P[2 * i + 1]) * k;
+      g.globalAlpha = light[3]; g.globalCompositeOperation = BLEND[blend] || 'source-over';
+      const tri = (i0, i1, i2) => { for (const [n, i] of [[0, i0], [1, i1], [2, i2]]) { src[2 * n] = U[2 * i] * W; src[2 * n + 1] = U[2 * i + 1] * H; dst[2 * n] = X(i); dst[2 * n + 1] = Y(i); } };
+      if (P.length === 8 && T.length === 6 && T.join() === '0,1,2,0,2,3') {   // a whole region: one affine picture, no seam
+        tri(0, 1, 3); g.save(); if (affine(g, src, dst)) g.drawImage(img, 0, 0); g.restore(); return; }
+      for (let t = 0; t < T.length; t += 3) { tri(T[t], T[t + 1], T[t + 2]);
+        // grow the clip triangle by half a pixel from its centre so neighbours meet without a hairline gap
+        const cx = (dst[0] + dst[2] + dst[4]) / 3, cy = (dst[1] + dst[3] + dst[5]) / 3, grow = (x, c, l) => x + (x - c) / Math.max(l, 1e-6) * 0.6;
+        g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.beginPath();
+        for (let v = 0; v < 3; v++) { const l = Math.hypot(dst[2 * v] - cx, dst[2 * v + 1] - cy); g[v ? 'lineTo' : 'moveTo'](grow(dst[2 * v], cx, l), grow(dst[2 * v + 1], cy, l)); }
+        g.closePath(); g.clip(); if (affine(g, src, dst)) g.drawImage(img, 0, 0); g.restore(); }
+    });
+    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; this.tex.needsUpdate = true;
   }
-  travel(c, lt) { const d = c.a.duration, per = this.rootX(c.a, d) - this.rootX(c.a, 0);
-    if (!c.loop) return this.rootX(c.a, Math.min(lt, d)) - this.rootX(c.a, 0);
-    return Math.floor(lt / d) * per + this.rootX(c.a, lt % d) - this.rootX(c.a, 0); }
   // pose at t, draw, place in the world, face the camera
   update(t, dt, camera, sunDir) {
     const sh = this.spec.show; this.group.visible = !sh || (t >= sh[0] && t < sh[1]); if (!this.group.visible) return;   // show: [from, to] seconds
-    const { c, lt, dist } = this.clipAt(t), at = c.loop ? lt % c.a.duration : Math.min(lt, c.a.duration);
+    const { dist, rootX } = this.rig.sample(t); this.lastSample = t;
     const prev = this.position.clone(); this.position.copy(this.base).addScaledVector(this.dirV, dist * this.mpu); if (this.ground) this.position.y = this.ground(this.position.x, this.position.z);   // on terrain the feet follow the ground (env/terrain.js heightAt)
     this.velocity.copy(this.position).sub(prev).divideScalar(Math.max(dt, 1e-6)); if (this.velocity.length() > 8) this.velocity.set(0, 0, 0); /* a jump (seek, clip change) is not motion */ this.group.position.copy(this.position);
-    this.poseAt(c.a, at); const rx = this.pose.world[0].tx, g = this.ctx, k = this.ppu, ox = -this.bounds[0], oy = this.bounds[3];
-    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this.canvas.width, this.canvas.height);
-    for (const q of this.pose.quads(this.sk)) { if (q.kind !== 'region') continue; const img = this.images[q.image]; if (!img) continue; const p = q.positions;
-      const ax = p[1][0] - p[0][0], ay = p[1][1] - p[0][1], bx = p[3][0] - p[0][0], by = p[3][1] - p[0][1];
-      g.setTransform(k * ax / img.width, -k * ay / img.width, k * bx / img.height, -k * by / img.height, (p[0][0] - rx + ox) * k, (oy - p[0][1]) * k); g.drawImage(img, 0, 0); }
-    this.tex.needsUpdate = true;
+    this.draw(rootX);
     // face the camera around Y; mirror when the walk direction points to screen-left
     const toCam = camera.position.clone().sub(this.position); toCam.y = 0; const yaw = Math.atan2(toCam.x, toCam.z);
     const right = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw)), flip = this.dirV.dot(right) < -0.05 ? -1 : 1;
