@@ -90,7 +90,7 @@ export class RigbyCard {
   // pose at t, draw, place in the world, face the camera
   update(t, dt, camera, sunDir) {
     const sh = this.spec.show; this.group.visible = !sh || (t >= sh[0] && t < sh[1]); if (!this.group.visible) return;   // show: [from, to] seconds
-    const { dist, rootX, low } = this.rig.sample(t); this.lastSample = t;
+    const { dist, rootX, low } = this.rig.sample(t); this.time = t;
     this.lift = Math.max(0, -low) * this.mpu;   // a toe roll or a body lying down never goes into the ground; a hop (low > 0) stays in the air
     const prev = this.position.clone(); this.position.copy(this.base).addScaledVector(this.dirV, dist * this.mpu); if (this.ground) this.position.y = this.ground(this.position.x, this.position.z); this.floorY = this.position.y; this.position.y += this.lift;   // on terrain the feet follow the ground (env/terrain.js heightAt)
     this.velocity.copy(this.position).sub(prev).divideScalar(Math.max(dt, 1e-6)); if (this.velocity.length() > 8) this.velocity.set(0, 0, 0); /* a jump (seek, clip change) is not motion */ this.group.position.copy(this.position);
@@ -99,7 +99,7 @@ export class RigbyCard {
     // face the camera around Y; mirror when the walk direction points to screen-left
     const toCam = camera.position.clone().sub(this.position); toCam.y = 0; const yaw = Math.atan2(toCam.x, toCam.z);
     const right = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw)), flip = this.dirV.dot(right) < -0.05 ? -1 : 1;
-    this.card.rotation.set(0, yaw, 0); this.card.scale.x = flip;
+    this.card.rotation.set(0, yaw, 0); this.card.scale.x = flip; this.flip = flip;
     // shadow card faces the sun horizontally so its shadow is the full silhouette
     if (sunDir) { this.caster.rotation.set(0, Math.atan2(sunDir.x, sunDir.z), 0); this.caster.scale.x = flip; }
   }

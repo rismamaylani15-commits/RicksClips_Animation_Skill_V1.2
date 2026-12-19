@@ -6,9 +6,11 @@
 //   follow  track a character: camera = character + offset (default behind-side), aimed at character + look,
 //           spring-smoothed (no snap), leading the move by `lead` seconds of its velocity
 // blend: seconds to travel smoothly from wherever the previous shot left the camera (0 or absent = cut)
+// frame: [character ids] kept whole on screen by pulling the camera back (follow shots keep their character by default; false = off)
 // handheld: amplitude in metres of a slow breathing drift (0 = locked off); from.roll / to.roll: dutch angle (deg); sway: roll drift (deg)
 // whipOut: { dur, dist } push forward fast at the end of the shot; whipIn: { dur, dist } arrive from a fast push (zoom blur on both)
 import * as THREE from 'three';
+import { FramingController } from './framing.js';
 
 export const EASE = {
   linear: t => t, in: t => t * t * t, out: t => 1 - Math.pow(1 - t, 3),
@@ -21,7 +23,7 @@ export class CineCamera {
   // characters: (id) => ({ position: Vector3, velocity: Vector3, height }) or null
   constructor(camera, shots, characters = () => null) {
     this.cam = camera; this.shots = [...shots].sort((a, b) => a.start - b.start); this.chars = characters;
-    this.state = { pos: new THREE.Vector3(), target: new THREE.Vector3(), fov: camera.fov }; this.active = null; this.blendFrom = null; this.inited = false; this.blur = 0;
+    this.state = { pos: new THREE.Vector3(), target: new THREE.Vector3(), fov: camera.fov }; this.active = null; this.blendFrom = null; this.inited = false; this.blur = 0; this.framing = new FramingController();
   }
   duration() { return this.shots.length ? Math.max(...this.shots.map(s => s.end)) : 6; }
   shotAt(t) { let s = this.shots[0]; for (const x of this.shots) if (t >= x.start) s = x; return s; }
@@ -45,6 +47,8 @@ export class CineCamera {
     return out;
   }
   update(t, dt = 1 / 24) {
+    if (this.lastT !== undefined && t < this.lastT) { this.inited = false; this.framing = new FramingController(); }   // time went back (a seek): start the springs fresh, so a frame never depends on what was rendered before
+    this.lastT = t;
     const s = this.shotAt(t); if (!s) return;
     const want = this.desired(s, t);
     if (s !== this.active) {   // new shot: remember where we were so `blend` can carry the move across the join
@@ -59,11 +63,17 @@ export class CineCamera {
     const k = s.type === 'follow' ? 1 - Math.exp(-dt * (s.stiffness || 3.5)) : 1;
     this.state.pos.lerp(want.pos, this.inited ? k : 1); this.state.target.lerp(want.target, this.inited ? k : 1); this.state.fov += (want.fov - this.state.fov) * (this.inited ? k : 1); this.inited = true;
     const hh = s.handheld ?? 0.012, p = this.state.pos.clone().add(new THREE.Vector3(noise1(t * 0.7) * hh, noise1(t * 0.5 + 9) * hh * 0.7, noise1(t * 0.6 + 4) * hh * 0.5));
+    // framing: follow shots (or any shot with `frame: [ids]`; `frame: false` = off) keep every drawn part of those characters inside the safe frame
+    const keep = (s.frame === false ? [] : (s.frame || (s.type === 'follow' && s.follow ? [s.follow] : []))).map(this.chars).filter(c => c && c.rig && c.group.visible);
+    const fr = this.framing.update(t, dt, p, this.state.target, this.state.fov, this.cam.aspect, keep), aim = this.state.target.clone();
+    this.pullBack = fr.back;
+    if (fr.back || fr.shift) { const fw = aim.clone().sub(p).normalize(), side = fw.clone().cross(new THREE.Vector3(0, 1, 0)).normalize();
+      const away = p.clone().sub(aim).setY(0).normalize(); p.addScaledVector(side, fr.shift).addScaledVector(away, fr.back); aim.addScaledVector(side, fr.shift); }
     // whip push: the end of a shot accelerates forward into the next one, the next shot arrives decelerating; blur follows the speed
     const fwd = this.state.target.clone().sub(this.state.pos).normalize(); this.blur = 0;
     if (s.whipOut && t > s.end - s.whipOut.dur) { const k = (t - (s.end - s.whipOut.dur)) / s.whipOut.dur; p.addScaledVector(fwd, s.whipOut.dist * k * k * k); this.blur = k * k; }
     if (s.whipIn && t < s.start + s.whipIn.dur) { const k = (t - s.start) / s.whipIn.dur; p.addScaledVector(fwd, -s.whipIn.dist * Math.pow(1 - k, 3)); this.blur = Math.max(this.blur, (1 - k) * (1 - k)); }
-    this.cam.position.copy(p); this.cam.fov = this.state.fov; this.cam.updateProjectionMatrix(); this.cam.lookAt(this.state.target);
+    this.cam.position.copy(p); this.cam.fov = this.state.fov; this.cam.updateProjectionMatrix(); this.cam.lookAt(aim);
     // roll: a set dutch angle eased from -> to, plus a slow sway (degrees)
     const u = Math.min(1, Math.max(0, (t - s.start) / Math.max(1e-6, s.end - s.start))), r0 = (s.from && s.from.roll) || 0, r1 = (s.to && s.to.roll !== undefined) ? s.to.roll : r0;
     const roll = r0 + (r1 - r0) * EASE.smoother(u) + (s.sway || 0) * noise1(t * 0.45 + 2);
