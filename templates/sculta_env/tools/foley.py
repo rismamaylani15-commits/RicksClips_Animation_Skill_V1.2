@@ -3,7 +3,7 @@
 render.mjs writes <out>.events.json: every foot landing and lift of every Rigby2D character, with its time and place,
 taken from the same frames the picture was drawn from. Each landing gets a footstep (a seeded small change of pitch and
 level per step, so no two are the same and every run is the same), a body fall gets its thud, a seamless ambience bed
-runs under it, and FFmpeg normalises the mix to -16 LUFS and joins it to the video without re-encoding the picture.
+runs under it, and FFmpeg brings the mix to -16 LUFS (measured, one gain, true peak under -1.5 dB) and joins it to the video without re-encoding the picture.
 
   python3 tools/foley.py out/scene.mp4 [--surface lawn|pebbles] [--fall 8.6] [--bed forest_morning] [--out out/final.mp4]
 """
@@ -51,8 +51,11 @@ def main():
     peak = np.abs(mix).max() or 1; mix = mix / peak * 0.8; mix[:int(0.01 * SR)] *= np.linspace(0, 1, int(0.01 * SR)); mix[-int(0.3 * SR):] *= np.linspace(1, 0, int(0.3 * SR))
     wav = tempfile.mktemp(suffix='.wav'); sf.write(wav, mix[:int(dur * SR)], SR)
     out = a.out or os.path.splitext(a.video)[0] + '_sound.mp4'
+    # -16 LUFS: measure, then one gain and a true-peak limiter (one-pass loudnorm lands low on a short clip)
+    meas = subprocess.run(['ffmpeg', '-v', 'info', '-i', wav, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    I = float([l for l in meas.splitlines() if l.strip().startswith('I:')][-1].split()[1]); gain = -16 - I
     subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', a.video, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
-                           '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', out])
+                           '-af', f'volume={gain:.2f}dB,alimiter=limit=0.84:level=false', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', out])
     os.unlink(wav); print(f'{out}: {n} footsteps, {len(a.fall)} falls, {dur:.2f} s')
 
 
