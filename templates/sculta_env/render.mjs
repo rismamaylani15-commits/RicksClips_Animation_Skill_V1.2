@@ -43,11 +43,10 @@ if (only && still === undefined) { const dir = out.replace(/\.[^.]+$/, '') + '_f
   for (let f = 0; f <= last; f++) { if (!want.has(f)) { await page.evaluate(([t, dt]) => window.stepAt(t, dt), [f / fps, 1 / fps]); continue; }
     fr = await page.evaluate(([t, dt]) => window.renderAt(t, dt), [f / fps, 1 / fps]); await canvas.screenshot({ path: path.join(dir, `f_${String(f).padStart(5, '0')}.png`) }); }
   console.log(`rendered ${want.size} frames into ${path.relative(process.cwd(), dir)}`); await browser.close(); server.close(); process.exit(0); }
-if (still !== undefined) {   // warm the follow/spring state up to the still's time, then shoot it
-  for (let t = 0; t < +still; t += 1 / fps) await page.evaluate(([t, dt]) => window.stepAt(t, dt), [t, 1 / fps]);
-  fr = await page.evaluate(([t, dt]) => window.renderAt(t, dt), [+still, 1 / fps]); await canvas.screenshot({ path: out });
+if (still !== undefined) {   // the follow/spring state stepped up to the still's frame, then shot
+  fr = await page.evaluate(([f, fps]) => window.frameAt(f, fps), [Math.round(+still * fps), fps]); await canvas.screenshot({ path: out });   // the still's frame, stepped from frame 0 by whole frames
 } else {
-  await page.evaluate(() => { window.EVENTS = []; });   // the foot events of this render only
+  await page.evaluate(() => { window.EVENTS.length = 0; });   // the foot events of this render only
   const n = Math.round(dur * fps), ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', out]);
   for (let f = 0; f < n; f++) { fr = await page.evaluate(([t, dt]) => window.renderAt(t, dt), [f / fps, 1 / fps]); ff.stdin.write(await canvas.screenshot()); if (f % 24 === 0) process.stdout.write(`\r${f}/${n}`); }
   ff.stdin.end(); await new Promise(r => ff.on('close', r)); process.stdout.write('\r');

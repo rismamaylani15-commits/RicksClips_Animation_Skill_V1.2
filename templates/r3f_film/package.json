@@ -1,0 +1,21 @@
+{
+  "name": "r3f-film",
+  "private": true,
+  "description": "Ricks Clips scenes rendered with React Three Fiber inside Remotion: the sculta_env engine (world, Rigby2D characters, camera, colour match) drawn by an R3F canvas, frame by frame",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "still": "remotion still src/index.ts",
+    "render": "remotion render src/index.ts",
+    "check": "node tests/check.mjs"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.4.0",
+    "@remotion/cli": "4.0.550",
+    "@remotion/three": "4.0.550",
+    "fastnoise-lite": "^1.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.550",
+    "three": "0.187.0"
+  }
+}
