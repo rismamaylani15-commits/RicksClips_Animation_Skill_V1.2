@@ -23,11 +23,20 @@ float vnoise(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
   return mix(mix(mix(h31(i), h31(i+vec3(1,0,0)), f.x), mix(h31(i+vec3(0,1,0)), h31(i+vec3(1,1,0)), f.x), f.y),
              mix(mix(h31(i+vec3(0,0,1)), h31(i+vec3(1,0,1)), f.x), mix(h31(i+vec3(0,1,1)), h31(i+vec3(1,1,1)), f.x), f.y), f.z); }`;
 
+// default (CB 2026-12-19 "Gunakan ... sebagai default"): a drawn set picked by name wears its Material Maker set's maps when they are
+// built (tools/material_maker.mjs), at the drawn set's albedo and normal strength so surfaces stay calm; mm: false keeps the drawn sets.
+// Not wood (its Material Maker grain reads as marble blobs at oak scale) and not plaster (lumpy walls): the drawn sets stay for those.
+const MM_FOR = { brick: 'mm_wall_brick', wood_floor: 'mm_planks', dirt: 'mm_earth', asphalt: 'mm_asphalt', marble: 'mm_marble',
+  grass: 'mm_grass_plain', concrete: 'mm_concrete', metal_brushed: 'mm_steel', fabric: 'mm_fabric' };
+export const withMaterialMaker = (sets) => { const out = { ...sets };
+  for (const [d, mm] of Object.entries(MM_FOR)) if (sets[d] && sets[mm]) out[d] = { ...sets[mm], dir: mm, albedoStrength: sets[d].albedoStrength, normalStrength: sets[d].normalStrength };
+  return out; };
+
 export class MaterialLibrary {
-  constructor(base, sets, renderer) { this.base = base; this.sets = sets; this.loader = new THREE.TextureLoader(); this.tex = new Map(); this.aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy()); this.made = new Map(); }
+  constructor(base, sets, renderer, mm = true) { this.base = base; this.sets = mm ? withMaterialMaker(sets) : sets; this.loader = new THREE.TextureLoader(); this.tex = new Map(); this.aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy()); this.made = new Map(); }
   texture(set, map) {
     const k = set + '/' + map; if (this.tex.has(k)) return this.tex.get(k);
-    const t = this.loader.load(`${this.base}textures/${set}/${map}.jpg`); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = this.aniso;
+    const t = this.loader.load(`${this.base}textures/${this.sets[set]?.dir || set}/${map}.jpg`); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = this.aniso;
     t.colorSpace = map === 'albedo' ? THREE.SRGBColorSpace : THREE.NoColorSpace; this.tex.set(k, t); return t;
   }
   // returns the material to use for a GLB part (cached per source material and set, so copies share programs)

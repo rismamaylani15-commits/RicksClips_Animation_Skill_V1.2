@@ -22,6 +22,7 @@ import { MaterialLibrary, SHARED } from './materials.js';
 import { SkyDome, makeEnvironment, sunDirection } from './sky.js';
 import { DepthPrepass, AtmosShader, CardsPass, CARD_LAYER } from './atmos.js';
 import { makeDust, makePlume, makeBills, flicker } from './effects.js';
+const HDRI_BY_PRESET = { morning: 'spruit_sunrise', day: 'quarry', overcast: 'pedestrian_overpass', dusk: 'venice_sunset', night: 'moonless_golf', interior: 'monochrome_studio' };
 export { sunDirection };
 
 export const INSTANCE_MIN = 3;
@@ -58,7 +59,7 @@ export class World {
   }
   async build(doc, catalog) {
     this.doc = doc; this.catalog = catalog; const t0 = performance.now(); const look = doc.look;
-    const sets = await (await fetch(this.assetBase + 'textures/sets.json')).json(); this.mats = new MaterialLibrary(this.assetBase, sets, this.renderer);
+    const sets = await (await fetch(this.assetBase + 'textures/sets.json')).json(); this.mats = new MaterialLibrary(this.assetBase, sets, this.renderer, look.mm !== false);
     const groups = new Map(); for (const o of doc.objects) { if (!groups.has(o.asset)) groups.set(o.asset, []); groups.get(o.asset).push(o); }
     await Promise.all([...groups.keys()].flatMap(a => [this.loadAsset(catalog.assets[a].file), catalog.assets[a].lod1 && this.loadAsset(catalog.assets[a].lod1)].filter(Boolean)));
     let instanced = 0, lods = 0; const root = new THREE.Group(); root.name = 'set'; this.scene.add(root); this.root = root; const spots = [];
@@ -110,6 +111,9 @@ export class World {
       if (l) { l.userData.flicker = e.seed ?? 1; l.userData.base = l.intensity; } }
   }
   async setupLook(look, spots) {
+    // default HDRI by preset (CB 2026-12-19); hdri: false keeps the drawn sky, toon has none; missing files are skipped with a console line
+    if (look.hdri === undefined && HDRI_BY_PRESET[look.preset]) { const all = await (await fetch(this.assetBase + 'hdri/hdri.json')).json().catch(() => ({}));
+      if (all[HDRI_BY_PRESET[look.preset]]) look = { ...look, hdri: HDRI_BY_PRESET[look.preset] }; else console.log('default hdri skipped: run node tools/hdri.mjs'); }
     if (look.hdri && !/[/.]/.test(look.hdri)) {   // a name from assets/hdri/hdri.json (tools/hdri.mjs, Poly Haven CC0): its file, and its sun for the light and shadows
       const meta = (await (await fetch(this.assetBase + 'hdri/hdri.json')).json())[look.hdri]; if (!meta) throw new Error(`unknown hdri '${look.hdri}' (node tools/hdri.mjs)`);
       look = { ...look, hdri: this.assetBase + 'hdri/' + meta.file }; if (meta.sun && look.hdri_sun !== false) look.sun = { ...look.sun, ...meta.sun }; this.doc.look = look; }
