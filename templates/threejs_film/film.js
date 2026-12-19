@@ -177,7 +177,7 @@ function held3dPose(hd, f) {
   return { ob, grip, origin, flame, qt, n0, ey, thumb, rf: rf * lam, tiltLocal, lam };
 }
 async function held3dUpdate(f, t, pl) {
-  if (R.h3o) h3gUpdate(f, t, pl);   // kit 2026-11-13: entries with "grip" (generic path, below)
+  if (R.h3o || R.hat) h3gUpdate(f, t, pl);   // kit 2026-11-13: entries with "grip" (generic path, below)
   for (const hd of R.film.held3d || []) { if (hd.grip) continue;
     const key = hd.who + ':' + hd.obj; let o = (R.h3 ||= {})[key];
     if (!o) { const mod = await import(R.dir + (hd.module || 'sets/props_fireworks.js')); o = R.h3[key] = mod[hd.builder || 'buildLighter'](THREE, { inHand: true });   /* kit 2026-11-13: hd.builder names the set module's builder (default buildLighter); it must return { group, lid, flame, setLid, setFlame } */ o.group.traverse(m => { if (m.isMesh) m.castShadow = false; }); }
@@ -321,7 +321,7 @@ function h3State(who, f, st) {   // the drawn state of a card that holds a gener
         else if (r.at === 'face') { const sg = Math.sign(H.px[hand][0] - CARD.CX) || (hand === 'R' ? -1 : 1), m = CF.c.m; px = [CARD.CX + sg * m.headPx * .8, m.hy + m.headPx * .45]; }
         else { const P = h3RestAt(E, r.at === 'rest' ? f : r.f); if (!P) continue; px = CF.toCard(h3AnchorW(P, hand, E)); }
         const nat = (out.hat && out.hat[hand]) || H.px[hand]; if (out === st) out = { ...st }; out.hat = { ...(out.hat || {}), [hand]: [Math.round((nat[0] + (px[0] - nat[0]) * w) * 2) / 2, Math.round((nat[1] + (px[1] - nat[1]) * w) * 2) / 2] }; } } }
-  for (const h of R.hat || []) { if (h.who !== who || f < fr(h.f0) || f > fr(h.f1 ?? h.f0) || /^m:/.test(st.pose || '')) continue; const CF = h3Frame(who, f, st), q = CF.toCard(B2T(h.at)); if (out === st) out = { ...st }; out.hat = { ...(out.hat || {}), [h.hand]: [Math.round(q[0] * 2) / 2, Math.round(q[1] * 2) / 2] }; }   // hand_at with "hand": "R" | "L" on a PLAIN pose
+  for (const h of R.hat || []) { const w = h.who === who && !/^m:/.test(st.pose || '') ? reachW({ f: fr(h.f0), f1: fr(h.f1 ?? h.f0), in: h.in || 0, out: h.out || 0 }, f) : 0; if (w <= 0) continue; const H = h3Hands(who, st), CF = h3Frame(who, f, st), q = CF.toCard(B2T(h.at)), nat = (out.hat && out.hat[h.hand]) || (H ? H.px[h.hand] : q); if (out === st) out = { ...st }; out.hat = { ...(out.hat || {}), [h.hand]: [Math.round((nat[0] + (q[0] - nat[0]) * w) * 2) / 2, Math.round((nat[1] + (q[1] - nat[1]) * w) * 2) / 2] }; }   // hand_at with "hand": "R" | "L" on a PLAIN pose; "in" / "out" frames ease the hand there and back
   return out;
 }
 const h3Ang = (hd, f, gdir) => { const K = H3_KIND[hd.grip] || H3_KIND.pole; let a = h3Num(hd.angle, f) ?? K.angle; if (gdir < 0 && !K.fixed) a = 180 - a; return a; };   // the screen angle of the long axis, mirrored to the hand's side
@@ -406,6 +406,8 @@ function h3Contact(E, f) {   // the prop at rest with hands ON it (push, or the 
     for (const hand of r.hands) { const p = hw || h3AnchorW(P, hand, E), hp = CF.W(H.px[hand]); out.push({ who: hd.who, hand, p, shaft: h3V(0, 1, 0).applyQuaternion(P.q), wrap: (H3_KIND[hd.grip] || {}).wrap, CF, r: H.r * CF.k * (hd.fist ?? 1), sh: H.sh ? CF.W(H.sh[hand]) : null, far: !!H.far[hand], armEnd: hp, gap: +hp.distanceTo(CF.W(CF.toCard(p))).toFixed(4) }); } }
   return out;
 }
+// level distance (m) of a held point from the body: the body stands upright on the card's feet, the card leans to the lens; anywhere between the upright line and the card plane at that height is ON the body (0), else the nearer of the two
+const h3Off = (g, CF) => { const nL = h3V(CF.n.x, 0, CF.n.z).normalize(), d = g.clone().sub(CF.p), a = d.dot(nL), b = d.dot(CF.n) / Math.max(.2, CF.n.dot(nL)); return +(a * b <= 0 ? 0 : Math.abs(a) < Math.abs(b) ? a : b).toFixed(4); };
 function h3gUpdate(f, t, pl) {
   for (const E of R.h3o || []) {
     let P = h3gPose(E, f); for (const M of [E.main, E.flip]) if (M) M.g.visible = !!P && P.obj === M; let n = 0;
@@ -420,6 +422,10 @@ function h3gUpdate(f, t, pl) {
         F.ink.color.set('#2a1a1f').multiply(new THREE.Color(pl.L.tint)); F.ink.fog = F.crm.fog = pl.L.card_fog ?? true; } }
     for (let i = n; i < E.fists.length; i++) E.fists[i].g.visible = false;
   }
+  for (const [i, h] of (R.hat || []).entries()) { if (!h.fist) continue; const F = (R.hatF ||= [])[i] ||= h3Fist(h.fist); if (F.g.parent !== pl.scene) pl.scene.add(F.g);   // hand_at "fist": "<style>": the 3D ink fist ON the thing it holds down (a card's own fist would hide behind what stands in front of the card)
+    const st = tweened(h.who, f), w = reachW({ f: fr(h.f0), f1: fr(h.f1 ?? h.f0), in: h.in || 0, out: h.out || 0 }, f), H = w >= .98 && st.visible && [undefined, R.cam[f].place].includes(st.place) ? h3Hands(h.who, st) : null; F.g.visible = !!H; if (!H) continue;
+    const CF = h3Frame(h.who, f, st); F.g.position.copy(B2T(h.at)); F.g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(CF.ex, CF.ey, CF.n)); F.g.scale.setScalar(H.r * CF.k * (h.fist_scale ?? 1)); F.spin.rotation.z = 0;
+    F.ink.color.set('#2a1a1f').multiply(new THREE.Color(pl.L.tint)); F.ink.fog = F.crm.fog = pl.L.card_fog ?? true; }
 }
 window.held3dAll = f => {   // every generic held prop on frame f in plan metres: grip, tip, every anchor the builder gave, the fists and how far each arm end is from its fist (gap, m)
   f = Math.max(0, Math.min(R.end - 1, f)); const out = []; if (R.h3o && R.h3o.length) setCamera(R.cam[f]);
@@ -441,7 +447,7 @@ window.interactAll = f => {
     out.push({ f, who: hd.who, obj: hd.obj, preset: hd.preset, kind: hd.grip, style: hd.style, hand: P.hand || hd.hand || null, state, reach_w: +rw.toFixed(3), mass: hd.mass, size: hd.size || null,
       box: [h3P(box.min), h3P(box.max)].map(p => p), long: +Math.max(...M.bb.getSize(h3V(0, 0, 0)).toArray()).toFixed(4) * E.s, scale_drawn: +P.s.toFixed(4), scale: E.s,
       grip: h3P(grip), tip: M.tip ? h3P(hd.aim === false && M.o.tip2 ? [W(M.tip), W(M.o.tip2)].sort((u, v) => u.y - v.y)[0] : W(M.tip)) : null,   /* aim false: the face that points down */ tip_target: tk && tk.hit ? tk.at : null, shaft: h3P(h3V(0, 1, 0).applyQuaternion(P.q).add(h3V(0, 0, 0))), q: P.q.toArray().map(v => +v.toFixed(5)),
-      height: R.cards[hd.who].entry.height || 1.7, off_plane: +grip.clone().sub(CF.p).dot(h3V(CF.n.x, 0, CF.n.z).normalize()).toFixed(4),   /* level distance: the card leans to the lens, the body stands upright */ view: (h3Hands(hd.who, st) || {}).view || null,
+      height: R.cards[hd.who].entry.height || 1.7, off_plane: h3Off(grip, CF), view: (h3Hands(hd.who, st) || {}).view || null,
       fists: (P.fists || []).map(x => ({ hand: x.hand, at: h3P(x.p), r: +x.r.toFixed(4), gap: x.gap })) }); }
   return out;
 };

@@ -3,11 +3,11 @@
 const M = (THREE, c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: o.r ?? .5, metalness: o.m ?? 0 });
 const V = (THREE, x, y, z) => new THREE.Vector3(x, y, z);
 const done = (g, o) => { g.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); return { group: g, ...o }; };
-export function buildHammer(THREE) {   // claw-less carpenter's hammer: wood handle, steel head with a striking face on both ends (tip, tip2)
-  const g = new THREE.Group(), h = new THREE.Mesh(new THREE.CylinderGeometry(.017, .019, .3, 12), M(THREE, '#9a6a3c', { r: .7 })); h.position.y = .15; g.add(h);
-  const hd = new THREE.Mesh(new THREE.BoxGeometry(.15, .05, .05), M(THREE, '#80868e', { r: .3, m: .8 })); hd.position.y = .3; g.add(hd);
-  for (const s of [-1, 1]) { const f = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .012, 14), M(THREE, '#b7bcc4', { r: .2, m: .9 })); f.rotation.z = Math.PI / 2; f.position.set(s * .078, .3, 0); g.add(f); }
-  return done(g, { grip: V(THREE, 0, .07, 0), tip: V(THREE, .084, .3, 0), tip2: V(THREE, -.084, .3, 0) }); }
+export function buildHammer(THREE) {   // claw-less carpenter's hammer, 39 cm (chunky enough to read at 9:16): wood handle, steel head with a striking face on both ends (tip, tip2)
+  const g = new THREE.Group(), h = new THREE.Mesh(new THREE.CylinderGeometry(.02, .023, .36, 12), M(THREE, '#9a6a3c', { r: .7 })); h.position.y = .18; g.add(h);
+  const hd = new THREE.Mesh(new THREE.BoxGeometry(.18, .06, .06), M(THREE, '#80868e', { r: .3, m: .8 })); hd.position.y = .36; g.add(hd);
+  for (const s of [-1, 1]) { const f = new THREE.Mesh(new THREE.CylinderGeometry(.036, .036, .014, 14), M(THREE, '#b7bcc4', { r: .2, m: .9 })); f.rotation.z = Math.PI / 2; f.position.set(s * .094, .36, 0); g.add(f); }
+  return done(g, { grip: V(THREE, 0, .08, 0), tip: V(THREE, .101, .36, 0), tip2: V(THREE, -.101, .36, 0) }); }
 export function buildMug(THREE) {   // a tin mug with a side handle (grip kind "handle")
   const g = new THREE.Group(), b = new THREE.Mesh(new THREE.CylinderGeometry(.045, .042, .1, 20), M(THREE, '#3f6fa8', { r: .35 })); b.position.y = .05; g.add(b);
   const hd = new THREE.Mesh(new THREE.TorusGeometry(.028, .008, 8, 16, Math.PI), M(THREE, '#3f6fa8', { r: .35 })); hd.rotation.z = -Math.PI / 2; hd.position.set(.045, .05, 0); g.add(hd);
@@ -17,14 +17,16 @@ export function buildApple(THREE) {   // held from below, cupped (style sphere)
   const st = new THREE.Mesh(new THREE.CylinderGeometry(.003, .003, .022, 6), M(THREE, '#4a3020')); st.position.y = .095; g.add(st);
   const lf = new THREE.Mesh(new THREE.SphereGeometry(.012, 8, 6), M(THREE, '#3c8a3a')); lf.scale.set(1.6, .3, .8); lf.position.set(.014, .1, 0); g.add(lf);
   return done(g, { grip: V(THREE, 0, .005, 0), tip: V(THREE, 0, .1, 0) }); }
-export function buildPen(THREE) {   // a fountain pen, nib at +Y (style pinch)
-  const g = new THREE.Group(), b = new THREE.Mesh(new THREE.CylinderGeometry(.007, .007, .13, 10), M(THREE, '#1e2a44', { r: .3 })); g.add(b);
-  const n = new THREE.Mesh(new THREE.ConeGeometry(.007, .025, 10), M(THREE, '#d9b44a', { r: .2, m: .9 })); n.position.y = .077; g.add(n);
-  return done(g, { grip: V(THREE, 0, .035, 0), tip: V(THREE, 0, .09, 0) }); }
-export function buildKnife(THREE) {   // chef's knife; a cross of two blades reads as a blade from any side of the flat card
-  const g = new THREE.Group(), h = new THREE.Mesh(new THREE.BoxGeometry(.035, .12, .035), M(THREE, '#3a2416', { r: .7 })); h.position.y = -.02; g.add(h);
-  for (const r of [0, Math.PI / 2]) { const b = new THREE.Mesh(new THREE.BoxGeometry(.06, .24, .012), M(THREE, '#8a949c', { r: .2, m: .7 })); b.position.y = .16; b.rotation.y = r; g.add(b); }
-  return done(g, { grip: V(THREE, 0, -.02, 0), tip: V(THREE, 0, .28, 0) }); }
+export function buildPen(THREE) {   // a fountain pen, 18 cm and thick enough to read at 9:16, nib at +Y (style pinch)
+  const g = new THREE.Group(), b = new THREE.Mesh(new THREE.CylinderGeometry(.011, .009, .15, 12), M(THREE, '#1e3a8a', { r: .3 })); g.add(b);
+  const r = new THREE.Mesh(new THREE.CylinderGeometry(.0115, .0115, .012, 12), M(THREE, '#d9b44a', { r: .2, m: .9 })); r.position.y = -.035; g.add(r);
+  const n = new THREE.Mesh(new THREE.ConeGeometry(.009, .03, 10), M(THREE, '#d9b44a', { r: .2, m: .9 })); n.position.y = .09; g.add(n);
+  return done(g, { grip: V(THREE, 0, .04, 0), tip: V(THREE, 0, .105, 0) }); }
+export function buildKnife(THREE) {   // chef's knife, 38 cm; a cross of two blades reads as a blade from any side of the flat card. tip / tip2: the middle of the edge (held level, aim false, the one facing down lands)
+  const g = new THREE.Group(), h = new THREE.Mesh(new THREE.BoxGeometry(.04, .13, .04), M(THREE, '#3a2416', { r: .7 })); h.position.y = -.02; g.add(h);
+  const bo = new THREE.Mesh(new THREE.BoxGeometry(.05, .015, .05), M(THREE, '#c0c6cc', { r: .2, m: .9 })); bo.position.y = .05; g.add(bo);
+  for (const r of [0, Math.PI / 2]) { const b = new THREE.Mesh(new THREE.BoxGeometry(.075, .26, .012), M(THREE, '#9aa4ac', { r: .15, m: .8 })); b.position.y = .17; b.rotation.y = r; g.add(b); }
+  return done(g, { grip: V(THREE, 0, -.02, 0), tip: V(THREE, .0375, .17, 0), tip2: V(THREE, -.0375, .17, 0) }); }
 export function buildBox(THREE) {   // a wooden keepsake box with a hinged lid (hinge at the back top edge), held by its two ends (style flat)
   const g = new THREE.Group(), w = M(THREE, '#8a5a32', { r: .6 }), b = new THREE.Mesh(new THREE.BoxGeometry(.3, .14, .2), w); b.position.y = .07; g.add(b);
   const hinge = new THREE.Group(); hinge.position.set(0, .14, -.1); g.add(hinge);

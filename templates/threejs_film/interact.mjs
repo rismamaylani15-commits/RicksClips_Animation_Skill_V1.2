@@ -13,6 +13,8 @@
 //   put     { f, to, n, lift, yaw }                                                    the hand brings it down, lets go on f, goes back
 //   strike  { f: first hit, on, n: hits, every }   hammer, mallet, axe: wind up (eased out), hit (eased in), hold 2 f in contact, recoil
 //   cut     { f, on, along: [dx, dy, dz] m, n: strokes, every }                         saw / knife strokes along a line, the edge kept ON it
+//   write   { f, on: line start, along: line vector m, n: letters, every: f per letter, h: letter height m, words: [letters per word] }   pen: cursive, lifted between words
+//   chop    { f: first chop, on, along: [dx, dy, dz] m (slice to slice), n, every, h }  knife: up, a fast drop onto the next slice line; "cut" events carry i (slice number)
 //   inspect { f, n: frames, turns }                                                    brought up in front of the face and turned round
 //   open    { f, n, deg }  / close { f, n }   a hinge the builder returns as "hinge" (lid, cover, door); at rest the hand rides its "handle_obj" (an Object3D in the lid)
 //   push    { f, f1, to }  (pull is the same with the path the other way)              the thing stays on the floor, both hands on it
@@ -20,10 +22,10 @@
 // the scale check uses, and how it lies at rest. Any key of the entry overrides the preset.
 export const STYLES = ['power', 'cyl', 'sphere', 'pinch', 'flat', 'hook'];   // the 3D ink fist: closed round a handle, round a bottle, cupped round a ball, finger and thumb, palm flat on a face, fingers hooked
 export const PRESETS = {
-  hammer: { grip: 'pole', style: 'power', mass: .6, size: [.22, .45], lay: 'side', angle: -60, aim: false },   // aim false: the head's face (anchors tip / tip2) lands, not the end of the handle
+  hammer: { grip: 'pole', style: 'power', mass: .6, size: [.22, .5], lay: 'side', angle: -60, aim: false, wind_h: .34 },   // aim false: the head's face (anchors tip / tip2) lands, not the end of the handle
   mallet: { grip: 'pole', style: 'power', mass: 1.2, size: [.3, .6], lay: 'side', angle: -60, aim: false },
   axe: { grip: 'pole', style: 'power', mass: 1.6, size: [.4, .9], lay: 'side', angle: -60, aim: false },
-  knife: { grip: 'point', style: 'power', mass: .15, size: [.18, .36], lay: 'side' },
+  knife: { grip: 'point', style: 'power', mass: .15, size: [.18, .45], lay: 'side', aim: false, angle: -12 },   // aim false: the blade stays level (angle keys), its tip / edge anchor lands on the board
   saw: { grip: 'point', style: 'power', mass: .7, size: [.4, .7], lay: 'side' },
   screwdriver: { grip: 'point', style: 'cyl', mass: .1, size: [.15, .3], lay: 'side' },
   cup: { grip: 'handle', style: 'cyl', mass: .3, size: [.07, .14], lay: 'up' },
@@ -66,23 +68,37 @@ export function compileInteract(list) {
       else if (s.do === 'put') { if (hold0 === null) throw new Error(`interact ${it.obj}: put at ${JSON.stringify(f)} while not held`);
         if (typeof f === 'number' && f - (n ?? 12) < busy) throw new Error(`interact ${it.obj}: put at ${f} starts its reach at ${f - (n ?? 12)}, but the tool works until ${busy}: put it later or shorten the strokes`);
         H.holds.push([hold0, add(f, -1)]); hold0 = null; if (carry) { carry.f1 = add(f, -(n ?? 12)); carry.out = n ?? 12; carry = null; } here = s.to; rest0 = f; H.reach.push({ f, in: n ?? 12, out: s.lift ?? 10, hands }); if (s.yaw != null) yaw0 = s.yaw; ev('set_down', f, s.to); ev('release', f, s.to); }
-      else if (s.do === 'strike') { const N = n ?? 1, ev0 = s.every ?? Math.round(14 + 6 * Math.min(2, m)), h = Math.min(.38, .16 + .12 * m), rb = +(Math.max(.025, .06 - .015 * m)).toFixed(3);
+      else if (s.do === 'strike') { const N = n ?? 1, ev0 = s.every ?? Math.round(14 + 6 * Math.min(2, m)), h = s.h ?? P.wind_h ?? Math.min(.38, .16 + .12 * m), rb = +(Math.max(.025, .06 - .015 * m)).toFixed(3);
         H.tip_keys.push([add(f, -12), null]); if (P.aim === false) (H.angle_keys ||= []).push([add(f, -12), P.angle ?? -60]);
         for (let i = 0; i < N; i++) { const t = add(f, i * ev0), wind = Math.max(5, Math.round(ev0 * .45));
-          H.tip_keys.push([add(t, -wind), up(s.on, h), 'out'], [t, s.on, 'in', 1], [add(t, 2), s.on, 0, 1], [add(t, 5), up(s.on, rb), 'out']);   // anticipation (slows into the top), strike (speeds into the hit), contact, recoil
-          if (P.aim === false) (H.angle_keys ||= []).push([add(t, -wind), P.wind_angle ?? -105, 'out'], [t, P.hit_angle ?? -8, 'in'], [add(t, 2), P.hit_angle ?? -8], [add(t, 5), (P.hit_angle ?? -8) - 14, 'out']);   // the tool turns with the swing: up and back, then flat at the hit
+          H.tip_keys.push([add(t, -wind), up(s.on, h), 'out'], [add(t, -3), up(s.on, h * 1.08), 0], [t, s.on, 'in', 1], [add(t, 2), s.on, 0, 1], [add(t, 5), up(s.on, rb), 'out']);   // anticipation (slows into the top, hangs there), a 3-frame strike (speeds into the hit), contact, recoil
+          if (P.aim === false) (H.angle_keys ||= []).push([add(t, -wind), P.wind_angle ?? -105, 'out'], [add(t, -3), (P.wind_angle ?? -105) - 8], [t, P.hit_angle ?? -8, 'in'], [add(t, 2), P.hit_angle ?? -8], [add(t, 5), (P.hit_angle ?? -8) - 14, 'out']);   // the tool turns with the swing: cocked up and back, then flat at the hit
           ev('impact', t, s.on, { strength: +(Math.min(1, .4 + .3 * m)).toFixed(2) }); }
         H.tip_keys.push([add(f, (N - 1) * ev0 + 14), null]); lastKey(); if (P.aim === false) H.angle_keys.push([add(f, (N - 1) * ev0 + 14), P.angle ?? -60]); }
       else if (s.do === 'cut') { const N = n ?? 4, e = s.every ?? 10, al = s.along || [.12, 0, 0], a = s.on.map((v, i) => v - al[i] / 2), b = s.on.map((v, i) => v + al[i] / 2);
         H.tip_keys.push([add(f, -10), null], [f, up(a, .04), 'out'], [add(f, 3), a, 0, 1]);
         for (let i = 0; i < N; i++) { const t = add(f, 3 + i * e); H.tip_keys.push([add(t, e), i % 2 ? a : b, 0, 1]); ev('cut', add(t, e >> 1), s.on, { strength: .35 }); }
         H.tip_keys.push([add(f, 3 + N * e + 4), up(i2(N, a, b), .05), 'out'], [add(f, 3 + N * e + 12), null]); lastKey(); }
+      else if (s.do === 'chop') { const N = n ?? 5, e = s.every ?? 9, al = s.along || [-.06, 0, 0], h = s.h ?? .1, dn = Math.min(4, e >> 1);   // knife on a board: straight up, a fast drop onto the next slice line, 2 f on the board; the angle keys hold the blade level (aim false)
+        H.tip_keys.push([add(f, -10), null]); if (P.aim === false) (H.angle_keys ||= []).push([add(f, -10), P.angle ?? -12]);
+        for (let i = 0; i < N; i++) { const t = add(f, i * e), p = mix(s.on, s.on.map((v, k) => v + al[k]), N > 1 ? i / (N - 1) : 0);
+          H.tip_keys.push([add(t, -dn), up(p, h), 'out'], [t, p, 'in', 1], [add(t, 2), p, 0, 1]);
+          if (P.aim === false) H.angle_keys.push([add(t, -dn), P.chop_up ?? -4, 'out'], [t, P.chop_hit ?? -16, 'in'], [add(t, 2), P.chop_hit ?? -16]);
+          ev('cut', t, p, { strength: .5, i }); }
+        H.tip_keys.push([add(f, (N - 1) * e + 8), up(mix(s.on, s.on.map((v, k) => v + al[k]), 1), h), 'out'], [add(f, (N - 1) * e + 16), null]); lastKey(); if (P.aim === false) H.angle_keys.push([add(f, (N - 1) * e + 16), P.angle ?? -12]); }
+      else if (s.do === 'write') { const N = n ?? 9, e = s.every ?? 5, al = s.along || [.12, 0, 0], h = s.h ?? .014, W = s.words || [N], hv = s.up || [0, h, 0], pt = (x, y) => s.on.map((v, k) => +(v + al[k] * x + hv[k] * y).toFixed(4));   // pen on paper: cursive letters along a line, the nib ON the paper; lifted between words; "cut" events (write: 1) per letter
+        H.tip_keys.push([add(f, -10), null], [add(f, -3), up(pt(0, 0), .03), 'out']); let t = f, i = 0, wi = 0, inW = 0;
+        for (; i < N; i++) { const x0 = (i + wi * .6) / (N + (W.length - 1) * .6), dx = 1 / (N + (W.length - 1) * .6);
+          if (inW === 0 && i) { H.tip_keys.push([add(t, 2), up(pt(x0, .3), .012), 'out']); t = add(t, 3); }   // pen up, over to the next word
+          H.tip_keys.push([t, pt(x0, 0), 0, 1], [add(t, e * .3), pt(x0 + dx * .3, 1 - .3 * (i % 3 === 1)), 0, 1], [add(t, e * .6), pt(x0 + dx * .55, .05), 0, 1], [add(t, e), pt(x0 + dx * .95, .45), 0, 1]);
+          ev('cut', add(t, e >> 1), pt(x0 + dx * .5, .3), { strength: .25, write: 1, i }); t = add(t, e); if (++inW >= W[wi]) { inW = 0; wi = Math.min(W.length - 1, wi + 1); } }
+        H.tip_keys.push([add(t, 5), up(pt(1, .4), .03), 'out'], [add(t, 13), null]); lastKey(); }
       else if (s.do === 'inspect') { const N = n ?? 45; H.reach.push({ f: add(f, 10), f1: add(f, N - 10), in: 10, out: 10, hands, at: 'face' });
         (H.yaw = H.yaw && Array.isArray(H.yaw) ? H.yaw : []).push([f, 0], [add(f, N), 360 * (s.turns ?? 1)]); H.angle_keys = [...(H.angle_keys || []), [add(f, 6), P.angle ?? -80], [add(f, 16), s.tilt ?? -35], [add(f, N - 12), s.tilt ?? -35], [add(f, N), P.angle ?? -80]]; }
       else if (s.do === 'open' || s.do === 'close') { const N = n ?? 12, to = s.do === 'open' ? (s.deg ?? 110) : 0; (H.open ||= []).push([f, open], [add(f, N), to]); open = to; if (hold0 === null) H.reach.push({ f, f1: add(f, N), in: s.reach ?? 10, out: 8, hands: [P.hand || 'R'], at: 'handle' }); /* the hand takes the lid's handle (builder handle_obj) and moves with it */ ev(s.do, f, here); if (s.do === 'close') ev('impact', add(f, N), here, { strength: .3 }); }
       else if (s.do === 'push' || s.do === 'pull') { if (!here) throw new Error(`interact ${it.obj}: ${s.do} with no "at"`); restUntil(f); const f1 = s.f1 ?? add(f, 60);
         H.rest.push({ f0: add(f, 1), f1, path: [[f, here], [f1, s.to]], yaw: yaw0 }); H.reach.push({ f, f1, in: n ?? 12, out: s.lift ?? 10, hands, at: 'rest' }); here = s.to; rest0 = add(f1, 1); ev('scrape_start', f, here, { strength: .4 }); ev('scrape_stop', f1, s.to, { strength: .4 }); }
-      else throw new Error(`interact ${it.obj}: unknown step "${s.do}" (grab put strike cut inspect open close push pull)`);
+      else throw new Error(`interact ${it.obj}: unknown step "${s.do}" (grab put strike cut chop write inspect open close push pull)`);
     }
     if (hold0 !== null) H.holds.push([hold0, it.until ?? null]); else restUntil(it.until ?? null);   // from / until: the frames it is in the film at all (cut in and out on camera cuts)
     if (H.angle_keys) { H.angle = H.angle_keys; delete H.angle_keys; }
@@ -130,6 +146,10 @@ if (typeof process !== 'undefined' && process.argv[1] && process.argv[1].endsWit
   const c = r.held3d[1]; assert(c.grip === 'box' && !c.holds.length && c.rest[1].path && c.reach[0].at === 'rest', 'push');
   assert(Math.abs(trail([.01, 0, 0, 0], .6)) > 0 && trail([0, 0], 1) === 0, 'trail');
   let bad = 0; try { compileInteract([{ who: 'a', obj: 'x', preset: 'cup', at: [0, 0, 0], steps: [{ do: 'put', f: 3, to: [0, 0, 0] }] }]); } catch { bad = 1; } assert(bad, 'put before grab throws');
+  { const c = compileInteract([{ who: 'a', obj: 'k', preset: 'knife', at: [0, 0, 0], steps: [{ do: 'grab', f: 10 }, { do: 'chop', f: 40, on: [0, 0, 1], along: [-.06, 0, 0], n: 4, every: 9 }, { do: 'put', f: 100, to: [0, 0, 0] }] }]), k = c.held3d[0], cuts = c.events.filter(e => e.type === 'cut');
+    assert(cuts.length === 4 && cuts[3].f === 67 && Math.abs(cuts[3].at[0] + .06) < 1e-6, 'chop: one cut per slice, last on the far line'); assert(tipAt(k.tip_keys, 40).hit && !tipAt(k.tip_keys, 46).hit && tipAt(k.tip_keys, 46).at[2] > 1.05, 'chop: on the board at the hit, up between'); assert(Array.isArray(k.angle) && k.aim === false, 'chop: blade level by angle keys'); }
+  { const c = compileInteract([{ who: 'a', obj: 'p', preset: 'pen', at: [0, 0, 0], steps: [{ do: 'grab', f: 10 }, { do: 'write', f: 30, on: [0, 0, 1], along: [.1, 0, 0], n: 6, every: 5, words: [3, 3] }, { do: 'put', f: 90, to: [0, 0, 0] }] }]), k = c.held3d[0], w = c.events.filter(e => e.write);
+    assert(w.length === 6, 'write: one event per letter'); assert(tipAt(k.tip_keys, 32).hit && tipAt(k.tip_keys, 32).at[2] === 1, 'write: nib on the paper'); assert(!tipAt(k.tip_keys, 47).hit && tipAt(k.tip_keys, 47).at[2] > 1, 'write: lifted between words'); }
   bad = 0; try { compileInteract([{ who: 'a', obj: 'k', preset: 'knife', at: [0, 0, 0], steps: [{ do: 'grab', f: 10 }, { do: 'cut', f: 30, on: [0, 0, 0], n: 4 }, { do: 'put', f: 70, to: [0, 0, 0] }] }]); } catch { bad = 1; } assert(bad, 'put while still cutting throws');
   console.log('interact.mjs: PASS');
 }
