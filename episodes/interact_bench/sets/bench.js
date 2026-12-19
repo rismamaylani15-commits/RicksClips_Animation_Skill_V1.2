@@ -9,15 +9,15 @@ export function build(THREE, scene, film, ctx) {
   box('nail_block', 'wood', .1, .1, .06, [-1.08, 1.78, TZ], relief('wood', '#c8a070', { seed: 62 })); const nail = [cyl('nail', 'metal', .006, .006, .02, [-1.08, 1.78, TZ + .06], '#9aa0a8'), cyl('nail_head', 'metal', .013, .013, .005, [-1.08, 1.78, TZ + .08], '#b0b6be')], nail0 = nail.map(m => m.position.y);
   box('paper', 'paper', .21, .15, .003, [.82, 1.76, TZ], '#f4f0e4');
   box('board', 'wood', .38, .2, .03, [1.38, 1.76, TZ], relief('wood', '#d8b080', { seed: 63 })); 
-  // the carrot lies ON the board (thick end -x, the holding hand; thin end +x, the knife hand); each knife "cut" event cuts a slice off the thin end (film._iev, interact.mjs chop)
+  // the carrot lies ON the board (thick end +x, the holding hand on the actor's left; thin end -x, the knife hand on his right); each knife "cut" event cuts a slice off the thin end (film._iev, interact.mjs chop)
   const CX0 = 1.32, CX1 = 1.48, CZ = TZ + .03 + .015, cmat = new THREE.MeshStandardMaterial({ color: '#e07a2a', roughness: .55 }), cut = new THREE.MeshStandardMaterial({ color: '#f6a050', roughness: .4 });
-  const carrot = new THREE.Mesh(new THREE.CylinderGeometry(.015, .009, 1, 18), cmat); carrot.rotation.z = Math.PI / 2; carrot.castShadow = carrot.receiveShadow = true; scene.add(carrot);
-  const leaf = new THREE.Mesh(new THREE.ConeGeometry(.012, .05, 8), new THREE.MeshStandardMaterial({ color: '#3f8a34', roughness: .7 })); leaf.rotation.z = Math.PI / 2; leaf.position.copy(ctx.B2T([CX0 - .024, 1.81, CZ])); scene.add(leaf);
+  const carrot = new THREE.Mesh(new THREE.CylinderGeometry(.015, .009, 1, 18), cmat); carrot.rotation.z = -Math.PI / 2; carrot.castShadow = carrot.receiveShadow = true; scene.add(carrot);
+  const leaf = new THREE.Mesh(new THREE.ConeGeometry(.012, .05, 8), new THREE.MeshStandardMaterial({ color: '#3f8a34', roughness: .7 })); leaf.rotation.z = -Math.PI / 2; leaf.position.copy(ctx.B2T([CX1 + .024, 1.81, CZ])); scene.add(leaf);
   const cuts = (film._iev || []).filter(e => e.type === 'cut' && e.obj === 'knife' && typeof e.f === 'number').sort((a, b) => a.f - b.f), hits = (film._iev || []).filter(e => e.type === 'impact' && e.obj === 'hammer' && typeof e.f === 'number');
   const slices = cuts.map((e, i) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, .008, 16), [cmat, cut, cut]); m.rotation.z = Math.PI / 2; m.castShadow = true; scene.add(m); return m; });
-  const update = f => { let n = 0; for (const e of cuts) if (f >= e.f) n++; const x1 = n ? cuts[n - 1].at[0] : CX1;
-    carrot.scale.y = x1 - CX0; carrot.position.copy(ctx.B2T([(CX0 + x1) / 2, 1.81, CZ]));
-    slices.forEach((m, i) => { m.visible = i < n; const xa = i ? cuts[i - 1].at[0] : CX1, xb = cuts[i].at[0]; m.scale.set(1, Math.max(.6, (xa - xb) / .008), 1); m.position.copy(ctx.B2T([(xa + xb) / 2 + .012 + .006 * (n - 1 - i), 1.81 - .004 * (i % 2), TZ + .03 + .012])); m.rotation.y = .25 * ((i % 3) - 1); });
+  const update = f => { let n = 0; for (const e of cuts) if (f >= e.f) n++; const x0 = n ? cuts[n - 1].at[0] : CX0;
+    carrot.scale.y = CX1 - x0; carrot.position.copy(ctx.B2T([(x0 + CX1) / 2, 1.81, CZ]));
+    slices.forEach((m, i) => { m.visible = i < n; const xa = i ? cuts[i - 1].at[0] : CX0, xb = cuts[i].at[0]; m.scale.set(1, Math.max(.6, (xb - xa) / .008), 1); m.position.copy(ctx.B2T([(xa + xb) / 2 - .012 - .006 * (n - 1 - i), 1.81 - .004 * (i % 2), TZ + .03 + .012])); m.rotation.y = .25 * ((i % 3) - 1); });
     let k = 0; for (const e of hits) if (f >= e.f) k++; nail.forEach((m, i) => { m.position.y = nail0[i] - .0065 * Math.min(3, k); }); };   // each hammer blow drives the nail 6.5 mm (three blows: head flush)
   // ink: the pen's planned strokes on the paper (keys with the contact flag at both ends, interact.mjs write), drawn as far as the nib has got on this frame
   const pen = (film.held3d || []).find(h => h.obj === 'pen'), inkM = new THREE.MeshBasicMaterial({ color: '#1a2a5a' }), ink = [];
