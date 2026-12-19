@@ -47,9 +47,11 @@ if (still !== undefined) {   // warm the follow/spring state up to the still's t
   for (let t = 0; t < +still; t += 1 / fps) await page.evaluate(([t, dt]) => window.stepAt(t, dt), [t, 1 / fps]);
   fr = await page.evaluate(([t, dt]) => window.renderAt(t, dt), [+still, 1 / fps]); await canvas.screenshot({ path: out });
 } else {
+  await page.evaluate(() => { window.EVENTS = []; });   // the foot events of this render only
   const n = Math.round(dur * fps), ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', out]);
   for (let f = 0; f < n; f++) { fr = await page.evaluate(([t, dt]) => window.renderAt(t, dt), [f / fps, 1 / fps]); ff.stdin.write(await canvas.screenshot()); if (f % 24 === 0) process.stdout.write(`\r${f}/${n}`); }
   ff.stdin.end(); await new Promise(r => ff.on('close', r)); process.stdout.write('\r');
+  fs.writeFileSync(out.replace(/\.[^.]+$/, '') + '.events.json', JSON.stringify(await page.evaluate(() => window.EVENTS)));   // foot landings and lifts, with time and place: the footstep sounds
 }
 const ms = Math.round((Date.now() - t0) / (still !== undefined ? 1 : Math.max(1, Math.round(dur * fps))));
 console.log(JSON.stringify({ out: path.relative(process.cwd(), out), ...stats, drawCalls: fr.calls, triangles: fr.triangles, msPerFrame: ms }));

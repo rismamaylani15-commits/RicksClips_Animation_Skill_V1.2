@@ -21,7 +21,8 @@ const noise1 = (x) => Math.sin(x * 1.3) * 0.6 + Math.sin(x * 2.9 + 1.7) * 0.3 + 
 
 export class CineCamera {
   // characters: (id) => ({ position: Vector3, velocity: Vector3, height }) or null
-  constructor(camera, shots, characters = () => null) {
+  constructor(camera, shots, characters = () => null, collide = null) {
+    this.collide = collide;   // collide(from, to): metres free from `from` toward `to` before the set (main.js raycasts); the framing pull-back stops there
     this.cam = camera; this.shots = [...shots].sort((a, b) => a.start - b.start); this.chars = characters;
     this.state = { pos: new THREE.Vector3(), target: new THREE.Vector3(), fov: camera.fov }; this.active = null; this.blendFrom = null; this.inited = false; this.blur = 0; this.framing = new FramingController();
   }
@@ -65,15 +66,19 @@ export class CineCamera {
     const hh = s.handheld ?? 0.012, p = this.state.pos.clone().add(new THREE.Vector3(noise1(t * 0.7) * hh, noise1(t * 0.5 + 9) * hh * 0.7, noise1(t * 0.6 + 4) * hh * 0.5));
     // framing: follow shots (or any shot with `frame: [ids]`; `frame: false` = off) keep every drawn part of those characters inside the safe frame
     const keep = (s.frame === false ? [] : (s.frame || (s.type === 'follow' && s.follow ? [s.follow] : []))).map(this.chars).filter(c => c && c.rig && c.group.visible);
-    const fr = this.framing.update(t, dt, p, this.state.target, this.state.fov, this.cam.aspect, keep), aim = this.state.target.clone();
+    const fr = this.framing.update(t, dt, p, this.state.target, this.state.fov, this.cam.aspect, keep, s.end), aim = this.state.target.clone(); let fov = this.state.fov;
     this.pullBack = fr.back;
     if (fr.back || fr.shift) { const fw = aim.clone().sub(p).normalize(), side = fw.clone().cross(new THREE.Vector3(0, 1, 0)).normalize();
-      const away = p.clone().sub(aim).setY(0).normalize(); p.addScaledVector(side, fr.shift).addScaledVector(away, fr.back); aim.addScaledVector(side, fr.shift); }
+      const away = p.clone().sub(aim).setY(0).normalize(); p.addScaledVector(side, fr.shift); aim.addScaledVector(side, fr.shift);
+      // never back into a wall or a tree: stop 0.3 m before the set and widen the lens for the rest of the pull-back
+      let back = fr.back; if (this.collide && back > 0) { const free = Math.max(0, this.collide(p, p.clone().addScaledVector(away, back + 0.3)) - 0.3); if (free < back) {
+        const d0 = p.distanceTo(aim); fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(fov) / 2) * (d0 + back) / (d0 + free))); back = free; } }
+      p.addScaledVector(away, back); }
     // whip push: the end of a shot accelerates forward into the next one, the next shot arrives decelerating; blur follows the speed
     const fwd = this.state.target.clone().sub(this.state.pos).normalize(); this.blur = 0;
     if (s.whipOut && t > s.end - s.whipOut.dur) { const k = (t - (s.end - s.whipOut.dur)) / s.whipOut.dur; p.addScaledVector(fwd, s.whipOut.dist * k * k * k); this.blur = k * k; }
     if (s.whipIn && t < s.start + s.whipIn.dur) { const k = (t - s.start) / s.whipIn.dur; p.addScaledVector(fwd, -s.whipIn.dist * Math.pow(1 - k, 3)); this.blur = Math.max(this.blur, (1 - k) * (1 - k)); }
-    this.cam.position.copy(p); this.cam.fov = this.state.fov; this.cam.updateProjectionMatrix(); this.cam.lookAt(aim);
+    this.cam.position.copy(p); this.cam.fov = fov; this.cam.updateProjectionMatrix(); this.cam.lookAt(aim);
     // roll: a set dutch angle eased from -> to, plus a slow sway (degrees)
     const u = Math.min(1, Math.max(0, (t - s.start) / Math.max(1e-6, s.end - s.start))), r0 = (s.from && s.from.roll) || 0, r1 = (s.to && s.to.roll !== undefined) ? s.to.roll : r0;
     const roll = r0 + (r1 - r0) * EASE.smoother(u) + (s.sway || 0) * noise1(t * 0.45 + 2);

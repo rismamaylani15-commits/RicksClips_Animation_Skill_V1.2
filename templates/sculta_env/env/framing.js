@@ -42,16 +42,17 @@ export class FramingController {
   ease(v, goal, dt, up) { if (!this.inited) return goal; const k = 1 - Math.pow(0.5, dt / (up ? this.rise : this.fall)), cap = this.speed * dt;
     return v + Math.max(-cap, Math.min(cap, (goal - v) * k)); }   // at most `speed` m/s: a dolly, never a jump
   /** cards: RigbyCards to keep whole. Returns { back: metres to pull back horizontally, shift: metres to slide aim and camera sideways }. */
-  update(t, dt, pos, target, fov, aspect, cards) {
+  update(t, dt, pos, target, fov, aspect, cards, until = Infinity) {
     if (!cards.length) { this.back = this.shift = 0; this.held = []; this.inited = false; return { back: 0, shift: 0 }; }
     const f = target.clone().sub(pos).normalize(), r = f.clone().cross(new THREE.Vector3(0, 1, 0)).normalize();
-    const ahead = cards.flatMap(c => characterBox(c, t)), now = cards.flatMap(c => characterBox(c, t, { look: 0, pad: 0 }));
+    const look = Math.max(0, Math.min(this.look, until - t)), ahead = cards.flatMap(c => characterBox(c, t, { look })),   // never past the end of the shot
+      now = cards.flatMap(c => characterBox(c, t, { look: 0, pad: 0 }));
     // aim at the middle of the silhouette (across the frame), not at the root: a wide pose to one side needs less pull-back
     const xs = ahead.map(c => c.clone().sub(target).dot(r)), mid = (Math.min(...xs) + Math.max(...xs)) / 2;
     this.shift = this.ease(this.shift, mid, dt, true);
     const P = pos.clone().addScaledVector(r, this.shift), T = target.clone().addScaledVector(r, this.shift);
     // a need seen ahead is kept until its time has passed, so a pose met once in the look-ahead samples is not forgotten
-    this.held = this.held.filter(h => h[0] >= t); this.held.push([t + this.look, backNeeded(P, T, fov, aspect, ahead, this.safe)]);
+    this.held = this.held.filter(h => h[0] >= t); this.held.push([t + look, backNeeded(P, T, fov, aspect, ahead, this.safe)]);
     const goal = Math.max(...this.held.map(h => h[1])), floor = backNeeded(P, T, fov, aspect, now, 1);
     if (globalThis.FRAMING_DEBUG) globalThis.FRAMING_DEBUG.push([t, goal, floor, this.back]);
     this.back = Math.max(this.ease(this.back, goal, dt, goal > this.back), floor); this.inited = true;   // the floor: this frame's drawn box is never cut
