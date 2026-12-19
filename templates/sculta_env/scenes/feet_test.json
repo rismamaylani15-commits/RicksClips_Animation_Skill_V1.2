@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "name": "feet_test",
+ "look": {
+  "sky": [
+   "#7fb0e6",
+   "#e6eef5"
+  ],
+  "sun": {
+   "elevation": 52,
+   "azimuth": 35,
+   "color": "#fff4e0",
+   "intensity": 3.2
+  },
+  "fog": [
+   "#c9d8e6",
+   0.006
+  ],
+  "exposure": 1,
+  "grade": "neutral",
+  "weather": {
+   "clouds": 0.38
+  },
+  "atmos": {
+   "mist": 0.25,
+   "height": 0.1,
+   "shafts": 0.25,
+   "dof": 0
+  },
+  "preset": "day",
+  "hdri": "spruit_sunrise"
+ },
+ "objects": [],
+ "characters": [
+  {
+   "id": "cowboy",
+   "rig": "../characters/cowboy.rigby",
+   "anim": "idle",
+   "pos": [
+    -4,
+    -2.0311,
+    0
+   ],
+   "dir": 90,
+   "height": 1.75,
+   "loop": true,
+   "clips": [
+    {
+     "anim": "walk",
+     "at": 0,
+     "loop": true
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "shots": [
+   {
+    "start": 0,
+    "end": 6,
+    "type": "follow",
+    "follow": "cowboy",
+    "offset": [
+     1.2,
+     1.3,
+     2.6
+    ],
+    "look": [
+     0,
+     0.5,
+     0
+    ],
+    "lead": 0,
+    "handheld": 0,
+    "fov": 40,
+    "frame": false
+   }
+  ]
+ },
+ "terrain": {
+  "seed": 5,
+  "size": 80,
+  "res": 160,
+  "hills": 9,
+  "mountains": 0,
+  "valley": 2,
+  "layers": {
+   "grass": "mm_grass_plain",
+   "dirt": "mm_earth",
+   "rock": "mm_stone_natural"
+  }
+ },
+ "optimized": true
+}

@@ -33,7 +33,9 @@ export async function runQC({ THREE, world, chars, cine, doc, catalog, W, H, fps
   for (let t = 0; t <= dur + 1e-6; t += step) { window.stepAt(t, step); const c = world.camera.position.clone(); cams.push(c);
     if (c.y < ground(c.x, c.z) + .15) inside.push(`camera under the ground at ${t.toFixed(2)} s`);
     for (const bx of boxes) if (bx.b.containsPoint(c)) { inside.push(`camera inside ${bx.id} at ${t.toFixed(2)} s`); break; }
-    for (const ch of chars) { if (!ch.group.visible) continue; const p = ch.group.position, d = p.y - ground(p.x, p.z); worstFoot = Math.max(worstFoot, Math.abs(d));
+    for (const ch of chars) { if (!ch.group.visible) continue; const p = ch.group.position;
+      const d = ch.footGap !== undefined ? (ch.footSink < -0.005 ? ch.footSink : ch.footGap) : p.y - ground(p.x, p.z); if (d === null) continue;   // the card measures its own feet (env/feet.js); null = in the air
+      worstFoot = Math.max(worstFoot, Math.abs(d));
       if (Math.abs(d) > .05) feet.push(`${ch.spec.id} ${d > 0 ? 'floats' : 'sinks'} ${Math.abs(d).toFixed(2)} m at ${t.toFixed(2)} s`);
       const mid = p.clone(); mid.y += .9; for (const bx of boxes) if (bx.b.containsPoint(mid)) { inside.push(`${ch.spec.id} inside ${bx.id} at ${t.toFixed(2)} s`); break; } } }
   add('feet on the ground', feet.length ? 'FAIL' : 'PASS', feet.length ? [...new Set(feet)].slice(0, 4).join('; ') : chars.length ? `worst ${(worstFoot * 100).toFixed(1)} cm` : 'no characters');

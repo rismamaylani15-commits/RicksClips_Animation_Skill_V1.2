@@ -13,7 +13,8 @@ export class RigbyAdapter {
   }
   anim(name) { const a = this.sk.animations.find(x => x.name === name); if (!a) throw new Error(`rig has no animation '${name}': ${this.sk.animations.map(x => x.name).join(', ')}`); return a; }
   static time(frame, fps) { return frame / fps; }   // the only clock: a frame number, so every render of a frame is the same
-  poseAt(a, t) { this.pose.reset(this.sk); this.pose.apply(this.sk, a, t, 1); this.pose.updateWorld(this.sk); return this.pose; }
+  /** offsets: [[bone, dy], ...] rig units added to those bones' local y after the animation (feet raised by IK onto the ground) */
+  poseAt(a, t, offsets) { this.pose.reset(this.sk); this.pose.apply(this.sk, a, t, 1); if (offsets) for (const [b, dy] of offsets) this.pose.local[b].y += dy; this.pose.updateWorld(this.sk); return this.pose; }
   setup() { this.pose.reset(this.sk); this.pose.updateWorld(this.sk); return this.pose; }
   rootX(a, t) { return this.poseAt(a, t).world[0].tx; }
   local(c, lt) { return c.loop ? lt % c.a.duration : Math.min(lt, c.a.duration); }
@@ -28,7 +29,7 @@ export class RigbyAdapter {
     if (!c.loop) return this.rootX(c.a, Math.min(lt, d)) - x0;
     return Math.floor(lt / d) * (this.rootX(c.a, d) - x0) + this.rootX(c.a, lt % d) - x0; }
   /** Pose the rig at t; returns { c, at (clip time), dist, rootX, box: drawn bounds, low: lowest drawn point (rig units, 0 = floor) }. */
-  sample(t) { const s = this.clipAt(t), at = this.local(s.c, s.lt); this.poseAt(s.c.a, at); const box = this.bounds(); return { ...s, at, rootX: this.pose.world[0].tx, box, low: box[1] }; }
+  sample(t, offsets) { const s = this.clipAt(t), at = this.local(s.c, s.lt); this.poseAt(s.c.a, at, offsets); const box = this.bounds(); return { ...s, at, rootX: this.pose.world[0].tx, box, low: box[1] }; }
   /** emit(image, blend, positions, uvs, triangles, light, dark) for every drawn piece of the current pose, in draw order. */
   geometry(emit) { drawSkeletonGeometry(this.sk, this.pose, this.lookup, emit, { cache: this.cache }); }
   /** [minX, minY, maxX, maxY] of everything drawn in the current pose (rig units, Y up). */

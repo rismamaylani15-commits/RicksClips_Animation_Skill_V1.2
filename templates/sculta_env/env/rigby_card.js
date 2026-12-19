@@ -9,6 +9,7 @@
 import * as THREE from 'three';
 import { Skeleton } from '../../rigby2d_core/core/index.js';
 import { RigbyAdapter } from './rigby_adapter.js';
+import { FootContact, standOnGround } from './feet.js';
 import { unzip } from '../../rigby2d_core/editor/zip.js';
 import { CARD_DEPTH, CARD_LAYER } from './atmos.js';
 
@@ -63,15 +64,24 @@ export class RigbyCard {
     this.card.onBeforeRender = (r, sc, cam) => { this.bodyP.value.copy(this.group.position).setY(this.group.position.y + this.height * 0.5).applyMatrix4(cam.matrixWorldInverse); this.rootDepth.value = -this.bodyP.value.z;
       this.bodyN.value.set(-this.dirV.z, 0, this.dirV.x).transformDirection(cam.matrixWorldInverse); };
     // shadow caster: same picture, faces the sun, writes only into the shadow map
-    this.caster = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
-    this.caster.castShadow = true; this.caster.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: this.tex, alphaTest: 0.5, side: THREE.DoubleSide });
+    // three's shadow pass takes map, alphaTest and side from the mesh's own material (a customDepthMaterial loses its map, and
+    // a one-sided plane facing the sun draws nothing there), so the invisible caster material carries the picture itself
+    this.caster = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: this.tex, alphaTest: 0.5, side: THREE.DoubleSide, colorWrite: false, depthWrite: false }));
+    this.caster.castShadow = true;
     // contact shadow: soft dark ellipse at the feet
     const cg = document.createElement('canvas'); cg.width = cg.height = 128; const c2 = cg.getContext('2d'), gr = c2.createRadialGradient(64, 64, 4, 64, 64, 64);
-    gr.addColorStop(0, 'rgba(0,0,0,0.55)'); gr.addColorStop(0.5, 'rgba(0,0,0,0.25)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); c2.fillStyle = gr; c2.fillRect(0, 0, 128, 128);
+    gr.addColorStop(0, 'rgba(28,20,14,0.35)'); gr.addColorStop(0.5, 'rgba(28,20,14,0.15)'); gr.addColorStop(1, 'rgba(28,20,14,0)');   // a soft warm-dark pool, not a black disc c2.fillStyle = gr; c2.fillRect(0, 0, 128, 128);
     const h = spec.height || 1.75; this.contact = new THREE.Mesh(new THREE.PlaneGeometry(h * 0.55, h * 0.22), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cg), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
     this.contact.rotation.x = -Math.PI / 2; this.contact.position.y = 0.004; this.contact.renderOrder = 1;
-    this.group = new THREE.Group(); this.group.name = spec.id; this.group.add(this.card, this.caster, this.contact);
+    // a small contact shadow under each foot (where the sole meets the floor), on top of the sun shadow of the silhouette
+    const fg = document.createElement('canvas'); fg.width = fg.height = 64; const f2 = fg.getContext('2d'), fr = f2.createRadialGradient(32, 32, 2, 32, 32, 32);
+    fr.addColorStop(0, 'rgba(22,16,10,0.85)'); fr.addColorStop(0.45, 'rgba(22,16,10,0.45)'); fr.addColorStop(1, 'rgba(22,16,10,0)'); f2.fillStyle = fr; f2.fillRect(0, 0, 64, 64);   // dense at the sole, soft edge, warm dark
+    const footTex = new THREE.CanvasTexture(fg); footTex.colorSpace = THREE.SRGBColorSpace;
+    this.footShadow = {}; for (const side of ['l', 'r']) { const m = new THREE.Mesh(new THREE.PlaneGeometry(h * 0.16, h * 0.055), new THREE.MeshBasicMaterial({ map: footTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3 }));
+      m.renderOrder = 2; this.footShadow[side] = m; }
+    this.group = new THREE.Group(); this.group.name = spec.id; this.group.add(this.card, this.caster, this.contact, this.footShadow.l, this.footShadow.r);
     this.base = new THREE.Vector3(...(spec.pos || [0, 0, 0])); this.dirV = new THREE.Vector3(Math.cos(THREE.MathUtils.degToRad(spec.dir || 0)), 0, -Math.sin(THREE.MathUtils.degToRad(spec.dir || 0)));
+    this.foot = new FootContact(this.rig, this.mpu);
     this.position = this.base.clone(); this.velocity = new THREE.Vector3(); this.height = h; this.group.position.copy(this.base);
   }
   /** Draw the current pose into the card canvas: regions as one picture each, meshes and clipped pieces per triangle. */
@@ -97,17 +107,35 @@ export class RigbyCard {
   // pose at t, draw, place in the world, face the camera
   update(t, dt, camera, sunDir) {
     const sh = this.spec.show; this.group.visible = !sh || (t >= sh[0] && t < sh[1]); if (!this.group.visible) return;   // show: [from, to] seconds
-    const { dist, rootX, low } = this.rig.sample(t); this.time = t;
-    this.lift = Math.max(0, -low) * this.mpu;   // a toe roll or a body lying down never goes into the ground; a hop (low > 0) stays in the air
-    const prev = this.position.clone(); this.position.copy(this.base).addScaledVector(this.dirV, dist * this.mpu); if (this.ground) this.position.y = this.ground(this.position.x, this.position.z); this.floorY = this.position.y; this.position.y += this.lift;   // on terrain the feet follow the ground (env/terrain.js heightAt)
+    // feet: planted ones locked (no slide) and standing on the ground under them (terrain height or a raycast into the set),
+    // the other foot raised onto higher ground by its leg IK; no body part goes below the ground; a hop stays in the air (env/feet.js)
+    const g = this.ground || (() => this.base.y), r0 = this.foot.at(t); this.time = t;
+    const prev = this.position.clone(); this.position.copy(this.base).addScaledVector(this.dirV, r0.s.dist * this.mpu + r0.lock);
+    const { s, feet, events, y } = standOnGround(this.foot, t, this.position, this.dirV, g), { rootX } = s; this.footEvents = events;   // legs bent by IK onto the ground
+    this.floorY = g(this.position.x, this.position.z); this.position.y = y; this.lift = y - this.floorY;
+    // how far the planted feet are from the ground under them (null while no foot is down: a hop), for the quality gate
+    const gaps = feet.map(f => ({ f, gap: y + f.y * this.mpu - g(this.position.x + this.dirV.x * f.x * this.mpu, this.position.z + this.dirV.z * f.x * this.mpu) }));
+    this.footGap = gaps.some(x => x.f.planted) ? Math.min(...gaps.filter(x => x.f.planted).map(x => x.gap)) : null; this.footSink = Math.min(0, ...gaps.map(x => x.gap));
     this.velocity.copy(this.position).sub(prev).divideScalar(Math.max(dt, 1e-6)); if (this.velocity.length() > 8) this.velocity.set(0, 0, 0); /* a jump (seek, clip change) is not motion */ this.group.position.copy(this.position);
-    this.contact.position.y = 0.004 - this.lift;   // the contact shadow stays on the floor when the card lifts
+    this.contact.position.y = 0.004 - this.lift;   // the soft body shadow stays on the floor when the card lifts
     this.draw(rootX);
     // face the camera around Y; mirror when the walk direction points to screen-left
     const toCam = camera.position.clone().sub(this.position); toCam.y = 0; const yaw = Math.atan2(toCam.x, toCam.z);
     const right = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw)), flip = this.dirV.dot(right) < -0.05 ? -1 : 1;
     this.card.rotation.set(0, yaw, 0); this.card.scale.x = flip; this.flip = flip;
-    // shadow card faces the sun horizontally so its shadow is the full silhouette
-    if (sunDir) { this.caster.rotation.set(0, Math.atan2(sunDir.x, sunDir.z), 0); this.caster.scale.x = flip; }
+    const ax = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw)).multiplyScalar(flip);   // rig +x as the card draws it (feet are seen there)
+    // the shadow caster stands in the character's body plane (rig +x along the walk), so the shadow's feet meet the real
+    // feet; the more the sun shines along that plane, the more it turns toward the sun (else the shadow is a line), pivoting
+    // on the planted foot where the card draws it, so on screen the shadow starts at that foot
+    if (sunDir) { const body = Math.atan2(-this.dirV.z, this.dirV.x), sh = Math.hypot(sunDir.x, sunDir.z) || 1, across = Math.abs(this.dirV.z * sunDir.x - this.dirV.x * sunDir.z) / sh;
+      let face = Math.atan2(sunDir.x, sunDir.z); if (Math.cos(face - body) < 0) face += Math.PI;   // plane normal toward the sun, its x kept along the walk
+      const yaw = body + Math.atan2(Math.sin(face - body), Math.cos(face - body)) * (1 - THREE.MathUtils.smoothstep(across, 0.5, 0.9));
+      const pin = feet.filter(f => f.planted).sort((a, b) => a.y - b.y)[0] || feet[0], px = pin ? pin.x * this.mpu : 0;
+      this.caster.rotation.set(0, yaw, 0); this.caster.scale.x = 1;
+      this.caster.position.set(ax.x * px - Math.cos(yaw) * px, 0, ax.z * px + Math.sin(yaw) * px); }
+    // a contact shadow under each foot where the card draws it, fading and spreading as the foot lifts
+    for (const side of ['l', 'r']) { const m = this.footShadow[side], f = feet.find(f => f.side === side); m.visible = !!f; if (!f) continue;
+      const d = f.x * this.mpu, gy = g(this.position.x + ax.x * d, this.position.z + ax.z * d), up = Math.max(0, this.position.y + f.y * this.mpu - gy);
+      m.rotation.set(-Math.PI / 2, 0, Math.atan2(-ax.z, ax.x)); m.position.set(ax.x * d, gy - this.position.y + 0.005, ax.z * d); m.material.opacity = 0.8 * Math.max(0, 1 - up / 0.18); m.scale.setScalar(1 + up * 2.5); }
   }
 }

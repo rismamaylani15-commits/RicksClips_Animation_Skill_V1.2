@@ -154,8 +154,9 @@ export class World {
   // focus: distance the lens is focused at (the shot's subject); stats count the whole frame (all passes)
   render(focus, zoomBlur = 0) {
     const r = this.renderer, cam = this.camera, u = this.atmos.uniforms, info = r.info; info.autoReset = false; info.reset();
-    cam.updateMatrixWorld(); r.shadowMap.needsUpdate = true;
+    cam.updateMatrixWorld();
     this.depth.render(r, this.scene, cam, [...this.casters, this.sky.mesh, ...this.effects, ...this.noInk], this.cards);
+    r.shadowMap.needsUpdate = true;   // after the depth prepass: that pass hides the character shadow casters, and the shadow map is drawn by the first render after this flag
     // cards draw without a depth buffer (they test the set depth themselves): far ones first
     [...this.cards].sort((a, b) => b.getWorldPosition(new THREE.Vector3()).distanceTo(cam.position) - a.getWorldPosition(new THREE.Vector3()).distanceTo(cam.position)).forEach((c, i) => (c.renderOrder = i));
     u.uProjInv.value.copy(cam.projectionMatrixInverse); u.uCamWorld.value.copy(cam.matrixWorld); u.uCamPos.value.copy(cam.position);

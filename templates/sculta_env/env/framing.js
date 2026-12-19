@@ -8,14 +8,14 @@ import * as THREE from 'three';
 
 export const LOOK = 2.0, SAMPLES = 10;
 
-/** World corners [Vector3 x4] of the card-plane box of `card` (a RigbyCard: rig, mpu, lift, card, flip, height, velocity). */
+/** World corners [Vector3 x4] of the card-plane box of `card` (a RigbyCard: rig, mpu, card, height, velocity). */
 export function characterBox(card, t, { look = LOOK, pad = 0.06 } = {}) {
   const b = [Infinity, Infinity, -Infinity, -Infinity];
   for (let i = 0; i <= (look > 0 ? SAMPLES : 0); i++) { const s = card.rig.sample(t + look * i / SAMPLES), q = s.box;
     b[0] = Math.min(b[0], q[0] - s.rootX); b[1] = Math.min(b[1], q[1]); b[2] = Math.max(b[2], q[2] - s.rootX); b[3] = Math.max(b[3], q[3]); }
   if (look > 0) card.rig.sample(t);   // leave the rig on this frame's pose
   const m = card.mpu, h = card.height || 1.75, p = h * pad + (card.velocity ? card.velocity.length() * 0.15 : 0);
-  const x0 = b[0] * m - p, x1 = b[2] * m + p, y0 = b[1] * m + (card.lift || 0) - p * 0.25, y1 = b[3] * m + (card.lift || 0) + p;
+  const x0 = b[0] * m - p, x1 = b[2] * m + p, y0 = b[1] * m - p * 0.25, y1 = b[3] * m + p;   // card-local: the group already stands at the lifted floor line
   card.card.updateWorldMatrix(true, false);
   return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([x, y]) => card.card.localToWorld(new THREE.Vector3(x, y, 0)));
 }
