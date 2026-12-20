@@ -69,7 +69,7 @@ function tweenedB(who, f) {
   const T = R.film.tween || {}, out = { ...st, tw: undefined, u: undefined, idle: undefined, mt: T.ones ? (f - f0) / R.fps : Math.round((f - f0) / R.fps * 15) / 15 };
   // PHASE 6 BLEND (state machine): every change from one move to another is a crossfade, not a cut. For tween.move_blend frames (default 10)
   // the old move keeps playing (a walk freezes on its last step) while the new one fades in on an ease-in-out; views swap half-way.
-  const BF = T.move_blend ?? 10, i0 = MC.indexOf(f0);
+  const BF = /^m:walk/.test(st.pose || '') ? Math.min(3, T.move_blend ?? 10) : T.move_blend ?? 10, i0 = MC.indexOf(f0);   // into a walk: 3 f, else the old pose's planted feet glide while the body already travels (frame_checks slide)
   if (BF > 0 && i0 > 0 && f - f0 < BF) { const pp = perfAt(R.perf[who], f0 - 1).pose, p0 = MC[i0 - 1];
     if (/^m:/.test(pp || '') && pp !== st.pose) { const ue = EASE.inout((f - f0 + 1) / (BF + 1)), endT = (f0 - p0) / R.fps;
       out.mb = { pose: pp, mt: Math.round((/^m:walk/.test(pp) ? endT : (f - p0) / R.fps) * 1000) / 1000, u: Math.round(ue * 20) / 20 };
