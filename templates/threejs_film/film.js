@@ -616,10 +616,11 @@ function baseLight(scene, L) {
 
 async function texture(key, svg, scale) {
   const id = key + '@' + scale, hit = R.tex.get(id); if (hit) { R.tex.delete(id); R.tex.set(id, hit); return hit; }   // refresh LRU order
-  const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await img.decode();
-  const c = document.createElement('canvas'); c.width = Math.round(CARD.W * scale); c.height = Math.round(CARD.H * scale); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  // a blob URL revoked after drawing: data: URLs stay in Chromium's image cache, about 10 MB a frame with 30 moving cards (Norton 2026-12-20 ran out of memory)
+  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })), img = new Image(); img.src = url; await img.decode();
+  const c = document.createElement('canvas'); c.width = Math.round(CARD.W * scale); c.height = Math.round(CARD.H * scale); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); img.src = '';
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
-  R.tex.set(id, t); if (R.tex.size > 60) { const [old, ot] = R.tex.entries().next().value; ot.dispose(); R.tex.delete(old); }   // holds are dead still, so a film needs few drawings; cap the rest
+  R.tex.set(id, t); if (R.tex.size > 60) { const [old, ot] = R.tex.entries().next().value; ot.dispose(); if (ot.image && ot.image.getContext && ![...R.tex.values()].some(v => v !== ot && v.image === ot.image)) ot.image.width = ot.image.height = 0; R.tex.delete(old); }   // holds are dead still, so a film needs few drawings; cap the rest
   return t;
 }
 

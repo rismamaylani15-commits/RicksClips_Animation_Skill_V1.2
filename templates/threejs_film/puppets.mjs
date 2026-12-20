@@ -109,8 +109,8 @@ function moveOf(entry, st) {
   const view = P.view || 'side'; if (st.tgt && flipT && (view === 'front' || view === 'back')) { P = sty.pose(t, { ...ch0, tgt: st.tgt }); if (P.poses) P = P.poses[0]; }
   // PHASE 6 BLEND: st.mb = { pose, mt, u } the move this one blends out of; that move keeps playing under it while the new one fades in
   const prev = st.mb ? moveOf(entry, { ...st, pose: st.mb.pose, mt: st.mb.mt, wd: st.mb.wd, mb: null }) : null;
-  const P0 = P, rig = rigMove(entry, 'move/' + [id, want, st.dir || 1, cs ? 'cs' : '', st.tgt ? st.tgt.map(v => Math.round(v)).join(',') : ''].join('|'), t, P0, ch, st, prev ? { name: prev.rigName, t: prev.rigT, u: st.mb.u } : null); P = rig.P;   // RIGBY2D: the body, arms, legs, head and view of this frame
-  return { P, ch, rigName: rig.name, rigT: rig.t, lag, dark: !!st.dark, lit: !!st.lit, ht: st.ht || 0, pb: (st.pb || '0,0').split(',').map(Number), fat: isFat(entry), pop: (st.pop || '0,0,0').split(',').map(Number), fa: (st.fa || '0,0,0').split(',').map(Number), br: (st.br || '0,0').split(',').map(Number), am: st.am ? st.am.split(',').map(Number) : null, centre: CENTRE.test(e ? e.action : mn) || !!(prev && prev.centre),   /* a blend out of a travelling move stays centred on its own x */ props: !!m[4], back: (extra || P0).back, front: (extra || P0).front, mirror: rig.mirror };
+  const P0 = P, rig = rigMove(entry, 'move/' + [id, want, st.dir || 1, cs ? 'cs' : '', st.tgt ? st.tgt.map(v => Math.round(v)).join(',') : ''].join('|'), t, P0, ch, st, prev ? { name: prev.rigName, t: prev.rigT, u: st.mb.u, geo: prev.rigGeo } : null); P = rig.P;   // RIGBY2D: the body, arms, legs, head and view of this frame
+  return { P, ch, rigName: rig.name, rigT: rig.t, rigGeo: rig.geo, lag, dark: !!st.dark, lit: !!st.lit, ht: st.ht || 0, pb: (st.pb || '0,0').split(',').map(Number), fat: isFat(entry), pop: (st.pop || '0,0,0').split(',').map(Number), fa: (st.fa || '0,0,0').split(',').map(Number), br: (st.br || '0,0').split(',').map(Number), am: st.am ? st.am.split(',').map(Number) : null, centre: CENTRE.test(e ? e.action : mn) || !!(prev && prev.centre),   /* a blend out of a travelling move stays centred on its own x */ props: !!m[4], back: (extra || P0).back, front: (extra || P0).front, mirror: rig.mirror };
 }
 // CAMERA-SAFE VIEW (2026-11-16, CB thread "Build camera-safe 2.5D character rig"; only with film.json "camsafe": true, so older films draw as before).
 // Most library moves have a side and a front drawing only. Before this, a move seen from BEHIND drew its side drawing (face, moustache and all: the
@@ -216,15 +216,20 @@ function pFromGeo(P0, g) {
   return { ...P0, view: g.view, dir: g.dir, x: g.t[0], y: g.t[1], rot: g.rot, pivot: g.piv, head: g.head, arms, feet, farArmFront: true, legsBehind: false, hands: g.arms.map(() => null) };
 }
 function rigMove(entry, name, t, P, ch, st, from = null) {
-  const rp = rigOf(entry);
-  if (mayWrite(rp, name, t)) M.rigby.writeMove(rp, name, t, MSPACE, seedGeo(P, ch, st));
+  const rp = rigOf(entry), g0 = seedGeo(P, ch, st);
+  if (from && from.geo && mayWrite(rp, from.name, from.t)) M.rigby.writeMove(rp, from.name, from.t, MSPACE, from.geo);   // a walk it blends out of was not keyed (below)
+  // a walk's time comes from the distance walked and never repeats: one key per frame filled the rigs and ran the page out of memory (Norton 2026-12-20,
+  // 30 walkers). A walk the editor has no key for is drawn straight from the library; it is keyed only while it blends.
+  if (st.wd != null && !from && !locked(name) && !rp.has(name, t)) return { P: pFromGeo(P, g0), mirror: g0.mirror, name, t, geo: g0 };
+  if (mayWrite(rp, name, t)) M.rigby.writeMove(rp, name, t, MSPACE, g0);
   const g = M.rigby.readMove(rp, name, t, MSPACE, from);
-  return { P: pFromGeo(P, g), mirror: g.mirror, name, t };
+  return { P: pFromGeo(P, g), mirror: g.mirror, name, t, geo: g0 };
 }
 // a plain pose: the key holds everything that changes its numbers (not the face)
 const poseKey = st => 'pose/' + [st.pose || 'stand', st.view || 'front', st.dir || 1, st.prop || '', st.hand || '', st.grip ? JSON.stringify(st.grip) : '', st.tw ? [st.tw.pose, st.tw.prop, st.tw.hand, st.u].join('>') : '', st.idle || '', st.hat ? JSON.stringify(st.hat) : '', st.lie_art || ''].join('|');
 function poseEnv(entry, st, env) {
   const name = poseKey(st);
+  if (st.tw) return { ...env, rig: q => q };   // a pose-to-pose tween is a new pose every frame (st.u in its key): drawn, never stored in the rig (same memory leak as walks)
   return { ...env, rig: q => { const rp = rigOf(entry); if (mayWrite(rp, name, 0)) M.rigby.writePose(rp, name, CARD, q); return M.rigby.readPose(rp, name, CARD); } };
 }
 // MICRO (film.js st.mf = 'gx,gy,bL,bR'): the pupils look where micro.mjs says, the brows move a little, each on its own

@@ -257,16 +257,10 @@ for i, w in enumerate(WORDS):
 fly = [
   dict(at=-14, place="jalan", kind="paper", from_=[0.3, 3.6, 2.6], n=14, dur=80, spread=1.8, up=1.0),
   dict(at=A(6, 2), place="jalan", kind="coin", from_=[0.3, 3.2, 2.2], n=14, dur=40, spread=1.2, up=2.0),
-  dict(at=A(21, 2), place="pelabuhan", kind="bill", from_=[-0.2, 2.4, 1.4], n=14, dur=60, spread=1.0, up=1.6),
-  dict(at=A(31, 2), place="pelabuhan", kind="dust", from_=[2.9, 2.0, 1.5], n=6, dur=40, col="#f2efe6"),
   dict(at=A(44, -2), place="koran", kind="paper", from_=[-.85, 1.4, .95], n=4, dur=30, spread=.4, up=.8),
   dict(at=A(55, 2), place="koran", kind="lens", from_=[-.85, 1.38, .9], to=[-0.8, 1.3, 1.0], dur=22, lines=[["DAILY BULLETIN", "#2a1a1f", 50], ["NORTON I", "#1f3a7a", 110], ["KAISAR", "#b8202e", 96], ["AMERIKA SERIKAT", "#b8202e", 52]]),
   dict(at=A(73, 2), place="jalan", kind="paper", from_=[-1.9, 2.95, 1.8], n=5, dur=40, spread=.6, up=.6),
-  dict(at=A(75, 0), place="jalan", kind="dust", from_=[-1.9, 2.95, 1.8], n=5, dur=30, col="#efe0b8"),
-  dict(at=A(91, 0), place="koran", kind="bill", from_=[2.0, 1.35, 1.0], n=10, dur=50, spread=.7, up=1.4),
-  dict(at=A(122, 6), place="senja", kind="dust", from_=[0.3, 2.4, .1], n=8, dur=50, col="#9a8468"),
-  dict(at=A(132, 0), place="pemakaman", kind="paper", from_=[0.0, 7.5, 3.0], n=12, dur=80, spread=2.0, up=.8),
-  dict(at=A(142, 16), place="jembatan", kind="lens", from_=[0.55, 2.6, 1.6], to=[0.55, 1.35, 1.47], dur=22, lines=[["SUDAH", "#1f3a7a", 120], ["KUBILANG!", "#b8202e", 90], ["- Norton I", "#2a1a1f", 56]]),
+  dict(at=A(142, 16), place="jembatan", kind="lens", from_=[0.55, 2.6, 1.6], to=[0.55, 1.6, 1.08], dur=22, lines=[["SUDAH", "#1f3a7a", 120], ["KUBILANG!", "#b8202e", 90], ["- Norton I", "#2a1a1f", 56]]),
 ]
 for b in fly: b["from"] = b.pop("from_")
 def strokes(f0, f1, down, up, step=24):

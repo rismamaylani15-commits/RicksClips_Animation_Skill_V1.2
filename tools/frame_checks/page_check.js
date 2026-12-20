@@ -122,6 +122,7 @@
   const TM = { render: 0, art: 0, face: 0, inside: 0, feet: 0, body: 0 }; let tq = 0; const tk = k => { const n = performance.now(); TM[k] += n - tq; tq = n; };
   const edgeOf = (x0, y0, x1, y1) => [x0 < 0 && 'left', x1 > W && 'right', y0 < 0 && 'top', y1 > H && 'bottom'].filter(Boolean).join('+');
   const w0 = new THREE.Vector3(), dir = new THREE.Vector3(), down = new THREE.Vector3(0, -1, 0);
+  const XTRA = new Set((R.film.passersby || []).flatMap(g => [].concat(g.who || [])));   // background passers-by (film.json passersby): not checked, 22 extra cards ran the page out of memory (Norton 2026-12-20)
   for (const [f, rest, bodyOnly] of C.frames) {
     const tr = performance.now(); await window.renderFrame(f, { captions: false }); TM.render += performance.now() - tr; const pl = R.placeNow; pl.scene.updateMatrixWorld(true); cam.updateMatrixWorld(true); cam.matrixWorldInverse.copy(cam.matrixWorld).invert(); cp.setFromMatrixPosition(cam.matrixWorld);
     const S = solids(pl); nFrames++;
@@ -130,6 +131,7 @@
       // A driver gets head_cut, body_side and face_covered (a pillar across the face is a fault; glass is not); body_in_mesh, seat, feet, pair and slide are left to the driver rows
       // of body_check.mjs and scale_check.mjs (check.mjs runs both), because a driver sits inside the vehicle body and his feet are behind the dashboard by design.
       const inVeh = !!(card.entry && card.entry.in_vehicle);
+      if (XTRA.has(who)) continue;
       if (card.entry && card.entry.reflection) continue;   // a mirror image (film.json cast "reflection": true, episodes/elevator-mirror/sets/reflection.js): drawn flat on the glass, not a body in the room   // also cast "in_vehicle": true (traffic-lights 2026-11-16): a seated driver drawn inside a car or bus body behind its glass
       if (!card.mesh.visible || card.mesh.parent !== pl.scene || !card.mesh.material.map) continue; (posAt[who] ||= {})[f] = card.mesh.position.toArray(); tq = performance.now(); const A = art(card, card.mesh.material.map); if (!A.ok) continue; const mesh = card.mesh;
       // silhouette on screen
