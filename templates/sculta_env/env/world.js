@@ -16,6 +16,15 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { EffectPass, SMAAEffect, SMAAPreset, ChromaticAberrationEffect } from 'postprocessing';   // pmndrs postprocessing (the user's fork, v6.39.6)
+
+// a pmndrs pass inside three's EffectComposer: pmndrs render(input, output), three render(write, read)
+class PmndrsPass {
+  constructor(p, renderer) { this.p = p; p.initialize(renderer, false, THREE.HalfFloatType); this.enabled = true; this.needsSwap = true; this.clear = false; this.renderToScreen = false; }
+  setSize(w, h) { this.p.setSize(w, h); }
+  render(r, write, read, dt) { this.p.renderToScreen = false; this.p.render(r, read, write, dt, false); }
+  dispose() { this.p.dispose(); }
+}
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { MaterialLibrary, SHARED } from './materials.js';
@@ -67,7 +76,8 @@ export class World {
     const mtx = (o) => new THREE.Matrix4().compose(new THREE.Vector3(...o.pos), new THREE.Quaternion().setFromEuler(new THREE.Euler(...o.rot.map(THREE.MathUtils.degToRad), 'YXZ')), new THREE.Vector3(...o.scale));
     for (const [asset, list] of groups) {
       const a = catalog.assets[asset], src = await this.loadAsset(a.file);
-      const plain = list.filter(o => !o.material), custom = list.filter(o => o.material);
+      const moving = new Set((doc.physics?.bodies || []).map(b => b.id));   // a body moved by physics is its own object, never an instance
+      const plain = list.filter(o => !o.material && !moving.has(o.id)), custom = list.filter(o => o.material || moving.has(o.id));
       if (plain.length >= INSTANCE_MIN) {   // one InstancedMesh per part of the asset
         src.traverse(m => { if (!m.isMesh) return; const im = new THREE.InstancedMesh(m.geometry, m.material, plain.length);
           plain.forEach((o, i) => im.setMatrixAt(i, mtx(o).multiply(m.matrixWorld)));
@@ -132,7 +142,7 @@ export class World {
     // environment: sky PMREM, then a reflection probe of the lit set (bounce light + local reflections)
     const probe = look.probe ? new THREE.Vector3(...look.probe) : new THREE.Vector3(c.x, 1.6, c.z);
     r.shadowMap.needsUpdate = true; this.env = await makeEnvironment(r, s, this.sky, look, probe, new HDRLoader());
-    this.composer = this.makeComposer(look);
+    this.composer = this.makeComposer(look); if (this.ready) await this.ready;   // SMAA's lookup images
   }
   makeComposer(look) {
     const [w, h] = this.size, r = this.renderer, comp = new EffectComposer(r), a = look.atmos || {}; comp.setSize(w, h);
@@ -148,6 +158,12 @@ export class World {
     u.uDensity.value = look.fog[1]; u.uHeight.value = a.height ?? 0.12; u.uMist.value = a.mist ?? 0.5; u.uShafts.value = a.shafts ?? 0.35; u.uAperture.value = a.dof ?? 0; u.uInk.value = a.ink ?? 0; this.atmos = at; comp.addPass(at);
     comp.addPass(new UnrealBloomPass(new THREE.Vector2(w, h), 0.14, 0.4, 1.0));
     const g = new ShaderPass(GradeShader), gr = GRADES[look.grade] || GRADES.neutral; g.uniforms.uTint.value.set(gr[0], gr[1], gr[2]); g.uniforms.uSat.value = gr[3]; g.uniforms.uCon.value = gr[4]; comp.addPass(g);
+    // pmndrs postprocessing before the tone curve. look.post: { smaa: true (default; smooths strong edges: the alpha-tested
+    // character cards and thin set parts), smaa_threshold: 0.15 (higher = fewer edges), chroma: 0 (chromatic aberration, a slight lens fringe at the frame edges, e.g. 0.0015) }.
+    // No film grain: pmndrs NoiseEffect follows the wall clock, so the same frame would not come out the same twice.
+    const post = look.post || {};
+    if (post.chroma) comp.addPass(new PmndrsPass(new EffectPass(this.camera, new ChromaticAberrationEffect({ offset: new THREE.Vector2(post.chroma, post.chroma), radialModulation: true, modulationOffset: 0.25 })), r));
+    if (post.smaa !== false) { const smaa = new SMAAEffect({ preset: SMAAPreset.HIGH }); smaa.edgeDetectionMaterial.edgeDetectionThreshold = post.smaa_threshold ?? 0.15; /* strong edges only (card ink, silhouettes): fine texture detail is left alone */ this.ready = new Promise(res => smaa.addEventListener('load', res)); comp.addPass(new PmndrsPass(new EffectPass(this.camera, smaa), r)); }
     comp.addPass(new OutputPass()); return comp;
   }
   // per-frame animation: wind, clouds, dust, plumes and flickering lamps all read SHARED.uTime

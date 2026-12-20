@@ -61,6 +61,10 @@ with its test (`node tests/<test>`; the browser ones start Chromium themselves).
 | 10 final | `node render.mjs scenes/hybrid_test.json --size 1920x1080 --fps 30 --final --out out/x.mp4 && python3 tools/foley.py out/x.mp4 --fall 8.27` | | both gates, ffprobe |
 | 11 held props | a prop rides the Rigby2D hand bone in the card plane, in front of the fist, mirrored with the card, shown from / to (CB 2026-12-20 master command 5); scene key `characters[].held` = [{ asset, bone, grip, angle, depth, from, to, scale }] | `env/rigby_card.js` hold(), `env/engine.js`, `assets/src/hammer.sculta` | `node tests/held_phase11.mjs` PASS |
 
+Added 2026-12-20: Rapier rigid bodies for set objects (`env/physics.js`, scene key `physics`, `tests/physics_rapier.mjs`;
+impacts -> `tools/foley.py` thuds), pmndrs postprocessing SMAA / chromatic aberration (`look.post`, `tests/post_pmndrs.mjs`),
+and the same scene key in the R3F film (`templates/r3f_film/src/FilmPhysics.tsx`, @react-three/rapier).
+
 Honest limits: the shadow is the silhouette of a flat card (shadow map) plus contact shadows, not a volumetric shadow;
 the card turns to the camera around Y, so feet seen from a moving camera shift a little in depth; no part-by-part
 occlusion (one body plane for the whole character); slot tint RGB is not drawn (alpha is).
