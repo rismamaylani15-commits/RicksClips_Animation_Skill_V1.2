@@ -960,7 +960,7 @@
     {
      "at": 467,
      "pos": [
-      -0.9750000000000001,
+      0.575,
       1.525,
       1.5
      ],
@@ -982,8 +982,8 @@
     {
      "at": 497,
      "pos": [
-      -1.468,
-      0.962,
+      1.012,
+      0.918,
       1.5
      ],
      "aim": [
@@ -2022,13 +2022,13 @@
     1.0,
     1.5
    ],
-   "pose": "m:shrug/B",
+   "pose": "shrug",
    "face": "k:nervousSmile",
    "look_full": true
   },
   {
    "who": "norton",
-   "at": 64,
+   "at": 61,
    "pos": [
     -0.6,
     2.6,
@@ -2036,7 +2036,11 @@
    ],
    "walk": true,
    "walk_pose": "m:walk/D",
-   "look": "warga",
+   "look": [
+    -3.0,
+    2.7,
+    1.5
+   ],
    "pose": "point_up",
    "face": "k:excited",
    "look_full": true
@@ -2200,7 +2204,7 @@
     3.7,
     0.7
    ],
-   "pose": "m:inspect/A",
+   "pose": "bend_down",
    "face": "k:smug",
    "look_full": true
   },
@@ -2236,7 +2240,7 @@
     15.0,
     2.0
    ],
-   "pose": "m:idle/B",
+   "pose": "stand",
    "face": "k:worried",
    "look_full": true
   },
@@ -2260,7 +2264,7 @@
     2.2,
     1.5
    ],
-   "pose": "m:react/backaway",
+   "pose": "flinch",
    "face": "k:shocked",
    "look_full": true
   },
@@ -2657,7 +2661,7 @@
    "who": "warga",
    "at": 1249,
    "look": "norton",
-   "pose": "m:react/backaway",
+   "pose": "flinch",
    "face": "k:shocked",
    "look_full": true
   },
