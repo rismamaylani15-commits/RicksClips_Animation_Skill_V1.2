@@ -1001,8 +1001,8 @@
      "at": 548,
      "pos": [
       0.3,
-      0.8,
-      3.3
+      0.2999999999999998,
+      2.6
      ],
      "aim": [
       -0.2,
@@ -1013,7 +1013,7 @@
      "subject": "norton_dagang",
      "framing": "M",
      "drift": [
-      -0.782,
+      -1.012,
       -0.23,
       0
      ],
@@ -1302,12 +1302,12 @@
      "at": 1065,
      "pos": [
       -0.44999999999999996,
-      2.1,
+      1.25,
       0.72
      ],
      "aim": [
       -1.0,
-      3.6,
+      2.75,
       1.45
      ],
      "lens": 24,
@@ -1325,12 +1325,12 @@
      "at": 1095,
      "pos": [
       -0.481,
-      1.663,
+      0.813,
       0.72
      ],
      "aim": [
-      -1.4785063203966733,
-      3.4026295987274677,
+      -1.0,
+      2.75,
       1.45
      ],
      "lens": 24,
@@ -1441,21 +1441,21 @@
     {
      "at": 1321,
      "pos": [
-      -0.615671787222217,
-      2.2634556850597725,
-      1.62
+      -1.25,
+      0.6,
+      1.7
      ],
      "aim": [
-      -4.762712911573178,
-      29.695134310276394,
+      -8.799134294899112,
+      29.01536681793107,
       1.3
      ],
      "lens": 24,
      "subject": "bay",
      "framing": "W",
      "drift": [
-      0.7358,
-      -0.0163,
+      0.736,
+      -0.0063,
       0
      ],
      "lead": 0,
@@ -1509,8 +1509,8 @@
       1.45
      ],
      "aim": [
-      0.45,
-      1.85,
+      0.23331898637803206,
+      1.7892448024276673,
       1.1
      ],
      "lens": 24,
@@ -1570,7 +1570,7 @@
     {
      "at": 1534,
      "pos": [
-      -3.0999999999999996,
+      2.5,
       3.05,
       1.35
      ],
@@ -1585,7 +1585,7 @@
      "hold": 0.4,
      "drift": [
       0.161,
-      -1.288,
+      1.288,
       0
      ],
      "lead": 0,
@@ -1630,21 +1630,21 @@
     {
      "at": 1684,
      "pos": [
-      4.15,
-      2.4,
-      1.35
+      1.35,
+      -0.25,
+      1.45
      ],
      "aim": [
-      1.3233054191575675,
-      3.9402265244554195,
-      1.0
+      0.95,
+      2.75,
+      1.15
      ],
      "lens": 24,
      "subject": "kepala",
      "framing": "M",
      "drift": [
-      -0.161,
-      -1.472,
+      -1.38,
+      -0.184,
       0
      ],
      "lead": 0
@@ -1652,14 +1652,14 @@
     {
      "at": 1714,
      "pos": [
-      4.93,
-      2.134,
-      1.35
+      1.272,
+      -1.024,
+      1.45
      ],
      "aim": [
       0.95,
       2.75,
-      1.0
+      1.15
      ],
      "lens": 24,
      "subject": "kepala",
@@ -1667,22 +1667,22 @@
      "hold": 0.2,
      "travel": 1.0,
      "drift": [
-      0.105,
-      0.96,
+      0.9,
+      0.12,
       0
      ]
     },
     {
      "at": 1759,
      "pos": [
-      3.69,
-      2.631,
-      1.35
+      1.468,
+      0.224,
+      1.45
      ],
      "aim": [
       0.95,
       2.75,
-      1.0
+      1.15
      ],
      "lens": 24,
      "subject": "kepala",
@@ -1690,8 +1690,8 @@
      "hold": 0.2,
      "travel": 1.0,
      "drift": [
-      -0.105,
-      -0.96,
+      -0.9,
+      -0.12,
       0
      ],
      "creep": 0.0006
@@ -2010,7 +2010,7 @@
     1.0,
     1.5
    ],
-   "pose": "m:shrug/A",
+   "pose": "m:shrug/B",
    "face": "k:nervousSmile",
    "look_full": true
   },
@@ -2224,7 +2224,7 @@
     15.0,
     2.0
    ],
-   "pose": "m:idle/B",
+   "pose": "m:idle/A",
    "face": "k:worried",
    "look_full": true
   },
@@ -2423,7 +2423,7 @@
    "who": "editor",
    "at": 850,
    "look": "norton",
-   "pose": "m:react/backaway",
+   "pose": "m:react/confused",
    "face": "k:shocked",
    "look_full": true
   },
@@ -2569,7 +2569,7 @@
   },
   {
    "who": "norton",
-   "at": 988,
+   "at": 1004,
    "pos": [
     -1.0,
     2.75,
@@ -2756,7 +2756,7 @@
    "at": 1395,
    "pos": [
     -0.15,
-    1.85,
+    1.45,
     0
    ],
    "look": [
@@ -2999,8 +2999,8 @@
    "who": "polisi",
    "at": 1534,
    "pos": [
-    2.0,
-    3.4,
+    1.15,
+    4.6,
     0
    ],
    "look": "norton",
@@ -3042,8 +3042,8 @@
    "who": "warga2",
    "at": 1534,
    "pos": [
-    -0.4,
-    5.2,
+    2.6,
+    3.9,
     0
    ],
    "look": "norton",
@@ -3056,8 +3056,8 @@
    "who": "kepala",
    "at": 1534,
    "pos": [
-    3.6,
-    5.0,
+    2.6,
+    4.4,
     0
    ],
    "look": "polisi",
@@ -3070,7 +3070,7 @@
    "who": "norton",
    "at": 1585,
    "look": "polisi",
-   "pose": "m:react/backaway",
+   "pose": "m:react/huff",
    "face": "k:shocked",
    "look_full": true
   },
@@ -3113,7 +3113,7 @@
   },
   {
    "who": "kepala",
-   "at": 1625,
+   "at": 1585,
    "pos": [
     1.6,
     3.05,
@@ -3316,7 +3316,7 @@
     0,
     1.0
    ],
-   "pose": "m:fall/A",
+   "pose": "m:fall/C",
    "face": "k:shocked",
    "look_full": true
   },
@@ -3388,8 +3388,8 @@
    "who": "editor",
    "at": 1959,
    "pos": [
-    -1.6,
-    3.4,
+    -0.9,
+    4.1,
     0
    ],
    "look": [
@@ -3406,8 +3406,8 @@
    "who": "warga",
    "at": 1959,
    "pos": [
-    -1.0,
-    2.4,
+    -0.6,
+    2.6,
     0
    ],
    "look": [
@@ -3424,8 +3424,8 @@
    "who": "warga2",
    "at": 1959,
    "pos": [
-    1.9,
-    4.4,
+    1.6,
+    4.6,
     0
    ],
    "look": [
@@ -3442,8 +3442,8 @@
    "who": "pemilik",
    "at": 1959,
    "pos": [
-    2.1,
-    4.2,
+    2.5,
+    3.9,
     0
    ],
    "look": [
@@ -3460,8 +3460,8 @@
    "who": "polisi",
    "at": 1959,
    "pos": [
-    -2.1,
-    4.6,
+    -1.3,
+    5.3,
     0
    ],
    "look": [
@@ -3716,8 +3716,14 @@
   },
   {
    "who": "warga",
-   "at": 1321,
+   "at": 1534,
    "visible": false,
+   "edge_hide": true
+  },
+  {
+   "who": "warga",
+   "at": 1613,
+   "visible": true,
    "edge_hide": true
   },
   {
@@ -3733,44 +3739,80 @@
    "edge_hide": true
   },
   {
-   "who": "warga",
-   "at": 1613,
+   "who": "polisi",
+   "at": 1534,
    "visible": false,
    "edge_hide": true
   },
   {
-   "who": "warga",
-   "at": 1684,
+   "who": "polisi",
+   "at": 1613,
    "visible": true,
    "edge_hide": true
   },
   {
    "who": "kepala",
-   "at": 1613,
+   "at": 1534,
    "visible": false,
    "edge_hide": true
   },
   {
    "who": "kepala",
+   "at": 1613,
+   "visible": true,
+   "edge_hide": true
+  },
+  {
+   "who": "warga",
+   "at": 1613,
+   "visible": false,
+   "edge_hide": true
+  },
+  {
+   "who": "warga",
    "at": 1684,
    "visible": true,
    "edge_hide": true
   },
   {
    "who": "warga2",
+   "at": 1613,
+   "visible": false,
+   "edge_hide": true
+  },
+  {
+   "who": "warga2",
    "at": 1684,
+   "visible": true,
+   "edge_hide": true
+  },
+  {
+   "who": "kepala",
+   "at": 1613,
+   "visible": false,
+   "edge_hide": true
+  },
+  {
+   "who": "kepala",
+   "at": 1684,
+   "visible": true,
+   "edge_hide": true
+  },
+  {
+   "who": "warga",
+   "at": 1684,
+   "visible": false,
+   "edge_hide": true
+  },
+  {
+   "who": "warga",
+   "at": 1321,
    "visible": false,
    "edge_hide": true
   },
   {
    "who": "warga2",
    "at": 1321,
-   "visible": false,
-   "edge_hide": true
-  },
-  {
-   "who": "polisi",
-   "at": 1684,
    "visible": false,
    "edge_hide": true
   }
@@ -3899,8 +3941,8 @@
    ],
    "from": [
     0.55,
-    2.6,
-    1.6
+    2.4,
+    0.5
    ]
   }
  ],
