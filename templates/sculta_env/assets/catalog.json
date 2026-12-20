@@ -2091,6 +2091,33 @@
     2.58
    ],
    "floorY": 0
+  },
+  "hammer": {
+   "file": "hammer.glb",
+   "lod1": null,
+   "source": "src/hammer.sculta",
+   "note": "Claw hammer 0.32 m long, handle along +Z from z = 0 (the grip end), head across X at the top",
+   "tags": [
+    "prop",
+    "tool",
+    "held",
+    "hand",
+    "hammer"
+   ],
+   "parts": [
+    "grip",
+    "handle",
+    "head"
+   ],
+   "faces": 144,
+   "lod1Faces": null,
+   "watertight": true,
+   "size": [
+    0.14,
+    0.3,
+    0.04
+   ],
+   "floorY": 0
   }
  }
 }

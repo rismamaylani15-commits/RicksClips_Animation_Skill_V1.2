@@ -1,0 +1,4 @@
+# Claw hammer 0.32 m long, handle along +Z from z = 0 (the grip end), head across X at the top
+handle = cyl(0.016, 0.27, segs=16, z0=0) | mat("hammer_wood", color=(0.55, 0.36, 0.20), roughness=0.7)
+grip = cyl(0.019, 0.1, segs=16, z0=0.0) | mat("hammer_grip", color=(0.12, 0.10, 0.09), roughness=0.85)
+head = box(0.11, 0.03, 0.035, at=(0.0, 0, 0.285)) | add(cyl(0.02, 0.03, segs=16, axis=x, at=(0.065, 0, 0.285))) | mat("hammer_steel", color=(0.55, 0.56, 0.58), metallic=1, roughness=0.35)

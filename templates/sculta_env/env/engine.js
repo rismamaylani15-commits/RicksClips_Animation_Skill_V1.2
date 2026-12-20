@@ -17,6 +17,9 @@ export async function createEngine({ renderer, W, H, sceneUrl, assetBase }) {
   else { const rc = new THREE.Raycaster(), o = new THREE.Vector3(), down = new THREE.Vector3(0, -1, 0);   // no terrain: the floor is whatever set surface is under the foot
     for (const c of chars) c.ground = (x, z) => { rc.set(o.set(x, c.position.y + 0.5, z), down); rc.far = 3;   // from knee height down: a table top above the foot is never the floor
       const h = rc.intersectObject(world.root, true).find(h => h.object.visible && h.face && h.face.normal.y > -0.2 && !/grass|flower|blade|petal|leaf/.test(h.object.name));   /* grass tips are not the floor */ return h ? h.point.y : c.base.y; }; }
+  for (const c of chars) for (const h of c.spec.held || []) {   // held props: characters[].held = [{ asset, bone, grip, angle, depth, from, to, scale }]
+    const a = catalog.assets[h.asset]; if (!a) throw new Error(`held: no asset '${h.asset}' in the catalog (write assets/src/${h.asset}.sculta, node assets/build.mjs ${h.asset})`);
+    const sc = h.scale ?? 1; c.hold(world.instance(await world.loadAsset(a.file), { pos: [0, 0, 0], rot: [0, 0, 0], scale: [sc, sc, sc] }), h); }
   for (const c of chars) { world.scene.add(c.group); world.cards.push(c.card); world.casters.push(c.caster); }
   const crc = new THREE.Raycaster(), collide = (from, to) => { const d = to.clone().sub(from), len = d.length(); crc.set(from, d.normalize()); crc.far = len;   // the camera's pull-back stops before the set
     const h = crc.intersectObject(world.root, true).find(h => h.object.visible && !/grass|flower|blade|petal|leaf/.test(h.object.name)); return h ? h.distance : len; };

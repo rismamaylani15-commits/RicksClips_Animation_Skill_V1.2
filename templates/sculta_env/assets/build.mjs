@@ -19,7 +19,7 @@ const TAGS = {
   bench: 'street park seat', trash_bin: 'street clutter', hydrant: 'street clutter', tree: 'street park nature', car: 'street vehicle',
   counter: 'bank counter teller', computer: 'office bank tech desk-top', safe: 'bank vault', office_desk: 'office bank furniture desk',
   office_chair: 'office bank furniture seat', filing_cabinet: 'office bank storage', water_cooler: 'office clutter',
-  ceiling_lamp: 'light lamp ceiling', crate: 'clutter storage street',
+  ceiling_lamp: 'light lamp ceiling', hammer: 'prop tool held hand hammer', crate: 'clutter storage street',
   apartment: 'street building exterior shop architecture', tree_oak: 'street park nature tree', bush: 'garden nature', fence: 'garden house',
   street_sign: 'street sign', bollard: 'street', manhole: 'street road', mailbox: 'street', curtains: 'interior window decor fabric',
   wall_shelf: 'interior decor books', wall_clock: 'interior decor', stanchion: 'bank queue',

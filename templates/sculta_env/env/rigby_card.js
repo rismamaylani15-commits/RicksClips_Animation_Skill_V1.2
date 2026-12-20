@@ -89,6 +89,22 @@ export class RigbyCard {
     this.foot = new FootContact(this.rig, this.mpu);
     this.position = this.base.clone(); this.velocity = new THREE.Vector3(); this.height = h; this.group.position.copy(this.base);
   }
+  /** Hold a three.js object in a hand (CB 2026-12-20, master command 5: attachment points). It rides the hand bone of the Rigby2D pose every frame,
+   *  in the card's plane (so it mirrors and turns with the card), and stands `depth` metres toward the lens: more than the card's depth slack,
+   *  so it is drawn in front of the fist. The object's long axis is +Y (a handle); `angle` (deg) turns it from the bone's own direction.
+   *  o: { bone: name or RegExp (default the right hand), grip: [x, y] rig units in the bone's frame, angle, depth, from, to (seconds) } */
+  hold(obj, o = {}) {
+    const re = o.bone instanceof RegExp ? o.bone : o.bone ? new RegExp('^' + o.bone + '$', 'i') : /hand.?r$|r.?hand|hand_?right|wrist.?r/i;
+    const bi = this.sk.bones.findIndex(b => re.test(b.name)); if (bi < 0) throw new Error(`rig has no bone matching ${re}: ${this.sk.bones.map(b => b.name).join(', ')}`);
+    obj.visible = false; this.card.add(obj);
+    (this.held ||= []).push({ obj, bi, grip: o.grip || [0, 0], angle: THREE.MathUtils.degToRad(o.angle ?? -90), depth: o.depth ?? 0.12, from: o.from ?? -Infinity, to: o.to ?? Infinity });
+    return obj;
+  }
+  placeHeld(t, rootX) {
+    for (const h of this.held || []) { h.obj.visible = t >= h.from && t < h.to; if (!h.obj.visible) continue;
+      const W = this.rig.pose.world[h.bi], p = W.apply(h.grip);
+      h.obj.position.set((p[0] - rootX) * this.mpu, p[1] * this.mpu, h.depth); h.obj.rotation.set(0, 0, Math.atan2(W.b, W.a) + h.angle); }
+  }
   /** Draw the current pose into the card canvas: regions as one picture each, meshes and clipped pieces per triangle. */
   draw(rx) {
     const g = this.ctx, k = this.ppu, ox = -this.bounds[0], oy = this.bounds[3], src = new Array(6), dst = new Array(6);
@@ -123,7 +139,7 @@ export class RigbyCard {
     this.footGap = gaps.some(x => x.f.planted) ? Math.min(...gaps.filter(x => x.f.planted).map(x => x.gap)) : null; this.footSink = Math.min(0, ...gaps.map(x => x.gap));
     this.velocity.copy(this.position).sub(prev).divideScalar(Math.max(dt, 1e-6)); if (this.velocity.length() > 8) this.velocity.set(0, 0, 0); /* a jump (seek, clip change) is not motion */ this.group.position.copy(this.position);
     this.contact.position.y = 0.004 - this.lift;   // the soft body shadow stays on the floor when the card lifts
-    this.draw(rootX);
+    this.draw(rootX); this.placeHeld(t, rootX);
     // face the camera around Y; mirror when the walk direction points to screen-left
     const toCam = camera.position.clone().sub(this.position); toCam.y = 0; const yaw = Math.atan2(toCam.x, toCam.z);
     const right = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw)), flip = this.dirV.dot(right) < -0.05 ? -1 : 1;
