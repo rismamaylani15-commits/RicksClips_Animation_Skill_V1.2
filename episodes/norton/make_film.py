@@ -50,7 +50,7 @@ NOR_P = [0.4, 1.2, 0]   # at the press lever, clear of the desk pedestal (x -0.4
 NOR_T, PEM = [-0.25, 1.35, 0], [0.75, 2.8, 0]
 NOR_J = [0.55, 2.0, 0]
 NOR3a, NOR3 = [-1.0, 6.2, 0], [-1.0, 2.75, 0]
-ARR0, POL0, NOR_A = [-0.3, 3.4, 0], [1.15, 4.6, 0], [0.5, 2.3, 0]   # the policeman comes down the street, across the side camera
+ARR0, POL0, NOR_A = [0.45, 3.3, 0], [1.15, 4.6, 0], [0.5, 2.3, 0]   # the policeman comes down the street, across the side camera
 takes = [
   {"id": "t0_hook", "place": "jalan", "stations": [   # mid-action: the self-made Emperor raises his sword at the crowd; he struts; the town bows
     cam(0, *LOWA(NOR, 1), "M", "norton"),
@@ -94,7 +94,7 @@ takes = [
     cam(A(92, -6), *C3(NOR_T, 1.5, -1, 1.4), "M", "pemilik", None, lead=0, shows=["counter"]),
     cam(WI(96), *C3(PEM, 1.5, -1), "C", "pemilik", whip=True)]},
   {"id": "t6_arrest", "place": "jalan", "stations": [   # a policeman catches up with him and grabs his arm; the town is furious; the chief frees him; from then on, the salute
-    cam(A(97, -6), *SIDE([-0.3, 3.4, 0], 1, 2.8), "M", "norton", None, lead=0, follow="norton"),
+    cam(A(97, -6), *SIDE([0.45, 2.9, 0], 1, 2.8), "M", "norton", None, lead=0, follow="norton"),
     cam(WI(101), *SIDE([0.7, 2.45, 0], -1, 2.4), "M", "polisi", whip=True),
     cam(WI(103), [1.32, -0.08, 1.5], [0.72, 2.42, 1.3], "M", "polisi", whip=True),
     cam(WI(105), *OTS(POL, [0.15, 3.5, 0], 1), "W", "warga", whip=True),
