@@ -11,7 +11,9 @@ SW=""; [ -e /dev/dri ] || SW="--software"   # no graphics card here: the checks 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; MODE="$1"; FILM="$(realpath "$2")"; DIR="$(dirname "$FILM")"; mkdir -p "$DIR/out/qc"
 if [ "$MODE" = pre ]; then
   echo "== QC pre: plan"; python3 "$ROOT/tools/film_plan.py" check "$FILM" > "$DIR/out/qc/plan.log" 2>&1 || true
-  grep -E "^\s*FAIL" "$DIR/out/qc/plan.log" | grep -viE "framing|shot mix|whole-body|feet height|camera-around" && { echo "QC FAIL: plan (out/qc/plan.log)"; exit 1; } || true
+  # film.json "qc_waive": plan gates CB's own brief overrides for this film (Norton: "cut every 2-4 s" against the slow-camera style gates), each with its reason
+  WAIVE=$(python3 -c "import json,sys; print('|'.join(w['gate'] for w in json.load(open(sys.argv[1])).get('qc_waive', [])) or 'NONE')" "$FILM")
+  grep -E "^\s*FAIL" "$DIR/out/qc/plan.log" | grep -viE "framing|shot mix|whole-body|feet height|camera-around|$WAIVE" && { echo "QC FAIL: plan (out/qc/plan.log)"; exit 1; } || true
   # in windows of 600 frames, one page each: a whole 75 s film with 30 cards ran the checker page out of memory (Norton 2026-12-20)
   N=$(python3 -c "import json,sys; print(len(json.load(open(sys.argv[1]))['frames']))" "$DIR/out/plan/camera_baked.json")
   for ((a=0; a<N; a+=600)); do b=$((a+599<N-1 ? a+599 : N-1)); echo "== QC pre: frame_checks f$a-$b, every frame"

@@ -10,8 +10,8 @@ def cam(at, pos, aim, framing, subject, word=True, hold=0.4, lead=4, shows=None,
     if isinstance(at, int) and at > 300000: at = at   # (int frames pass through)
     s = {"at": at, "pos": pos, "aim": aim, "lens": 24, "subject": subject, "framing": framing, "hold": hold}
     d = ((aim[0] - pos[0]) ** 2 + (aim[1] - pos[1]) ** 2) ** .5
-    k = (0.28 if framing == "C" else 0.46) * min(d, 4) * (0.4 if d > 10 else 1) * (1 if len(str(at)) % 2 else -1); nx, ny = (-(aim[1] - pos[1]) / (d or 1), (aim[0] - pos[0]) / (d or 1))
-    s["drift"] = [round(nx * k, 4), round(ny * k, 4), 0]
+    k = (0.28 if framing == "C" else 0.46) * min(d, 4) * (0.45 if d < 3 else 1) * (0.4 if d > 10 else 1) * (1 if len(str(at)) % 2 else -1); nx, ny = (-(aim[1] - pos[1]) / (d or 1), (aim[0] - pos[0]) / (d or 1))
+    s["drift"] = [0, 0, 0] if framing == "C" else [round(nx * k, 4), round(ny * k, 4), 0]   # a close shot only pushes in: a sideways drift 1 m from a card turns it and slides its feet (frame_checks)
     if at != 0 and lead: s.setdefault("travel", 0.55)
     if at != 0: s["lead"] = lead
     if word and isinstance(at, list): s["word"] = at[0]
@@ -46,17 +46,16 @@ NOR, WAR, WAR2, BOARD = [0.3, 2.4, 0], [-1.6, 4.3, 0], [1.9, 4.4, 0], [-1.9, 3.0
 POL, KEP = [1.15, 2.45, 0], [2.4, 3.2, 0]
 DAG0, DAG = [-2.3, 3.4, 0], [-0.2, 2.5, 0]
 NOR_K, EDI, NOR_K0 = [0.45, 1.75, 0], [-1.05, 2.05, 0], [0.9, 3.0, 0]
-NOR_P = [-0.15, 1.45, 0]
+NOR_P = [0.15, 1.25, 0]   # at the press lever, clear of the desk pedestal (x -0.43..-0.07)
 NOR_T, PEM = [-0.25, 1.35, 0], [0.75, 2.8, 0]
 NOR_J = [0.55, 2.0, 0]
 NOR3a, NOR3 = [-1.0, 6.2, 0], [-1.0, 2.75, 0]
-ARR0, POL0 = [-0.3, 3.4, 0], [1.15, 4.6, 0]   # the policeman comes down the street, across the side camera
+ARR0, POL0, NOR_A = [-0.3, 3.4, 0], [1.15, 4.6, 0], [0.5, 2.3, 0]   # the policeman comes down the street, across the side camera
 takes = [
   {"id": "t0_hook", "place": "jalan", "stations": [   # mid-action: the self-made Emperor raises his sword at the crowd; he struts; the town bows
     cam(0, *LOWA(NOR, 1), "M", "norton"),
     cam(WI(2), *SIDE(NOR, -1, 2.2), "M", "norton", whip=True),
     cam(WI(4), *SIDE([-0.6, 2.6, 0], 1, 2.4), "M", "norton", whip=True, follow="norton"),
-    cam(WI(6), *LOWA([-0.6, 2.6, 0], -1), "M", "norton", whip=True),
     cam(WI(7), *OTS([-0.6, 2.6, 0], [0.15, 4.35, 0], 1), "M", "warga", whip=True),
     cam(WI(10), *C3(WAR2, 1.48, 1), "C", "warga2", whip=True)]},
   {"id": "t1_wharf", "place": "pelabuhan", "stations": [   # San Francisco 1850s; the merchant walks his wharf, buys up the rice; the other ships; the crash
@@ -68,7 +67,7 @@ takes = [
     cam(WI(28), *C3(DAG, 1.5, -1), "C", "norton_dagang", whip=True),
     cam(WI(30), [2.3, 1.0, 1.55], [2.9, 2.2, 1.5], "O", "price", shows=["price"], whip=True),
     cam(WI(31, 3), *SIDE(DAG, -1, 2.3), "M", "norton_dagang", whip=True),
-    cam(WI(33), *HIGH(DAG, 2.2, 2.6), "M", "norton_dagang", whip=True)]},
+    cam(WI(33), *HIGH(DAG, 2.8, 2.2), "M", "norton_dagang", whip=True)]},
   {"id": "t2_paper", "place": "koran", "stations": [   # years later: in through the office, the letter slapped on the desk, the proclamation, the editor prints it
     cam(A(35, -6), [-1.2, 1.4, 1.95], [-1.5, 3.4, 1.9], "O", "calendar", None, lead=0, shows=["calendar"]),
     cam(WI(40), [0.2, 0.3, 1.45], [0.7, 2.4, 1.1], "M", "norton", whip=True, follow="norton"),
@@ -80,7 +79,7 @@ takes = [
   {"id": "t3_street", "place": "jalan", "stations": [   # the town laughs over the paper; he marches past them, serious; the decrees go up on the board
     cam(A(57, -6), *C3([0.2, 3.5, 0], 1.45, 1, 2.3), "M", "warga", None, lead=0),
     cam(WI(59), *SIDE([-1.0, 4.6, 0], 1, 2.6), "M", "norton", whip=True, follow="norton"),
-    cam(WI(64), *LOWA(NOR3, 1), "M", "norton", whip=True, follow="norton"),
+    cam(WI(64), *SIDE([-1.0, 5.2, 0], 1, 2.6), "M", "norton", whip=True, follow="norton"),   # the march from the side: a walk toward the lens slides its feet
     cam(WI(68), *SIDE(NOR3, -1, 1.9, 1.1), "M", "norton", whip=True),
     cam(WI(71), *C3(NOR3, 1.45, 1, 2.4), "M", "board", shows=["board"], whip=True),
     cam(WI(74), [-1.55, 1.8, 1.75], [-1.9, 3.05, 1.75], "O", "board", shows=["board"], whip=True),
@@ -140,7 +139,7 @@ for ti, t in enumerate(takes):   # long rests keep moving: a new angle every 1.5
             if st["framing"] == "C": side, k = side * .2, -0.6   # a close-up only pushes in: no swing round the face
             if st["framing"] == "O": side, k = side * .15, (.18 if j % 2 == 0 else -.1)
             out.append({"at": fa, "pos": [round(p[0] + nx * side + dx * k, 3), round(p[1] + ny * side + dy * k, 3), p[2]], "aim": q, "lens": 24, "subject": st["subject"], "framing": "M" if st["framing"] in ("C", "O") else ("W" if j % 2 == 0 else "M"),
-                        "hold": 0.2, "travel": 1.0, "drift": [round(nx * (0.3 if (i + j) % 2 else -0.3) * D_, 3), round(ny * (0.3 if (i + j) % 2 else -0.3) * D_, 3), 0], **({"shows": st["shows"]} if "shows" in st else {})})
+                        "hold": 0.2, "travel": 1.0, "drift": [0, 0, 0] if st["framing"] == "C" else [round(nx * (0.3 if (i + j) % 2 else -0.3) * D_, 3), round(ny * (0.3 if (i + j) % 2 else -0.3) * D_, 3), 0], **({"shows": st["shows"]} if "shows" in st else {})})
     t["stations"] = out
     o = out[-1]; o["creep"] = round(min(0.0006, 0.004 / max(1, sum((o["aim"][i] - o["pos"][i]) ** 2 for i in range(3)) ** .5)), 6)   # creep is a share of the aim distance: a far aim (a bridge 160 m off) flew the lens 6 m past Norton
 takes[-1]["stations"][-1]["drift"] = [0, 0, 0]; takes[-1]["stations"][-1].pop("creep", None)   # the closing close-up holds still for the card on the lens
@@ -196,13 +195,13 @@ acts = [
   *only("t3_street", "norton", "warga", "warga2"),
   act("warga", T("t3_street"), pos=[-0.35, 3.5, 0], look="warga2", pose="m:laugh/A", face="k:laugh"), act("warga2", T("t3_street"), pos=[0.75, 3.55, 0], look="warga", pose="m:laugh/C", face="k:laugh"),
   act("norton", T("t3_street"), pos=NOR3a, look=[-1.0, 0, 1.5], pose="m:idle/A", face="k:concentrate"),
-  act("norton", A(60), pos=NOR3, walk=True, walk_pose=W_, look="warga", pose="m:sword/C+props", face="k:concentrate"),
+  act("norton", A(64, -12), pos=NOR3, walk=True, walk_pose=W_, look="warga", pose="m:sword/C+props", face="k:concentrate"),
   act("warga", A(61), look="norton", pose="m:idle/B", face="k:skeptical"), act("warga2", A(61), look="norton", pose="m:idle/A", face="k:surprised"),
   act("norton", A(70, 8), pos=[-1.35, 2.6, 0], walk=True, walk_pose=W_, look=[-1.9, 3.05, 1.75], pose="stand", face="k:concentrate"),
   act("warga", A(74), look=[-1.9, 3.05, 1.75], pose="m:inspect/B", face="k:confused"), act("warga2", A(74), look=[-1.9, 3.05, 1.75], pose="m:facepalm/A", face="k:annoyed"),
   act("warga", A(76), look="norton", pose="m:react/backaway", face="k:shocked"),
   act("norton", A(78), look="warga", pose="point_out", face="k:angry"),
-  act("norton", A(82), look=[0.0, 40.0, 2.0], pose="point_out", face="k:proud"),
+  act("norton", A(82, -12), pos=[-0.95, 2.35, 0], look=[0.0, 40.0, 2.0], pose="point_out", face="k:proud"),   # on the cut to the bay shot: a step off the board (the card stood inside its panel from behind)
   # THE PRESS: he pulls the lever again and again, the notes come off
   *only("t4_press", "norton"),
   act("norton", T("t4_press"), pos=NOR_P, look=[1.45, 1.9, 1.2], pose="stand", face="k:concentrate"),
@@ -217,26 +216,26 @@ acts = [
   # Norton walks on past the two of them and they salute
   *only("t6_arrest", "norton", "polisi", "warga", "warga2", "kepala"),
   act("norton", T("t6_arrest"), pos=ARR0, look=[0.3, 0, 1.5], pose="m:idle/A", face="k:proud"),
-  act("norton", T("t6_arrest") + 4, pos=NOR, walk=True, walk_pose=W_, look="polisi", pose="m:idle/B", face="k:proud"),
+  act("norton", T("t6_arrest") + 4, pos=NOR_A, walk=True, walk_pose=W_, look="polisi", pose="m:idle/B", face="k:proud"),
   act("polisi", T("t6_arrest"), pos=POL0, look="norton", pose="m:idle/A", face="k:evil"),
   act("polisi", T("t6_arrest") + 10, pos=POL, walk=True, walk_pose=W_, look="norton", pose="stand", face="k:evil"),
-  act("warga", T("t6_arrest"), pos=[-1.6, 4.4, 0], look="norton", pose="m:idle/A", face="k:worried"), act("warga2", T("t6_arrest"), pos=[2.6, 3.9, 0], look="norton", pose="m:idle/B", face="k:worried"),
+  act("warga", T("t6_arrest"), pos=[-0.5, 3.6, 0], look="norton", pose="m:idle/A", face="k:worried"), act("warga2", T("t6_arrest"), pos=[0.55, 3.9, 0], look="norton", pose="m:idle/B", face="k:worried"),
   act("kepala", T("t6_arrest"), pos=[2.6, 4.4, 0], look="polisi", pose="m:idle/A", face="k:annoyed"),
   act("norton", A(101), look="polisi", pose="m:react/huff", face="k:shocked"),
   act("polisi", A(103), look="norton", face="k:smug"),
-  act("warga", A(104), pos=[-0.5, 3.6, 0], walk=True, walk_pose=W_, look="polisi", pose="m:react/stomp", face="k:angry"),
-  act("warga2", A(104), pos=[0.55, 3.9, 0], walk=True, walk_pose=W_, look="polisi", pose="m:react/fury", face="k:furious"),
+  act("warga", A(104), look="polisi", pose="m:react/stomp", face="k:angry"),
+  act("warga2", A(104), look="polisi", pose="m:react/fury", face="k:furious"),
   act("kepala", A(101), pos=[1.6, 3.05, 0], walk=True, walk_pose=W_, look="polisi", pose="point_out", face="k:annoyed"),
   act("polisi", A(109), look="kepala", pose="stand", face="k:nervous"), act("norton", A(109), look="kepala", pose="m:phew/A", face="k:proud"),
   act("warga", A(109), look="kepala", pose="m:cheer/A", face="k:happy"), act("warga2", A(109), look="kepala", pose="m:cheer/C", face="k:happy"),
-  act("norton", A(111), pos=[0.6, 3.6, 0], walk=True, walk_pose=W_, look="polisi", pose="m:idle/A", face="k:smirk"),
+  act("norton", A(111), look="polisi", pose="m:idle/A", face="k:smirk"),
   act("polisi", A(113), look="norton", pose="stand", face="k:proud"), act("kepala", A(113), look="norton", pose="stand", face="k:proud"),
   # THE FALL, dusk 1880: a slow walk, he stumbles and falls, lies still
   *only("t7_fall", "norton"),
-  act("norton", T("t7_fall"), pos=[0.2, 5.0, 0], look=[0.3, 2.0, 1.5], pose="m:idle/A", face="k:sad"),
+  act("norton", T("t7_fall"), pos=[-1.2, 2.8, 0], look=[0.3, 2.6, 1.5], pose="m:idle/A", face="k:sad"),
   act("norton", T("t7_fall") + 2, pos=[0.3, 2.6, 0], walk=True, walk_pose="m:walk/sad", look=[0.3, 0, 1.5], pose="m:idle/A", face="k:sad"),
   act("norton", A(122), look=[0.3, 0, 1.0], pose="m:fall/C", face="k:shocked"),
-  act("norton", A(126, -4), look="cam", pose="lie_back", face="k:sleepy"),
+  act("norton", A(126, -4), pos=[0.3, 2.6, 0.03], look="cam", pose="lie_back", face="k:sleepy"),
   # THE FUNERAL
   *only("t8_funeral", "editor", "warga", "warga2", "pemilik", "polisi", "kepala"),
   act("editor", T("t8_funeral"), pos=[-0.9, 4.1, 0], look=[0, 7.5, 1.2], pose="m:idle/A", face="k:sad"), act("warga", T("t8_funeral"), pos=[-0.6, 2.6, 0], look=[0, 7.5, 1.2], pose="m:idle/B", face="k:teary"),
@@ -314,6 +313,7 @@ film = {
                    "seragam": "#5aa0ff", "militer": "#5aa0ff", "biru": "#5aa0ff", "pedang": "#dddddd", "perintah": "#ffd23f", "kongres": "#ff5a4f", "frisco": "#ff5a4f", "jembatan": "#6ee07a", "teluk": "#5aa0ff",
                    "uangnya": "#6ee07a", "menerimanya": "#6ee07a", "polisi": "#5aa0ff", "menangkapnya": "#ff5a4f", "gila": "#ff5a4f", "marah": "#ff5a4f", "membebaskannya": "#6ee07a", "hormat": "#ffd23f",
                    "1880": "#5aa0ff", "jatuh": "#ff5a4f", "meninggal": "#aaaaaa", "puluhan": "#ffd23f", "ribu": "#ffd23f", "pemakamannya": "#aaaaaa", "benar-benar": "#ffd23f", "dibangun": "#6ee07a"},
+  "qc_waive": [{"gate": "speed median|speed p90|cuts per 10 s", "why": "CB brief for Norton: a cut or angle change every 2-4 s, so short still takes, not one slow travelling camera"}],
   "edge_keep": ["norton", "norton_dagang"],   # tools/edge_hide.py hides other figures the frame edge cuts; these are restaged instead
   "passersby": [
     {"places": ["jalan", "senja"], "who": ["px%d" % i for i in range(1, 13)], "speed": 0.85,
