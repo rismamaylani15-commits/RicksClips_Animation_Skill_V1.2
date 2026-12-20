@@ -13,6 +13,7 @@ import { kit3dFlags, makeKit3d } from './look3d.mjs';
 import { micro, blinkStarts, body, arms } from './micro.mjs';
 import { makeHorizon } from './horizon.mjs';
 import { WIND, applyWind } from './wind.mjs';
+import { initPhysics, bakeBody, playBody } from './physics.mjs';   // 2026-12-20: Rapier rigid bodies (film.json "physics", interact "drop"), baked once at setup
 import { compileInteract, tipAt, reachW, trail } from './interact.mjs';   // 2026-12-19: character-prop interaction (rest, reach, grab, strike, cut, inspect, open, push), compiled into held3d   // 2026-12-19: foliage and cloth in the wind, water with waves and glints, by default
 import { loadRealAssets, applyRealAssets } from './real_assets.mjs';   // 2026-12-18: Material Maker maps, Poly Haven HDRIs, meshoptimizer by default
 import * as ATM from './atmos.mjs';   // time of day, weather and the realistic sky (from the "cuaca" skill, CB 2026-12-16)   // 2026-12-16: ground, roads and a far background to the horizon   // 2026-12-15 phase 1 micro animation: eyes, brows, head drift and blinks
@@ -406,12 +407,29 @@ function h3Contact(E, f) {   // the prop at rest with hands ON it (push, or the 
     for (const hand of r.hands) { const p = hw || h3AnchorW(P, hand, E), hp = CF.W(H.px[hand]); out.push({ who: hd.who, hand, p, shaft: h3V(0, 1, 0).applyQuaternion(P.q), wrap: (H3_KIND[hd.grip] || {}).wrap, CF, r: H.r * CF.k * (hd.fist ?? 1), sh: H.sh ? CF.W(H.sh[hand]) : null, far: !!H.far[hand], armEnd: hp, gap: +hp.distanceTo(CF.W(CF.toCard(p))).toFixed(4) }); } }
   return out;
 }
+// PHYSICS (physics.mjs, Rapier): film.json "physics" entries and a set's build() "physics" (set meshes by name), and interact "drop" props (from the hand's pose
+// and speed the frame before), baked once here; impacts become interact events (sound on the measured contact frame)
+async function physicsBake() {
+  const list = [...(R.film.physics || []), ...Object.entries(R.places).flatMap(([name, p]) => (p.physics || []).map(e => ({ place: name, ...e })))], drops = (R.h3o || []).filter(E => E.hd.drop);
+  if (!list.length && !drops.length) return; await initPhysics(); R.phys = []; const iev = R.film._iev ||= [], P2 = v => [v.x, -v.z, v.y];
+  for (const e of list) { const pl = R.places[e.place] || Object.values(R.places)[0], f0 = fr(e.f0); let obj = null; pl.scene.traverse(o => { if (!obj && o.name === e.mesh) obj = o; });
+    if (!obj) { console.warn(`physics: no mesh "${e.mesh}" in place ${e.place}`); continue; } if (pl.update) pl.update(f0, f0 / R.fps, R);
+    const bk = bakeBody(THREE, pl.scene, { ...e, obj, f0 }, R.fps); R.phys.push({ pl, obj, bk }); for (const i of bk.impacts) iev.push({ type: 'impact', f: i.f, who: null, obj: e.sound || e.mesh, at: null, mass: e.mass ?? .05, strength: +Math.min(1, i.speed / 4).toFixed(2), physics: 1 });
+    console.log(`physics ${e.mesh}: ${bk.poses.length} frames, ${bk.statics} static meshes, impacts on ${bk.impacts.map(i => i.f).join(' ') || '-'}`); }
+  for (const E of drops) { const d = E.hd.drop, f0 = fr(d.f), A = h3gPose(E, f0 - 1), B = h3gPose(E, f0 - 2); if (!A) { console.warn(`physics: ${E.hd.obj} is not held the frame before its drop (${f0})`); continue; }
+    const pl = R.places[R.cam[f0 - 1].place], g = A.obj.g; pl.scene.add(g); g.position.copy(A.origin); g.quaternion.copy(A.q); g.scale.setScalar(A.s); g.visible = true;
+    const hv = B ? P2(A.origin.clone().sub(B.origin).multiplyScalar(R.fps)) : [0, 0, 0], vel = hv.map((v, i) => v + ((d.vel || [])[i] || 0));
+    const bk = bakeBody(THREE, pl.scene, { obj: g, f0, vel, spin: d.spin, bounce: d.bounce, friction: d.friction }, R.fps); g.visible = false; E.drop = { bk, obj: A.obj, place: R.cam[f0 - 1].place };
+    for (const i of bk.impacts) iev.push({ type: 'impact', f: i.f, who: E.hd.who, obj: E.hd.obj, at: null, mass: E.hd.mass ?? .5, strength: +Math.min(1, i.speed / 4).toFixed(2), physics: 1 });
+    console.log(`physics drop ${E.hd.obj}: ${bk.poses.length} frames, ${bk.statics} static meshes, impacts on ${bk.impacts.map(i => i.f).join(' ') || '-'}`); }
+}
 // level distance (m) of a held point from the body: the body stands upright on the card's feet, the card leans to the lens; anywhere between the upright line and the card plane at that height is ON the body (0), else the nearer of the two
 const h3Off = (g, CF) => { const nL = h3V(CF.n.x, 0, CF.n.z).normalize(), d = g.clone().sub(CF.p), a = d.dot(nL), b = d.dot(CF.n) / Math.max(.2, CF.n.dot(nL)); return +(a * b <= 0 ? 0 : Math.abs(a) < Math.abs(b) ? a : b).toFixed(4); };
 function h3gUpdate(f, t, pl) {
   for (const E of R.h3o || []) {
     let P = h3gPose(E, f); for (const M of [E.main, E.flip]) if (M) M.g.visible = !!P && P.obj === M; let n = 0;
     if (!P && E.hd.rest && R.cards[E.hd.who] && [undefined, R.cam[f].place].includes(tweened0(E.hd.who, f).place)) { const RP = h3RestAt(E, f); if (RP) P = { ...RP, fists: h3Contact(E, f), rest: 1 }; if (P) P.obj.g.visible = true; }   // interact: lying on its surface (or pushed along it)
+    if (!P && E.drop && f >= E.drop.bk.f0 && R.cam[f].place === E.drop.place) { const g = E.drop.obj.g; if (g.parent !== pl.scene) pl.scene.add(g); playBody(THREE, g, E.drop.bk, f); g.visible = true; }   // dropped: where Rapier has it
     if (P) { h3Hinge(E, P.obj.o, f); const g = P.obj.g, o = P.obj.o; if (g.parent !== pl.scene) pl.scene.add(g); g.position.copy(P.origin); g.quaternion.copy(P.q); g.scale.setScalar(P.s); if (o.setFlame) o.setFlame(E.hd.flame ?? true, t, E.hd.level); if (o.setLid && E.hd.lid != null) o.setLid(h3Num(E.hd.lid, f));
       for (const x of P.fists) { const F = E.fists[n] ||= h3Fist(E.hd.style); n++; if (F.g.parent !== pl.scene) pl.scene.add(F.g); F.g.visible = !(x.gap > x.r * 1.5); const CF = x.CF;   // an arm that cannot reach its anchor gets no fist there (a fist with no arm would float): move the mark, held3dAll / --held gives the gap
         if (!F.g.visible && !E.warned) { E.warned = 1; console.warn(`film.js held3d: ${x.who}'s ${x.hand} hand cannot reach the ${E.hd.obj} at frame ${f} (${(x.gap * 100).toFixed(0)} cm short): move the mark or turn him to it`); }
@@ -524,7 +542,7 @@ window.setup = async (cfg) => {
     const ctx = { THREE, B2T, film, place: pl, light: L, toon: toonMat, pbr: k3.pbr, relief: k3.relief, sky: ATM.wrapSky(THREE, k3.sky, L), trees: k3.trees, fx: k3.fx /* FX BOLT HOOK 2026-11-15: ctx.fx.bolt (fx_bolt.mjs) */ };
     ctx.dress = makeDress(THREE, scene, B2T, toonMat, k3.relief, k3.pbr);
     baseLight(scene, L); const built = (await mod.build(THREE, scene, film, ctx)) || {};
-    R.places[name] = { scene, L, set, update: k3.finish(renderer, built.update), anchors: built.anchors || {} };
+    R.places[name] = { scene, L, set, update: k3.finish(renderer, built.update), anchors: built.anchors || {}, physics: built.physics || null };
     { const ra = await applyRealAssets(THREE, scene, RA, sky, pl); console.log(`real assets ${name}: Material Maker on ${ra.mm} materials, HDRI ${ra.hdri || 'none'}, meshoptimizer on ${ra.meshopt} meshes`); }
     // DRESSING GATE (CB_RULES 11i): no empty background. At least 60 things of 15 kinds in every place (film.json places.<name>.dressing_min = [things, kinds] for a place that must stay bare, with its reason in PICTURE_PLAN.md)
     // GROUND DETAIL (default): 60+ small things on the floor (pebbles, stones, twigs, leaves outdoors; scraps, caps, screws, crumbs, coins indoors)
@@ -572,6 +590,7 @@ window.setup = async (cfg) => {
   }
   R.fx = (film.fx || []).map(e => ({ ...e, f: fr(e.at) })); R.moods = (film.moods || []).map(e => ({ ...e, f: fr(e.at) })); R.trans = (film.transitions || []).map(e => ({ ...e, f: fr(e.at) }));
   R.hl = (film.highlights || []).map(e => ({ ...e, f: fr(e.at), n: Math.max(2, Math.round((e.s ?? 1.2) * (film.fps || 30))) }));
+  await physicsBake();
   return { frames: R.end, fps: R.fps, W, H, cast: Object.keys(R.cards), places: Object.keys(R.places), dressing: Object.fromEntries(Object.entries(R.places).map(([k, p]) => [k, p.dressing])) };
 };
 
@@ -710,6 +729,7 @@ window.renderFrame = async (f, opt = {}) => {
   }
   await held3dUpdate(f, t, pl);   // kit_patch: the 3D held lighter, grip anchor locked on the fist
   if (pl.update) pl.update(f, t, R);
+  for (const x of R.phys || []) if (x.pl === pl) playBody(THREE, x.obj, x.bk, f);   // physics.mjs: set meshes falling, rolling, settling
   WIND.t.value = t; WIND.k.value = pl.windK ?? 0;
   ATM.tickSky(pl.scene, t); if (pl.precip) pl.precip(f, t); R.renderer.toneMappingExposure = (pl.L.exposure ?? 1) * 1.2; /* CB 2026-12-17 'warna latar lebih terang': the world only, the cards are not tone mapped */   // the cloud deck drifts, rain and snow fall, exposure per time of day
   for (const q of pl.flick || []) q.L.intensity = q.base * (1 + (q.candle ? .14 : .03) * Math.sin(f * .9 + q.seed) + (q.candle ? .08 : .015) * Math.sin(f * 2.7 + q.seed * 2));   // flames breathe, bulbs barely

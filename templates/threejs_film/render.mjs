@@ -48,7 +48,7 @@ if (has('--serve')) { console.log(`Open ${BASE}/kit/film_page.html?film=/ep/${pa
 let chromium; try { ({ chromium } = await import('playwright')); } catch { ({ chromium } = require(process.env.PLAYWRIGHT_DIR || '/opt/node-tools/node_modules/playwright')); }
 const [FW, FH] = film.size || [1080, 1920], scale = +val('--scale', has('--storyboard') ? 0.4 : 0.5), W = Math.round(FW * scale / 2) * 2, H = Math.round(FH * scale / 2) * 2;
 const browser = await chromium.launch(), page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
-page.on('console', m => { if ((m.type() === 'warning' || m.type() === 'error' || /^(real assets|dressing)/.test(m.text())) && !/GL Driver Message/.test(m.text())) console.log('[page]', m.text()); }); page.on('pageerror', e => console.log('[page error]', e.message));
+page.on('console', m => { if ((m.type() === 'warning' || m.type() === 'error' || /^(real assets|dressing|physics)/.test(m.text())) && !/GL Driver Message/.test(m.text())) console.log('[page]', m.text()); }); page.on('pageerror', e => console.log('[page error]', e.message));
 await page.goto(`${BASE}/kit/film_page.html`);
 const info = await page.evaluate(c => window.setup(c), { film: '/ep/' + path.basename(FILM), W, H, captions: !has('--no-captions'), sheets: SHEETS, rigs: fs.existsSync(path.join(EP, 'rigby')) ? fs.readdirSync(path.join(EP, 'rigby')).filter(n => n.endsWith('.rigby')) : [], epSets: fs.existsSync(path.join(EP, 'sets')) ? fs.readdirSync(path.join(EP, 'sets')) : [] });
 // DRESSING GATE (CB_RULES 11i, 2026-12-15): every place holds at least 60 things of 15 kinds (no empty background). Report: out/plan/dressing.json

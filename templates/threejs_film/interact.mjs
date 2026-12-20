@@ -13,6 +13,7 @@
 //   put     { f, to, n, lift, yaw }                                                    the hand brings it down, lets go on f, goes back
 //   strike  { f: first hit, on, n: hits, every }   hammer, mallet, axe: wind up (eased out), hit (eased in), hold 2 f in contact, recoil
 //   cut     { f, on, along: [dx, dy, dz] m, n: strokes, every }                         saw / knife strokes along a line, the edge kept ON it
+//   drop    { f, vel: [x, y, z] plan m/s added to the hand's own speed, spin, bounce, friction }   let go: Rapier physics (physics.mjs) drops it; impacts become events
 //   write   { f, on: line start, along: line vector m, n: letters, every: f per letter, h: letter height m, words: [letters per word] }   pen: cursive, lifted between words
 //   chop    { f: first chop, on, along: [dx, dy, dz] m (slice to slice), n, every, h }  knife: up, a fast drop onto the next slice line; "cut" events carry i (slice number)
 //   inspect { f, n: frames, turns }                                                    brought up in front of the face and turned round
@@ -79,6 +80,8 @@ export function compileInteract(list) {
         H.tip_keys.push([add(f, -10), null], [f, up(a, .04), 'out'], [add(f, 3), a, 0, 1]);
         for (let i = 0; i < N; i++) { const t = add(f, 3 + i * e); H.tip_keys.push([add(t, e), i % 2 ? a : b, 0, 1]); ev('cut', add(t, e >> 1), s.on, { strength: .35 }); }
         H.tip_keys.push([add(f, 3 + N * e + 4), up(i2(N, a, b), .05), 'out'], [add(f, 3 + N * e + 12), null]); lastKey(); }
+      else if (s.do === 'drop') { if (hold0 === null) throw new Error(`interact ${it.obj}: drop at ${JSON.stringify(f)} while not held`);   // let go: it falls, bounces and settles under Rapier (physics.mjs, baked by film.js), the hand eases back
+        H.holds.push([hold0, add(f, -1)]); hold0 = null; if (carry) { carry.f1 = add(f, -1); carry.out = 8; carry = null; } here = null; H.drop = { f, vel: s.vel, spin: s.spin, bounce: s.bounce, friction: s.friction }; ev('release', f, null); }
       else if (s.do === 'chop') { const N = n ?? 5, e = s.every ?? 9, al = s.along || [-.06, 0, 0], h = s.h ?? .1, dn = Math.min(4, e >> 1);   // knife on a board: straight up, a fast drop onto the next slice line, 2 f on the board; the angle keys hold the blade level (aim false)
         H.tip_keys.push([add(f, -10), null]); if (P.aim === false) (H.angle_keys ||= []).push([add(f, -10), P.angle ?? -168]);
         for (let i = 0; i < N; i++) { const t = add(f, i * e), p = mix(s.on, s.on.map((v, k) => v + al[k]), N > 1 ? i / (N - 1) : 0);
@@ -98,7 +101,7 @@ export function compileInteract(list) {
       else if (s.do === 'open' || s.do === 'close') { const N = n ?? 12, to = s.do === 'open' ? (s.deg ?? 110) : 0; (H.open ||= []).push([f, open], [add(f, N), to]); open = to; if (hold0 === null) H.reach.push({ f, f1: add(f, N), in: s.reach ?? 10, out: 8, hands: [P.hand || 'R'], at: 'handle' }); /* the hand takes the lid's handle (builder handle_obj) and moves with it */ ev(s.do, f, here); if (s.do === 'close') ev('impact', add(f, N), here, { strength: .3 }); }
       else if (s.do === 'push' || s.do === 'pull') { if (!here) throw new Error(`interact ${it.obj}: ${s.do} with no "at"`); restUntil(f); const f1 = s.f1 ?? add(f, 60);
         H.rest.push({ f0: add(f, 1), f1, path: [[f, here], [f1, s.to]], yaw: yaw0 }); H.reach.push({ f, f1, in: n ?? 12, out: s.lift ?? 10, hands, at: 'rest' }); here = s.to; rest0 = add(f1, 1); ev('scrape_start', f, here, { strength: .4 }); ev('scrape_stop', f1, s.to, { strength: .4 }); }
-      else throw new Error(`interact ${it.obj}: unknown step "${s.do}" (grab put strike cut chop write inspect open close push pull)`);
+      else throw new Error(`interact ${it.obj}: unknown step "${s.do}" (grab put drop strike cut chop write inspect open close push pull)`);
     }
     if (hold0 !== null) H.holds.push([hold0, it.until ?? null]); else restUntil(it.until ?? null);   // from / until: the frames it is in the film at all (cut in and out on camera cuts)
     if (H.angle_keys) { H.angle = H.angle_keys; delete H.angle_keys; }
@@ -150,6 +153,8 @@ if (typeof process !== 'undefined' && process.argv[1] && process.argv[1].endsWit
     assert(cuts.length === 4 && cuts[3].f === 67 && Math.abs(cuts[3].at[0] + .06) < 1e-6, 'chop: one cut per slice, last on the far line'); assert(tipAt(k.tip_keys, 40).hit && !tipAt(k.tip_keys, 46).hit && tipAt(k.tip_keys, 46).at[2] > 1.05, 'chop: on the board at the hit, up between'); assert(Array.isArray(k.angle) && k.aim === false, 'chop: blade level by angle keys'); }
   { const c = compileInteract([{ who: 'a', obj: 'p', preset: 'pen', at: [0, 0, 0], steps: [{ do: 'grab', f: 10 }, { do: 'write', f: 30, on: [0, 0, 1], along: [.1, 0, 0], n: 6, every: 5, words: [3, 3] }, { do: 'put', f: 90, to: [0, 0, 0] }] }]), k = c.held3d[0], w = c.events.filter(e => e.write);
     assert(w.length === 6, 'write: one event per letter'); assert(tipAt(k.tip_keys, 32).hit && tipAt(k.tip_keys, 32).at[2] === 1, 'write: nib on the paper'); assert(!tipAt(k.tip_keys, 47).hit && tipAt(k.tip_keys, 47).at[2] > 1, 'write: lifted between words'); }
+  { const c = compileInteract([{ who: 'a', obj: 'b', preset: 'ball', at: [0, 0, 0], steps: [{ do: 'grab', f: 10 }, { do: 'drop', f: 40, vel: [0, -1, 0] }] }]), b = c.held3d[0];
+    assert(b.drop && b.drop.f === 40 && b.holds[0][1] === 39 && b.rest.length === 1, 'drop: hold ends the frame before, no rest after (physics owns it)'); let bad = 0; try { compileInteract([{ who: 'a', obj: 'b', preset: 'ball', at: [0, 0, 0], steps: [{ do: 'grab', f: 10 }, { do: 'drop', f: 40 }, { do: 'grab', f: 60 }] }]); } catch { bad = 1; } assert(bad, 'no grab after a drop (it lies where physics put it)'); }
   bad = 0; try { compileInteract([{ who: 'a', obj: 'k', preset: 'knife', at: [0, 0, 0], steps: [{ do: 'grab', f: 10 }, { do: 'cut', f: 30, on: [0, 0, 0], n: 4 }, { do: 'put', f: 70, to: [0, 0, 0] }] }]); } catch { bad = 1; } assert(bad, 'put while still cutting throws');
   console.log('interact.mjs: PASS');
 }

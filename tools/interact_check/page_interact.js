@@ -58,7 +58,7 @@
     }
   }
   // contact timing: each event against the frames the contact was really measured
-  for (const e of evs) { if (!['impact', 'cut', 'set_down'].includes(e.type)) continue; const S = contactFrames[e.obj] || new Set(), key = e.type === 'set_down' ? 'rest:' : 'tip:';
+  for (const e of evs) { if (!['impact', 'cut', 'set_down'].includes(e.type) || e.physics) continue;   /* physics impacts are Rapier's own measured contacts */ const S = contactFrames[e.obj] || new Set(), key = e.type === 'set_down' ? 'rest:' : 'tip:';
     if (!C.frames.includes(e.f)) continue; const hit = [e.f - 1, e.f, e.f + 1].some(f => S.has(key + f));
     add({ f: e.f, obj: e.obj, who: e.who, state: e.type, check: 'contact_timing', value: hit ? 0 : 1, status: hit ? 'PASS' : 'FAIL', detail: `${e.type} event on f${e.f}: ${hit ? 'contact measured there' : 'no contact within 1 frame'}` }); }
   return { rows, events: evs };

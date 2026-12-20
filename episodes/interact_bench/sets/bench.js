@@ -14,7 +14,7 @@ export function build(THREE, scene, film, ctx) {
   const carrot = new THREE.Mesh(new THREE.CylinderGeometry(.015, .009, 1, 18), cmat); carrot.rotation.z = -Math.PI / 2; carrot.castShadow = carrot.receiveShadow = true; scene.add(carrot);
   const leaf = new THREE.Mesh(new THREE.ConeGeometry(.012, .05, 8), new THREE.MeshStandardMaterial({ color: '#3f8a34', roughness: .7 })); leaf.rotation.z = -Math.PI / 2; leaf.position.copy(ctx.B2T([CX1 + .024, 1.81, CZ])); scene.add(leaf);
   const cuts = (film._iev || []).filter(e => e.type === 'cut' && e.obj === 'knife' && typeof e.f === 'number').sort((a, b) => a.f - b.f), hits = (film._iev || []).filter(e => e.type === 'impact' && e.obj === 'hammer' && typeof e.f === 'number');
-  const slices = cuts.map((e, i) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, .008, 16), [cmat, cut, cut]); m.rotation.z = Math.PI / 2; m.castShadow = true; scene.add(m); return m; });
+  const slices = cuts.map((e, i) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, .008, 16), [cmat, cut, cut]); m.name = `slice_${i}`; m.rotation.z = Math.PI / 2; m.castShadow = true; scene.add(m); return m; });
   const update = f => { let n = 0; for (const e of cuts) if (f >= e.f) n++; const x0 = n ? cuts[n - 1].at[0] : CX0;
     carrot.scale.y = CX1 - x0; carrot.position.copy(ctx.B2T([(x0 + CX1) / 2, 1.81, CZ]));
     slices.forEach((m, i) => { m.visible = i < n; const xa = i ? cuts[i - 1].at[0] : CX0, xb = cuts[i].at[0]; m.scale.set(1, Math.max(.6, (xb - xa) / .008), 1); m.position.copy(ctx.B2T([(xa + xb) / 2 - .012 - .006 * (n - 1 - i), 1.81 - .004 * (i % 2), TZ + .03 + .012])); m.rotation.y = .25 * ((i % 3) - 1); });
@@ -31,5 +31,6 @@ export function build(THREE, scene, film, ctx) {
   D.scatter({ area: [-3.4, -6, 3.4, -4.2], n: 8, kinds: ['table', 'chair', 'crate', 'barrel', 'sack', 'basket', 'jar', 'stool'], seed: 66, gap: 1 });
   D.wall({ from: [-4.4, R.Bk - .05], to: [-1.4, R.Bk - .05], z: 1.6, n: 3, kinds: ['frame', 'wall_clock', 'poster'], face: -1, seed: 67 });
   D.wall({ from: [1.4, R.Bk - .05], to: [4.4, R.Bk - .05], z: 1.6, n: 3, kinds: ['frame', 'poster', 'frame'], face: -1, seed: 68 });
-  return { anchors: { nail: [-1.08, 1.78, TZ + .085], paper: [.82, 1.76, TZ + .003], board: [1.4, 1.81, TZ + .046] }, update: update2 };
+  return { anchors: { nail: [-1.08, 1.78, TZ + .085], paper: [.82, 1.76, TZ + .003], board: [1.4, 1.81, TZ + .046] }, update: update2,
+    physics: cuts.map((e, i) => ({ mesh: `slice_${i}`, f0: e.f + 1, vel: [-.25, 0, .08], spin: [0, -9, 0], sound: 'slice', near: .6, frames: 60 })) };   // each slice falls over off the blade (Rapier, physics.mjs)
 }
