@@ -16,3 +16,7 @@ order Remotion asks for it in. `useFrame(() => {}, 1)` keeps R3F from drawing it
 `three` import (the engine's too) at this project's three.js, uses software WebGL (`swangle`; `--gl=angle` on a GPU)
 and renders frames in order. In this container pass `--browser-executable=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
 The quality gate, the frame QC and the foot events stay with `render.mjs`; footsteps: `python3 ../sculta_env/tools/foley.py`.
+
+Physics: React Three Rapier (`@react-three/rapier` 2.2, `src/FilmPhysics.tsx`). A scene JSON `"physics": [{ "id", "t0", "vel", "spin", "bounce", "friction" }]`
+drops those objects (not instanced ones) onto every set mesh within 3 m; `<Physics paused>` is stepped to each frame before it is drawn
+(a frame before the last one restarts from frame 0), so the result does not depend on frame order. Test: `npx remotion render src/index.ts Scene out/physics_test.mp4 --props='{"scene":"physics_test.json"}' --width=640 --height=360 --frames=0-100`.

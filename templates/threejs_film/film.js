@@ -13,6 +13,7 @@ import { kit3dFlags, makeKit3d } from './look3d.mjs';
 import { micro, blinkStarts, body, arms } from './micro.mjs';
 import { makeHorizon } from './horizon.mjs';
 import { WIND, applyWind } from './wind.mjs';
+import { EffectPass, SMAAEffect, SMAAPreset } from './vendor/postprocessing.js';   // 2026-12-20: pmndrs postprocessing, SMAA on the finished frame (film.json post.smaa false = off)
 import { initPhysics, bakeBody, playBody } from './physics.mjs';   // 2026-12-20: Rapier rigid bodies (film.json "physics", interact "drop"), baked once at setup
 import { compileInteract, tipAt, reachW, trail } from './interact.mjs';   // 2026-12-19: character-prop interaction (rest, reach, grab, strike, cut, inspect, open, push), compiled into held3d   // 2026-12-19: foliage and cloth in the wind, water with waves and glints, by default
 import { loadRealAssets, applyRealAssets } from './real_assets.mjs';   // 2026-12-18: Material Maker maps, Poly Haven HDRIs, meshoptimizer by default
@@ -591,6 +592,7 @@ window.setup = async (cfg) => {
   R.fx = (film.fx || []).map(e => ({ ...e, f: fr(e.at) })); R.moods = (film.moods || []).map(e => ({ ...e, f: fr(e.at) })); R.trans = (film.transitions || []).map(e => ({ ...e, f: fr(e.at) }));
   R.hl = (film.highlights || []).map(e => ({ ...e, f: fr(e.at), n: Math.max(2, Math.round((e.s ?? 1.2) * (film.fps || 30))) }));
   await physicsBake();
+  if (film.post !== false) { initLook(); for (let i = 0; i < 150 && R.look.smaa && !R.look.smaaFx.weightsMaterial.searchTexture; i++) await new Promise(r => setTimeout(r, 20)); }   // SMAA's lookup images load async: ready before frame 0
   return { frames: R.end, fps: R.fps, W, H, cast: Object.keys(R.cards), places: Object.keys(R.places), dressing: Object.fromEntries(Object.entries(R.places).map(([k, p]) => [k, p.dressing])) };
 };
 
@@ -1183,6 +1185,9 @@ function initLook() {
         gl_FragColor = vec4(srgb(tm), 1.); }` });
   L.q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), L.finalMat); L.q.frustumCulled = false; L.quad.add(L.q);
   for (const c of Object.values(R.cards)) c.mesh.layers.enable(1);
+  // SMAA (pmndrs postprocessing): the finished, display-ready frame goes to an 8-bit target, then SMAA smooths its edges onto the screen (the look itself unchanged)
+  if (!(R.film.post && R.film.post.smaa === false)) { L.ldr = new THREE.WebGLRenderTarget(W, H, { depthBuffer: false }); const fx = new SMAAEffect({ preset: SMAAPreset.HIGH });
+    L.smaa = new EffectPass(R.camera, fx); L.smaa.renderToScreen = true; L.smaa.initialize(R.renderer, false, THREE.UnsignedByteType); L.smaa.setSize(W, H); L.smaaFx = fx; }
 }
 function dustFor(pl, cfg) {
   if (pl.dust !== undefined) return pl.dust; const night = /0b1026|27345c/.test(pl.L.top + pl.L.hor) || (pl.L.si ?? 2) < 1.2;
@@ -1229,7 +1234,9 @@ function renderLook(pl, f, t) {
   for (const [src, dst, dx, dy] of [[L.bright, L.bright2, 1.5 / bw, 0], [L.bright2, L.bright, 0, 1.5 / bh], [L.bright, L.bright2, 3.5 / bw, 0], [L.bright2, L.bright, 0, 3.5 / bh]]) { L.blurMat.uniforms.tC.value = src.texture; L.blurMat.uniforms.dir.value.set(dx, dy); rd.setRenderTarget(dst); rd.render(L.quad, L.cam); }
   const u = L.finalMat.uniforms; Object.assign(u.tC, { value: L.scene.texture }); u.tD.value = L.scene.depthTexture; u.tM.value = L.mask.texture; u.tB.value = L.bright.texture;
   u.near.value = cam.near; u.far.value = cam.far; u.focus.value = focus; u.dof.value = 0;   /* 2026-12-15: no background blur, ever */ u.bloom.value = cfg.bloom; u.vig.value = cfg.vignette;
-  L.q.material = L.finalMat; rd.setRenderTarget(null); rd.render(L.quad, L.cam);
+  L.q.material = L.finalMat;
+  if (L.smaa && L.smaaFx.weightsMaterial.searchTexture) { rd.setRenderTarget(L.ldr); rd.render(L.quad, L.cam); const oc = rd.outputColorSpace; rd.outputColorSpace = THREE.LinearSRGBColorSpace; L.smaa.render(rd, L.ldr, null); rd.outputColorSpace = oc; }   // the values are already sRGB: no second encode
+  else { rd.setRenderTarget(null); rd.render(L.quad, L.cam); }
 }
 
 // RIGBY2D (2026-12-15): the rigs this render played (render.mjs saves them as <episode>/rigby/<who>.rigby). Every image the rig shows in the

@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { ThreeCanvas } from '@remotion/three';
-import { useThree, useFrame } from '@react-three/fiber';
+import { useThree, useFrame, createPortal } from '@react-three/fiber';
 import { cancelRender, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 // @ts-ignore: plain ES module from the scene kit
 import { createEngine } from '../../sculta_env/env/engine.js';
+import { FilmPhysics, PhysicsHandle } from './FilmPhysics';
 
 export type SceneProps = { scene: string };
 const abs = (p: string) => new URL(staticFile(p), window.location.href).href;
@@ -18,10 +19,15 @@ const Engine: React.FC<SceneProps> = ({ scene }) => {
     createEngine({ renderer: gl, W: width, H: height, sceneUrl: abs('sculta_env/scenes/' + scene), assetBase: abs('sculta_env/assets/') })
       .then((e: any) => { setEngine(e); continueRender(handle); }).catch((err: Error) => cancelRender(err));
   }, []);
-  // draw when the engine is ready and on every frame Remotion asks for (frame changes are what Remotion waits on)
-  useEffect(() => { if (engine) engine.frame(frame, fps); }, [engine, frame]);
+  // scene "physics" (FilmPhysics, React Three Rapier): Rapier loads its WASM under Suspense, so Remotion waits for it too
+  const phys = useRef<PhysicsHandle | null>(null), wantsPhys = !!engine?.doc?.physics?.length, [physReady, setPhysReady] = useState(false);
+  const [physHandle] = useState(() => delayRender('loading Rapier physics', { timeoutInMilliseconds: 120000 }));
+  useEffect(() => { if (engine && !wantsPhys) continueRender(physHandle); }, [engine]);
+  const onPhys = useCallback((h: PhysicsHandle | null) => { phys.current = h; if (h && !physReady) { setPhysReady(true); continueRender(physHandle); } }, [physReady]);
+  // draw when the engine is ready and on every frame Remotion asks for (frame changes are what Remotion waits on); the bodies step to the frame first
+  useEffect(() => { if (engine && (!wantsPhys || physReady)) { phys.current?.stepTo(frame); engine.frame(frame, fps); } }, [engine, frame, physReady]);
   useFrame(() => {}, 1);   // a priority above 0 keeps R3F from drawing its own (empty) scene over the engine's frame
-  return null;
+  return wantsPhys ? createPortal(<Suspense fallback={null}><FilmPhysics ref={onPhys} root={engine.world.root} specs={engine.doc.physics} fps={fps} /></Suspense>, engine.world.scene) : null;
 };
 
 export const SceneFilm: React.FC<SceneProps> = ({ scene }) => {
