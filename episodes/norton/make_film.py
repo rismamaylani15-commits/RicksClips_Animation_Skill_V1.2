@@ -177,7 +177,7 @@ acts = [
   act("norton_dagang", A(14, 4), pos=DAG, walk=True, walk_pose=W_, look=[1.0, 3.7, .7], pose="m:inspect/A", face="k:smug"),
   act("norton_dagang", A(21), look=[1.0, 3.7, .7], pose="m:thumbs/A", face="k:excited"),
   act("norton_dagang", A(25, 6), look=[6.0, 15.0, 2.0], pose="m:peek/A", face="k:surprised"),
-  act("norton_dagang", A(28), look=[6.0, 15.0, 2.0], pose="m:idle/A", face="k:worried"),
+  act("norton_dagang", A(28), look=[6.0, 15.0, 2.0], pose="m:idle/B", face="k:worried"),
   act("norton_dagang", A(30), look=[2.9, 2.2, 1.5], pose="m:idle/C", face="k:nervous"),
   act("norton_dagang", A(31, 3), look=[2.9, 2.2, 1.5], pose="m:react/backaway", face="k:shocked"),
   act("norton_dagang", A(33), look=[0.4, 2.2, 0], pose="m:react/knees", face="k:crying"),
@@ -238,7 +238,7 @@ acts = [
   act("norton", A(126, -4), pos=[0.3, 2.6, 0.03], look="cam", pose="lie_back", face="k:sleepy"),
   # THE FUNERAL
   *only("t8_funeral", "editor", "warga", "warga2", "pemilik", "polisi", "kepala"),
-  act("editor", T("t8_funeral"), pos=[-0.9, 4.1, 0], look=[0, 7.5, 1.2], pose="m:idle/A", face="k:sad"), act("warga", T("t8_funeral"), pos=[-0.6, 2.6, 0], look=[0, 7.5, 1.2], pose="m:idle/B", face="k:teary"),
+  act("editor", T("t8_funeral"), pos=[-0.9, 4.1, 0], look=[0, 7.5, 1.2], pose="m:idle/B", face="k:sad"), act("warga", T("t8_funeral"), pos=[-0.6, 2.6, 0], look=[0, 7.5, 1.2], pose="m:idle/B", face="k:teary"),
   act("warga2", T("t8_funeral"), pos=[1.6, 4.6, 0], look=[0, 7.5, 1.2], pose="m:idle/C", face="k:crying"), act("pemilik", T("t8_funeral"), pos=[2.5, 3.9, 0], look=[0, 7.5, 1.2], pose="m:idle/A", face="k:sad"),
   act("polisi", T("t8_funeral"), pos=[-1.3, 5.3, 0], look=[0, 7.5, 1.2], pose="stand", face="k:sad"), act("kepala", T("t8_funeral"), pos=[2.5, 5.6, 0], look=[0, 7.5, 1.2], pose="stand", face="k:teary"),
   # THE BRIDGE: he stands at the railing, back to us, looking at the bridge; at the last word he turns to the lens: told you so
@@ -314,6 +314,7 @@ film = {
                    "uangnya": "#6ee07a", "menerimanya": "#6ee07a", "polisi": "#5aa0ff", "menangkapnya": "#ff5a4f", "gila": "#ff5a4f", "marah": "#ff5a4f", "membebaskannya": "#6ee07a", "hormat": "#ffd23f",
                    "1880": "#5aa0ff", "jatuh": "#ff5a4f", "meninggal": "#aaaaaa", "puluhan": "#ffd23f", "ribu": "#ffd23f", "pemakamannya": "#aaaaaa", "benar-benar": "#ffd23f", "dibangun": "#6ee07a"},
   "qc_waive": [{"gate": "speed median|speed p90|cuts per 10 s", "why": "CB brief for Norton: a cut or angle change every 2-4 s, so short still takes, not one slow travelling camera"}],
+  "camsafe_waive": [{"flag": "VIEW_MISMATCH", "why": "the motion library draws walk/D, idle/A, react and sunset from one or two sides only; the asked back or front view needs new drawings (MASTER_COMMAND_AUDIT gap). FACE_BEHIND stays a FAIL"}],
   "edge_keep": ["norton", "norton_dagang"],   # tools/edge_hide.py hides other figures the frame edge cuts; these are restaged instead
   "passersby": [
     {"places": ["jalan", "senja"], "who": ["px%d" % i for i in range(1, 13)], "speed": 0.85,

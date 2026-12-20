@@ -498,6 +498,12 @@
    "why": "CB brief for Norton: a cut or angle change every 2-4 s, so short still takes, not one slow travelling camera"
   }
  ],
+ "camsafe_waive": [
+  {
+   "flag": "VIEW_MISMATCH",
+   "why": "the motion library draws walk/D, idle/A, react and sunset from one or two sides only; the asked back or front view needs new drawings (MASTER_COMMAND_AUDIT gap). FACE_BEHIND stays a FAIL"
+  }
+ ],
  "edge_keep": [
   "norton",
   "norton_dagang"
@@ -1452,8 +1458,8 @@
       1.7
      ],
      "aim": [
-      -6.281579042328399,
-      29.567321456096032,
+      -2.693627137636067,
+      29.96559961396124,
       1.3
      ],
      "lens": 24,
@@ -2230,7 +2236,7 @@
     15.0,
     2.0
    ],
-   "pose": "m:idle/A",
+   "pose": "m:idle/B",
    "face": "k:worried",
    "look_full": true
   },
@@ -3394,7 +3400,7 @@
     7.5,
     1.2
    ],
-   "pose": "m:idle/A",
+   "pose": "m:idle/B",
    "face": "k:sad",
    "place": "pemakaman",
    "look_full": true
@@ -3750,6 +3756,24 @@
   {
    "who": "warga",
    "at": 1684,
+   "visible": false,
+   "edge_hide": true
+  },
+  {
+   "who": "warga",
+   "at": 1065,
+   "visible": false,
+   "edge_hide": true
+  },
+  {
+   "who": "warga",
+   "at": 1321,
+   "visible": false,
+   "edge_hide": true
+  },
+  {
+   "who": "warga2",
+   "at": 1321,
    "visible": false,
    "edge_hide": true
   }

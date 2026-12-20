@@ -27,9 +27,13 @@ const film = JSON.parse(fs.readFileSync(FILM, 'utf8')), raw = JSON.parse(fs.read
 const VN = { front: 'front', 34: '3/4', side: 'side', back: 'back' };
 const trueView = (a, full) => { const L = full ? [28, 68, 125] : [28, 110, 150]; return a < L[0] ? 'front' : a < L[1] ? '34' : a < L[2] ? 'side' : 'back'; };
 const out = [], last = {};
+const WAIVE = new Set((film.camsafe_waive || []).map(w => w.flag));   // film.json "camsafe_waive": [{flag, why}]: a flag the kit cannot meet yet for this film, judged as WARN and printed
+if (WAIVE.size) console.log('camsafe_waive: ' + (film.camsafe_waive || []).map(w => w.flag + ' (' + w.why + ')').join('; '));
+const XTRA = new Set((film.passersby || []).flatMap(g => [].concat(g.who || [])));   // background passers-by (film.json passersby) are not judged, as in the framing gates (Norton 2026-12-20)
 for (const r of rows) {
+  if (XTRA.has(r.who)) continue;
   const flags = [], fix = [], a = Math.abs(r.yaw), tiny = r.screen_h != null && r.screen_h < .12, lie = !!r.lie;
-  const add = (lvl, k, why, f) => { flags.push({ lvl, k, why }); if (f) fix.push(f); };
+  const add = (lvl, k, why, f) => { if (lvl === 'FAIL' && WAIVE.has(k)) lvl = 'WARN'; flags.push({ lvl, k, why }); if (f) fix.push(f); };
   if (r.rig_error) add('FAIL', 'RIG_ERROR', `${r.puppet} cannot play ${r.pose}: ${r.rig_error}`, `cast another preset for this move, or fix the preset's arms for the motion library (puppets.mjs chOf)`);
   if (!lie && !r.rig_error) {
     if (r.view_drawn !== r.view_want) add('FAIL', 'VIEW_MISMATCH', `asked ${VN[r.view_want]}, drew ${VN[r.view_drawn]} (${r.move || r.pose})`,
