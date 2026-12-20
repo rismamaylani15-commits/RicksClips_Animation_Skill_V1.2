@@ -16,7 +16,7 @@ const Engine: React.FC<SceneProps> = ({ scene }) => {
   const { gl } = useThree(), frame = useCurrentFrame(), { width, height, fps } = useVideoConfig();
   const [engine, setEngine] = useState<any>(null), [handle] = useState(() => delayRender('building the scene ' + scene, { timeoutInMilliseconds: 300000 }));
   useEffect(() => {
-    createEngine({ renderer: gl, W: width, H: height, sceneUrl: abs('sculta_env/scenes/' + scene), assetBase: abs('sculta_env/assets/') })
+    createEngine({ renderer: gl, W: width, H: height, sceneUrl: abs('sculta_env/scenes/' + scene), assetBase: abs('sculta_env/assets/'), physics: false })   // FilmPhysics runs the scene's physics here
       .then((e: any) => { setEngine(e); continueRender(handle); }).catch((err: Error) => cancelRender(err));
   }, []);
   // scene "physics" (FilmPhysics, React Three Rapier): Rapier loads its WASM under Suspense, so Remotion waits for it too

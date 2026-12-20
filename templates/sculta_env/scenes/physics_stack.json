@@ -1,0 +1,271 @@
+{
+ "version": 1,
+ "name": "physics_stack",
+ "look": {
+  "sky": [
+   "#7fb0e6",
+   "#e6eef5"
+  ],
+  "sun": {
+   "elevation": 40,
+   "azimuth": 200,
+   "color": "#fff4e0",
+   "intensity": 3.2
+  },
+  "fog": [
+   "#c9d8e6",
+   0.006
+  ],
+  "exposure": 1,
+  "grade": "neutral",
+  "weather": {
+   "clouds": 0.38
+  },
+  "atmos": {
+   "mist": 0.25,
+   "height": 0.1,
+   "shafts": 0.25,
+   "dof": 0
+  },
+  "preset": "day"
+ },
+ "objects": [
+  {
+   "id": "floor0",
+   "asset": "ground_paving",
+   "pos": [
+    -20,
+    -0.01,
+    -20
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "floor1",
+   "asset": "ground_paving",
+   "pos": [
+    0,
+    -0.01,
+    -20
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "floor2",
+   "asset": "ground_paving",
+   "pos": [
+    -20,
+    -0.01,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "floor3",
+   "asset": "ground_paving",
+   "pos": [
+    0,
+    -0.01,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "crate_low",
+   "asset": "crate",
+   "pos": [
+    0.4,
+    0,
+    -0.9
+   ],
+   "rot": [
+    0,
+    10,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "crate_top",
+   "asset": "crate",
+   "pos": [
+    0.45,
+    0.62,
+    -0.9
+   ],
+   "rot": [
+    0,
+    35,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "crate_thrown",
+   "asset": "crate",
+   "pos": [
+    -1.6,
+    0.9,
+    -0.9
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "id": "barrel_roll",
+   "asset": "barrel",
+   "pos": [
+    1.6,
+    0.45,
+    -0.2
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "id": "cowboy",
+   "rig": "../characters/cowboy.rigby",
+   "anim": "idle",
+   "pos": [
+    -0.8,
+    0,
+    0
+   ],
+   "dir": 90,
+   "height": 1.75,
+   "loop": true,
+   "clips": [
+    {
+     "anim": "walk",
+     "at": 0,
+     "loop": true
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "shots": [
+   {
+    "start": 0,
+    "end": 4,
+    "type": "static",
+    "from": {
+     "pos": [
+      0.2,
+      1.6,
+      3.2
+     ],
+     "target": [
+      0,
+      0.4,
+      -0.7
+     ],
+     "fov": 42
+    },
+    "handheld": 0
+   }
+  ]
+ },
+ "optimized": true,
+ "physics": {
+  "bodies": [
+   {
+    "id": "crate_low",
+    "density": 450
+   },
+   {
+    "id": "crate_top",
+    "density": 450
+   },
+   {
+    "id": "crate_thrown",
+    "at": 1.0,
+    "velocity": [
+     4.5,
+     1.5,
+     0
+    ],
+    "spin": [
+     0,
+     0,
+     -6
+    ],
+    "density": 600
+   },
+   {
+    "id": "barrel_roll",
+    "at": 0.5,
+    "velocity": [
+     -1.2,
+     0,
+     0.3
+    ],
+    "density": 300,
+    "restitution": 0.1,
+    "shape": "cylinder"
+   }
+  ]
+ }
+}

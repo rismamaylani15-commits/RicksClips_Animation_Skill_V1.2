@@ -21,3 +21,8 @@ for p in sorted(glob.glob(os.path.join(ROOT, "agents", "*.md"))):
     a = open(p, encoding="utf-8").read(); m = FRONT.match(a)
     a = m.group(0) + ABS(a[m.end():]).replace("`CINEMATOGRAPHY.md`", "`%s/CINEMATOGRAPHY.md`" % ROOT).replace("`SKILL.md`", "`%s/SKILL.md`" % ROOT)
     open(os.path.join(ADST, os.path.basename(p)), "w", encoding="utf-8", newline="\n").write(a); print("agent", os.path.basename(p))
+# skills from other projects (skills_extra/<group>/<skill>/SKILL.md, licenses beside them): installed as they are
+import shutil
+SDST = os.path.join(os.path.expanduser("~"), ".claude", "skills")
+for p in sorted(glob.glob(os.path.join(ROOT, "skills_extra", "*", "*", "SKILL.md"))):
+    d = os.path.dirname(p); dst = os.path.join(SDST, os.path.basename(d)); shutil.rmtree(dst, ignore_errors=True); shutil.copytree(d, dst); print("skill", os.path.basename(d))

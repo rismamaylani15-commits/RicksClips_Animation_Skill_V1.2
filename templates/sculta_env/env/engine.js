@@ -8,8 +8,9 @@ import { World } from './world.js';
 import { CineCamera } from './camera.js';
 import { RigbyCard } from './rigby_card.js';
 
-/** renderer: a THREE.WebGLRenderer (the page's, or R3F's gl); sceneUrl: absolute URL of the scene JSON; assetBase: URL of assets/ ending in '/'. */
-export async function createEngine({ renderer, W, H, sceneUrl, assetBase }) {
+/** renderer: a THREE.WebGLRenderer (the page's, or R3F's gl); sceneUrl: absolute URL of the scene JSON; assetBase: URL of assets/ ending in '/';
+ *  physics: false leaves the scene's "physics" to the caller (the R3F film steps it with @react-three/rapier). */
+export async function createEngine({ renderer, W, H, sceneUrl, assetBase, physics = true }) {
   const catalog = await (await fetch(new URL('catalog.json', assetBase))).json(), doc = await (await fetch(sceneUrl)).json();
   const world = await new World(renderer, { size: [W, H], assetBase }).build(doc, catalog);
   const chars = await Promise.all((doc.characters || []).map(c => RigbyCard.load(new URL(c.rig, sceneUrl).href, c)));
@@ -22,9 +23,11 @@ export async function createEngine({ renderer, W, H, sceneUrl, assetBase }) {
     const h = crc.intersectObject(world.root, true).find(h => h.object.visible && !/grass|flower|blade|petal|leaf/.test(h.object.name)); return h ? h.distance : len; };
   const cine = new CineCamera(world.camera, doc.camera.shots, id => chars.find(c => c.spec.id === id) || null, collide);
   const E = { THREE, world, chars, cine, doc, catalog, W, H, events: [], last: -1 };
+  if (doc.physics && physics) E.physics = await (await import('./physics.js')).makePhysics(THREE, world, doc);   // Rapier rigid bodies (env/physics.js); the R3F film runs its own (physics: false)
   // order: environment time -> characters (pose, root motion) -> camera (may follow them) -> render focused on the shot's subject
-  E.stepAt = (t, dt = 1 / 30) => { world.update(t); for (const c of chars) { c.update(t, dt, world.camera, world.sunDir); if (c.group.visible) for (const e of c.footEvents || []) E.events.push({ ...e, char: c.spec.id, pos: c.position.toArray().map(v => +v.toFixed(3)) }); } cine.update(t, dt); };
-  E.renderAt = (t, dt = 1 / 30) => { E.stepAt(t, dt); return world.render(world.camera.position.distanceTo(cine.state.target), cine.blur); };
+  E.stepAt = (t, dt = 1 / 30) => { world.update(t); if (E.physics) { E.physics.apply(t * (dt > 0 ? 1 / dt : 30)); for (const e of E.physics.impacts(t - dt, t)) E.events.push(e); } for (const c of chars) { c.update(t, dt, world.camera, world.sunDir); if (c.group.visible) for (const e of c.footEvents || []) E.events.push({ ...e, char: c.spec.id, pos: c.position.toArray().map(v => +v.toFixed(3)) }); } cine.update(t, dt); };
+  E.draw = () => world.render(world.camera.position.distanceTo(cine.state.target), cine.blur);   // draw again without stepping (something outside the engine moved)
+  E.renderAt = (t, dt = 1 / 30) => { E.stepAt(t, dt); return E.draw(); };
   E.frame = (f, fps = 30) => { if (f <= E.last) E.last = -1;   // a frame before the last one: start again from frame 0
     for (let k = E.last + 1; k < f; k++) E.stepAt(k / fps, 1 / fps); E.last = f; return E.renderAt(f / fps, 1 / fps); };
   E.duration = cine.duration(); E.stats = world.stats;
