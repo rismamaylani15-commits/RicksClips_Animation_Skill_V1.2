@@ -71,6 +71,94 @@
   "pemilik": {
    "puppet": "cast:pemilik",
    "height": 1.74
+  },
+  "px1": {
+   "puppet": "cast:px1",
+   "height": 1.6700000000000002
+  },
+  "px2": {
+   "puppet": "cast:px2",
+   "height": 1.7200000000000002
+  },
+  "px3": {
+   "puppet": "cast:px3",
+   "height": 1.77
+  },
+  "px4": {
+   "puppet": "cast:px4",
+   "height": 1.62
+  },
+  "px5": {
+   "puppet": "cast:px5",
+   "height": 1.6700000000000002
+  },
+  "px6": {
+   "puppet": "cast:px6",
+   "height": 1.7200000000000002
+  },
+  "px7": {
+   "puppet": "cast:px7",
+   "height": 1.77
+  },
+  "px8": {
+   "puppet": "cast:px8",
+   "height": 1.62
+  },
+  "px9": {
+   "puppet": "cast:px9",
+   "height": 1.6700000000000002
+  },
+  "px10": {
+   "puppet": "cast:px10",
+   "height": 1.7200000000000002
+  },
+  "px11": {
+   "puppet": "cast:px11",
+   "height": 1.77
+  },
+  "px12": {
+   "puppet": "cast:px12",
+   "height": 1.62
+  },
+  "mx1": {
+   "puppet": "cast:mx1",
+   "height": 1.6500000000000001
+  },
+  "mx2": {
+   "puppet": "cast:mx2",
+   "height": 1.7000000000000002
+  },
+  "mx3": {
+   "puppet": "cast:mx3",
+   "height": 1.75
+  },
+  "mx4": {
+   "puppet": "cast:mx4",
+   "height": 1.6
+  },
+  "mx5": {
+   "puppet": "cast:mx5",
+   "height": 1.6500000000000001
+  },
+  "mx6": {
+   "puppet": "cast:mx6",
+   "height": 1.7000000000000002
+  },
+  "mx7": {
+   "puppet": "cast:mx7",
+   "height": 1.75
+  },
+  "mx8": {
+   "puppet": "cast:mx8",
+   "height": 1.6
+  },
+  "mx9": {
+   "puppet": "cast:mx9",
+   "height": 1.6500000000000001
+  },
+  "mx10": {
+   "puppet": "cast:mx10",
+   "height": 1.7000000000000002
   }
  },
  "places": {
@@ -125,6 +213,7 @@
    "name": "pemakaman",
    "set": "jalan",
    "funeral": true,
+   "crowd": 680,
    "light": "day",
    "time": "siang",
    "weather": "mendung",
@@ -403,6 +492,217 @@
   "benar-benar": "#ffd23f",
   "dibangun": "#6ee07a"
  },
+ "passersby": [
+  {
+   "places": [
+    "jalan",
+    "senja"
+   ],
+   "who": [
+    "px1",
+    "px2",
+    "px3",
+    "px4",
+    "px5",
+    "px6",
+    "px7",
+    "px8",
+    "px9",
+    "px10",
+    "px11",
+    "px12"
+   ],
+   "speed": 0.85,
+   "lanes": [
+    [
+     [
+      -3.95,
+      4.5,
+      0.16
+     ],
+     [
+      -3.95,
+      34,
+      0.16
+     ]
+    ],
+    [
+     [
+      3.95,
+      34,
+      0.16
+     ],
+     [
+      3.95,
+      4.5,
+      0.16
+     ]
+    ],
+    [
+     [
+      -1.7,
+      7.5,
+      0
+     ],
+     [
+      -1.7,
+      30,
+      0
+     ]
+    ],
+    [
+     [
+      1.9,
+      30,
+      0
+     ],
+     [
+      1.9,
+      7.5,
+      0
+     ]
+    ],
+    [
+     [
+      -3.2,
+      10.5,
+      0
+     ],
+     [
+      3.2,
+      10.5,
+      0
+     ]
+    ],
+    [
+     [
+      3.2,
+      17,
+      0
+     ],
+     [
+      -3.2,
+      17,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "places": [
+    "pelabuhan"
+   ],
+   "who": [
+    "px1",
+    "px2",
+    "px3",
+    "px4",
+    "px5",
+    "px6",
+    "px7",
+    "px8",
+    "px9",
+    "px10",
+    "px11",
+    "px12"
+   ],
+   "speed": 0.85,
+   "lanes": [
+    [
+     [
+      -4.5,
+      5.4,
+      0
+     ],
+     [
+      4.6,
+      5.4,
+      0
+     ]
+    ],
+    [
+     [
+      4.6,
+      6.4,
+      0
+     ],
+     [
+      -4.5,
+      6.4,
+      0
+     ]
+    ],
+    [
+     [
+      -11,
+      8.3,
+      0.3
+     ],
+     [
+      11,
+      8.3,
+      0.3
+     ]
+    ],
+    [
+     [
+      11,
+      9.2,
+      0.3
+     ],
+     [
+      -11,
+      9.2,
+      0.3
+     ]
+    ]
+   ]
+  },
+  {
+   "places": [
+    "jembatan"
+   ],
+   "who": [
+    "mx1",
+    "mx2",
+    "mx3",
+    "mx4",
+    "mx5",
+    "mx6",
+    "mx7",
+    "mx8",
+    "mx9",
+    "mx10"
+   ],
+   "speed": 0.9,
+   "lanes": [
+    [
+     [
+      -7,
+      2.8,
+      0
+     ],
+     [
+      7,
+      2.8,
+      0
+     ]
+    ],
+    [
+     [
+      7,
+      3.05,
+      0
+     ],
+     [
+      -7,
+      3.05,
+      0
+     ]
+    ]
+   ]
+  }
+ ],
  "takes": [
   {
    "id": "t0_hook",
@@ -1751,7 +2051,6 @@
    "look": "warga",
    "pose": "point_up",
    "face": "k:excited",
-   "place": "jalan",
    "look_full": true
   },
   {
@@ -1915,7 +2214,6 @@
    ],
    "pose": "m:inspect/A",
    "face": "k:smug",
-   "place": "pelabuhan",
    "look_full": true
   },
   {
@@ -2111,7 +2409,6 @@
    "look": "editor",
    "pose": "stand",
    "face": "k:proud",
-   "place": "koran",
    "look_full": true
   },
   {
@@ -2307,7 +2604,6 @@
    "look": "warga",
    "pose": "m:sword/C+props",
    "face": "k:concentrate",
-   "place": "jalan",
    "look_full": true
   },
   {
@@ -2343,7 +2639,6 @@
    ],
    "pose": "stand",
    "face": "k:concentrate",
-   "place": "jalan",
    "look_full": true
   },
   {
@@ -2722,7 +3017,6 @@
    "look": "polisi",
    "pose": "m:idle/B",
    "face": "k:proud",
-   "place": "jalan",
    "look_full": true
   },
   {
@@ -2752,7 +3046,6 @@
    "look": "norton",
    "pose": "stand",
    "face": "k:evil",
-   "place": "jalan",
    "look_full": true
   },
   {
@@ -2825,7 +3118,6 @@
    "look": "polisi",
    "pose": "m:react/stomp",
    "face": "k:angry",
-   "place": "jalan",
    "look_full": true
   },
   {
@@ -2841,7 +3133,6 @@
    "look": "polisi",
    "pose": "m:react/fury",
    "face": "k:furious",
-   "place": "jalan",
    "look_full": true
   },
   {
@@ -2857,7 +3148,6 @@
    "look": "polisi",
    "pose": "point_out",
    "face": "k:annoyed",
-   "place": "jalan",
    "look_full": true
   },
   {
@@ -2905,7 +3195,6 @@
    "look": "polisi",
    "pose": "m:idle/A",
    "face": "k:smirk",
-   "place": "jalan",
    "look_full": true
   },
   {
@@ -3041,7 +3330,6 @@
    ],
    "pose": "m:idle/A",
    "face": "k:sad",
-   "place": "senja",
    "look_full": true
   },
   {

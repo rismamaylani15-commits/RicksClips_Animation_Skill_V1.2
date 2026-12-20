@@ -148,14 +148,14 @@ takes[-1]["stations"][-1]["drift"] = [0, 0, 0]; takes[-1]["stations"][-1].pop("c
 POS = {}
 def place_at(f): return [t["place"] for t, s0 in zip(takes, starts) if s0 <= f][-1]
 def act(who, at, **k):
-    if "pos" in k: POS[who] = k["pos"]; k.setdefault("place", place_at(frame_of(at)))   # the place rides with the mark (a place without a pos reset him to 0, 0 and he glided in)
+    if "pos" in k: POS[who] = k["pos"]; k.get("walk") or k.setdefault("place", place_at(frame_of(at)))   # a walk keeps its place (place + pos = a jump on the next cut)   # the place rides with the mark (a place without a pos reset him to 0, 0 and he glided in)
     if k.get("look") == "cam": k["look"] = [POS.get(who, [0, 0, 0])[0], -6, 1.5]
     if k.get("look") == "lens": k["look"] = "cam"
     if k.get("visible") is False: k["look"] = [0, 50, 1]
     if "look" in k: k["look_full"] = True
     return {"who": who, "at": at, **k}
 T = lambda tid: starts[TK[tid]]
-ALL = ["norton", "norton_dagang", "editor", "warga", "warga2", "polisi", "kepala", "pemilik"]
+ALL = ["norton", "norton_dagang", "editor", "warga", "warga2", "polisi", "kepala", "pemilik"]   # passers-by are shown and hidden by film_plan.py (film.json passersby)
 def only(tid, *who):   # on this take's cut: the others leave, the named ones are (back) in view, in this take's place
     pl = takes[TK[tid]]["place"]
     return [act(w, T(tid), visible=False) for w in ALL if w not in who] + [act(w, T(tid), visible=True) for w in who]
@@ -298,13 +298,14 @@ film = {
                   "signature": "A low hero angle on Norton raising his sword while the townspeople, half laughing, play along behind him."},
   "cast": {"norton": {"puppet": "cast:norton", "height": 1.76, "walk_speed": 0.8}, "norton_dagang": {"puppet": "cast:norton_dagang", "height": 1.76, "walk_speed": 0.8}, "editor": {"puppet": "cast:editor", "height": 1.74},
            "warga": {"puppet": "cast:warga", "height": 1.74, "walk_speed": 0.9}, "warga2": {"puppet": "cast:warga2", "height": 1.66, "walk_speed": 0.9}, "polisi": {"puppet": "cast:polisi", "height": 1.78, "walk_speed": 0.9},
-           "kepala": {"puppet": "cast:kepala", "height": 1.76, "walk_speed": 0.8}, "pemilik": {"puppet": "cast:pemilik", "height": 1.74}},
+           "kepala": {"puppet": "cast:kepala", "height": 1.76, "walk_speed": 0.8}, "pemilik": {"puppet": "cast:pemilik", "height": 1.74},
+           **{"px%d" % i: {"puppet": "cast:px%d" % i, "height": 1.62 + (i % 4) * .05} for i in range(1, 13)}, **{"mx%d" % i: {"puppet": "cast:mx%d" % i, "height": 1.6 + (i % 4) * .05} for i in range(1, 11)}},
   "places": {"jalan": place(name="jalan", set="jalan", light="day", time="siang", weather="cerah", far=["hills"]),
              "pelabuhan": place(name="pelabuhan", set="pelabuhan", light="day", time="pagi", weather="cerah", far=["sea", "hills"]),
              "koran": {"name": "koran", "set": "koran", "light": "interior", "backdrop": 5.5},
              "toko": {"name": "toko", "set": "toko", "light": "interior", "backdrop": 5.5},
              "senja": place(name="senja", set="jalan", light="golden", time="senja", weather="mendung", far=["hills"]),
-             "pemakaman": place(name="pemakaman", set="jalan", funeral=True, light="day", time="siang", weather="mendung", far=["hills"]),
+             "pemakaman": place(name="pemakaman", set="jalan", funeral=True, crowd=680, light="day", time="siang", weather="mendung", far=["hills"]),
              "jembatan": place(name="jembatan", set="jembatan", light="golden", time="senja", weather="cerah", far=["sea"])},
   "props": {"sign": {"pos": [-2.4, 1.0, 1.0]}, "rice": {"pos": [1.0, 3.7, .7]}, "ships": {"pos": [7, 16, 2.5]}, "price": {"pos": [2.9, 2.2, 1.55]}, "calendar": {"pos": [-1.5, 3.5, 1.9]},
             "desk": {"pos": [-.85, 1.38, .82]}, "board": {"pos": [-1.9, 3.05, 1.75]}, "bay": {"pos": [0, 40, 2]}, "press": {"pos": [1.45, 1.9, 1.3]}, "notes": {"pos": [2.0, 1.35, .85]},
@@ -319,6 +320,14 @@ film = {
                    "seragam": "#5aa0ff", "militer": "#5aa0ff", "biru": "#5aa0ff", "pedang": "#dddddd", "perintah": "#ffd23f", "kongres": "#ff5a4f", "frisco": "#ff5a4f", "jembatan": "#6ee07a", "teluk": "#5aa0ff",
                    "uangnya": "#6ee07a", "menerimanya": "#6ee07a", "polisi": "#5aa0ff", "menangkapnya": "#ff5a4f", "gila": "#ff5a4f", "marah": "#ff5a4f", "membebaskannya": "#6ee07a", "hormat": "#ffd23f",
                    "1880": "#5aa0ff", "jatuh": "#ff5a4f", "meninggal": "#aaaaaa", "puluhan": "#ffd23f", "ribu": "#ffd23f", "pemakamannya": "#aaaaaa", "benar-benar": "#ffd23f", "dibangun": "#6ee07a"},
+  "passersby": [
+    {"places": ["jalan", "senja"], "who": ["px%d" % i for i in range(1, 13)], "speed": 0.85,
+     "lanes": [[[-3.95, 4.5, .16], [-3.95, 34, .16]], [[3.95, 34, .16], [3.95, 4.5, .16]], [[-1.7, 7.5, 0], [-1.7, 30, 0]], [[1.9, 30, 0], [1.9, 7.5, 0]],
+               [[-3.2, 10.5, 0], [3.2, 10.5, 0]], [[3.2, 17, 0], [-3.2, 17, 0]]]},
+    {"places": ["pelabuhan"], "who": ["px%d" % i for i in range(1, 13)], "speed": 0.85,
+     "lanes": [[[-4.5, 5.4, 0], [4.6, 5.4, 0]], [[4.6, 6.4, 0], [-4.5, 6.4, 0]], [[-11, 8.3, .3], [11, 8.3, .3]], [[11, 9.2, .3], [-11, 9.2, .3]]]},
+    {"places": ["jembatan"], "who": ["mx%d" % i for i in range(1, 11)], "speed": 0.9,
+     "lanes": [[[-7, 2.8, 0], [7, 2.8, 0]], [[7, 3.05, 0], [-7, 3.05, 0]]]}],
   "takes": takes, "acts": acts, "fly": fly, "held3d": held3d, "hand_at": hand_at,
   "sentences": [{"text": t, "words": [a, b], "subject": live_subject(int(WORDS[a]["s"] * 30) + 6)} for t, a, b in sents],
   "fx": [{"at": WI(i), "kind": k, "on": o} for i, k, o in [(2, "stamp_stop", "norton"), (6, "glow", "norton"), (18, "glow", "norton_dagang"), (31, "stamp_stop", "price"), (34, "stamp_stop", "norton_dagang"),

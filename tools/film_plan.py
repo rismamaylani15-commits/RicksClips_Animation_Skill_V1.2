@@ -57,7 +57,44 @@ def load(path):
     for w in F["_words"]: w["_k"] = w["w"].strip(" .,?!\"';:-").lower()
     F["_end"] = fr(F, F["end"]) if "end" in F else int(round((F["_words"][-1]["e"] + 0.6) * F["fps"])) if F["_words"] else 300
     if F.get("auto_say", True) and F["_words"]: auto_say(F)
+    if F.get("passersby"): expand_passersby(F)
     return F
+
+# PASSERS-BY (CB 2026-12-20: "Di tempat umum seperti kota, pasar dan lain lain harus ada 10 lebih orang berlalulalang").
+# film.json "passersby": [{"places": ["jalan", ...], "who": [cast names], "lanes": [[[x0, y0, z], [x1, y1, z]], ...], "speed": 0.9, "pose": "m:walk/D"}]
+# Each named cast member walks to and fro along its lane (lanes dealt out in turn, a hashed phase each) for the whole film; it is shown
+# in a listed place from the first frame of every take there and hidden on every other cut, so nobody pops in or out mid-shot.
+# The cast entries must exist in film.json (the render draws only listed cast). Plan gate: public places need >= 10 people.
+def expand_passersby(F):
+    fps, takes = F["fps"], F.get("takes", [])
+    starts = [(fr(F, t["stations"][0]["at"]), t["place"]) for t in takes]; starts.sort()
+    bounds = [(a, starts[i + 1][0] if i + 1 < len(starts) else F["_end"], pl) for i, (a, pl) in enumerate(starts)]
+    acts = F.setdefault("acts", [])
+    shown = {}   # who -> every place any group shows them in (one person may pass in several places)
+    for g in F["passersby"]:
+        for who in g["who"]: shown.setdefault(who, set()).update(g["places"])
+    for g in F["passersby"]:
+        places, lanes, spd, wp = set(g["places"]), g["lanes"], g.get("speed", 0.9), g.get("pose", "m:walk/D")
+        for i, who in enumerate(g["who"]):
+            if who not in F.get("cast", {}): raise SystemExit("passersby: %s is not in cast" % who)
+            F["cast"][who].setdefault("walk_speed", spd)
+            a, b = lanes[i % len(lanes)]; a, b = list(a) + [0] * (3 - len(a)), list(b) + [0] * (3 - len(b))
+            L = math.dist(a[:2], b[:2]); leg = max(1, int(round(L / spd * fps))) + 6   # 6 f to turn round at each end
+            ph = int(rnd(("px", who, i), 0, 2 * leg))
+            def at(f):   # where on the lane at frame f, and which end it walks to
+                u = (f + ph) % (2 * leg); out = u < leg; k = min(1.0, (u if out else u - leg) / float(leg - 6))
+                p0, p1 = (a, b) if out else (b, a); return [round(p0[j] + (p1[j] - p0[j]) * k, 3) for j in range(3)], p1, (leg - (u if out else u - leg))
+            for f0, f1, pl in bounds:
+                if pl not in places:
+                    if pl not in shown[who]: acts.append({"who": who, "at": f0, "visible": False, "look": [0, 50, 1], "look_full": True})
+                    continue
+                pos, end, left = at(f0)
+                acts.append({"who": who, "at": f0, "visible": True, "place": pl, "pos": pos, "pose": "m:idle/A", "look": end, "look_full": True})
+                f, tgt = f0 + 1, end
+                while f < f1:
+                    acts.append({"who": who, "at": f, "pos": list(tgt), "walk": True, "walk_pose": wp, "look": list(tgt), "look_full": True, "pose": "m:idle/A"})   # no place: a place + pos is a jump on the next cut, not a walk
+                    f += max(left, 2); tgt = a if tgt == b else b; left = leg
+    acts.sort(key=lambda x: fr(F, x["at"]))
 
 SAY_LEAD = {"katanya", "kata", "berkata", "bilang", "teriak", "berteriak", "bisik", "berbisik", "jawab", "menjawab", "tanya", "bertanya", "said", "says", "asked", "shouted", "replied", "whispered"}
 def _plain(t): return "".join(c for c in unicodedata.normalize("NFKD", t) if not unicodedata.combining(c)).lower()
@@ -804,12 +841,14 @@ def check(F, cam=None, perf=None):
                 if a < n and not all(settled[k] for k in range(max(0, a - 1), min(n, a + 3))): late.append("%s@%d" % (s.get("word") or s["at"][0], a))
     gate("camera", "word stations not at rest on their word", len(late), not late, len(late) <= 1, "0: key nouns land with the camera at rest, 0-6 f before the word (CB's rule)", "too little time before: %s. Drop a station or shorten the travel into it" % ", ".join(late[:6]))
     # ---------------- framing, from the baked camera + character positions
+    EXTRAS = {w for g in F.get("passersby", []) for w in g["who"]}
     face = [False] * n; headw = []; heady = []; figh = []; feety = []; heads_all = 0; band_all = 0; cutn = 0; fitn = 0; facen = 0; inband = 0; rest_face = 0
     mix = dict(W=0, M=0, C=0, P=0, O=0)
     for i, c in enumerate(cam):
         mix[c["framing"] if c["framing"] in mix else "W"] += 1
         best = None
         for who in perf:
+            if who in EXTRAS: continue   # passers-by (film.json passersby) are background: not framed, not judged
             st = perf_at(perf[who], i)
             if not st["visible"] or st["view"] == "back" or (st.get("place") and st["place"] != c.get("place")): continue
             hc, hw, hh, H = head_box(F, who, st); p = project(c, hc)
@@ -960,6 +999,15 @@ def check(F, cam=None, perf=None):
                 if ok and run0 and run0[1] == s.get("pose") and vlen(vsub(P, run0[2])) < 0.05: continue
                 close_st(run0, f); run0 = (f, s.get("pose"), P) if ok else None
         close_st(run0, n)
+    # PUBLIC PLACES ARE BUSY (CB 2026-12-20): every outdoor place (a place with a time; "public": false opts out, "public": true opts an
+    # indoor one in) shows 10 or more people: cast members visible there, plus an instanced crowd the set draws ("crowd": n on the place).
+    busy_bad = []
+    for pn, pd in F.get("places", {}).items():
+        if not pd.get("public", "time" in pd): continue
+        seen = {who for who, runs in perf.items() for r in runs if r["state"].get("visible") and r["state"].get("place") == pn}
+        if not any(c["place"] == pn for c in cam[:n]): continue
+        if len(seen) + int(pd.get("crowd", 0)) < 10: busy_bad.append("%s: %d people" % (pn, len(seen) + int(pd.get("crowd", 0))))
+    gate("acting", "public places with fewer than 10 people", len(busy_bad), not busy_bad, False, "0: a street, market or square has 10+ people passing (CB 2026-12-20)", "; ".join(busy_bad) + ". Add a passersby group (film.json passersby) or a crowd")
     st_bad.sort(reverse=True)
     gate("acting", "longest stand facing the lens doing nothing, s", round(st_worst, 1), st_worst <= 3, st_worst <= 6, "<= 3 (master command 11, anti-static); a still beat needs a dramatic reason", "; ".join(b for _, b in st_bad[:6]) + ". Give the figure an action (a move with a purpose, a step, a prop, a turn to what it looks at)")
     if F.get("solids"):
