@@ -22,6 +22,8 @@ elif [ "$MODE" = post ]; then
   ffmpeg -v error -i "$V" -vf "fps=2,scale=180:-1,drawtext=text='%{pts\:hms}':x=4:y=4:fontsize=16:fontcolor=yellow:box=1" "$DIR/out/qc/s%04d.png"
   n=$(ls "$DIR"/out/qc/s*.png | wc -l); for ((i=0; i*16<n; i++)); do ffmpeg -v error -y -start_number $((i*16+1)) -i "$DIR/out/qc/s%04d.png" -frames:v 1 -vf tile=8x2 "$DIR/out/qc/sheet$i.png"; done
   rm -f "$DIR"/out/qc/s0*.png
+  FL="$DIR/out/qc/flicker_frames"; rm -rf "$FL"; mkdir -p "$FL"; ffmpeg -v error -i "$V" -vf scale=270:-1 "$FL/f%05d.png"
+  python3 "$ROOT/tools/frame_checks/flicker.py" "$FL" --region all --json "$DIR/out/qc/flicker.json" || { rm -rf "$FL"; echo "QC FAIL: flicker (out/qc/flicker.json)"; exit 1; }; rm -rf "$FL"
   [ -f "$DIR/sound/mix.wav" ] && command -v sfx-tool >/dev/null && sfx-tool check "$DIR/sound/mix.wav" || true
   echo "QC post: LOOK at every out/qc/sheet*.png before sending (ends of the world, cut figures, lens blocked, broken frames)."
 fi
