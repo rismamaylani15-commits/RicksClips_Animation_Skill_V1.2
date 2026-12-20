@@ -151,7 +151,7 @@ window.handWorld = (who, f) => {   // kit_patch: both move hands of a card in PL
   const cam = R.cam[f], cp = B2T(cam.pos), p = B2T(st.pos), hh = c.entry.height || 1.7;
   const e = new THREE.Euler(-Math.atan2(cp.y - (p.y + hh * .55), Math.hypot(cp.x - p.x, cp.z - p.z)), Math.atan2(cp.x - p.x, cp.z - p.z), 0, 'YXZ'), ex = new THREE.Vector3(1, 0, 0).applyEuler(e), ey = new THREE.Vector3(0, 1, 0).applyEuler(e);
   const W = q => { const u = (q[0] - CARD.CX) * c.k, v = (CARD.GY - q[1]) * c.k, w = p.clone().addScaledVector(ex, u).addScaledVector(ey, v); return [+w.x.toFixed(4), +(-w.z).toFixed(4), +w.y.toFixed(4)]; };
-  return { f, pose: st.pose, tgt: st.tgt || null, hands: h.hands.map(W), card_px: h.hands.map(q => q.map(v => +v.toFixed(1))), k: c.k, ex: [ex.x, -ex.z, ex.y].map(v => +v.toFixed(4)), ey: [ey.x, -ey.z, ey.y].map(v => +v.toFixed(4)) };
+  return { f, pose: st.pose, view: st.view, tgt: st.tgt || null, hands: h.hands.map(W), card_px: h.hands.map(q => q.map(v => +v.toFixed(1))), k: c.k, ex: [ex.x, -ex.z, ex.y].map(v => +v.toFixed(4)), ey: [ey.x, -ey.z, ey.y].map(v => +v.toFixed(4)) };
 };
 // kit_patch HELD 3D (animator fix round 2): film.json "held3d": [{ who, obj: "lighter", module: "sets/props_fireworks.js", behind: 0.012 }]. When the card's move
 // holds a thing with that obj (moves/act_fuse.mjs held3 entries: hand, lid, fl), the set's own 3D model (buildLighter({inHand:true})) is placed every frame with

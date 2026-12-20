@@ -60,7 +60,7 @@ takes = [
     cam(WI(10), *C3(WAR2, 1.48, 1), "C", "warga2", whip=True)]},
   {"id": "t1_wharf", "place": "pelabuhan", "stations": [   # San Francisco 1850s; the merchant walks his wharf, buys up the rice; the other ships; the crash
     cam(A(12, -6), [-0.6, -2.6, 3.4], [-2.4, 1.0, 1.0], "W", "sign", None, lead=0, shows=["sign"], travel=1.0),
-    cam(WI(15), [-1.0, 0.9, 1.35], [-0.5, 2.7, 1.0], "M", "norton_dagang", whip=True, follow="norton_dagang"),
+    cam(WI(15), [-1.2, 0.1, 1.35], [-0.5, 2.65, 1.0], "M", "norton_dagang", whip=True, follow="norton_dagang"),
     cam(WI(19), *OTS(DAG, [1.0, 3.7, 0], -1), "M", "rice", shows=["rice"], whip=True),
     cam(WI(23), [1.6, 1.9, 1.5], [1.0, 3.7, .7], "O", "rice", shows=["rice"], whip=True),
     cam(WI(25), *POV(DAG, [5.0, 15.0, 2.6]), "W", "ships", shows=["ships"], whip=True, travel=1.0),

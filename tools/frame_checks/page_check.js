@@ -142,7 +142,7 @@
       const lying = Math.abs(mesh.rotation.z) > .01 || Math.abs(mesh.rotation.x) > 1.2;
       // (2026-11-16, CB "UNIVERSAL HUMAN-LIKE ANIMATION ... CAMERA CONTINUITY", "ok") per-frame record for the pair, slide, seat and hand checks
       const hw = window.handWorld ? window.handWorld(who, f) : null, poseNm = (hw && hw.pose) || '';
-      if (!inVeh) (frameCards[f] ||= []).push({ who, rest, box: [bx0, by0, bx1, by1], pos: card.mesh.position.toArray(), lying, pose: poseNm, hw, ex: new THREE.Vector3().setFromMatrixColumn(mesh.matrixWorld, 0).setY(0).normalize().toArray(), mf: ((window.moveFeet && window.moveFeet(who, f)) || null)?.map(q => ({ w: toWorld(mesh, q.x, CARD.GY, new THREE.Vector3()).toArray(), down: q.lift < 3, seated: q.seated })) });
+      if (!inVeh) (frameCards[f] ||= []).push({ who, rest, box: [bx0, by0, bx1, by1], pos: card.mesh.position.toArray(), lying, pose: poseNm, view: hw && hw.view, hw, ex: new THREE.Vector3().setFromMatrixColumn(mesh.matrixWorld, 0).setY(0).normalize().toArray(), mf: ((window.moveFeet && window.moveFeet(who, f)) || null)?.map(q => ({ w: toWorld(mesh, q.x, CARD.GY, new THREE.Vector3()).toArray(), down: q.lift < 3, seated: q.seated })) });
       // 5. body inside furniture (every tested frame, rests and moves; a walk through a counter is a fault too)
       if (!inVeh && C.body && A.body && A.body.length) { const tb = performance.now(), b = bodyCheck(S, mesh, A); TM.body += performance.now() - tb;
         if (b && b.seats && b.seats.length) seatOf[who + '|' + f] = b.seats[0];
@@ -203,7 +203,8 @@
   const byWho = {}; for (const [f, L] of Object.entries(frameCards)) for (const c of L) (byWho[c.who] ||= []).push({ f: +f, ...c });
   for (const [who, L] of Object.entries(byWho)) { L.sort((p, q) => p.f - q.f); for (let i = 1; i < L.length; i++) { const p = L[i - 1], q = L[i], df = q.f - p.f; if (df > 2 || q.lying || p.lying) continue;
       const ex = q.ex, across = (a, b) => Math.abs((a[0] - b[0]) * ex[0] + (a[2] - b[2]) * ex[2]), mv = across(q.pos, p.pos) / df;
-      if (Math.hypot(q.pos[0] - p.pos[0], q.pos[2] - p.pos[2]) / df > C.jumpPerFrame) continue;   // a place change on a cut (film_plan snaps them there), not a glide
+      if (Math.hypot(q.pos[0] - p.pos[0], q.pos[2] - p.pos[2]) / df > C.jumpPerFrame) continue;
+      if (q.view !== p.view) continue;   // a turn to a new view redraws the feet from the new side; that is a turn, not a glide   // a place change on a cut (film_plan snaps them there), not a glide
       let sp = 0, how = '';
       if (q.mf && p.mf && q.mf.length === p.mf.length) { const ds = q.mf.map((a, k) => a.down && p.mf[k].down ? across(a.w, p.mf[k].w) / df : null).filter(v => v !== null); if (!ds.length) continue; sp = Math.min(...ds); how = 'the planted foot slides'; }
       else if (!q.mf && !p.mf) { sp = mv; how = 'a still pose travels'; } else continue;
