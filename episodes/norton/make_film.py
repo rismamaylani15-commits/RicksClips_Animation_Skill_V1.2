@@ -221,7 +221,7 @@ acts = [
   act("polisi", T("t6_arrest") + 10, pos=POL, walk=True, walk_pose=W_, look="norton", pose="stand", face="k:evil"),
   act("warga", T("t6_arrest"), pos=[-0.5, 3.6, 0], look="norton", pose="m:idle/A", face="k:worried"), act("warga2", T("t6_arrest"), pos=[0.55, 3.9, 0], look="norton", pose="m:idle/B", face="k:worried"),
   act("kepala", T("t6_arrest"), pos=[2.6, 4.4, 0], look="polisi", pose="m:idle/A", face="k:annoyed"),
-  act("norton", A(101), look="polisi", pose="m:react/huff", face="k:shocked"),
+  act("norton", A(101), look="polisi", pose="hands_hips", face="k:shocked"),
   act("polisi", A(103), look="norton", face="k:smug"),
   act("warga", A(104), look="polisi", pose="m:react/stomp", face="k:angry"),
   act("warga2", A(104), look="polisi", pose="m:react/fury", face="k:furious"),

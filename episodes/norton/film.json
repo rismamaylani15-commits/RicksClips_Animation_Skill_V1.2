@@ -3089,7 +3089,7 @@
    "who": "norton",
    "at": 1585,
    "look": "polisi",
-   "pose": "m:react/huff",
+   "pose": "hands_hips",
    "face": "k:shocked",
    "look_full": true
   },
