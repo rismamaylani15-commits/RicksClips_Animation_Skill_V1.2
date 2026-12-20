@@ -1,4 +1,4 @@
-# Rule slices (GENERATED 2026-12-20). Master CB_RULES.md = 211,769 bytes, about 52,942 tokens.
+# Rule slices (GENERATED 2026-12-20). Master CB_RULES.md = 211,764 bytes, about 52,941 tokens.
 
 | department | bytes | about tokens | share of the master |
 |---|---|---|---|
@@ -16,8 +16,8 @@
 | vfx-artist | 54,589 | 13,647 | 25 % |
 | sound-designer | 36,333 | 9,083 | 17 % |
 | look-finisher | 50,216 | 12,554 | 23 % |
-| editor-compositor | 54,306 | 13,576 | 25 % |
-| storyboard-judge | 56,929 | 14,232 | 26 % |
-| studio-director | 60,738 | 15,184 | 28 % |
+| editor-compositor | 54,301 | 13,575 | 25 % |
+| storyboard-judge | 56,924 | 14,231 | 26 % |
+| studio-director | 60,733 | 15,183 | 28 % |
 | stretch-builder | 102,829 | 25,707 | 48 % |
-| lead | 210,743 | 52,685 | 99 % |
+| lead | 210,738 | 52,684 | 99 % |
