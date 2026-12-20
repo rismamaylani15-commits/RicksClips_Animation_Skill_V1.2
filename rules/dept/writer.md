@@ -1,4 +1,4 @@
-# CB RULES for the writer (GENERATED 2026-12-17 by tools/slice_rules.py from CB_RULES.md; do not edit)
+# CB RULES for the writer (GENERATED 2026-12-20 by tools/slice_rules.py from CB_RULES.md; do not edit)
 CB_RULES.md is the master and wins. This file holds the rules that touch your job. Read it instead of the whole book. If a rule you need seems missing, grep CB_RULES.md for the word; do not read it top to bottom.
 
 ## RULE NO. 1: MAKE A RICK-QUALITY VIDEO. If this fails, everything is wrong.
@@ -229,6 +229,7 @@ Why: of CB's 23 notes on the armor film about 14 were "the thing the voice names
 
 ### from 7. Before sending to CB (sign every line by looking, not by the gate report)
 - [ ] Voice, captions and faces line up on the words.
+- [ ] QC GATE IN THE RENDER SCRIPT, STRICT (CB 2026-12-20, Norton: "Ada ujug kota yang abu abu dan ada karakter yang terpotong. Mulai sekarang perketat QC."). Norton went out with a grey void at the end of the street (the shop rows stopped at 41 m of an 80 m street, `far: town` drew modern grey blocks) and figures cut by the frame edge, because frame_checks and camsafe were never run. From now on every film's render_final.sh calls `bash tools/qc_gate.sh pre <film.json>` before the render (plan check, `frame_checks --all-frames`, camsafe; any FAIL stops the render) and `bash tools/qc_gate.sh post <film.json> <video>` after the mux (check_film, 2 fps contact sheets in out/qc/, sfx-tool check). The lead looks at EVERY sheet before sending, for what no tool sees: the end of a street, road or room that shows sky, grey or nothing (close it with buildings, a wall or a far world of the right era; never `far: city|town` before 1900), anything right in front of the lens (a pole, a post), a figure cut by a side edge, broken or flickering frames. A street set is built to its full length on both sides and closed at the end.
 
 ### from 8. Build fixes learned (magic bell 2026-11-11 and later; the Blender-only fixes are in rul
 - [ ] Night look: deep readable blue sky (not black), cool moon key, warm lanterns, a silhouette against a big moon disc for the hook of a night beat.

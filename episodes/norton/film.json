@@ -78,8 +78,7 @@
    "time": "siang",
    "weather": "cerah",
    "far": [
-    "town",
-    "sea"
+    "hills"
    ]
   },
   "pelabuhan": {
@@ -114,8 +113,7 @@
    "time": "senja",
    "weather": "mendung",
    "far": [
-    "town",
-    "sea"
+    "hills"
    ]
   },
   "pemakaman": {
@@ -127,8 +125,7 @@
    "time": "siang",
    "weather": "mendung",
    "far": [
-    "town",
-    "sea"
+    "hills"
    ]
   },
   "jembatan": {

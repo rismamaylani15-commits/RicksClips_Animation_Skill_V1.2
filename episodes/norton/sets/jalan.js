@@ -21,8 +21,14 @@ export function build(THREE, scene, film, ctx) {
     box('awning', 'wood', 1.4, 5.6, .08, [side * 4.1, y, 2.95], relief('wood', '#5a3a22', { seed: 90 + i }));
     for (const dy of [-2.6, 2.6]) cyl('awning_post', 'wood', .06, .07, 2.95, [side * 3.55, y + dy, .16], relief('wood', '#4a3020', { seed: 91 }));
     K.sign('sign_' + label.toLowerCase().replace(/ /g, '_'), [fx + side * .06, y, h - 1.4], 3.6, .7, [[label, '#2a1a1f', label.length > 10 ? 52 : 70]], { post: false, bg: '#efe0b8', rot }); };
-  for (const side of [-1, 1]) for (let k = 0; k < 8; k++) front(side, -4 + k * 5.8, k * 2 + (side > 0 ? 1 : 0));
-  for (let y = -2; y < 44; y += 7) for (const s of [-1, 1]) D.prop('lamp_post', [s * 3.3, y, 0], { seed: y + s });
+  for (const side of [-1, 1]) for (let k = 0; k < 12; k++) front(side, -4 + k * 5.8, k * 2 + (side > 0 ? 1 : 0));
+  // the street end is closed by a row of buildings facing the lens (QC 2026-12-20: an open end read as a grey void)
+  for (const [i, x] of [-5.2, 0, 5.2].entries()) { const h = 7.4 + (i % 2) * 1.2, col = ['#7a4a34', '#8a7a5a', '#6a5a4a'][i], fy = 64.6;
+    box('end_house', i === 0 ? 'brick' : 'wood', 5.2, 4, h, [x, 66.6, 0], i === 0 ? relief('brick', col, { seed: 140 + i }) : relief('wood', col, { seed: 140 + i }));
+    box('end_cornice', 'wood', 5.4, .3, .3, [x, fy - .1, h - .3], trim); box('end_door', 'wood', 1.2, .08, 2.3, [x, fy, .16], relief('wood', '#3a2618', { seed: 150 + i }));
+    for (const dx of [-1.6, 1.6]) { box('end_window', 'glass', 1.3, .06, 1.6, [x + dx, fy, .7], glass); box('end_window', 'glass', .9, .06, 1.3, [x + dx, fy, 3.5], glass); }
+    K.sign('sign_end_' + i, [x, fy - .06, h - 1.4], 3.6, .7, [[['GUDANG', 'BALAI KOTA', 'KANTOR POS'][i], '#2a1a1f', 64]], { post: false, bg: '#efe0b8', rot: 0 }); }
+  for (let y = -2; y < 62; y += 7) for (const s of [-1, 1]) D.prop('lamp_post', [s * 3.3, y, 0], { seed: y + s });
   for (const s of [-1, 1]) { const f = K.flag('flag_us', [s * 4.9, 12 + s * 3, 6.4], { kind: 'us', pole: 2.2, w: 1.1, h: .7 }); (scene.userData.flags ||= []).push(f); }
   // the notice board: each decree pinned over the last (canvas redrawn on change)
   const ORD = { kaisar: ['PROKLAMASI', 'NORTON I', 'KAISAR AMERIKA SERIKAT', '#1f3a7a'], kongres: ['DEKRIT KAISAR', 'KONGRES', 'DIBUBARKAN!', '#b8202e'],
@@ -43,7 +49,7 @@ export function build(THREE, scene, film, ctx) {
   for (const s of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(.08, 2.4, .08), relief('wood', '#4a3020', { seed: 99 })); p.position.set(s * .66, 1.2, -.05); p.castShadow = true; p.name = 'notice_post'; board.add(p); }
   const roofB = new THREE.Mesh(new THREE.BoxGeometry(1.8, .08, .4), relief('wood', '#3a2414', { seed: 98 })); roofB.position.set(0, 2.42, 0); roofB.rotation.x = .2; roofB.name = 'notice_roof'; board.add(roofB);
   // street life: hitching rails, barrels, crates, a cart, sacks
-  for (const s of [-1, 1]) for (const y of [6, 18, 30]) { box('hitch_rail', 'wood', .08, 2.2, .08, [s * 3.3, y, .95], relief('wood', '#5a3a22', { seed: 100 })); for (const dy of [-1, 1]) box('hitch_post', 'wood', .1, .1, 1, [s * 3.3, y + dy, 0], relief('wood', '#4a3020', { seed: 101 })); }
+  for (const s of [-1, 1]) for (const y of [6, 18, 30, 42, 54]) { box('hitch_rail', 'wood', .08, 2.2, .08, [s * 3.3, y, .95], relief('wood', '#5a3a22', { seed: 100 })); for (const dy of [-1, 1]) box('hitch_post', 'wood', .1, .1, 1, [s * 3.3, y + dy, 0], relief('wood', '#4a3020', { seed: 101 })); }
   const keep = [[0, 2.5, 2.2], [-1.2, 2, 1.2], [1.2, 2, 1.2], [0, -2.5, 2.2], [-1.9, 3.05, 1.0]];
   D.scatter({ area: [-4.6, -3, -3.4, 40], n: 18, kinds: ['barrel', 'crate', 'sack', 'bench', 'basket', 'bucket', 'broom', 'barrel', 'boxes', 'pot'], seed: 102, avoid: keep, gap: 1.2 });
   D.scatter({ area: [3.4, -3, 4.6, 40], n: 18, kinds: ['barrel', 'crate', 'sack', 'bench', 'basket', 'bucket', 'broom', 'wheel', 'logs', 'bin'], seed: 103, avoid: keep, gap: 1.2 });
@@ -52,7 +58,7 @@ export function build(THREE, scene, film, ctx) {
   const extra = {};
   if (pl.funeral) {
     const black = new THREE.MeshStandardMaterial({ color: '#141418', roughness: .9, side: THREE.DoubleSide });
-    for (const s of [-1, 1]) for (let k = 0; k < 8; k++) { const y = -4 + k * 5.8; for (let j = 0; j < 3; j++) { const sw = new THREE.Mesh(new THREE.CylinderGeometry(.9, .9, .05, 16, 1, true, 0, Math.PI), black); sw.rotation.set(0, s > 0 ? 0 : Math.PI, Math.PI / 2); sw.position.copy(B2T([s * 4.74, y - 1.8 + j * 1.8, 2.75])); sw.scale.set(1, 1, .35); sw.name = 'bunting'; scene.add(sw); } }
+    for (const s of [-1, 1]) for (let k = 0; k < 12; k++) { const y = -4 + k * 5.8; for (let j = 0; j < 3; j++) { const sw = new THREE.Mesh(new THREE.CylinderGeometry(.9, .9, .05, 16, 1, true, 0, Math.PI), black); sw.rotation.set(0, s > 0 ? 0 : Math.PI, Math.PI / 2); sw.position.copy(B2T([s * 4.74, y - 1.8 + j * 1.8, 2.75])); sw.scale.set(1, 1, .35); sw.name = 'bunting'; scene.add(sw); } }
     const hz = 0, hy = 7.5, hg = new THREE.Group(); hg.position.copy(B2T([0, hy, hz])); hg.name = 'hearse'; scene.add(hg);
     const hb = (w, h, d, x, y, z, m, nm) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; o.name = nm; hg.add(o); return o; };
     const lac = new THREE.MeshStandardMaterial({ color: '#101014', roughness: .25, metalness: .4 }), gold = new THREE.MeshStandardMaterial({ color: '#c8a050', metalness: .85, roughness: .3 });
