@@ -60,7 +60,7 @@ takes = [
     cam(WI(10), *C3(WAR2, 1.48, 1), "C", "warga2", whip=True)]},
   {"id": "t1_wharf", "place": "pelabuhan", "stations": [   # San Francisco 1850s; the merchant walks his wharf, buys up the rice; the other ships; the crash
     cam(A(12, -6), [-0.6, -2.6, 3.4], [-2.4, 1.0, 1.0], "W", "sign", None, lead=0, shows=["sign"], travel=1.0),
-    cam(WI(15), *SIDE([-1.2, 3.0, 0], 1, 2.0), "M", "norton_dagang", whip=True, follow="norton_dagang"),
+    cam(WI(15), [-1.0, 0.9, 1.35], [-1.2, 3.0, 1.0], "M", "norton_dagang", whip=True, follow="norton_dagang"),
     cam(WI(19), *OTS(DAG, [1.0, 3.7, 0], -1), "M", "rice", shows=["rice"], whip=True),
     cam(WI(23), [1.6, 1.9, 1.5], [1.0, 3.7, .7], "O", "rice", shows=["rice"], whip=True),
     cam(WI(25), *POV(DAG, [5.0, 15.0, 2.6]), "W", "ships", shows=["ships"], whip=True, travel=1.0),
@@ -174,7 +174,7 @@ acts = [
   # THE WHARF: he walks his wharf to the rice, inspects the crates being stacked, sees the ships come in, the price board drops, he backs away, sinks to his knees
   *only("t1_wharf", "norton_dagang"),
   act("norton_dagang", T("t1_wharf"), pos=DAG0, look=[-2.4, 1.0, 1.2], pose="m:idle/A", face="k:smug"),
-  act("norton_dagang", A(14, 4), pos=DAG, walk=True, walk_pose=W_, look=[1.0, 3.7, .7], pose="bend_down", face="k:smug"),
+  act("norton_dagang", A(14, 4), pos=DAG, walk=True, walk_pose=W_, look=[1.8, 1.7, 1.4], pose="bend_down", face="k:smug"),
   act("norton_dagang", A(21), look=[1.0, 3.7, .7], pose="m:thumbs/A", face="k:excited"),
   act("norton_dagang", A(25, 6), look=[6.0, 15.0, 2.0], pose="m:peek/A", face="k:surprised"),
   act("norton_dagang", A(28), look=[6.0, 15.0, 2.0], pose="stand", face="k:worried"),
