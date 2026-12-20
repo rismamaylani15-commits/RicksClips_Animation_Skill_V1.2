@@ -1313,13 +1313,13 @@
     {
      "at": 1065,
      "pos": [
-      1.6,
-      4.8500000000000005,
+      1.7999999999999998,
+      5.550000000000001,
       1.35
      ],
      "aim": [
       -1.0,
-      5.2,
+      5.9,
       1.0
      ],
      "lens": 24,
@@ -1327,7 +1327,7 @@
      "framing": "M",
      "drift": [
       0.0724,
-      0.5382,
+      0.5796,
       0
      ],
      "lead": 0,
@@ -1336,13 +1336,13 @@
     {
      "at": 1095,
      "pos": [
-      2.226,
-      4.584,
+      2.478,
+      5.284,
       1.35
      ],
      "aim": [
-      -1.0386212930973726,
-      4.9428590428778945,
+      -1.0438957184952473,
+      5.552682988007887,
       1.0
      ],
      "lens": 24,
@@ -1352,7 +1352,7 @@
      "travel": 1.0,
      "drift": [
       0.105,
-      0.78,
+      0.84,
       0
      ],
      "creep": 0.0006
@@ -1458,8 +1458,8 @@
       1.7
      ],
      "aim": [
-      -2.693627137636067,
-      29.96559961396124,
+      -1.0,
+      30.0,
       1.3
      ],
      "lens": 24,
@@ -1481,13 +1481,13 @@
       1
      ],
      "pos": [
-      0.6,
-      -0.6,
+      -1.6,
+      -0.5,
       1.9
      ],
      "aim": [
-      -5.488501752922492,
-      29.394168539978896,
+      4.502250537676991,
+      29.38348270157648,
       2.6
      ],
      "lens": 24,
@@ -1495,8 +1495,8 @@
      "framing": "W",
      "hold": 0.4,
      "drift": [
-      -0.7359,
-      -0.0144,
+      -0.736,
+      0.0024,
       0
      ],
      "travel": 1.6,
@@ -1521,8 +1521,8 @@
       1.45
      ],
      "aim": [
-      0.3071898483816714,
-      1.8125899077209304,
+      0.45,
+      1.85,
       1.1
      ],
      "lens": 24,
@@ -2585,7 +2585,7 @@
   },
   {
    "who": "norton",
-   "at": 1053,
+   "at": 1069,
    "pos": [
     -1.0,
     2.75,
@@ -2593,7 +2593,11 @@
    ],
    "walk": true,
    "walk_pose": "m:walk/D",
-   "look": "warga",
+   "look": [
+    -1.0,
+    -1.0,
+    1.5
+   ],
    "pose": "m:sword/C+props",
    "face": "k:concentrate",
    "look_full": true
@@ -2777,8 +2781,8 @@
    "who": "norton",
    "at": 1395,
    "pos": [
-    0.15,
-    1.25,
+    0.4,
+    1.2,
     0
    ],
    "look": [
@@ -3301,9 +3305,9 @@
    "walk": true,
    "walk_pose": "m:walk/sad",
    "look": [
-    0.3,
-    0,
-    1.5
+    2.0,
+    2.4,
+    1.4
    ],
    "pose": "m:idle/A",
    "face": "k:sad",
@@ -3699,79 +3703,73 @@
   },
   {
    "who": "warga",
-   "at": 1534,
-   "visible": false,
-   "edge_hide": true
-  },
-  {
-   "who": "warga",
-   "at": 1613,
-   "visible": true,
-   "edge_hide": true
-  },
-  {
-   "who": "warga2",
-   "at": 1534,
-   "visible": false,
-   "edge_hide": true
-  },
-  {
-   "who": "warga2",
-   "at": 1613,
-   "visible": true,
-   "edge_hide": true
-  },
-  {
-   "who": "polisi",
-   "at": 1534,
-   "visible": false,
-   "edge_hide": true
-  },
-  {
-   "who": "polisi",
-   "at": 1613,
-   "visible": true,
-   "edge_hide": true
-  },
-  {
-   "who": "warga",
-   "at": 1613,
-   "visible": false,
-   "edge_hide": true
-  },
-  {
-   "who": "warga",
-   "at": 1684,
-   "visible": true,
-   "edge_hide": true
-  },
-  {
-   "who": "kepala",
-   "at": 1613,
-   "visible": false,
-   "edge_hide": true
-  },
-  {
-   "who": "kepala",
-   "at": 1684,
-   "visible": true,
-   "edge_hide": true
-  },
-  {
-   "who": "warga",
-   "at": 1684,
-   "visible": false,
-   "edge_hide": true
-  },
-  {
-   "who": "warga",
-   "at": 1065,
-   "visible": false,
-   "edge_hide": true
-  },
-  {
-   "who": "warga",
    "at": 1321,
+   "visible": false,
+   "edge_hide": true
+  },
+  {
+   "who": "warga",
+   "at": 1534,
+   "visible": false,
+   "edge_hide": true
+  },
+  {
+   "who": "warga",
+   "at": 1613,
+   "visible": true,
+   "edge_hide": true
+  },
+  {
+   "who": "warga2",
+   "at": 1534,
+   "visible": false,
+   "edge_hide": true
+  },
+  {
+   "who": "warga2",
+   "at": 1613,
+   "visible": true,
+   "edge_hide": true
+  },
+  {
+   "who": "polisi",
+   "at": 1534,
+   "visible": false,
+   "edge_hide": true
+  },
+  {
+   "who": "polisi",
+   "at": 1613,
+   "visible": true,
+   "edge_hide": true
+  },
+  {
+   "who": "warga",
+   "at": 1613,
+   "visible": false,
+   "edge_hide": true
+  },
+  {
+   "who": "warga",
+   "at": 1684,
+   "visible": true,
+   "edge_hide": true
+  },
+  {
+   "who": "kepala",
+   "at": 1613,
+   "visible": false,
+   "edge_hide": true
+  },
+  {
+   "who": "kepala",
+   "at": 1684,
+   "visible": true,
+   "edge_hide": true
+  },
+  {
+   "who": "warga",
+   "at": 1684,
    "visible": false,
    "edge_hide": true
   },

@@ -46,7 +46,7 @@ NOR, WAR, WAR2, BOARD = [0.3, 2.4, 0], [-1.6, 4.3, 0], [1.9, 4.4, 0], [-1.9, 3.0
 POL, KEP = [1.15, 2.45, 0], [2.4, 3.2, 0]
 DAG0, DAG = [-2.3, 3.4, 0], [-0.2, 2.5, 0]
 NOR_K, EDI, NOR_K0 = [0.45, 1.75, 0], [-1.05, 2.05, 0], [0.9, 3.0, 0]
-NOR_P = [0.15, 1.25, 0]   # at the press lever, clear of the desk pedestal (x -0.43..-0.07)
+NOR_P = [0.4, 1.2, 0]   # at the press lever, clear of the desk pedestal (x -0.43..-0.07)
 NOR_T, PEM = [-0.25, 1.35, 0], [0.75, 2.8, 0]
 NOR_J = [0.55, 2.0, 0]
 NOR3a, NOR3 = [-1.0, 6.2, 0], [-1.0, 2.75, 0]
@@ -79,14 +79,14 @@ takes = [
   {"id": "t3_street", "place": "jalan", "stations": [   # the town laughs over the paper; he marches past them, serious; the decrees go up on the board
     cam(A(57, -6), *C3([0.2, 3.5, 0], 1.45, 1, 2.3), "M", "warga", None, lead=0),
     cam(WI(59), *SIDE([-1.0, 4.6, 0], 1, 2.6), "M", "norton", whip=True, follow="norton"),
-    cam(WI(64), *SIDE([-1.0, 5.2, 0], 1, 2.6), "M", "norton", whip=True, follow="norton"),   # the march from the side: a walk toward the lens slides its feet
+    cam(WI(64), *SIDE([-1.0, 5.9, 0], 1, 2.8), "M", "norton", whip=True, follow="norton"),   # the march from the side: a walk toward the lens slides its feet
     cam(WI(68), *SIDE(NOR3, -1, 1.9, 1.1), "M", "norton", whip=True),
     cam(WI(71), *C3(NOR3, 1.45, 1, 2.4), "M", "board", shows=["board"], whip=True),
     cam(WI(74), [-1.55, 1.8, 1.75], [-1.9, 3.05, 1.75], "O", "board", shows=["board"], whip=True),
     cam(WI(76), *C3([-0.35, 3.5, 0], 1.45, 1, 1.6), "M", "warga", whip=True),
     cam(WI(81), [-1.55, 1.8, 1.75], [-1.9, 3.05, 1.75], "O", "board", shows=["board"], whip=True),
     cam(WI(82), [-1.25, 0.6, 1.7], [-1.0, 30.0, 1.3], "W", "bay", shows=["bay"], whip=True),
-    cam(WI(84), [0.6, -0.6, 1.9], [0.0, 30.0, 2.6], "W", "bay", shows=["bay"], lead=4, travel=1.6)]},
+    cam(WI(84), [-1.6, -0.5, 1.9], [-1.5, 30.0, 2.6], "W", "bay", shows=["bay"], lead=4, travel=1.6)]},
   {"id": "t4_press", "place": "koran", "stations": [   # he even prints his own money: the lever pulled, the notes come off the press
     cam(A(87, -6), [0.95, -0.35, 1.45], [0.45, 1.85, 1.1], "M", "norton", None, lead=0, shows=["press"]),
     cam(WI(90), [1.55, 0.75, 1.3], [2.0, 1.35, .85], "O", "notes", shows=["notes"], whip=True)]},
@@ -195,7 +195,7 @@ acts = [
   *only("t3_street", "norton", "warga", "warga2"),
   act("warga", T("t3_street"), pos=[-0.35, 3.5, 0], look="warga2", pose="m:laugh/A", face="k:laugh"), act("warga2", T("t3_street"), pos=[0.75, 3.55, 0], look="warga", pose="m:laugh/C", face="k:laugh"),
   act("norton", T("t3_street"), pos=NOR3a, look=[-1.0, 0, 1.5], pose="m:idle/A", face="k:concentrate"),
-  act("norton", A(64, -12), pos=NOR3, walk=True, walk_pose=W_, look="warga", pose="m:sword/C+props", face="k:concentrate"),
+  act("norton", A(64, 4), pos=NOR3, walk=True, walk_pose=W_, look=[-1.0, -1.0, 1.5], pose="m:sword/C+props", face="k:concentrate"),
   act("warga", A(61), look="norton", pose="m:idle/B", face="k:skeptical"), act("warga2", A(61), look="norton", pose="m:idle/A", face="k:surprised"),
   act("norton", A(70, 8), pos=[-1.35, 2.6, 0], walk=True, walk_pose=W_, look=[-1.9, 3.05, 1.75], pose="stand", face="k:concentrate"),
   act("warga", A(74), look=[-1.9, 3.05, 1.75], pose="m:inspect/B", face="k:confused"), act("warga2", A(74), look=[-1.9, 3.05, 1.75], pose="m:facepalm/A", face="k:annoyed"),
@@ -233,7 +233,7 @@ acts = [
   # THE FALL, dusk 1880: a slow walk, he stumbles and falls, lies still
   *only("t7_fall", "norton"),
   act("norton", T("t7_fall"), pos=[-1.2, 2.8, 0], look=[0.3, 2.6, 1.5], pose="m:idle/A", face="k:sad"),
-  act("norton", T("t7_fall") + 2, pos=[0.3, 2.6, 0], walk=True, walk_pose="m:walk/sad", look=[0.3, 0, 1.5], pose="m:idle/A", face="k:sad"),
+  act("norton", T("t7_fall") + 2, pos=[0.3, 2.6, 0], walk=True, walk_pose="m:walk/sad", look=[2.0, 2.4, 1.4], pose="m:idle/A", face="k:sad"),
   act("norton", A(122), look=[0.3, 0, 1.0], pose="m:fall/C", face="k:shocked"),
   act("norton", A(126, -4), pos=[0.3, 2.6, 0.03], look="cam", pose="lie_back", face="k:sleepy"),
   # THE FUNERAL

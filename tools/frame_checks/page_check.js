@@ -203,6 +203,7 @@
   const byWho = {}; for (const [f, L] of Object.entries(frameCards)) for (const c of L) (byWho[c.who] ||= []).push({ f: +f, ...c });
   for (const [who, L] of Object.entries(byWho)) { L.sort((p, q) => p.f - q.f); for (let i = 1; i < L.length; i++) { const p = L[i - 1], q = L[i], df = q.f - p.f; if (df > 2 || q.lying || p.lying) continue;
       const ex = q.ex, across = (a, b) => Math.abs((a[0] - b[0]) * ex[0] + (a[2] - b[2]) * ex[2]), mv = across(q.pos, p.pos) / df;
+      if (Math.hypot(q.pos[0] - p.pos[0], q.pos[2] - p.pos[2]) / df > C.jumpPerFrame) continue;   // a place change on a cut (film_plan snaps them there), not a glide
       let sp = 0, how = '';
       if (q.mf && p.mf && q.mf.length === p.mf.length) { const ds = q.mf.map((a, k) => a.down && p.mf[k].down ? across(a.w, p.mf[k].w) / df : null).filter(v => v !== null); if (!ds.length) continue; sp = Math.min(...ds); how = 'the planted foot slides'; }
       else if (!q.mf && !p.mf) { sp = mv; how = 'a still pose travels'; } else continue;
