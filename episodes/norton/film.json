@@ -41,7 +41,8 @@
   },
   "norton_dagang": {
    "puppet": "cast:norton_dagang",
-   "height": 1.76
+   "height": 1.76,
+   "walk_speed": 0.8
   },
   "editor": {
    "puppet": "cast:editor",
@@ -49,15 +50,18 @@
   },
   "warga": {
    "puppet": "cast:warga",
-   "height": 1.74
+   "height": 1.74,
+   "walk_speed": 0.9
   },
   "warga2": {
    "puppet": "cast:warga2",
-   "height": 1.66
+   "height": 1.66,
+   "walk_speed": 0.9
   },
   "polisi": {
    "puppet": "cast:polisi",
-   "height": 1.78
+   "height": 1.78,
+   "walk_speed": 0.9
   },
   "kepala": {
    "puppet": "cast:kepala",
@@ -407,9 +411,9 @@
     {
      "at": 0,
      "pos": [
-      0.384,
-      1.0499999999999998,
-      1.5
+      0.8500000000000001,
+      0.8999999999999999,
+      0.72
      ],
      "aim": [
       0.3,
@@ -418,132 +422,71 @@
      ],
      "lens": 24,
      "subject": "norton",
-     "framing": "C",
+     "framing": "M",
      "hold": 0.4,
      "drift": [
-      -0.378,
-      -0.0235,
-      0
-     ]
-    },
-    {
-     "at": 22,
-     "pos": [
-      0.55,
-      0.7999999999999998,
-      0.75
-     ],
-     "aim": [
-      0.3,
-      2.4,
-      1.45
-     ],
-     "lens": 24,
-     "subject": "norton",
-     "framing": "M",
-     "hold": 0.3,
-     "drift": [
-      -0.736,
-      -0.115,
+      -0.69,
+      -0.253,
       0
      ],
-     "travel": 0.5,
-     "lead": 0
-    },
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t0_hook_1",
+   "place": "jalan",
+   "stations": [
     {
-     "at": 61,
+     "at": 73,
      "pos": [
-      0.3,
-      0.19999999999999973,
-      1.45
+      1.7999999999999998,
+      2.25,
+      1.35
      ],
      "aim": [
-      0.3,
-      2.4,
+      -0.6,
+      2.6,
       1.0
      ],
      "lens": 24,
      "subject": "norton",
      "framing": "M",
-     "hold": 0.3,
      "drift": [
-      1.012,
-      -0.0,
+      0.161,
+      1.104,
       0
      ],
-     "travel": 0.5,
-     "lead": 0
-    },
+     "lead": 0,
+     "follow": "norton",
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t0_hook_2",
+   "place": "jalan",
+   "stations": [
     {
-     "at": 88,
+     "at": 153,
      "pos": [
-      0.22999999999999998,
-      1.0499999999999998,
-      1.5
-     ],
-     "aim": [
-      0.3,
-      2.4,
-      1.45
-     ],
-     "lens": 24,
-     "subject": "norton",
-     "framing": "C",
-     "hold": 0.3,
-     "drift": [
-      -0.378,
-      0.0196,
-      0
-     ],
-     "travel": 0.5,
-     "lead": 0
-    },
-    {
-     "at": 114,
-     "pos": [
-      0.1,
-      0.19999999999999973,
-      1.5
-     ],
-     "aim": [
-      0.1,
-      2.9,
-      1.0
-     ],
-     "lens": 24,
-     "subject": "warga",
-     "framing": "W",
-     "hold": 0.3,
-     "drift": [
-      1.242,
-      -0.0,
-      0
-     ],
-     "travel": 0.9,
-     "lead": 0
-    },
-    {
-     "at": 141,
-     "pos": [
-      1.48,
-      1.75,
+      2.675,
+      3.4250000000000003,
       1.48
      ],
      "aim": [
-      1.55,
-      3.1,
+      1.9,
+      4.4,
       1.43
      ],
      "lens": 24,
      "subject": "warga2",
      "framing": "C",
-     "hold": 0.3,
      "drift": [
-      -0.378,
-      0.0196,
+      -0.273,
+      -0.217,
       0
      ],
-     "travel": 0.5,
      "lead": 0,
      "creep": 0.0006
     }
@@ -556,22 +499,22 @@
     {
      "at": 188,
      "pos": [
-      -1.2,
-      -1.8,
-      1.7
+      -0.6,
+      -2.6,
+      3.4
      ],
      "aim": [
       -2.4,
       1.0,
-      1.2
+      1.0
      ],
      "lens": 24,
      "subject": "sign",
      "framing": "W",
      "hold": 0.4,
      "drift": [
-      -1.288,
-      -0.552,
+      -1.6457,
+      -0.8229,
       0
      ],
      "lead": 0,
@@ -583,14 +526,14 @@
     {
      "at": 218,
      "pos": [
-      -1.314,
-      -2.677,
-      1.7
+      -0.432,
+      -3.641,
+      3.4
      ],
      "aim": [
       -2.4,
       1.0,
-      1.2
+      1.0
      ],
      "lens": 24,
      "subject": "sign",
@@ -598,64 +541,76 @@
      "hold": 0.2,
      "travel": 1.0,
      "drift": [
-      0.84,
-      0.36,
+      1.08,
+      0.54,
       0
      ],
      "shows": [
       "sign"
-     ]
-    },
+     ],
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t1_wharf_4",
+   "place": "pelabuhan",
+   "stations": [
     {
-     "at": 274,
+     "at": 286,
      "pos": [
-      -0.4,
-      -0.19999999999999973,
-      1.45
+      0.8,
+      2.65,
+      1.35
      ],
      "aim": [
-      -0.4,
-      2.2,
+      -1.2,
+      3.0,
       1.0
      ],
      "lens": 24,
      "subject": "norton_dagang",
      "framing": "M",
-     "hold": 0.3,
      "drift": [
-      -1.104,
-      0.0,
+      -0.161,
+      -0.92,
       0
      ],
-     "travel": 0.9,
-     "lead": 0
+     "lead": 0,
+     "follow": "norton_dagang"
     },
     {
-     "at": 333,
+     "at": 316,
      "pos": [
-      -0.31600000000000006,
-      0.8500000000000001,
-      1.5
+      1.269,
+      2.385,
+      1.35
      ],
      "aim": [
-      -0.4,
-      2.2,
-      1.45
+      -1.2,
+      3.0,
+      1.0
      ],
      "lens": 24,
      "subject": "norton_dagang",
-     "framing": "C",
-     "hold": 0.3,
+     "framing": "W",
+     "hold": 0.2,
+     "travel": 1.0,
      "drift": [
-      -0.378,
-      -0.0235,
+      0.105,
+      0.6,
       0
      ],
-     "travel": 0.5,
-     "lead": 0
-    },
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t1_wharf_5",
+   "place": "pelabuhan",
+   "stations": [
     {
-     "at": 388,
+     "at": 400,
      "pos": [
       0.0,
       1.3,
@@ -669,94 +624,95 @@
      "lens": 24,
      "subject": "rice",
      "framing": "O",
-     "hold": 0.3,
      "drift": [
       1.104,
       -0.46,
       0
      ],
-     "travel": 0.5,
      "lead": 0,
      "shows": [
       "rice"
-     ]
-    },
+     ],
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t1_wharf_6",
+   "place": "pelabuhan",
+   "stations": [
     {
-     "at": 418,
+     "at": 467,
      "pos": [
-      0.5,
-      -1.2,
-      2.0
-     ],
-     "aim": [
-      5.0,
-      15.0,
-      2.6
-     ],
-     "lens": 24,
-     "subject": "ships",
-     "framing": "W",
-     "hold": 0.3,
-     "drift": [
-      -0.7091,
-      0.197,
-      0
-     ],
-     "travel": 1.3,
-     "lead": 0,
-     "shows": [
-      "ships"
-     ]
-    },
-    {
-     "at": 484,
-     "pos": [
-      2.3,
-      1.0,
-      1.55
-     ],
-     "aim": [
-      2.9,
-      2.2,
+      -0.9750000000000001,
+      1.525,
       1.5
      ],
-     "lens": 24,
-     "subject": "price",
-     "framing": "O",
-     "hold": 0.3,
-     "drift": [
-      0.552,
-      -0.276,
-      0
-     ],
-     "travel": 0.5,
-     "lead": 0,
-     "shows": [
-      "price"
-     ]
-    },
-    {
-     "at": 527,
-     "pos": [
-      -0.484,
-      0.8500000000000001,
-      1.45
-     ],
      "aim": [
-      -0.4,
-      2.2,
-      1.4
+      -0.2,
+      2.5,
+      1.45
      ],
      "lens": 24,
      "subject": "norton_dagang",
      "framing": "C",
-     "hold": 0.3,
      "drift": [
-      0.378,
-      -0.0235,
+      -0.273,
+      0.217,
       0
      ],
-     "travel": 0.5,
+     "lead": 0
+    },
+    {
+     "at": 497,
+     "pos": [
+      -1.468,
+      0.962,
+      1.5
+     ],
+     "aim": [
+      -0.2,
+      2.5,
+      1.45
+     ],
+     "lens": 24,
+     "subject": "norton_dagang",
+     "framing": "M",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      0.293,
+      -0.233,
+      0
+     ],
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t1_wharf_7",
+   "place": "pelabuhan",
+   "stations": [
+    {
+     "at": 548,
+     "pos": [
+      0.3,
+      0.8,
+      3.3
+     ],
+     "aim": [
+      -0.2,
+      2.5,
+      0.35
+     ],
+     "lens": 24,
+     "subject": "norton_dagang",
+     "framing": "M",
+     "drift": [
+      -0.782,
+      -0.23,
+      0
+     ],
      "lead": 0,
      "creep": 0.0006
     }
@@ -795,8 +751,8 @@
     {
      "at": 625,
      "pos": [
-      -1.321,
-      1.75,
+      -1.281,
+      1.756,
       1.95
      ],
      "aim": [
@@ -816,109 +772,122 @@
      ],
      "shows": [
       "calendar"
-     ]
-    },
+     ],
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t2_paper_9",
+   "place": "koran",
+   "stations": [
     {
-     "at": 703,
+     "at": 715,
      "pos": [
-      -0.3,
-      -0.5,
+      0.2,
+      0.3,
       1.45
      ],
      "aim": [
-      -0.3,
-      1.9,
-      1.0
-     ],
-     "lens": 24,
-     "subject": "norton",
-     "framing": "M",
-     "hold": 0.3,
-     "drift": [
-      1.104,
-      -0.0,
-      0
-     ],
-     "travel": 0.9,
-     "lead": 0,
-     "shows": [
-      "desk"
-     ]
-    },
-    {
-     "at": 748,
-     "pos": [
-      0.534,
-      0.3999999999999999,
-      1.5
-     ],
-     "aim": [
-      0.45,
-      1.75,
-      1.45
-     ],
-     "lens": 24,
-     "subject": "norton",
-     "framing": "C",
-     "hold": 0.3,
-     "drift": [
-      0.378,
-      0.0235,
-      0
-     ],
-     "travel": 0.5,
-     "lead": 0
-    },
-    {
-     "at": 806,
-     "pos": [
       0.7,
-      0.1499999999999999,
-      0.75
-     ],
-     "aim": [
-      0.45,
-      1.75,
-      1.45
+      2.4,
+      1.1
      ],
      "lens": 24,
      "subject": "norton",
      "framing": "M",
-     "hold": 0.3,
      "drift": [
-      -0.736,
-      -0.115,
+      0.966,
+      -0.23,
       0
      ],
-     "travel": 0.5,
-     "lead": 0
+     "lead": 0,
+     "follow": "norton"
     },
     {
-     "at": 838,
+     "at": 745,
      "pos": [
-      -1.12,
-      0.6999999999999997,
-      1.5
+      -0.1,
+      -0.183,
+      1.45
+     ],
+     "aim": [
+      0.7,
+      2.4,
+      1.1
+     ],
+     "lens": 24,
+     "subject": "norton",
+     "framing": "W",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      0.63,
+      -0.15,
+      0
+     ],
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t2_paper_10",
+   "place": "koran",
+   "stations": [
+    {
+     "at": 818,
+     "pos": [
+      0.95,
+      1.2,
+      1.6
      ],
      "aim": [
       -1.05,
       2.05,
-      1.45
+      1.3
      ],
      "lens": 24,
      "subject": "editor",
-     "framing": "C",
-     "hold": 0.3,
+     "framing": "M",
      "drift": [
-      -0.378,
-      0.0196,
+      -0.391,
+      -0.92,
       0
      ],
-     "travel": 0.9,
      "lead": 0
     },
     {
-     "at": 892,
+     "at": 848,
+     "pos": [
+      1.38,
+      0.822,
+      1.6
+     ],
+     "aim": [
+      -1.05,
+      2.05,
+      1.3
+     ],
+     "lens": 24,
+     "subject": "editor",
+     "framing": "W",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      0.255,
+      0.6,
+      0
+     ],
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t2_paper_11",
+   "place": "koran",
+   "stations": [
+    {
+     "at": 904,
      "pos": [
       -0.7,
       0.85,
@@ -932,13 +901,11 @@
      "lens": 24,
      "subject": "desk",
      "framing": "O",
-     "hold": 0.3,
      "drift": [
       0.2438,
       0.069,
       0
      ],
-     "travel": 0.5,
      "lead": 0,
      "shows": [
       "desk"
@@ -954,201 +921,242 @@
     {
      "at": 937,
      "pos": [
-      0.1,
-      0.19999999999999973,
-      1.5
+      1.626,
+      1.7060000000000002,
+      1.45
      ],
      "aim": [
-      0.1,
-      2.9,
-      1.0
+      0.2,
+      3.5,
+      1.4
      ],
      "lens": 24,
      "subject": "warga",
-     "framing": "W",
+     "framing": "M",
      "hold": 0.4,
      "drift": [
-      -1.242,
-      0.0,
+      -0.8252,
+      -0.656,
       0
      ],
      "lead": 0
     },
     {
-     "at": 982,
+     "at": 967,
      "pos": [
-      -0.93,
-      3.65,
-      1.5
+      1.842,
+      1.145,
+      1.45
+     ],
+     "aim": [
+      0.2,
+      3.5,
+      1.4
+     ],
+     "lens": 24,
+     "subject": "warga",
+     "framing": "W",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      0.538,
+      0.428,
+      0
+     ]
+    },
+    {
+     "at": 1012,
+     "pos": [
+      1.553,
+      2.087,
+      1.45
+     ],
+     "aim": [
+      0.2,
+      3.5,
+      1.4
+     ],
+     "lens": 24,
+     "subject": "warga",
+     "framing": "M",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      -0.538,
+      -0.428,
+      0
+     ],
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t3_street_13",
+   "place": "jalan",
+   "stations": [
+    {
+     "at": 1065,
+     "pos": [
+      -0.44999999999999996,
+      2.1,
+      0.72
      ],
      "aim": [
       -1.0,
-      5.0,
+      3.6,
       1.45
      ],
      "lens": 24,
      "subject": "norton",
-     "framing": "C",
-     "hold": 0.3,
+     "framing": "M",
      "drift": [
-      -0.378,
-      -0.0196,
+      0.69,
+      0.253,
       0
      ],
-     "travel": 0.5,
-     "lead": 0
+     "lead": 0,
+     "follow": "norton"
     },
     {
-     "at": 1031,
+     "at": 1095,
      "pos": [
-      0.2,
-      -1.2,
-      1.5
+      -0.481,
+      1.663,
+      0.72
      ],
      "aim": [
-      -0.9,
-      4.5,
-      1.1
+      -1.0,
+      3.6,
+      1.45
      ],
      "lens": 24,
      "subject": "norton",
      "framing": "W",
-     "hold": 0.3,
+     "hold": 0.2,
+     "travel": 1.0,
      "drift": [
-      1.8067,
-      0.3487,
+      0.45,
+      0.165,
       0
      ],
-     "travel": 0.8,
-     "lead": 0
-    },
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t3_street_14",
+   "place": "jalan",
+   "stations": [
     {
-     "at": 1105,
+     "at": 1151,
      "pos": [
-      -0.75,
-      1.15,
-      0.75
-     ],
-     "aim": [
-      -1.0,
-      2.75,
-      1.45
-     ],
-     "lens": 24,
-     "subject": "norton",
-     "framing": "M",
-     "hold": 0.3,
-     "drift": [
-      0.736,
-      0.115,
-      0
-     ],
-     "travel": 0.9,
-     "lead": 0
-    },
-    {
-     "at": 1139,
-     "pos": [
-      -1.4,
-      0.4500000000000002,
-      1.45
-     ],
-     "aim": [
-      -1.4,
-      2.85,
-      1.0
-     ],
-     "lens": 24,
-     "subject": "norton",
-     "framing": "M",
-     "hold": 0.3,
-     "drift": [
-      1.104,
-      -0.0,
-      0
-     ],
-     "travel": 0.5,
-     "lead": 0,
-     "shows": [
-      "board"
-     ]
-    },
-    {
-     "at": 1193,
-     "pos": [
-      -1.55,
-      1.8,
-      1.75
+      -0.7237981851900401,
+      1.3124164931435658,
+      1.62
      ],
      "aim": [
       -1.9,
       3.05,
-      1.75
+      1.3
      ],
      "lens": 24,
      "subject": "board",
-     "framing": "O",
-     "hold": 0.3,
+     "framing": "M",
      "drift": [
-      0.575,
-      0.161,
+      0.7993,
+      0.5411,
       0
      ],
-     "travel": 0.5,
      "lead": 0,
      "shows": [
       "board"
      ]
     },
     {
-     "at": 1237,
+     "at": 1181,
      "pos": [
-      0.57,
-      1.85,
-      1.48
+      -0.579,
+      0.777,
+      1.62
      ],
      "aim": [
-      0.5,
-      3.2,
-      1.43
+      -1.9,
+      3.05,
+      1.3
+     ],
+     "lens": 24,
+     "subject": "board",
+     "framing": "W",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      0.521,
+      0.353,
+      0
+     ],
+     "shows": [
+      "board"
+     ],
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t3_street_15",
+   "place": "jalan",
+   "stations": [
+    {
+     "at": 1249,
+     "pos": [
+      -1.9149035511478465,
+      1.2843693611425155,
+      1.62
+     ],
+     "aim": [
+      -0.35,
+      3.5,
+      1.3
      ],
      "lens": 24,
      "subject": "warga",
-     "framing": "C",
-     "hold": 0.3,
+     "framing": "M",
      "drift": [
-      -0.378,
-      -0.0196,
+      -1.0192,
+      0.7199,
       0
      ],
-     "travel": 0.5,
-     "lead": 0
-    },
+     "lead": 0,
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t3_street_16",
+   "place": "jalan",
+   "stations": [
     {
-     "at": 1286,
+     "at": 1321,
      "pos": [
-      -1.55,
-      1.8,
-      1.75
+      -0.8147004316385336,
+      1.272048806577581,
+      1.62
      ],
      "aim": [
-      -1.9,
-      3.05,
-      1.75
+      0.0,
+      30.0,
+      1.3
      ],
      "lens": 24,
-     "subject": "board",
-     "framing": "O",
-     "hold": 0.3,
+     "subject": "bay",
+     "framing": "W",
      "drift": [
-      -0.575,
-      -0.161,
+      0.7357,
+      -0.0209,
       0
      ],
-     "travel": 0.5,
      "lead": 0,
      "shows": [
-      "board"
+      "bay"
      ]
     },
     {
@@ -1192,28 +1200,27 @@
     {
      "at": 1395,
      "pos": [
-      0.9,
-      -0.8500000000000001,
+      0.95,
+      -0.35,
       1.45
      ],
      "aim": [
-      0.9,
+      0.45,
       1.85,
-      1.0
+      1.1
      ],
      "lens": 24,
      "subject": "norton",
      "framing": "M",
      "hold": 0.4,
      "drift": [
-      1.242,
-      -0.0,
+      1.012,
+      0.23,
       0
      ],
      "lead": 0,
      "shows": [
-      "press",
-      "notes"
+      "press"
      ],
      "creep": 0.0006
     }
@@ -1226,22 +1233,22 @@
     {
      "at": 1462,
      "pos": [
-      0.1,
-      -0.5,
-      1.45
+      -1.4819805140939413,
+      0.6204631517922976,
+      1.62
      ],
      "aim": [
-      0.1,
-      2.2,
-      1.0
+      0.75,
+      2.8,
+      1.3
      ],
      "lens": 24,
      "subject": "pemilik",
      "framing": "M",
      "hold": 0.4,
      "drift": [
-      1.242,
-      -0.0,
+      1.0026,
+      -1.0267,
       0
      ],
      "lead": 0,
@@ -1255,13 +1262,13 @@
       1
      ],
      "pos": [
-      0.68,
-      1.6,
+      -0.025000000000000022,
+      1.8249999999999997,
       1.5
      ],
      "aim": [
       0.75,
-      2.95,
+      2.8,
       1.45
      ],
      "lens": 24,
@@ -1269,8 +1276,8 @@
      "framing": "C",
      "hold": 0.4,
      "drift": [
-      0.378,
-      -0.0196,
+      0.273,
+      -0.217,
       0
      ],
      "travel": 0.5,
@@ -1287,31 +1294,39 @@
     {
      "at": 1534,
      "pos": [
-      0.7,
-      0.15000000000000036,
-      1.45
+      -3.0999999999999996,
+      3.05,
+      1.35
      ],
      "aim": [
-      0.7,
-      2.45,
+      -0.3,
+      3.4,
       1.0
      ],
      "lens": 24,
-     "subject": "polisi",
+     "subject": "norton",
      "framing": "M",
      "hold": 0.4,
      "drift": [
-      1.058,
-      -0.0,
+      0.161,
+      -1.288,
       0
      ],
-     "lead": 0
-    },
+     "lead": 0,
+     "follow": "norton",
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t6_arrest_20",
+   "place": "jalan",
+   "stations": [
     {
-     "at": 1594,
+     "at": 1613,
      "pos": [
-      1.22,
-      1.1,
+      1.9249999999999998,
+      1.475,
       1.5
      ],
      "aim": [
@@ -1322,110 +1337,87 @@
      "lens": 24,
      "subject": "polisi",
      "framing": "C",
-     "hold": 0.3,
      "drift": [
-      -0.378,
-      -0.0196,
+      -0.273,
+      -0.217,
       0
      ],
-     "travel": 0.5,
-     "lead": 0
-    },
+     "lead": 0,
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t6_arrest_21",
+   "place": "jalan",
+   "stations": [
     {
-     "at": 1624,
+     "at": 1684,
      "pos": [
-      0.1,
-      0.19999999999999973,
-      1.5
+      3.3,
+      2.4499999999999997,
+      1.35
      ],
      "aim": [
-      0.1,
-      2.9,
-      1.0
-     ],
-     "lens": 24,
-     "subject": "warga",
-     "framing": "W",
-     "hold": 0.3,
-     "drift": [
-      1.242,
-      -0.0,
-      0
-     ],
-     "travel": 0.5,
-     "lead": 0
-    },
-    {
-     "at": 1672,
-     "pos": [
-      1.5,
-      0.2999999999999998,
-      1.45
-     ],
-     "aim": [
-      1.5,
+      1.6,
       2.8,
       1.0
      ],
      "lens": 24,
      "subject": "kepala",
      "framing": "M",
-     "hold": 0.3,
      "drift": [
-      -1.15,
-      0.0,
+      -0.161,
+      -0.782,
       0
      ],
-     "travel": 0.5,
      "lead": 0
     },
     {
-     "at": 1723,
+     "at": 1714,
      "pos": [
-      2.6,
-      0.2,
-      1.5
+      3.689,
+      2.186,
+      1.35
      ],
      "aim": [
-      0.6,
-      3.0,
-      1.2
+      1.6,
+      2.8,
+      1.0
      ],
      "lens": 24,
-     "subject": "polisi",
-     "framing": "M",
-     "hold": 0.3,
-     "drift": [
-      1.288,
-      0.92,
-      0
-     ],
-     "travel": 0.8,
-     "lead": 0
-    },
-    {
-     "at": 1789,
-     "pos": [
-      0.216,
-      1.0499999999999998,
-      1.5
-     ],
-     "aim": [
-      0.3,
-      2.4,
-      1.45
-     ],
-     "lens": 24,
-     "subject": "norton",
-     "framing": "C",
-     "hold": 0.3,
-     "drift": [
-      -0.378,
-      0.0235,
-      0
-     ],
+     "subject": "kepala",
+     "framing": "W",
+     "hold": 0.2,
      "travel": 1.0,
-     "lead": 0,
+     "drift": [
+      0.105,
+      0.51,
+      0
+     ]
+    },
+    {
+     "at": 1759,
+     "pos": [
+      3.081,
+      2.679,
+      1.35
+     ],
+     "aim": [
+      1.6,
+      2.8,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "kepala",
+     "framing": "M",
+     "hold": 0.2,
+     "travel": 1.0,
+     "drift": [
+      -0.105,
+      -0.51,
+      0
+     ],
      "creep": 0.0006
     }
    ]
@@ -1455,54 +1447,35 @@
       0.1831,
       0
      ],
-     "lead": 0
-    },
+     "lead": 0,
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t7_fall_23",
+   "place": "senja",
+   "stations": [
     {
-     "at": 1890,
+     "at": 1891,
      "pos": [
-      0.3,
-      0.19999999999999973,
-      1.3
+      2.5999999999999996,
+      2.25,
+      1.0
      ],
      "aim": [
       0.3,
-      2.4,
+      2.6,
       1.0
      ],
      "lens": 24,
      "subject": "norton",
      "framing": "M",
-     "hold": 0.3,
      "drift": [
-      1.012,
-      -0.0,
+      -0.161,
+      -1.058,
       0
      ],
-     "travel": 0.5,
-     "lead": 0
-    },
-    {
-     "at": 1928,
-     "pos": [
-      0.3,
-      1.2,
-      2.3
-     ],
-     "aim": [
-      0.3,
-      2.45,
-      0.1
-     ],
-     "lens": 24,
-     "subject": "norton",
-     "framing": "C",
-     "hold": 0.3,
-     "drift": [
-      0.35,
-      -0.0,
-      0
-     ],
-     "travel": 0.8,
      "lead": 0,
      "creep": 0.0006
     }
@@ -1537,31 +1510,7 @@
      "shows": [
       "hearse"
      ],
-     "travel": 1.4
-    },
-    {
-     "at": 2005,
-     "pos": [
-      1.48,
-      1.75,
-      1.48
-     ],
-     "aim": [
-      1.55,
-      3.1,
-      1.43
-     ],
-     "lens": 24,
-     "subject": "warga2",
-     "framing": "C",
-     "hold": 0.3,
-     "drift": [
-      -0.378,
-      0.0196,
-      0
-     ],
-     "travel": 1.0,
-     "lead": 0,
+     "travel": 1.4,
      "creep": 0.0006
     }
    ]
@@ -1594,10 +1543,17 @@
      "lead": 0,
      "shows": [
       "plaque"
-     ]
-    },
+     ],
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t9_bridge_26",
+   "place": "jembatan",
+   "stations": [
     {
-     "at": 2086,
+     "at": 2098,
      "pos": [
       0.6,
       -0.8,
@@ -1611,20 +1567,25 @@
      "lens": 24,
      "subject": "bridge",
      "framing": "W",
-     "hold": 0.3,
      "drift": [
       0.736,
       0.0027,
       0
      ],
-     "travel": 1.6,
      "lead": 0,
      "shows": [
       "bridge"
-     ]
-    },
+     ],
+     "creep": 0.0006
+    }
+   ]
+  },
+  {
+   "id": "t9_bridge_27",
+   "place": "jembatan",
+   "stations": [
     {
-     "at": 2150,
+     "at": 2162,
      "pos": [
       0.62,
       0.6499999999999999,
@@ -1638,13 +1599,11 @@
      "lens": 24,
      "subject": "norton",
      "framing": "C",
-     "hold": 0.3,
      "drift": [
       0,
       0,
       0
      ],
-     "travel": 0.5,
      "lead": 0
     }
    ]
@@ -1730,9 +1689,9 @@
     0
    ],
    "look": [
-    0.3,
-    -6,
-    1.5
+    -2.6,
+    1.2,
+    1.7
    ],
    "pose": "m:sword/A+props",
    "face": "k:proud",
@@ -1743,8 +1702,8 @@
    "who": "warga",
    "at": 0,
    "pos": [
-    -1.25,
-    3.0,
+    -1.6,
+    4.3,
     0
    ],
    "look": "norton",
@@ -1757,8 +1716,8 @@
    "who": "warga2",
    "at": 0,
    "pos": [
-    1.55,
-    3.1,
+    1.9,
+    4.4,
     0
    ],
    "look": "norton",
@@ -1769,10 +1728,10 @@
   },
   {
    "who": "norton",
-   "at": 34,
+   "at": 30,
    "look": [
-    0.3,
-    -6,
+    -2.6,
+    1.0,
     1.5
    ],
    "pose": "m:shrug/A",
@@ -1781,21 +1740,29 @@
   },
   {
    "who": "norton",
-   "at": 73,
-   "look": [
-    0.3,
-    -6,
-    1.5
+   "at": 64,
+   "pos": [
+    -0.6,
+    2.6,
+    0
    ],
+   "walk": true,
+   "walk_pose": "m:walk/D",
+   "look": "warga",
    "pose": "point_up",
    "face": "k:excited",
+   "place": "jalan",
    "look_full": true
   },
   {
    "who": "norton",
-   "at": 100,
-   "look": "cam",
-   "pose": "m:sword/A+props",
+   "at": 97,
+   "look": [
+    -2.6,
+    1.6,
+    1.7
+   ],
+   "pose": "m:sword/B+props",
    "face": "k:proud",
    "look_full": true
   },
@@ -1818,9 +1785,17 @@
   {
    "who": "warga2",
    "at": 153,
-   "look": "cam",
+   "look": "warga",
    "pose": "m:whisper/A",
    "face": "k:slyWink",
+   "look_full": true
+  },
+  {
+   "who": "warga",
+   "at": 153,
+   "look": "warga2",
+   "pose": "m:laugh/C",
+   "face": "k:laugh",
    "look_full": true
   },
   {
@@ -1909,8 +1884,8 @@
    "who": "norton_dagang",
    "at": 188,
    "pos": [
-    -0.4,
-    2.2,
+    -2.3,
+    3.4,
     0
    ],
    "look": [
@@ -1925,51 +1900,75 @@
   },
   {
    "who": "norton_dagang",
-   "at": 286,
-   "look": [
-    -0.4,
-    -6,
-    1.5
+   "at": 231,
+   "pos": [
+    -0.2,
+    2.5,
+    0
    ],
-   "pose": "m:thumbs/A",
-   "face": "k:smug",
-   "look_full": true
-  },
-  {
-   "who": "norton_dagang",
-   "at": 345,
-   "look": "cam",
-   "pose": "m:whisper/B",
-   "face": "k:slyWink",
-   "look_full": true
-  },
-  {
-   "who": "norton_dagang",
-   "at": 400,
+   "walk": true,
+   "walk_pose": "m:walk/D",
    "look": [
     1.0,
     3.7,
     0.7
    ],
-   "pose": "point_out",
+   "pose": "m:inspect/A",
+   "face": "k:smug",
+   "place": "pelabuhan",
+   "look_full": true
+  },
+  {
+   "who": "norton_dagang",
+   "at": 381,
+   "look": [
+    1.0,
+    3.7,
+    0.7
+   ],
+   "pose": "m:thumbs/A",
    "face": "k:excited",
    "look_full": true
   },
   {
    "who": "norton_dagang",
-   "at": 430,
+   "at": 436,
+   "look": [
+    6.0,
+    15.0,
+    2.0
+   ],
+   "pose": "m:peek/A",
+   "face": "k:surprised",
+   "look_full": true
+  },
+  {
+   "who": "norton_dagang",
+   "at": 467,
    "look": [
     6.0,
     15.0,
     2.0
    ],
    "pose": "m:idle/B",
-   "face": "k:surprised",
+   "face": "k:worried",
    "look_full": true
   },
   {
    "who": "norton_dagang",
    "at": 496,
+   "look": [
+    2.9,
+    2.2,
+    1.5
+   ],
+   "pose": "m:idle/C",
+   "face": "k:nervous",
+   "look_full": true
+  },
+  {
+   "who": "norton_dagang",
+   "at": 510,
    "look": [
     2.9,
     2.2,
@@ -1981,19 +1980,11 @@
   },
   {
    "who": "norton_dagang",
-   "at": 539,
-   "look": "cam",
-   "pose": "m:facepalm/A",
-   "face": "k:scared",
-   "look_full": true
-  },
-  {
-   "who": "norton_dagang",
-   "at": 572,
+   "at": 548,
    "look": [
-    -0.4,
-    -6,
-    1.5
+    0.4,
+    2.2,
+    0
    ],
    "pose": "m:react/knees",
    "face": "k:crying",
@@ -2097,10 +2088,26 @@
    "who": "norton",
    "at": 595,
    "pos": [
+    0.9,
+    3.0,
+    0
+   ],
+   "look": "editor",
+   "pose": "m:idle/A",
+   "face": "k:proud",
+   "place": "koran",
+   "look_full": true
+  },
+  {
+   "who": "norton",
+   "at": 660,
+   "pos": [
     0.45,
     1.75,
     0
    ],
+   "walk": true,
+   "walk_pose": "m:walk/D",
    "look": "editor",
    "pose": "stand",
    "face": "k:proud",
@@ -2109,7 +2116,7 @@
   },
   {
    "who": "editor",
-   "at": 723,
+   "at": 733,
    "look": "norton",
    "pose": "m:idle/A",
    "face": "k:skeptical",
@@ -2118,7 +2125,11 @@
   {
    "who": "norton",
    "at": 760,
-   "look": "cam",
+   "look": [
+    -1.0,
+    0.9,
+    1.6
+   ],
    "pose": "point_up",
    "face": "k:proud",
    "say": [
@@ -2138,7 +2149,7 @@
   {
    "who": "editor",
    "at": 850,
-   "look": "cam",
+   "look": "norton",
    "pose": "m:react/backaway",
    "face": "k:shocked",
    "look_full": true
@@ -2151,7 +2162,7 @@
     1.38,
     0.8
    ],
-   "pose": "m:laugh/C",
+   "pose": "m:write/B+props",
    "face": "k:laugh",
    "look_full": true
   },
@@ -2241,11 +2252,11 @@
    "who": "warga",
    "at": 937,
    "pos": [
-    0.5,
-    3.2,
+    -0.35,
+    3.5,
     0
    ],
-   "look": "norton",
+   "look": "warga2",
    "pose": "m:laugh/A",
    "face": "k:laugh",
    "place": "jalan",
@@ -2255,11 +2266,11 @@
    "who": "warga2",
    "at": 937,
    "pos": [
-    1.6,
-    3.3,
+    0.75,
+    3.55,
     0
    ],
-   "look": "norton",
+   "look": "warga",
    "pose": "m:laugh/C",
    "face": "k:laugh",
    "place": "jalan",
@@ -2270,26 +2281,22 @@
    "at": 937,
    "pos": [
     -1.0,
-    5.0,
+    6.2,
     0
    ],
-   "look": "warga",
+   "look": [
+    -1.0,
+    0,
+    1.5
+   ],
    "pose": "m:idle/A",
-   "face": "k:standard",
+   "face": "k:concentrate",
    "place": "jalan",
    "look_full": true
   },
   {
    "who": "norton",
-   "at": 994,
-   "look": "cam",
-   "pose": "m:idle/B",
-   "face": "k:concentrate",
-   "look_full": true
-  },
-  {
-   "who": "norton",
-   "at": 1047,
+   "at": 988,
    "pos": [
     -1.0,
     2.75,
@@ -2297,43 +2304,38 @@
    ],
    "walk": true,
    "walk_pose": "m:walk/D",
-   "look": [
-    -1.0,
-    -6,
-    1.5
-   ],
-   "pose": "m:idle/A",
-   "face": "k:proud",
+   "look": "warga",
+   "pose": "m:sword/C+props",
+   "face": "k:concentrate",
    "place": "jalan",
    "look_full": true
   },
   {
    "who": "warga",
-   "at": 1043,
+   "at": 1016,
    "look": "norton",
    "pose": "m:idle/B",
-   "face": "k:smug",
+   "face": "k:skeptical",
    "look_full": true
   },
   {
    "who": "warga2",
-   "at": 1043,
+   "at": 1016,
    "look": "norton",
    "pose": "m:idle/A",
-   "face": "k:smirk",
+   "face": "k:surprised",
    "look_full": true
   },
   {
    "who": "norton",
-   "at": 1117,
-   "look": "cam",
-   "pose": "m:sword/A+props",
-   "face": "k:proud",
-   "look_full": true
-  },
-  {
-   "who": "norton",
-   "at": 1151,
+   "at": 1141,
+   "pos": [
+    -1.35,
+    2.6,
+    0
+   ],
+   "walk": true,
+   "walk_pose": "m:walk/D",
    "look": [
     -1.9,
     3.05,
@@ -2341,14 +2343,31 @@
    ],
    "pose": "stand",
    "face": "k:concentrate",
+   "place": "jalan",
    "look_full": true
   },
   {
    "who": "warga",
-   "at": 1151,
-   "look": "norton",
-   "pose": "m:idle/A",
-   "face": "k:skeptical",
+   "at": 1205,
+   "look": [
+    -1.9,
+    3.05,
+    1.75
+   ],
+   "pose": "m:inspect/B",
+   "face": "k:confused",
+   "look_full": true
+  },
+  {
+   "who": "warga2",
+   "at": 1205,
+   "look": [
+    -1.9,
+    3.05,
+    1.75
+   ],
+   "pose": "m:facepalm/A",
+   "face": "k:annoyed",
    "look_full": true
   },
   {
@@ -2375,7 +2394,7 @@
     40.0,
     2.0
    ],
-   "pose": "m:sword/A+props",
+   "pose": "point_out",
    "face": "k:proud",
    "look_full": true
   },
@@ -2470,19 +2489,23 @@
     0
    ],
    "look": [
-    0.5,
-    1.85,
+    1.45,
+    1.9,
     1.2
    ],
    "pose": "stand",
-   "face": "k:excited",
+   "face": "k:concentrate",
    "place": "koran",
    "look_full": true
   },
   {
    "who": "norton",
-   "at": 1444,
-   "look": "cam",
+   "at": 1432,
+   "look": [
+    2.0,
+    1.35,
+    0.85
+   ],
    "face": "k:smirk",
    "look_full": true
   },
@@ -2567,7 +2590,7 @@
    "at": 1462,
    "pos": [
     0.75,
-    2.95,
+    2.8,
     0
    ],
    "look": "norton",
@@ -2581,7 +2604,7 @@
    "at": 1462,
    "pos": [
     -0.25,
-    1.6,
+    1.35,
     0
    ],
    "look": "pemilik",
@@ -2605,7 +2628,7 @@
   {
    "who": "pemilik",
    "at": 1511,
-   "look": "cam",
+   "look": "norton",
    "pose": "stand",
    "face": "k:happy",
    "look_full": true
@@ -2672,13 +2695,13 @@
    "who": "norton",
    "at": 1534,
    "pos": [
-    0.3,
-    2.4,
+    -0.3,
+    3.4,
     0
    ],
    "look": [
     0.3,
-    -6,
+    0,
     1.5
    ],
    "pose": "m:idle/A",
@@ -2687,13 +2710,45 @@
    "look_full": true
   },
   {
+   "who": "norton",
+   "at": 1538,
+   "pos": [
+    0.3,
+    2.4,
+    0
+   ],
+   "walk": true,
+   "walk_pose": "m:walk/D",
+   "look": "polisi",
+   "pose": "m:idle/B",
+   "face": "k:proud",
+   "place": "jalan",
+   "look_full": true
+  },
+  {
    "who": "polisi",
    "at": 1534,
+   "pos": [
+    2.0,
+    3.4,
+    0
+   ],
+   "look": "norton",
+   "pose": "m:idle/A",
+   "face": "k:evil",
+   "place": "jalan",
+   "look_full": true
+  },
+  {
+   "who": "polisi",
+   "at": 1544,
    "pos": [
     1.15,
     2.45,
     0
    ],
+   "walk": true,
+   "walk_pose": "m:walk/D",
    "look": "norton",
    "pose": "stand",
    "face": "k:evil",
@@ -2704,8 +2759,8 @@
    "who": "warga",
    "at": 1534,
    "pos": [
-    -1.25,
-    3.0,
+    -1.6,
+    4.4,
     0
    ],
    "look": "norton",
@@ -2718,8 +2773,8 @@
    "who": "warga2",
    "at": 1534,
    "pos": [
-    1.55,
-    3.1,
+    -0.4,
+    5.2,
     0
    ],
    "look": "norton",
@@ -2733,7 +2788,7 @@
    "at": 1534,
    "pos": [
     3.6,
-    4.5,
+    5.0,
     0
    ],
    "look": "polisi",
@@ -2752,25 +2807,41 @@
   },
   {
    "who": "polisi",
-   "at": 1606,
-   "look": "cam",
+   "at": 1613,
+   "look": "norton",
    "face": "k:smug",
    "look_full": true
   },
   {
    "who": "warga",
-   "at": 1636,
+   "at": 1625,
+   "pos": [
+    -0.5,
+    3.6,
+    0
+   ],
+   "walk": true,
+   "walk_pose": "m:walk/D",
    "look": "polisi",
    "pose": "m:react/stomp",
    "face": "k:angry",
+   "place": "jalan",
    "look_full": true
   },
   {
    "who": "warga2",
-   "at": 1636,
+   "at": 1625,
+   "pos": [
+    0.55,
+    3.9,
+    0
+   ],
+   "walk": true,
+   "walk_pose": "m:walk/D",
    "look": "polisi",
    "pose": "m:react/fury",
-   "face": "k:angry",
+   "face": "k:furious",
+   "place": "jalan",
    "look_full": true
   },
   {
@@ -2801,7 +2872,7 @@
    "who": "norton",
    "at": 1705,
    "look": "kepala",
-   "pose": "m:idle/B",
+   "pose": "m:phew/A",
    "face": "k:proud",
    "look_full": true
   },
@@ -2825,17 +2896,13 @@
    "who": "norton",
    "at": 1741,
    "pos": [
-    -0.6,
-    2.6,
+    -1.4,
+    1.6,
     0
    ],
    "walk": true,
    "walk_pose": "m:walk/D",
-   "look": [
-    -0.6,
-    -6,
-    1.5
-   ],
+   "look": "polisi",
    "pose": "m:idle/A",
    "face": "k:smirk",
    "place": "jalan",
@@ -2855,14 +2922,6 @@
    "look": "norton",
    "pose": "stand",
    "face": "k:proud",
-   "look_full": true
-  },
-  {
-   "who": "norton",
-   "at": 1801,
-   "look": "cam",
-   "pose": "m:idle/B",
-   "face": "k:smirk",
    "look_full": true
   },
   {
@@ -2956,8 +3015,8 @@
     0
    ],
    "look": [
-    0.2,
-    -6,
+    0.3,
+    2.0,
     1.5
    ],
    "pose": "m:idle/A",
@@ -2970,14 +3029,14 @@
    "at": 1825,
    "pos": [
     0.3,
-    2.4,
+    2.6,
     0
    ],
    "walk": true,
    "walk_pose": "m:walk/sad",
    "look": [
     0.3,
-    -6,
+    0,
     1.5
    ],
    "pose": "m:idle/A",
@@ -2990,8 +3049,8 @@
    "at": 1902,
    "look": [
     0.3,
-    -6,
-    1.5
+    0,
+    1.0
    ],
    "pose": "m:fall/A",
    "face": "k:shocked",
@@ -3101,8 +3160,8 @@
    "who": "warga2",
    "at": 1959,
    "pos": [
-    1.55,
-    3.1,
+    1.9,
+    4.4,
     0
    ],
    "look": [
@@ -3110,7 +3169,7 @@
     7.5,
     1.2
    ],
-   "pose": "m:react/sob",
+   "pose": "m:idle/C",
    "face": "k:crying",
    "place": "pemakaman",
    "look_full": true
@@ -3167,13 +3226,6 @@
    "pose": "stand",
    "face": "k:teary",
    "place": "pemakaman",
-   "look_full": true
-  },
-  {
-   "who": "warga2",
-   "at": 2017,
-   "look": "cam",
-   "face": "k:crying",
    "look_full": true
   },
   {
@@ -3271,7 +3323,7 @@
     160.0,
     60.0
    ],
-   "pose": "m:idle/A",
+   "pose": "m:sunset/A",
    "face": "k:proud",
    "place": "jembatan",
    "look_full": true
@@ -3279,7 +3331,11 @@
   {
    "who": "norton",
    "at": 2133,
-   "look": "cam",
+   "look": [
+    0.0,
+    160.0,
+    60.0
+   ],
    "pose": "m:thumbs/A",
    "face": "k:smirk",
    "look_full": true
@@ -3512,11 +3568,11 @@
    "grip": "raise",
    "hand": "R",
    "when": "always",
-   "f0": 595,
+   "f0": 715,
    "f1": 758,
    "tip_at": [
     {
-     "f0": 595,
+     "f0": 715,
      "f1": 733,
      "at": [
       0.05,
@@ -3551,11 +3607,11 @@
    "grip": "raise",
    "hand": "R",
    "when": "always",
-   "f0": 1151,
+   "f0": 1159,
    "f1": 1319,
    "tip_at": [
     {
-     "f0": 1151,
+     "f0": 1159,
      "f1": 1172,
      "at": [
       -1.3,
@@ -3798,7 +3854,7 @@
     7,
     11
    ],
-   "subject": "warga"
+   "subject": "norton"
   },
   {
    "text": "San Francisco, 1850-an.",
@@ -3822,7 +3878,7 @@
     25,
     29
    ],
-   "subject": "ships"
+   "subject": "rice"
   },
   {
    "text": "Harga anjlok.",
@@ -3830,7 +3886,7 @@
     30,
     31
    ],
-   "subject": "price"
+   "subject": "norton_dagang"
   },
   {
    "text": "Dia kehilangan segalanya.",
@@ -3878,7 +3934,7 @@
     59,
     61
    ],
-   "subject": "norton"
+   "subject": "warga"
   },
   {
    "text": "Dia berkeliling memakai seragam militer biru, lengkap dengan pedang.",
@@ -3886,7 +3942,7 @@
     62,
     70
    ],
-   "subject": "norton"
+   "subject": "warga"
   },
   {
    "text": "Dia mengeluarkan perintah.",
@@ -3894,7 +3950,7 @@
     71,
     73
    ],
-   "subject": "norton"
+   "subject": "board"
   },
   {
    "text": "Membubarkan Kongres.",
@@ -3918,7 +3974,7 @@
     82,
     86
    ],
-   "subject": "board"
+   "subject": "bay"
   },
   {
    "text": "Dia bahkan mencetak uangnya sendiri.",
@@ -3942,7 +3998,7 @@
     97,
     104
    ],
-   "subject": "polisi"
+   "subject": "norton"
   },
   {
    "text": "Warga marah.",
@@ -3950,7 +4006,7 @@
     105,
     106
    ],
-   "subject": "warga"
+   "subject": "polisi"
   },
   {
    "text": "Kepala polisi membebaskannya, dan sejak itu polisi memberi hormat saat dia lewat.",

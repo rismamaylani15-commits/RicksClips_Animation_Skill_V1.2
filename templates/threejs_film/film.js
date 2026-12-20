@@ -1149,7 +1149,7 @@ if (q.get('film')) (async () => {
 // ============================================================================================================
 // 2026-12-15 (the skill owner: "Hilangkan debu dan partikel dan tidak ada blur pada latar" = remove the dust and the particles, no blur on the background):
 // the background is always sharp and no dust motes float in the air. dof and dust are forced to 0 whatever film.json, a place or a camera says.
-const LOOK = { dof: 0, bloom: 1.3, dust: 0, vignette: 1 }, NEVER = { dof: 0, dust: 0 };
+const LOOK = { dof: 0, bloom: 1.3, dust: 0, vignette: 1, ao: .55 }, NEVER = { dof: 0, dust: 0 };
 function lookCfg(pl) { const fp = R.film.post; if (fp === false) return null; const P = { ...LOOK, ...(typeof fp === 'object' ? fp : {}) }; const name = Object.keys(R.places).find(k => R.places[k] === pl); const pp = name && R.film.places[name] && R.film.places[name].post; if (pp === false) return null; return Object.assign({ ...P, ...(pp || {}) }, NEVER); }
 function initLook() {
   const W = R.W, H = R.H, mk = (w, h, o = {}) => new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, ...o });
@@ -1161,10 +1161,18 @@ function initLook() {
     fragmentShader: `uniform sampler2D tC; varying vec2 vUv; void main(){ vec3 c = texture2D(tC, vUv).rgb; float l = dot(c, vec3(.2126,.7152,.0722)); gl_FragColor = vec4(c * smoothstep(.95, 2.2, l), 1.); }` });
   L.blurMat = new THREE.ShaderMaterial({ uniforms: { tC: { value: null }, dir: { value: new THREE.Vector2() } }, vertexShader: vs, depthTest: false, depthWrite: false,
     fragmentShader: `uniform sampler2D tC; uniform vec2 dir; varying vec2 vUv; void main(){ vec3 s = vec3(0.); float ws = 0.; for (int i = -12; i <= 12; i++) { float x = float(i), w = exp(-x * x / 50.); s += texture2D(tC, vUv + dir * x).rgb * w; ws += w; } gl_FragColor = vec4(s / ws, 1.); }` });
-  L.finalMat = new THREE.ShaderMaterial({ uniforms: { tC: { value: null }, tD: { value: null }, tM: { value: null }, tB: { value: null }, near: { value: .05 }, far: { value: 600 }, focus: { value: 5 }, res: { value: new THREE.Vector2(W, H) }, dof: { value: 1 }, bloom: { value: 1 }, vig: { value: 1 } },
+  L.finalMat = new THREE.ShaderMaterial({ uniforms: { tC: { value: null }, tD: { value: null }, tM: { value: null }, tB: { value: null }, near: { value: .05 }, far: { value: 600 }, focus: { value: 5 }, res: { value: new THREE.Vector2(W, H) }, dof: { value: 1 }, ao: { value: .55 }, proj: { value: 1000 }, bloom: { value: 1 }, vig: { value: 1 } },
     vertexShader: vs, depthTest: false, depthWrite: false, toneMapped: false,
-    fragmentShader: `uniform sampler2D tC, tD, tM, tB; uniform float near, far, focus, dof, bloom, vig; uniform vec2 res; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D tC, tD, tM, tB; uniform float near, far, focus, dof, bloom, vig, ao, proj; uniform vec2 res; varying vec2 vUv;
       float dist(vec2 uv){ float z = texture2D(tD, uv).x; return (near * far) / ((far - near) * z - far) * -1.; }
+      // AMBIENT OCCLUSION (CB 2026-12-20, master command 8): depth only, in pairs. 1/depth is linear across a plane on screen, so the two samples of a pair
+      // predict this pixel's depth if the surface were flat; when both stand in FRONT of it (a corner, a crease, a prop on the floor, feet on the ground)
+      // it is occluded. Flat floors and walls stay clean. Reach 0.45 m in the world; set pixels only (characters keep their drawn colour); sky skipped.
+      float aoAt(vec2 uv, float d0){ if (ao <= 0. || d0 > 150.) return 1.; float rw = .45, rp = clamp(rw * proj / d0, 3., 70.), occ = 0.;
+        for (int i = 0; i < 6; i++) { float a = float(i) * .5236 + .26; for (int j = 1; j <= 2; j++) { vec2 o = vec2(cos(a), sin(a)) * rp * float(j) * .5 / res;
+          float d1 = dist(uv + o), d2 = dist(uv - o), dp = 2. / (1. / d1 + 1. / d2), h = d0 - dp;
+          occ += smoothstep(.006 * d0, .1, h) * (1. - smoothstep(rw, 2. * rw, h)); } }
+        return 1. - ao * occ / 12.; }
       float fc = 1e9;
       float coc(float d){ return smoothstep(.1, 1., abs(1. - fc / d)) * res.y * .0068 * dof; }       // pixels; the far set and anything close to the lens go soft
       vec3 neutral(vec3 c){ float s = .76, x = min(c.r, min(c.g, c.b)), off = x < .08 ? x - 6.25 * x * x : .04; c -= off; float p = max(c.r, max(c.g, c.b)); if (p < s) return c; float d = 1. - s, np = 1. - d * d / (p + d - s); c *= np / p; float g = 1. - 1. / (.15 * (p - np) + 1.); return mix(c, vec3(np), g); }
@@ -1179,6 +1187,7 @@ function initLook() {
             float ds = dist(uv), rs = coc(ds); float w = ds < d0 - .05 ? smoothstep(rr - 1., rr + 1., rs) : 1.;   // a nearer sample only counts if it is itself blurred that wide
             acc += texture2D(tC, uv).rgb * w; wsum += w; } }
         vec3 bg = acc / wsum, col = mix(bg, sharp, smoothstep(.15, .85, m));          // characters: always the sharp picture
+        col *= mix(aoAt(vUv, d0), 1., smoothstep(.15, .85, m));
         col += texture2D(tB, vUv).rgb * .65 * bloom * (1. - .6 * m);
         vec3 tm = mix(neutral(col), col, step(.5, m));                                // cards are drawn colour (toneMapped false): keep them, tone-map the set
         vec2 q = (vUv - .5) * vec2(res.x / res.y, 1.) * 1.55; tm *= 1. - .3 * vig * smoothstep(.35, 1.05, length(q));
@@ -1233,7 +1242,7 @@ function renderLook(pl, f, t) {
   const bw = L.bright.width, bh = L.bright.height; L.q.material = L.blurMat;
   for (const [src, dst, dx, dy] of [[L.bright, L.bright2, 1.5 / bw, 0], [L.bright2, L.bright, 0, 1.5 / bh], [L.bright, L.bright2, 3.5 / bw, 0], [L.bright2, L.bright, 0, 3.5 / bh]]) { L.blurMat.uniforms.tC.value = src.texture; L.blurMat.uniforms.dir.value.set(dx, dy); rd.setRenderTarget(dst); rd.render(L.quad, L.cam); }
   const u = L.finalMat.uniforms; Object.assign(u.tC, { value: L.scene.texture }); u.tD.value = L.scene.depthTexture; u.tM.value = L.mask.texture; u.tB.value = L.bright.texture;
-  u.near.value = cam.near; u.far.value = cam.far; u.focus.value = focus; u.dof.value = 0;   /* 2026-12-15: no background blur, ever */ u.bloom.value = cfg.bloom; u.vig.value = cfg.vignette;
+  u.near.value = cam.near; u.far.value = cam.far; u.ao.value = cfg.ao ?? .55; u.proj.value = .5 * R.H * cam.projectionMatrix.elements[5]; u.focus.value = focus; u.dof.value = 0;   /* 2026-12-15: no background blur, ever */ u.bloom.value = cfg.bloom; u.vig.value = cfg.vignette;
   L.q.material = L.finalMat;
   if (L.smaa && L.smaaFx.weightsMaterial.searchTexture) { rd.setRenderTarget(L.ldr); rd.render(L.quad, L.cam); const oc = rd.outputColorSpace; rd.outputColorSpace = THREE.LinearSRGBColorSpace; L.smaa.render(rd, L.ldr, null); rd.outputColorSpace = oc; }   // the values are already sRGB: no second encode
   else { rd.setRenderTarget(null); rd.render(L.quad, L.cam); }

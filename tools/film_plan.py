@@ -937,6 +937,31 @@ def check(F, cam=None, perf=None):
                 close(span); span = dict(key=key, view=s.get("view"), P=P, az=az, u=0.0, lo=0.0, hi=0.0, f0=f, f1=f, fs=1, look="look" in s)
         close(span)
     gate("acting", "camera goes around a figure but its view never changes", len(cc_bad), not cc_bad, False, "0: a pure camera move never turns a character; the view follows the camera (act key look / look_full)", "; ".join(cc_bad[:6]) + ". Give the act a look (target, world point or cam) and look_full for the true angle")
+    # ANTI-STATIC (CB 2026-12-20, master command 11: "Jangan biarkan karakter hanya berdiri menghadap kamera"): a figure on screen, drawn
+    # front, in a standing still pose (idle, wait, stand or a plain pose), not moving from its spot. A face change does not break it; a new pose,
+    # a move, a step or a turned view does. Over 3 s = WARN, over 6 s = FAIL.
+    def still_pose(p):
+        p = p or ""
+        if p.startswith("m:"): return p.startswith(("m:idle", "m:wait"))
+        return not p.startswith(("lie", "sit", "walk", "run", "kneel"))
+    st_bad, st_worst = [], 0.0
+    for who, runs in perf.items():
+        run0 = None
+        def close_st(r0, f):
+            nonlocal st_worst
+            if r0 is None: return
+            sec = (f - r0[0]) / float(fps); st_worst = max(st_worst, sec)
+            if sec > 3: st_bad.append((sec, "%s f%d-%d %.1fs %s" % (who, r0[0], f, sec, r0[1])))
+        for r in runs:
+            s = r["state"]
+            for f in range(r["f0"], min(n, r["f1"] + 1)):
+                P = s.get("pos"); pr_ = project(cam[f], [P[0], P[1], P[2] + 1.0]) if s.get("visible") and P else None
+                ok = pr_ is not None and 0 <= pr_[0] <= 1 and 0 <= pr_[1] <= 1 and s.get("view") == "front" and still_pose(s.get("pose")) and not cam[f].get("cut")
+                if ok and run0 and run0[1] == s.get("pose") and vlen(vsub(P, run0[2])) < 0.05: continue
+                close_st(run0, f); run0 = (f, s.get("pose"), P) if ok else None
+        close_st(run0, n)
+    st_bad.sort(reverse=True)
+    gate("acting", "longest stand facing the lens doing nothing, s", round(st_worst, 1), st_worst <= 3, st_worst <= 6, "<= 3 (master command 11, anti-static); a still beat needs a dramatic reason", "; ".join(b for _, b in st_bad[:6]) + ". Give the figure an action (a move with a purpose, a step, a prop, a turn to what it looks at)")
     if F.get("solids"):
         pr = pierced(F, cam, perf); bad = []
         for (who, so), fs in sorted(pr.items(), key=lambda kv: kv[1][0]):
