@@ -3009,7 +3009,11 @@
    ],
    "walk": true,
    "walk_pose": "m:walk/D",
-   "look": "polisi",
+   "look": [
+    0.5,
+    -1.0,
+    1.5
+   ],
    "pose": "m:idle/B",
    "face": "k:proud",
    "look_full": true

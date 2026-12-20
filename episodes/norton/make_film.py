@@ -216,7 +216,7 @@ acts = [
   # Norton walks on past the two of them and they salute
   *only("t6_arrest", "norton", "polisi", "warga", "warga2", "kepala"),
   act("norton", T("t6_arrest"), pos=ARR0, look=[0.3, 0, 1.5], pose="m:idle/A", face="k:proud"),
-  act("norton", T("t6_arrest") + 4, pos=NOR_A, walk=True, walk_pose=W_, look="polisi", pose="m:idle/B", face="k:proud"),
+  act("norton", T("t6_arrest") + 4, pos=NOR_A, walk=True, walk_pose=W_, look=[0.5, -1.0, 1.5], pose="m:idle/B", face="k:proud"),
   act("polisi", T("t6_arrest"), pos=POL0, look="norton", pose="m:idle/A", face="k:evil"),
   act("polisi", T("t6_arrest") + 10, pos=POL, walk=True, walk_pose=W_, look="norton", pose="stand", face="k:evil"),
   act("warga", T("t6_arrest"), pos=[-0.5, 3.6, 0], look="norton", pose="m:idle/A", face="k:worried"), act("warga2", T("t6_arrest"), pos=[0.55, 3.9, 0], look="norton", pose="m:idle/B", face="k:worried"),
