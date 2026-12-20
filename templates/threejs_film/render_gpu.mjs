@@ -67,7 +67,8 @@ const [FW, FH] = film.size || [1080, 1920], scale = +val('--scale', has('--story
 const SOFT = has('--software'), GRAB = val('--grab', SOFT ? 'screenshot' : 'canvas');
 const GPU_ARGS = ['--use-angle=d3d11', '--use-gl=angle', '--enable-gpu', '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--disable-gpu-vsync', '--disable-frame-rate-limit', '--force_high_performance_gpu',
   '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--force-color-profile=srgb'];
-const browser = SOFT ? await chromium.launch() : await chromium.launch({ channel: process.env.PW_CHANNEL || 'chromium', headless: !has('--headed'), args: has('--headed') ? [...GPU_ARGS, '--window-position=-32000,-32000'] : GPU_ARGS });
+const HEAP = ['--js-flags=--max-old-space-size=8192'];   // a long film with 30 cards outgrew the 3.7 GB default page heap (Norton 2026-12-20)
+const browser = SOFT ? await chromium.launch({ args: HEAP }) : await chromium.launch({ channel: process.env.PW_CHANNEL || 'chromium', headless: !has('--headed'), args: has('--headed') ? [...GPU_ARGS, ...HEAP, '--window-position=-32000,-32000'] : [...GPU_ARGS, ...HEAP] });
 process.on('exit', () => { if (!val('--cache')) fs.rmSync(CACHE, { recursive: true, force: true }); });
 const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
 if (!SOFT && !has('--no-guard')) await page.addInitScript(POW_GUARD.replace('__GUARD__', val('--guard', 'abs') === 'max' ? 'max(a, 0.)' : 'abs(a)'));

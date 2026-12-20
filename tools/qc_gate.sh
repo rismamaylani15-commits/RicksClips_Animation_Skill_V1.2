@@ -12,7 +12,10 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"; MODE="$1"; FILM="$(realpath "$2")"; DI
 if [ "$MODE" = pre ]; then
   echo "== QC pre: plan"; python3 "$ROOT/tools/film_plan.py" check "$FILM" > "$DIR/out/qc/plan.log" 2>&1 || true
   grep -E "^\s*FAIL" "$DIR/out/qc/plan.log" | grep -viE "framing|shot mix|whole-body|feet height|camera-around" && { echo "QC FAIL: plan (out/qc/plan.log)"; exit 1; } || true
-  echo "== QC pre: frame_checks, every frame"; (cd "$DIR" && node "$ROOT/tools/frame_checks/check.mjs" "$FILM" --all-frames --body-step 3 $SW) || { echo "QC FAIL: frame_checks (out/frame_checks.md, crops in out/frame_checks/)"; exit 1; }
+  # in windows of 600 frames, one page each: a whole 75 s film with 30 cards ran the checker page out of memory (Norton 2026-12-20)
+  N=$(python3 -c "import json,sys; print(len(json.load(open(sys.argv[1]))['frames']))" "$DIR/out/plan/camera_baked.json")
+  for ((a=0; a<N; a+=600)); do b=$((a+599<N-1 ? a+599 : N-1)); echo "== QC pre: frame_checks f$a-$b, every frame"
+    (cd "$DIR" && node "$ROOT/tools/frame_checks/check.mjs" "$FILM" --frames $a-$b --all-frames --body-step 3 $SW) || { echo "QC FAIL: frame_checks f$a-$b (out/frame_checks.md, crops in out/frame_checks/)"; exit 1; }; done
   echo "== QC pre: camsafe"; node "$ROOT/tools/camsafe/validate.mjs" "$FILM" --step 2 --quiet || { echo "QC FAIL: camsafe"; exit 1; }
   echo "QC pre: PASS"
 elif [ "$MODE" = post ]; then

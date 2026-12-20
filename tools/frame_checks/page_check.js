@@ -34,7 +34,7 @@
       const bTop = o.head ? hy + r : y0 + .18 * (y1 - y0), bBot = y1 - Math.max(2, .02 * (y1 - y0)); o.body = [];
       for (let y = Math.ceil(bTop); y <= bBot; y += 3) for (let x = 1; x < GW; x += 3) if (a[y * GW + x]) o.body.push([(x + .5) * CS, (y + .5) * CS, (y - bTop) / Math.max(1, y1 - bTop), y]);
     }
-    artCache.set(key, o); return o;
+    artCache.set(key, o); if (artCache.size > 400) artCache.delete(artCache.keys().next().value); return o;   // capped: a new drawing every frame per moving card filled the page (Norton 2026-12-20)
   };
   const v3 = new THREE.Vector3(), toWorld = (mesh, qx, qy, out = new THREE.Vector3()) => out.set((qx - CARD.CX) / CARD.W, (CARD.GY - qy) / CARD.H, 0).applyMatrix4(mesh.matrixWorld);
   const vp = new THREE.Matrix4(), toScreen = (w) => { v3.copy(w).applyMatrix4(cam.matrixWorldInverse); const z = -v3.z; v3.applyMatrix4(cam.projectionMatrix); return [(v3.x + 1) / 2 * W, (1 - v3.y) / 2 * H, z]; };
