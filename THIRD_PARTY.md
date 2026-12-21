@@ -8,6 +8,7 @@ texture and 3D file in the zip comes from, and the one piece of third-party code
 | Files | Origin | Licence |
 |---|---|---|
 | `templates/threejs_film/vendor/three.module.js`, `GLTFExporter.js`, `TextureUtils.js` | three.js r165 (threejs.org) | MIT, notice in `templates/threejs_film/vendor/LICENSE_three.txt` |
+| `templates/cartoon_shorts_kit/` (whole folder) | cartoon-shorts-kit v1.1 (github.com/rismamaylani15-commits/cartoon-shorts-kit, commit 168c535) | MIT, `templates/cartoon_shorts_kit/LICENSE` and `LICENSE-mr-omi`; credits and asset sources in its `NOTICE.md` (Poly Haven CC0 assets are downloaded by `npm run fetch-assets`, not shipped) |
 
 Node packages are not shipped: `npm install` in `templates/threejs_film` fetches them under their own licences.
 

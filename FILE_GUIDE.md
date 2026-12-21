@@ -46,3 +46,7 @@ CB 2026-11-09: SKILL.md is the main skill for ALL Ricks Clips animation; its FUL
 - `episodes/_test_film_lock/` the Blender transfer proof of 2026-11-09 (lock zip, test script, four stills). Safe to delete; the result is written in `references/reports/PIPELINE_AUDIT_2026-11-09.md`.
 - `references/skill_legacy/` older rules that no longer steer production. Keep for history; never follow them.
 - `references/reports/_backup_2026-11-09_pipeline_audit/` the files as they were before the audit. Keep until the first episode on the new pipeline is delivered.
+
+## cartoon-shorts-kit (merged 2026-12-21)
+- `templates/cartoon_shorts_kit/`: the kit's code, checkers, audio tools and references (SKILL.md section FROM CARTOON-SHORTS-KIT). Keep.
+- `templates/cartoon_shorts_kit/node_modules/`, `out/`, `public/`: safe to delete (`npm install` and `npm run fetch-assets` bring them back).
