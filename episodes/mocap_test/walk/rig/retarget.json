@@ -5,7 +5,7 @@
  "frames": 836,
  "fps": 25.002990788371815,
  "duration_s": 33.44,
- "solve_ms": 1889,
+ "solve_ms": 1706,
  "root_motion": true,
  "treadmill_belt_px_per_frame": -2.5017677908088274,
  "ground_levelled_px": {
@@ -46,7 +46,7 @@
   },
   "keys": {
    "dense": 12540,
-   "kept": 5251
+   "kept": 4882
   },
   "mutedIk": [],
   "drawOrder": {
@@ -58,13 +58,13 @@
  "foot_slide_rig_units_per_frame": {
   "l": {
    "planted_frames": 566,
-   "median": 0.31622776601701064,
-   "p95": 4.981967482832326
+   "median": 2.5,
+   "p95": 11.241441188744366
   },
   "r": {
    "planted_frames": 567,
-   "median": 0.29999999999972715,
-   "p95": 6.900000000000091
+   "median": 1.6278820596102166,
+   "p95": 11.98206993803656
   }
  }
 }

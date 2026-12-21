@@ -518,6 +518,10 @@ export function solveMotion(clean, target, options = {}) {
             const highest = locks[s][1] + Math.sqrt(r * r - dx * dx);
             drop = Math.max(drop, top[1] - highest);
           }
+          // PATCH 3 (2026-12-21, gait QC): cap the drop. Uncapped, a trailing foot in double support pulled the hips down 18 units
+          // (the leading knee buckled to -39 deg) and the hips popped back up the frame the foot lifted. Past the cap the trailing
+          // leg stays straight and its heel rises off the pin, as a real heel-off.
+          drop = Math.min(drop, 0.012 * (worldLen(parts.thigh_r ?? parts.thigh_l) + worldLen(parts.shin_r ?? parts.shin_l)));
           want[1] -= drop;
         }
         const local = pw ? pw.inverse().apply(want) : want;
@@ -558,8 +562,13 @@ export function solveMotion(clean, target, options = {}) {
             if (Math.abs(c) > 0.1 || !bends[side]) bends[side] = c >= 0 ? -1 : 1;
             const solved = twoBone(hip, locks[side], l1, l2, bends[side]);
             if (solved) {
-              world = solved[0];
-              wantDir.set(shin, solved[1]);
+              // PATCH 4 (2026-12-21, gait QC): fade the pin in over the first and out over the last EDGE frames of a contact,
+              // so the knee rolls into heel strike and out through heel-off instead of snapping 40+ deg in one frame.
+              const EDGE = 4; let w = 1;
+              for (let k = 1; k <= EDGE; k++) if (!contacts[side][f - k] || !contacts[side][f + k]) { w = Math.min(w, (k - 0.5) / EDGE); }
+              const mix = (a, b) => a + wrap(b - a) * w;
+              world = mix(world, solved[0]);
+              wantDir.set(shin, mix(wantDir.get(shin), solved[1]));
             }
           } else locks[side] = null;
         }
