@@ -18,3 +18,4 @@ Thumbs.db
 /templates/sculta_env/assets/hdri/*.hdr
 templates/vector2d_characters/views_golden/_last_run/
 templates/vector2d_characters/views_golden/_last_sheet.png
+templates/arap2d/out/
