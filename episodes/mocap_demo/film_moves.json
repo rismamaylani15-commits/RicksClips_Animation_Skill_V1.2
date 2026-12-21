@@ -1,0 +1,131 @@
+{
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "words": "voice/words.json",
+ "kit3d": true,
+ "camera": {
+  "v2": true
+ },
+ "camsafe": true,
+ "tween": {
+  "ones": true,
+  "face_frames": 0
+ },
+ "card_shade": {
+  "amount": 0,
+  "rim_amount": 0
+ },
+ "costume_shade": {
+  "keep_drawn_light": true,
+  "smooth": 40
+ },
+ "puppet_pkg": [
+  "../../templates/vector2d_characters/code",
+  "cast"
+ ],
+ "auto_say": false,
+ "places": {
+  "yard": {
+   "set": "yard",
+   "light": "interior",
+   "backdrop": 5.5
+  }
+ },
+ "props": {},
+ "sentences": [],
+ "moods": [],
+ "sound": [],
+ "fx": [],
+ "title": "mocap moves: bend, jump (real-person video)",
+ "end": 240,
+ "cast": {
+  "crum": {
+   "puppet": "cast:crum",
+   "height": 1.78,
+   "walk_speed": 0.55
+  }
+ },
+ "takes": [
+  {
+   "id": "t0",
+   "place": "yard",
+   "stations": [
+    {
+     "at": 0,
+     "pos": [
+      -3.7,
+      -2.0,
+      1.2
+     ],
+     "aim": [
+      -3.7,
+      0.8,
+      1.0
+     ],
+     "lens": 24,
+     "subject": "crum",
+     "framing": "W"
+    }
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "who": "crum",
+   "at": 0,
+   "place": "yard",
+   "pos": [
+    -3.3,
+    0.8,
+    0
+   ],
+   "pose": "m:idle/A",
+   "face": "k:standard",
+   "look": [
+    8,
+    0.8,
+    1.2
+   ],
+   "look_full": true,
+   "visible": true
+  },
+  {
+   "who": "crum",
+   "at": 15,
+   "pose": "m:mocap-bend/A",
+   "look": [
+    8,
+    0.8,
+    1.2
+   ],
+   "look_full": true
+  },
+  {
+   "who": "crum",
+   "at": 105,
+   "pose": "m:idle/A",
+   "look": [
+    8,
+    0.8,
+    1.2
+   ],
+   "look_full": true
+  },
+  {
+   "who": "crum",
+   "at": 120,
+   "pose": "m:mocap-jump/A",
+   "look": [
+    8,
+    0.8,
+    1.2
+   ],
+   "look_full": true
+  }
+ ],
+ "interact": [],
+ "kicks": []
+}

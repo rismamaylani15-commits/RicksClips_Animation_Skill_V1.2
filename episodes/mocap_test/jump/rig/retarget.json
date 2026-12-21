@@ -1,0 +1,70 @@
+{
+ "source": "track.json",
+ "rig": "crum.rigby",
+ "animation": "move/mocap_jump",
+ "frames": 95,
+ "fps": 25,
+ "duration_s": 3.8,
+ "solve_ms": 61,
+ "root_motion": true,
+ "treadmill_belt_px_per_frame": null,
+ "ground_levelled_px": {
+  "l": -8.13,
+  "r": 8.13
+ },
+ "still_camera": true,
+ "solver_report": {
+  "animation": "move/mocap_jump",
+  "frames": 95,
+  "rest": 71,
+  "view": "side",
+  "near": "r",
+  "scale": 0.9696911857459631,
+  "mapped": {
+   "hips": "root",
+   "torso": "body",
+   "head": "head",
+   "upperarm_r": "upperarm_r",
+   "forearm_r": "forearm_r",
+   "hand_r": "hand_r",
+   "upperarm_l": "upperarm_l",
+   "forearm_l": "forearm_l",
+   "hand_l": "hand_l",
+   "thigh_r": "thigh_r",
+   "shin_r": "shin_r",
+   "foot_r": "foot_r",
+   "thigh_l": "thigh_l",
+   "shin_l": "shin_l",
+   "foot_l": "foot_l"
+  },
+  "unmapped": [
+   "neck"
+  ],
+  "contacts": {
+   "l": 18,
+   "r": 0
+  },
+  "keys": {
+   "dense": 1425,
+   "kept": 491
+  },
+  "mutedIk": [],
+  "drawOrder": {
+   "keys": 0,
+   "frames": 0
+  }
+ },
+ "rig_leg_units": 338.7816405887427,
+ "foot_slide_rig_units_per_frame": {
+  "l": {
+   "planted_frames": 17,
+   "median": 0.09999999999999432,
+   "p95": 36.06937759374287
+  },
+  "r": {
+   "planted_frames": 0,
+   "median": null,
+   "p95": null
+  }
+ }
+}

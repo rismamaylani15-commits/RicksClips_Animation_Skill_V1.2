@@ -46,7 +46,7 @@ let level = null;
 const solveOn = Skeleton.fromJson(sk.toJson()), bi = solveOn.bones.findIndex(b => b.name === 'body'), hi = solveOn.bones.findIndex(b => b.name === 'hips');
 if (bi >= 0 && hi >= 0 && solveOn.bones[hi].parent === bi && !(solveOn.bones[bi].length > 0)) { solveOn.bones[bi].setup.rotation += 90; solveOn.bones[hi].setup.rotation -= 90;
   const h = solveOn.bones[hi].setup, x = h.x, y = h.y; h.x = y; h.y = -x; }   // the hips' offset seen from the turned body
-const { animation, report } = solveMotion(clean, solveOn, { name, rootMotion, replace: true, stillCamera: A.includes('--still-camera') || A.includes('--treadmill'), mapping: solveOn.bones.some(b => b.name === 'root') && solveOn.bones.some(b => b.name === 'body') ? { hips: 'root' } : {} })   // our rigs hang the legs on 'root', the upper body on body > hips: root motion must move 'root' or the legs stay behind;
+const { animation, report } = solveMotion(clean, solveOn, { name, rootMotion, replace: true, stillCamera: A.includes('--still-camera') || A.includes('--treadmill'), ...(opt('--view') ? { view: opt('--view') } : {}), mapping: solveOn.bones.some(b => b.name === 'root') && solveOn.bones.some(b => b.name === 'body') ? { hips: 'root' } : {} })   // our rigs hang the legs on 'root', the upper body on body > hips: root motion must move 'root' or the legs stay behind;
 { const k = sk.animations.findIndex(a => a.name === name); if (k >= 0) sk.animations.splice(k, 1); sk.animations.push(animation); }
 const ms = performance.now() - t0;
 const contacts = footContacts(clean);

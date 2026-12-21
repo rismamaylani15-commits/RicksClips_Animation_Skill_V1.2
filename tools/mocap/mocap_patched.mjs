@@ -476,6 +476,13 @@ export function solveMotion(clean, target, options = {}) {
   };
   const restAngle = new Map(PARTS.map((d) => [d.part, line(d) ? angleOf(at(restPts, line(d).from), at(restPts, line(d).to)) : 0]));
   const hipsPath = rootPath(clean, contacts ?? footContacts(clean, options.contacts), rest, options.stillCamera);   // PATCH: stillCamera
+  // PATCH 6 (2026-12-21, bend clip): a clip with no upright frame (a bow, a pickup) has a bent rest frame. Neck, head and feet then
+  // turn from the actor's PARENT part (torso, neck, shin) and ride on the rig parent, instead of holding their setup angle while the
+  // torso bends away (the head came off). Auto when the rest torso is over 30 deg from vertical; options.relDelta forces it.
+  const DPARENT = { neck: 'torso', head: 'neck', foot_l: 'shin_l', foot_r: 'shin_r' };
+  const restTorso = angleOf(at(restPts, [P.hipL, P.hipR]), at(restPts, [P.shoulderL, P.shoulderR]));
+  const relDelta = options.relDelta ?? Math.abs(wrap(restTorso - 90)) > 30;
+  const partAngle = (pts, name) => { const d = line(PARTS.find((q) => q.part === name)); return d ? angleOf(at(pts, d.from), at(pts, d.to)) : 0; };
   // PATCH 5 (2026-12-21, mocap walk): a foot's pin is where the ACTOR's ankle stands over its whole contact (median, in rig space through the
   // hips path), not where the rig's ankle was on the landing frame. A heel still moving at the detected landing put the pin 8 deg too far
   // forward and the stance knee buckled to -27 deg against the actor's -1 to -10.
@@ -554,8 +561,14 @@ export function solveMotion(clean, target, options = {}) {
         else {
           const l = line(def);
           // Turns past 75 degrees from rest are tracking flips, not poses.
+          const pp = DPARENT[def.part], pb = target.bones[i].parent;
+          if (relDelta && pp && pw && l) {   // PATCH 6
+            const turn = wrap(angleOf(at(pts, l.from), at(pts, l.to)) - partAngle(pts, pp) - (restAngle.get(def.part) - restAngle.get(pp)));
+            world = pw.rotation() + (setup.world[i].rotation() - setup.world[pb].rotation()) + Math.max(-75, Math.min(75, turn));
+          } else {
           const turn = l ? wrap(angleOf(at(pts, l.from), at(pts, l.to)) - restAngle.get(def.part)) : 0;
           world = setup.world[i].rotation() + Math.max(-75, Math.min(75, turn));
+          }
         }
         // Planted foot: solve thigh and shin together when the thigh comes up.
         const side = def.part.endsWith('_l') ? 'l' : 'r';
