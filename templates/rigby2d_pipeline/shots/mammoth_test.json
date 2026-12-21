@@ -1,0 +1,141 @@
+{
+  "_note": "Test shot. Mammoth is Rigby2D demo content: test/evaluation only, not for published videos (assets/rigby/mammoth/DEMO-LICENSE.md).",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seconds": 8,
+  "character": {
+    "skeleton": "assets/rigby/mammoth/mammoth.json",
+    "atlas": "assets/rigby/mammoth/mammoth.atlas",
+    "animation": "walk_reference",
+    "heightM": 3.2,
+    "hideSlots": [
+      "Promo background and floor",
+      "Ground shadow",
+      "snow-01",
+      "snow-02",
+      "snow-03",
+      "snow-04",
+      "snow-05",
+      "snow-06",
+      "snow-07",
+      "snow-08",
+      "snow-09",
+      "snow-10",
+      "snow-11",
+      "snow-12",
+      "snow-13",
+      "snow-14",
+      "snow-15",
+      "snow-16",
+      "snow-17",
+      "snow-18",
+      "snow-19",
+      "snow-20",
+      "snow-21",
+      "snow-22",
+      "snow-23"
+    ],
+    "feet": [
+      {
+        "slot": "leg-hind-near",
+        "depth": 0.0,
+        "ik": "hind-near-target"
+      },
+      {
+        "slot": "leg-front-near",
+        "depth": 0.0,
+        "ik": "front-near-target"
+      },
+      {
+        "slot": "leg-hind-far",
+        "depth": -0.6,
+        "far": true,
+        "ik": "hind-far-target"
+      },
+      {
+        "slot": "leg-front-far",
+        "depth": -0.6,
+        "far": true,
+        "ik": "front-far-target"
+      }
+    ],
+    "keyParts": {
+      "head": [
+        "head"
+      ],
+      "tail": [
+        "tail"
+      ],
+      "body": [
+        "fur-coat"
+      ],
+      "legs": [
+        "leg-hind-near",
+        "leg-front-near",
+        "leg-hind-far",
+        "leg-front-far"
+      ]
+    },
+    "start": [
+      -7,
+      0
+    ],
+    "direction": [
+      1,
+      0
+    ]
+  },
+  "camera": {
+    "mode": "cinematic",
+    "pitchDeg": -6,
+    "yawDeg": 0,
+    "fovDeg": 40,
+    "safe": 0.9,
+    "padding": 0.06,
+    "overscan": 0.04,
+    "orbitDeg": 15
+  },
+  "world": {
+    "seed": 7,
+    "hdri": "assets/hdri/procedural_sky.hdr",
+    "materials": "assets/materials",
+    "props": [
+      {
+        "id": "tree-front",
+        "kind": "tree",
+        "x": -0.5,
+        "z": 4.5,
+        "rotY": 0.4
+      },
+      {
+        "id": "cart-front",
+        "kind": "cart",
+        "x": -6.5,
+        "z": 2.6,
+        "rotY": 0.3
+      },
+      {
+        "id": "rock-behind",
+        "kind": "rock",
+        "x": -1,
+        "z": -3.5,
+        "rotY": 1.1
+      },
+      {
+        "id": "hut-behind",
+        "kind": "hut",
+        "x": 7,
+        "z": -9,
+        "rotY": 0.4
+      },
+      {
+        "id": "tree-behind",
+        "kind": "tree",
+        "x": -11,
+        "z": -6,
+        "rotY": 2.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,317 @@
+{
+ "video": "w_7674511.mp4",
+ "frames": 401,
+ "fps_video": 25.0,
+ "size": [
+  1280,
+  674
+ ],
+ "model": "pose_landmarker_heavy.task",
+ "cpu": {
+  "threads": 4,
+  "pose_ms_per_frame_mean": 66.5,
+  "pose_ms_per_frame_p95": 85.9,
+  "pose_fps": 15.0,
+  "hand_ms_per_frame_mean": 27.3,
+  "decode_and_track_fps": 10.2
+ },
+ "timestamps": {
+  "first_ms": 0,
+  "last_ms": 16000,
+  "dt_mean_ms": 40.0,
+  "dt_min_ms": 40,
+  "dt_max_ms": 40,
+  "non_increasing": 0,
+  "dt_off_by_more_than_2ms": 0
+ },
+ "missing": {
+  "frames_without_pose": 0,
+  "frames_without_pose_pct": 0.0,
+  "body_points_missing_pct": 37.86,
+  "body_points_estimated_pct": 1.15,
+  "body_points_still_missing_after_fill_pct": 36.71,
+  "per_landmark_missing_pct": {
+   "nose": 4.5,
+   "left_eye_inner": 7.7,
+   "left_eye": 7.7,
+   "left_eye_outer": 7.2,
+   "right_eye_inner": 8.2,
+   "right_eye": 8.2,
+   "right_eye_outer": 8.0,
+   "left_ear": 6.7,
+   "right_ear": 7.0,
+   "mouth_left": 3.0,
+   "mouth_right": 3.2,
+   "left_shoulder": 0.0,
+   "right_shoulder": 1.5,
+   "left_elbow": 37.9,
+   "right_elbow": 2.7,
+   "left_wrist": 34.9,
+   "right_wrist": 4.2,
+   "left_pinky": 34.4,
+   "right_pinky": 5.5,
+   "left_index": 32.9,
+   "right_index": 5.7,
+   "left_thumb": 33.7,
+   "right_thumb": 5.5,
+   "left_hip": 0.0,
+   "right_hip": 0.0,
+   "left_knee": 64.6,
+   "right_knee": 53.1,
+   "left_ankle": 65.6,
+   "right_ankle": 62.1,
+   "left_heel": 66.3,
+   "right_heel": 63.6,
+   "left_foot_index": 75.6,
+   "right_foot_index": 73.6
+  }
+ },
+ "body_height_px": 565.6,
+ "body_height_from": "nose to ankles x 1.12",
+ "jitter": {
+  "method": "RMS of the track minus a 0.3 s local cubic fit, body points, px",
+  "raw_body_px_median": 2.53,
+  "smooth_body_px_median": 1.26,
+  "raw_body_pct_of_height": 0.448,
+  "smooth_body_pct_of_height": 0.222,
+  "worst_raw": [
+   {
+    "id": 32,
+    "name": "right_foot_index",
+    "px": 6.69
+   },
+   {
+    "id": 19,
+    "name": "left_index",
+    "px": 5.57
+   },
+   {
+    "id": 21,
+    "name": "left_thumb",
+    "px": 5.34
+   },
+   {
+    "id": 17,
+    "name": "left_pinky",
+    "px": 5.2
+   },
+   {
+    "id": 15,
+    "name": "left_wrist",
+    "px": 4.75
+   }
+  ],
+  "worst_smooth": [
+   {
+    "id": 19,
+    "name": "left_index",
+    "px": 3.85
+   },
+   {
+    "id": 21,
+    "name": "left_thumb",
+    "px": 3.79
+   },
+   {
+    "id": 17,
+    "name": "left_pinky",
+    "px": 3.45
+   },
+   {
+    "id": 18,
+    "name": "right_pinky",
+    "px": 3.39
+   },
+   {
+    "id": 20,
+    "name": "right_index",
+    "px": 3.35
+   }
+  ],
+  "accel_p99_px_per_frame2_raw_median": 22.96,
+  "accel_p99_px_per_frame2_smooth_median": 13.58,
+  "fast_motion_kept_pct": 100.9,
+  "fast_motion_kept_note": "p99 frame-to-frame speed after smoothing / before; near 100 means fast moves survive"
+ },
+ "foot_contacts": {
+  "ground_speed_px_s": -11.0,
+  "ground_speed_body_per_s": -0.019,
+  "left": {
+   "frames": 10,
+   "share": 0.025,
+   "slip_vs_ground_median_px_s": 92.8,
+   "slip_vs_ground_median_body_per_s": 0.164
+  },
+  "right": {
+   "frames": 14,
+   "share": 0.035,
+   "slip_vs_ground_median_px_s": 66.3,
+   "slip_vs_ground_median_body_per_s": 0.117
+  }
+ },
+ "left_right_swaps_fixed": {
+  "legs": 0,
+  "arms": 11
+ },
+ "smoothing": {
+  "filter": "One Euro, forward+backward (zero lag)",
+  "min_cutoff_hz": 1.2,
+  "beta": 0.02,
+  "gap_fill_max_s": 0.5
+ },
+ "hands": {
+  "frames_with_0": 197,
+  "frames_with_1": 145,
+  "frames_with_2": 59
+ },
+ "motion": {
+  "detection_success_pct": 100.0,
+  "observed_pct_by_region": {
+   "head": 93.5,
+   "arms": 83.4,
+   "torso": 99.6,
+   "legs": 47.6
+  },
+  "unobserved_pct_by_region": {
+   "head": 2.7,
+   "arms": 14.7,
+   "torso": 0.0,
+   "legs": 51.6
+  },
+  "mean_visibility_by_region": {
+   "head": 0.989,
+   "arms": 0.81,
+   "torso": 0.998,
+   "legs": 0.549
+  },
+  "angle_range_deg_p2_p98": {
+   "knee_l": [
+    36.9,
+    167.4
+   ],
+   "knee_r": [
+    31.1,
+    158.1
+   ],
+   "hip_l": [
+    39.2,
+    164.9
+   ],
+   "hip_r": [
+    34.2,
+    171.9
+   ],
+   "elbow_l": [
+    95.2,
+    176.3
+   ],
+   "elbow_r": [
+    95.6,
+    176.9
+   ],
+   "shoulder_l": [
+    9.5,
+    126.2
+   ],
+   "shoulder_r": [
+    17.3,
+    107.8
+   ],
+   "spine_tilt": [
+    3.7,
+    31.9
+   ],
+   "shoulder_yaw": [
+    -146.2,
+    -76.3
+   ],
+   "hip_yaw": [
+    -135.9,
+    -93.3
+   ]
+  },
+  "angle_jitter_deg_rms": {
+   "knee_l": 2.72,
+   "knee_r": 4.85,
+   "hip_l": 5.56,
+   "hip_r": 2.69,
+   "elbow_l": 3.83,
+   "elbow_r": 2.47,
+   "shoulder_l": 3.67,
+   "shoulder_r": 2.17,
+   "spine_tilt": 0.2,
+   "shoulder_yaw": 3.22,
+   "hip_yaw": 1.1
+  },
+  "note": "single camera, no ground truth: values are estimates, not accuracy figures",
+  "jump-landing": {
+   "method": "camera motion taken out with background optical flow; flight = both feet seen and neither still (< 0.6 body heights/s against the background) for >= 2 frames; feet not seen = unknown, never counted as flight; landing absorption = smallest knee angle in 0.6 s after landing",
+   "camera_moves_px_per_s_median": 38.8,
+   "feet_seen_pct": 33.7,
+   "background_flow_ok_pct": 100.0,
+   "contact_pct": {
+    "l": 16.0,
+    "r": 15.0
+   },
+   "jumps": [
+    {
+     "takeoff_s": 0.88,
+     "landing_s": 1.08,
+     "flight_s": 0.2,
+     "crouch_knee_min_deg": 55.0,
+     "hip_rise_body_heights": 0.286,
+     "landing_knee_min_deg": 31.1
+    },
+    {
+     "takeoff_s": 2.24,
+     "landing_s": 2.56,
+     "flight_s": 0.32,
+     "crouch_knee_min_deg": 31.1,
+     "hip_rise_body_heights": 0.402,
+     "landing_knee_min_deg": 89.6
+    },
+    {
+     "takeoff_s": 5.68,
+     "landing_s": 5.84,
+     "flight_s": 0.16,
+     "crouch_knee_min_deg": 43.2,
+     "hip_rise_body_heights": 0.328,
+     "landing_knee_min_deg": 29.9
+    },
+    {
+     "takeoff_s": 7.08,
+     "landing_s": 7.56,
+     "flight_s": 0.48,
+     "crouch_knee_min_deg": 30.8,
+     "hip_rise_body_heights": 0.492,
+     "landing_knee_min_deg": 118.0
+    },
+    {
+     "takeoff_s": 10.88,
+     "landing_s": 11.0,
+     "flight_s": 0.12,
+     "crouch_knee_min_deg": 39.5,
+     "hip_rise_body_heights": 0.278,
+     "landing_knee_min_deg": 31.5
+    },
+    {
+     "takeoff_s": 11.36,
+     "landing_s": 12.2,
+     "flight_s": 0.84,
+     "crouch_knee_min_deg": 32.3,
+     "hip_rise_body_heights": 0.48,
+     "landing_knee_min_deg": 119.1
+    },
+    {
+     "takeoff_s": 12.44,
+     "landing_s": 12.92,
+     "flight_s": 0.48,
+     "crouch_knee_min_deg": 44.7,
+     "hip_rise_body_heights": 0.497,
+     "landing_knee_min_deg": 134.8
+    }
+   ],
+   "jump_count": 7
+  }
+ }
+}

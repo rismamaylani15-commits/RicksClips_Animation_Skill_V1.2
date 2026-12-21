@@ -1,0 +1,2 @@
+cask = revolve([(0,0),(0.223,0),(0.238,0.15),(0.245,0.31),(0.238,0.47),(0.223,0.62),(0,0.62)], segs=40) | mat("oak", color=(0.62,0.38,0.18), roughness=0.8)
+hoops = union([torus(0.228, 0.012, segs=40, rings=8, at=(0,0,0.05)), torus(0.242, 0.012, segs=40, rings=8, at=(0,0,0.2)), torus(0.242, 0.012, segs=40, rings=8, at=(0,0,0.42)), torus(0.228, 0.012, segs=40, rings=8, at=(0,0,0.57))]) | mat("hoop", color=(0.18,0.18,0.2), metallic=0.5)

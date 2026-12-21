@@ -1,0 +1,3 @@
+# pole along +Z from 0 (butt) to 1.385 (sponge end)
+pole = cyl(0.017, 1.27, segs=16, z0=0) | mat("ash", color=(0.66,0.45,0.24), roughness=0.7)
+head = cyl(0.058, 0.12, segs=24, z0=1.265) | bevel(top_rim, 0.015) | mat("sponge", color=(0.78,0.7,0.52), roughness=0.95)

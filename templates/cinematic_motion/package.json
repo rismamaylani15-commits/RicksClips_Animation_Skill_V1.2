@@ -1,0 +1,21 @@
+{
+  "name": "gerak-sinematik",
+  "version": "0.1.0",
+  "description": "Prototipe gerak tokoh 2D sinematik: Rigby2D (IK, fisika, mocap) + three.js + Sculta, CPU saja",
+  "scripts": {
+    "props": "sh tools/build_props.sh",
+    "render": "node src/render.mjs scenes/pirate.mjs out/final --video",
+    "qc": "node src/qc.mjs out/final",
+    "preview2d": "node tools/preview2d.mjs scenes/pirate.mjs out/preview.png 0 6 3"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "gl": "^8.1.6",
+    "pngjs": "^7.0.0",
+    "three": "0.162.0"
+  },
+  "type": "module"
+}

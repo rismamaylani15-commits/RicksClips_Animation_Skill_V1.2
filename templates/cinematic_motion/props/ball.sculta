@@ -1,0 +1,1 @@
+ball = sphere(0.0912, segs=32) | mat("iron", color=(0.13,0.13,0.15), metallic=0.55, roughness=0.4)

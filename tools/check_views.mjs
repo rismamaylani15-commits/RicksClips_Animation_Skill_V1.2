@@ -25,6 +25,7 @@ for (const f of fs.readdirSync(PKG)) if (f.endsWith('.mjs')) fs.copyFileSync(pat
 for (const f of fs.readdirSync(path.join(PKG, 'sheets'))) if (f.endsWith('.mjs')) fs.copyFileSync(path.join(PKG, 'sheets', f), path.join(TMP, 'sheets', f));
 for (const f of ['puppets.mjs', 'poses.mjs']) fs.copyFileSync(path.join(KIT, f), path.join(TMP, f));
 for (const d of ['rigby2d_core', 'rigby_rig']) fs.cpSync(path.join(ROOT, 'templates', d), path.join(TMP, d), { recursive: true });   // every pose and face is read from a Rigby2D rig
+fs.symlinkSync(path.join(ROOT, 'templates', 'motion_styles'), path.join(TMP, 'motion'), 'dir');   // sheets/horses.mjs imports ../motion/moves/horse_draw.mjs (the film cache layout)
 for (const c of chars) if (c.sheet) { const f = path.resolve(ROOT, c.sheet); if (fs.existsSync(f)) fs.copyFileSync(f, path.join(TMP, 'sheets', path.basename(f))); else c.missing = true; }
 const [char2d, memes, memes2, bodies, cast, castkit, kitFaces] = await Promise.all(['char2d', 'memes', 'memes2', 'bodies', 'cast', 'castkit', 'kit_faces'].map(n => imp(path.join(TMP, n + '.mjs'))));
 const rigby = await imp(path.join(TMP, 'rigby_rig', 'rig.mjs'));

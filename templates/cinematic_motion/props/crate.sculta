@@ -1,0 +1,2 @@
+crate = box(0.4, 0.4, 0.4, z0=0) | bevel(sharp, 0.02) | mat("pine", color=(0.72,0.5,0.27), roughness=0.85)
+slats = union([box(0.42, 0.42, 0.04, at=(0,0,z)) for z in [0.06, 0.34]]) | mat("slat", color=(0.5,0.32,0.15), roughness=0.85)

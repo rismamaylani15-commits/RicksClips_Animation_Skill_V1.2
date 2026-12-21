@@ -1,0 +1,3 @@
+Rigby2D src/core from github.com/rismamaylani15-commits/rigby2d commit 20b1f6e132a21c352403b4cb1f9e87f5c8960fd6 (MIT OR Apache-2.0), unmodified.
+
+pose-manusia test copy: mocap.js patched (search 'pose-manusia patch'): pelvis drop eases back up instead of popping. Upstream file otherwise unchanged.

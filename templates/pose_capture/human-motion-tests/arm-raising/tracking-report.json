@@ -1,0 +1,269 @@
+{
+ "video": "w_6952686.mp4",
+ "frames": 233,
+ "fps_video": 30.0,
+ "size": [
+  720,
+  1280
+ ],
+ "model": "pose_landmarker_heavy.task",
+ "cpu": {
+  "threads": 4,
+  "pose_ms_per_frame_mean": 63.3,
+  "pose_ms_per_frame_p95": 90.9,
+  "pose_fps": 15.8,
+  "hand_ms_per_frame_mean": 20.8,
+  "decode_and_track_fps": 11.3
+ },
+ "timestamps": {
+  "first_ms": 0,
+  "last_ms": 7733,
+  "dt_mean_ms": 33.332,
+  "dt_min_ms": 33,
+  "dt_max_ms": 34,
+  "non_increasing": 0,
+  "dt_off_by_more_than_2ms": 0
+ },
+ "missing": {
+  "frames_without_pose": 0,
+  "frames_without_pose_pct": 0.0,
+  "body_points_missing_pct": 53.3,
+  "body_points_estimated_pct": 1.23,
+  "body_points_still_missing_after_fill_pct": 52.07,
+  "per_landmark_missing_pct": {
+   "nose": 0.0,
+   "left_eye_inner": 0.0,
+   "left_eye": 0.0,
+   "left_eye_outer": 0.0,
+   "right_eye_inner": 0.0,
+   "right_eye": 0.0,
+   "right_eye_outer": 0.0,
+   "left_ear": 0.0,
+   "right_ear": 0.0,
+   "mouth_left": 0.0,
+   "mouth_right": 0.0,
+   "left_shoulder": 0.0,
+   "right_shoulder": 0.0,
+   "left_elbow": 0.9,
+   "right_elbow": 0.0,
+   "left_wrist": 15.9,
+   "right_wrist": 16.3,
+   "left_pinky": 16.7,
+   "right_pinky": 17.2,
+   "left_index": 15.9,
+   "right_index": 17.6,
+   "left_thumb": 15.9,
+   "right_thumb": 16.7,
+   "left_hip": 14.2,
+   "right_hip": 5.6,
+   "left_knee": 100.0,
+   "right_knee": 100.0,
+   "left_ankle": 100.0,
+   "right_ankle": 100.0,
+   "left_heel": 100.0,
+   "right_heel": 100.0,
+   "left_foot_index": 100.0,
+   "right_foot_index": 100.0
+  }
+ },
+ "body_height_px": 1612.0,
+ "body_height_from": "shoulders to hips / 0.3 (feet not seen)",
+ "jitter": {
+  "method": "RMS of the track minus a 0.3 s local cubic fit, body points, px",
+  "raw_body_px_median": 1.19,
+  "smooth_body_px_median": 0.57,
+  "raw_body_pct_of_height": 0.074,
+  "smooth_body_pct_of_height": 0.035,
+  "worst_raw": [
+   {
+    "id": 24,
+    "name": "right_hip",
+    "px": 2.07
+   },
+   {
+    "id": 14,
+    "name": "right_elbow",
+    "px": 1.79
+   },
+   {
+    "id": 23,
+    "name": "left_hip",
+    "px": 1.7
+   },
+   {
+    "id": 13,
+    "name": "left_elbow",
+    "px": 1.51
+   },
+   {
+    "id": 9,
+    "name": "mouth_left",
+    "px": 0.89
+   }
+  ],
+  "worst_smooth": [
+   {
+    "id": 14,
+    "name": "right_elbow",
+    "px": 1.03
+   },
+   {
+    "id": 13,
+    "name": "left_elbow",
+    "px": 0.86
+   },
+   {
+    "id": 23,
+    "name": "left_hip",
+    "px": 0.83
+   },
+   {
+    "id": 24,
+    "name": "right_hip",
+    "px": 0.74
+   },
+   {
+    "id": 17,
+    "name": "left_pinky",
+    "px": 0.41
+   }
+  ],
+  "accel_p99_px_per_frame2_raw_median": 10.58,
+  "accel_p99_px_per_frame2_smooth_median": 4.29,
+  "fast_motion_kept_pct": 96.0,
+  "fast_motion_kept_note": "p99 frame-to-frame speed after smoothing / before; near 100 means fast moves survive"
+ },
+ "foot_contacts": {
+  "ground_speed_px_s": null,
+  "ground_speed_body_per_s": null,
+  "left": {
+   "frames": 0,
+   "share": 0.0,
+   "slip_vs_ground_median_px_s": null,
+   "slip_vs_ground_median_body_per_s": null
+  },
+  "right": {
+   "frames": 0,
+   "share": 0.0,
+   "slip_vs_ground_median_px_s": null,
+   "slip_vs_ground_median_body_per_s": null
+  }
+ },
+ "left_right_swaps_fixed": {
+  "legs": 0,
+  "arms": 0
+ },
+ "smoothing": {
+  "filter": "One Euro, forward+backward (zero lag)",
+  "min_cutoff_hz": 1.2,
+  "beta": 0.02,
+  "gap_fill_max_s": 0.5
+ },
+ "hands": {
+  "frames_with_0": 36,
+  "frames_with_1": 4,
+  "frames_with_2": 193
+ },
+ "motion": {
+  "detection_success_pct": 100.0,
+  "observed_pct_by_region": {
+   "head": 100.0,
+   "arms": 88.9,
+   "torso": 95.1,
+   "legs": 18.0
+  },
+  "unobserved_pct_by_region": {
+   "head": 0.0,
+   "arms": 11.1,
+   "torso": 0.0,
+   "legs": 80.0
+  },
+  "mean_visibility_by_region": {
+   "head": 0.939,
+   "arms": 0.843,
+   "torso": 0.955,
+   "legs": 0.203
+  },
+  "angle_range_deg_p2_p98": {
+   "knee_l": null,
+   "knee_r": null,
+   "hip_l": null,
+   "hip_r": null,
+   "elbow_l": [
+    163.5,
+    174.2
+   ],
+   "elbow_r": [
+    154.6,
+    168.6
+   ],
+   "shoulder_l": [
+    98.8,
+    176.3
+   ],
+   "shoulder_r": [
+    71.2,
+    152.0
+   ],
+   "spine_tilt": [
+    1.2,
+    5.6
+   ],
+   "shoulder_yaw": [
+    157.7,
+    173.0
+   ],
+   "hip_yaw": [
+    -171.3,
+    -159.4
+   ]
+  },
+  "angle_jitter_deg_rms": {
+   "knee_l": null,
+   "knee_r": null,
+   "hip_l": null,
+   "hip_r": null,
+   "elbow_l": 0.8,
+   "elbow_r": 1.1,
+   "shoulder_l": 0.92,
+   "shoulder_r": 1.44,
+   "spine_tilt": 0.01,
+   "shoulder_yaw": 0.88,
+   "hip_yaw": 0.46
+  },
+  "note": "single camera, no ground truth: values are estimates, not accuracy figures",
+  "arm-raising": {
+   "arm_elevation_range_deg": {
+    "l": [
+     87.6,
+     179.9
+    ],
+    "r": [
+     87.0,
+     180.0
+    ]
+   },
+   "wrist_above_head_pct": {
+    "l": 84.1,
+    "r": 83.7
+   },
+   "raise_events": {
+    "l": [
+     {
+      "start_s": 0.07,
+      "end_s": 6.9
+     }
+    ],
+    "r": [
+     {
+      "start_s": 0.0,
+      "end_s": 6.73
+     }
+    ]
+   },
+   "both_up_pct": 85.8,
+   "one_arm_only_pct": 3.0,
+   "method": "elevation = picture angle hip-shoulder-elbow; raised when > 120 deg"
+  }
+ }
+}

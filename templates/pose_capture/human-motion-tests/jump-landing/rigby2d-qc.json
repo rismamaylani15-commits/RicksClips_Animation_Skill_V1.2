@@ -1,0 +1,70 @@
+{
+ "rigby2d": "core from github.com/rismamaylani15-commits/rigby2d (vendor/rigby2d-core/SOURCE.txt)",
+ "treadmill_compensation": false,
+ "not_driven_mostly_unobserved": [
+  "leg_l",
+  "leg_r"
+ ],
+ "solve_ms": 115,
+ "frames": 401,
+ "nan_values": 0,
+ "mapped_parts": {
+  "hips": "hips",
+  "torso": "spine",
+  "neck": "neck",
+  "head": "head",
+  "upperarm_l": "upperarm_l",
+  "forearm_l": "forearm_l",
+  "hand_l": "hand_l",
+  "upperarm_r": "upperarm_r",
+  "forearm_r": "forearm_r",
+  "hand_r": "hand_r"
+ },
+ "unmapped_parts": [
+  "thigh_l",
+  "shin_l",
+  "foot_l",
+  "thigh_r",
+  "shin_r",
+  "foot_r"
+ ],
+ "view": "side",
+ "near_side": "r",
+ "scale_rig_px_per_video_px": 1,
+ "keys": {
+  "dense": 3609,
+  "kept": 1081
+ },
+ "muted_ik": [
+  "arm_l",
+  "arm_r"
+ ],
+ "foot_contacts": {
+  "l": 44,
+  "r": 31
+ },
+ "foot_slide_while_planted": {
+  "l": "n/a: leg not driven (mostly unobserved)",
+  "r": "n/a: leg not driven (mostly unobserved)"
+ },
+ "bone_length_change_worst_pct": 0,
+ "jerk_flags_over_6px_per_frame2": 135,
+ "jerk_flags_by_bone": {
+  "hand_l": 26,
+  "hand_r": 33,
+  "forearm_l": 18,
+  "forearm_r": 28,
+  "upperarm_l": 7,
+  "upperarm_r": 19,
+  "head": 4
+ },
+ "joint_accel_rig_px_per_frame2": {
+  "p50": 0.08,
+  "p99": 9.32,
+  "max": 94.73
+ },
+ "timestamp_vs_frame_clock_worst_ms": 0,
+ "blend_in_s": 0.4,
+ "animation_duration_s": 16,
+ "video_duration_s": 16
+}
