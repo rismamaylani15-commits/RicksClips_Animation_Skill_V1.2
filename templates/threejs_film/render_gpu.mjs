@@ -33,7 +33,7 @@ for (const s of src) { const sd = path.join(s, 'sheets'); if (fs.existsSync(s) &
     for (const n of ['library.mjs', 'rig.mjs', 'cloth_live.mjs'].filter(n => fs.existsSync(path.join(MS, n)))) fs.writeFileSync(path.join(CACHE, 'motion', n), fs.readFileSync(path.join(MS, n), 'utf8').replaceAll("'../vector2d_characters/code/", "'../"));
     for (const n of fs.readdirSync(path.join(MS, 'moves')).filter(n => n.endsWith('.mjs'))) fs.copyFileSync(path.join(MS, 'moves', n), path.join(CACHE, 'motion', 'moves', n)); } }
 // RIGBY2D (2026-12-15): the Rigby2D runtime and the character rig module, served next to the character package (puppets.mjs needs both)
-for (const d of ['rigby2d_core', 'rigby_rig']) fs.cpSync(path.join(KIT, '..', d), path.join(CACHE, d), { recursive: true });
+for (const d of ['rigby2d_core', 'rigby_rig', 'arap2d']) fs.cpSync(path.join(KIT, '..', d), path.join(CACHE, d), { recursive: true, filter: f => !f.includes('/out') });
 const SHEETS = fs.existsSync(path.join(CACHE, 'sheets')) ? fs.readdirSync(path.join(CACHE, 'sheets')).sort() : [];
 for (const need of ['char2d', 'memes', 'memes2', 'bodies', 'kit_faces']) if (!fs.existsSync(path.join(CACHE, need + '.mjs'))) { console.error(`puppet package is missing ${need}.mjs (looked in ${src.join(', ')})`); process.exit(1); }
 

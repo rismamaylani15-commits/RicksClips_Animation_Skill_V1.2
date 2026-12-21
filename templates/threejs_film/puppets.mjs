@@ -299,7 +299,13 @@ function moveDraw(S, mv) {
   });
   // LIVE CLOTH (2026-11-12): long cloth and capes follow the move's legs, gravity and follow-through (motion_styles/cloth_live.mjs + char2d S.legsLive)
   if (M.motion.cloth) { const toLocal = w => { const q = rotP(w, -rot, piv); return [q[0] - x, q[1] - y]; }; legsW.legL = ch.legL; M.motion.cloth.applyLive(S, legsW, toLocal, rot, MG, mv.lag || [0, 0], cx); }
-  const r = C.drawCharacter(S), body = r.body.replace(/<ellipse [^>]*opacity="\.18"\/>/, '');
+  const r = C.drawCharacter(S); let body = r.body.replace(/<ellipse [^>]*opacity="\.18"\/>/, '');
+  // ARAP SPINE BEND (2026-12-21, film.json tween.bend, default 0.5, 0 = off): a lean curves the spine. The chest keeps the lean (head, shoulders, arms, held things unchanged),
+  // the hips turn back by bend x lean about the hip pivot, ARAP fills the belly. Arms and held things are left as drawn so hands stay on their targets.
+  if (M.bend && rot) { const pre = `<g transform="translate(0,${S.dy})">`, wrap = body.startsWith(pre) && body.endsWith('</g>'), inner = wrap ? body.slice(pre.length, -4) : body, dy0 = wrap ? 0 : S.dy;
+    const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), keep = [...H.map(a => (new RegExp(`<path d="${esc(a.d)}"[^>]*/><circle[^>]*/>`).exec(inner) || [])[0]), ...heldSvg.map(h => h.s)];
+    const pv = [piv[0] + cx - x, piv[1] - y + dy0], yT = ch.sh[1] + (side ? 35 : 0) + dy0;
+    body = (wrap ? pre : '') + M.arapBend(inner, { piv: pv, ang: -M.bend * rot, yTop: yT, yBot: pv[1], x0: pv[0] - 300, x1: pv[0] + 300, keep }) + (wrap ? '</g>' : ''); }
   const W2C = `translate(${cx},${oy})`, shiftX = xo ? `translate(${-xo},0)` : '';
   const inner = `${mv.props && mv.back ? `<g transform="${W2C} ${shiftX}">${mv.back}</g>` : ''}<g transform="${W2C}">${legs.join('')}</g><g transform="rotate(${f(rot + mv.fa[2])},${f(piv[0] + cx)},${f(piv[1] + oy)}) translate(${f(piv[0] + cx)},${f(piv[1] + oy)}) scale(${f3((1 - .006 * mv.br[0]) * (1 + (mv.fat ? mv.pb[0] : 0)))},${f3((1 + .016 * mv.br[0]) * (1 + (mv.fat ? mv.pb[1] : 0)))}) translate(${f(-piv[0] - cx)},${f(-piv[1] - oy)}) translate(${f(x)},${f(y)})">${extraBack.length ? `<g transform="translate(0,${f(oy)})">${extraBack.map(armSvg).join('')}</g>` : ''}${body}${P.arms && view === 'back' ? `<g transform="translate(0,${f(oy)})">${H.filter(a => a.over && !a.behind).map(armSvg).join('')}</g>` : ''}</g><g transform="${W2C}">${legsF.join('')}</g>${mv.props && mv.front ? `<g transform="${W2C} ${shiftX}">${mv.front}</g>` : ''}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${CARD.W}" height="${CARD.H}" viewBox="0 0 ${CARD.W} ${CARD.H}"><defs>${r.defs}</defs>${mv.mirror ? `<g transform="translate(${2 * cx},0) scale(-1,1)">${inner}</g>` : inner}</svg>`;

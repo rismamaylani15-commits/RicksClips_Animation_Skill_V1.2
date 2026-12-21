@@ -45,3 +45,11 @@ const out = path.join(path.dirname(new URL(import.meta.url).pathname), 'out'); f
 const tx = p => `${(p[0] + 2) * 40},${(12 - p[1]) * 40}`, tri = (Q, col) => arm.tris.map(([x, y, z]) => `<polygon points="${tx(Q[x])} ${tx(Q[y])} ${tx(Q[z])}" fill="${col}" stroke="#333" stroke-width=".4"/>`).join('');
 fs.writeFileSync(path.join(out, 'arap_bend.svg'), `<svg xmlns="http://www.w3.org/2000/svg" width="560" height="560" viewBox="0 0 560 560"><rect width="560" height="560" fill="#fff"/>${tri(V, '#ddd')}${tri(P, '#f4a25a')}<polyline points="${moved.map(tx).join(' ')}" fill="none" stroke="#c00" stroke-width="2"/></svg>`);
 console.log('picture:', path.join(out, 'arap_bend.svg'));
+
+// svg_bend: the chest above yTop stays, the hips below yBot turn about the pivot, kept strings are untouched
+{ const { bendSvg } = await import('./svg_bend.mjs');
+  const svg = '<path d="M100,50 L100,250 L100,350"/><circle cx="100" cy="320" r="5"/><path d="M1,2 L3,4" id="arm"/>';
+  const out = bendSvg(svg, { piv: [100, 300], ang: 90, yTop: 100, yBot: 300, x0: 0, x1: 200, keep: ['<path d="M1,2 L3,4" id="arm"/>'] });
+  const pts = [...out.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)].map(m => [+m[1], +m[2]]);
+  const ok = pts[0][0] === 100 && pts[0][1] === 50 && Math.abs(pts[2][0] - 50) < .2 && Math.abs(pts[2][1] - 300) < .2 && out.includes('id="arm"/>') && out.includes('<path d="M1,2 L3,4"');
+  console.log(`${ok ? 'PASS' : 'FAIL'} svg_bend: chest kept ${pts[0]}, hip point (100,350) -> ${pts[2]} (want 50,300), kept arm untouched`); if (!ok) process.exitCode = 1; }

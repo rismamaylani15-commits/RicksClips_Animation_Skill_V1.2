@@ -520,7 +520,8 @@ window.setup = async (cfg) => {
         for (const p of used) { const id = /^m:([^@+]+)/.exec(p)[1], e = lib.LIB.find(x => x.id === id), mn = (e ? e.module : id.slice(0, id.lastIndexOf('/'))).split('#')[0]; want.add(mn); want.add(mn + '_front'); }
         for (const mn of want) { const m = await import(pk + 'motion/moves/' + mn + '.mjs').catch(() => null); if (m) motion.mods[mn] = m; else if (!/_front$/.test(mn)) console.warn('film.js: move module not found: ' + mn); } } } }
   MOTION = motion;   // 2026-11-16: floor-sit 3D legs read the move module (legs3d)
-  initPuppets({ char2d, memes, memes2, bodies, cast, castkit, castIndex, motion, grips, kitFaces, rigby, rigFiles, rigLocked: film.rigby_locked || false, epFaces: film.faces_ep || null, held3d: (film.held3d || []).map(h => h.obj), faceShadow: film.face_shadow });   // kit_patch: episode faces; face_shadow false = no drawn face shadow on any card (CB 2026-11-15)
+  const bend = (film.tween || {}).bend ?? .5, arapBend = bend ? (await import(pk + 'arap2d/svg_bend.mjs')).bendSvg : null;   // ARAP spine bend (2026-12-21)
+  initPuppets({ char2d, memes, memes2, bodies, cast, castkit, castIndex, motion, grips, kitFaces, rigby, rigFiles, bend, arapBend, rigLocked: film.rigby_locked || false, epFaces: film.faces_ep || null, held3d: (film.held3d || []).map(h => h.obj), faceShadow: film.face_shadow });   // kit_patch: episode faces; face_shadow false = no drawn face shadow on any card (CB 2026-11-15)
 
   const W = cfg.W || 540, H = cfg.H || 960, stage = document.getElementById('stage'); stage.innerHTML = ''; stage.style.width = W + 'px'; stage.style.height = H + 'px';
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setPixelRatio(1); renderer.setSize(W, H);

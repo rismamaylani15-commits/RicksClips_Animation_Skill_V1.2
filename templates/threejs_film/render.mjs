@@ -29,7 +29,7 @@ for (const s of src) { const sd = path.join(s, 'sheets'); if (fs.existsSync(s) &
 // episode moves (<episode>/moves/*.mjs, 2026-12-18): a film's own moves (eating, serving, tools) sit next to the library ones and are called the same way, m:<file>/<style>
 if (fs.existsSync(path.join(EP, 'moves'))) for (const n of fs.readdirSync(path.join(EP, 'moves')).filter(n => n.endsWith('.mjs'))) fs.copyFileSync(path.join(EP, 'moves', n), path.join(CACHE, 'motion', 'moves', n));
 // RIGBY2D (2026-12-15): the Rigby2D runtime and the character rig module, served next to the character package (puppets.mjs needs both)
-for (const d of ['rigby2d_core', 'rigby_rig']) fs.cpSync(path.join(KIT, '..', d), path.join(CACHE, d), { recursive: true });
+for (const d of ['rigby2d_core', 'rigby_rig', 'arap2d']) fs.cpSync(path.join(KIT, '..', d), path.join(CACHE, d), { recursive: true, filter: f => !f.includes('/out') });
 const SHEETS = fs.existsSync(path.join(CACHE, 'sheets')) ? fs.readdirSync(path.join(CACHE, 'sheets')).sort() : [];
 for (const need of ['char2d', 'memes', 'memes2', 'bodies', 'kit_faces']) if (!fs.existsSync(path.join(CACHE, need + '.mjs'))) { console.error(`puppet package is missing ${need}.mjs (looked in ${src.join(', ')})`); process.exit(1); }
 
