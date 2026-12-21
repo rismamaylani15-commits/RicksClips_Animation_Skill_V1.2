@@ -476,6 +476,24 @@ export function solveMotion(clean, target, options = {}) {
   };
   const restAngle = new Map(PARTS.map((d) => [d.part, line(d) ? angleOf(at(restPts, line(d).from), at(restPts, line(d).to)) : 0]));
   const hipsPath = rootPath(clean, contacts ?? footContacts(clean, options.contacts), rest, options.stillCamera);   // PATCH: stillCamera
+  // PATCH 5 (2026-12-21, mocap walk): a foot's pin is where the ACTOR's ankle stands over its whole contact (median, in rig space through the
+  // hips path), not where the rig's ankle was on the landing frame. A heel still moving at the detected landing put the pin 8 deg too far
+  // forward and the stance knee buckled to -27 deg against the actor's -1 to -10.
+  const pinX = { l: [], r: [] };
+  if (contacts && rootMotion && parts.hips !== undefined) {
+    const sw0 = setup.world[parts.hips].apply([0, 0]);
+    for (const sd of ['l', 'r']) {
+      const def = driven.get(parts[`shin_${sd}`]); if (!def) continue;
+      const xs = (f) => sw0[0] + hipsPath[f][0] * scale + (at(clean.frames[f], def.to)[0] - at(clean.frames[f], [P.hipL, P.hipR])[0]) * scale;
+      for (let f = 0; f < n; ) {
+        if (!contacts[sd][f]) { f++; continue; }
+        let g = f; while (g < n && contacts[sd][g]) g++;
+        const m = median(Array.from({ length: g - f }, (_, k) => xs(f + k)));
+        for (let k = f; k < g; k++) pinX[sd][k] = m;
+        f = g;
+      }
+    }
+  }
 
   // Dense values per bone and channel, one per frame.
   const rot = new Map();
@@ -551,7 +569,7 @@ export function solveMotion(clean, target, options = {}) {
             const ankle = add(knee, polar(l2, wantDir.get(shin)));
             // A foot comes down on the rig's own ground: the ankle height of its setup pose.
             const groundY = setup.world[shin].apply([target.bones[shin].length, 0])[1];
-            if (!locks[side]) locks[side] = [ankle[0], groundY];
+            if (!locks[side]) locks[side] = [pinX[side][f] ?? ankle[0], groundY];   // PATCH 5
             // Soft pin: past `slide`, the pin is dragged along the ground after the foot.
             const dx = ankle[0] - locks[side][0];
             const reach = slide * (l1 + l2);

@@ -5,9 +5,9 @@
  "frames": 836,
  "fps": 25.002990788371815,
  "duration_s": 33.44,
- "solve_ms": 1706,
+ "solve_ms": 1978,
  "root_motion": true,
- "treadmill_belt_px_per_frame": -2.5017677908088274,
+ "treadmill_belt_px_per_frame": -4.226996960693327,
  "ground_levelled_px": {
   "l": 0.99,
   "r": -0.99
@@ -16,10 +16,10 @@
  "solver_report": {
   "animation": "move/mocap_walk",
   "frames": 836,
-  "rest": 260,
+  "rest": 158,
   "view": "side",
   "near": "r",
-  "scale": 2.4033606061625794,
+  "scale": 2.4007254201603105,
   "mapped": {
    "hips": "root",
    "torso": "body",
@@ -41,12 +41,12 @@
    "neck"
   ],
   "contacts": {
-   "l": 591,
-   "r": 595
+   "l": 561,
+   "r": 581
   },
   "keys": {
    "dense": 12540,
-   "kept": 4882
+   "kept": 4578
   },
   "mutedIk": [],
   "drawOrder": {
@@ -57,14 +57,14 @@
  "rig_leg_units": 338.7816405887427,
  "foot_slide_rig_units_per_frame": {
   "l": {
-   "planted_frames": 566,
-   "median": 2.5,
-   "p95": 11.241441188744366
+   "planted_frames": 536,
+   "median": 1.788854381999506,
+   "p95": 11.681181447096952
   },
   "r": {
-   "planted_frames": 567,
-   "median": 1.6278820596102166,
-   "p95": 11.98206993803656
+   "planted_frames": 555,
+   "median": 0.4000000000000341,
+   "p95": 13.303383028387884
   }
  }
 }

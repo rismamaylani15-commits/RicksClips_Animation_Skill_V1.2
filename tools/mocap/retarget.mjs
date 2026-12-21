@@ -26,8 +26,11 @@ const files = unzip(new Uint8Array(fs.readFileSync(rigP))), sk = Skeleton.fromJs
 const t0 = performance.now();
 let clean = cleanTrack(track), belt = null;
 if (A.includes('--treadmill')) {   // a treadmill walk: the belt carries every planted foot backwards; add that speed back to every point so the actor walks over still ground
-  const c0 = footContacts(clean), v = [];
-  for (const [s, ia] of [['l', 27], ['r', 28]]) for (let f = 1; f < clean.frames.length; f++) if (c0[s][f] && c0[s][f - 1]) v.push(clean.frames[f][ia][0] - clean.frames[f - 1][ia][0]);
+  // planted = the ankle within 3 % of the leg of its lowest line (cleanTrack is y up). Not footContacts: it finds feet by low speed, and on a belt a planted foot is
+  // moving, so it caught only the slow moments and read the belt 40 % too slow (-2.50 vs -4.07 px/f on gait_video4; strides came out a third short).
+  const F0 = clean.frames, v = [], legPx = (() => { const d = []; for (const fr of F0) if (fr) d.push(Math.hypot(fr[24][0] - fr[28][0], fr[24][1] - fr[28][1])); d.sort((a, b) => a - b); return d[Math.floor(d.length * .9)] || 1; })();
+  for (const ia of [27, 28]) { const ys = F0.filter(Boolean).map(fr => fr[ia][1]).sort((a, b) => a - b), gy = ys[Math.floor(ys.length * .05)];
+    for (let f = 1; f < F0.length; f++) if (F0[f] && F0[f - 1] && F0[f][ia][1] < gy + .03 * legPx && F0[f - 1][ia][1] < gy + .03 * legPx) v.push(F0[f][ia][0] - F0[f - 1][ia][0]); }
   v.sort((x, y) => x - y); belt = v[Math.floor(v.length / 2)] || 0;   // px per frame (x right), negative = the belt runs to the left
   track = { ...track, frames: track.frames.map((fr, f) => fr && { ...fr, image: fr.image.map(p => [p[0] - belt * f, ...p.slice(1)]) }) };
   clean = cleanTrack(track); }
