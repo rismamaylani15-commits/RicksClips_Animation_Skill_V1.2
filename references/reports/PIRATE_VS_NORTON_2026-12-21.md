@@ -35,3 +35,17 @@ CB uploaded the Pirate film and asked for its camera, story build and character 
 2. Cut only 2-4 times per minute; between pictures the camera flies, wipes past a foreground object or changes the sky.
 3. One named thing per second of voice, shown big and close; labels on props that say the word.
 4. Every character in frame is doing a job with a prop or reacting; no idle stand facing the lens.
+
+## Look: colour and texture (CB 2026-12-21: "Dari tekstur kayu dan lain lain. Warna color full")
+Measured on one frame every 2 s of each film (HSV and colourfulness at 360 px wide).
+| Measure | Pirate | Norton |
+|---|---|---|
+| brightness (V median) | 0.67 | 0.38 |
+| saturation median | 0.51 | 0.38 |
+| colourfulness (Hasler-Suesstrunk style) | 85 | 50 |
+| edge density | 0.10 | 0.14 |
+
+- Pirate's wood is painted, not photographed: a clean warm tan base, a soft light-to-dark gradient across each plank, plank seams and a few knots drawn as thin dark lines, no grain noise, no grime. Barrels: smooth tan staves, dark-blue iron hoops, a gold label plate with the word. Brick: clean orange-red with pale mortar lines.
+- Skies are saturated blue with white cartoon clouds; the sea is turquoise; shadows are soft and coloured, never black; no grey haze.
+- Norton uses the Material Maker photo materials (grain, dirt, roughness noise), lit darker: the picture reads brown-grey and busy.
+- Targets: brightness about 0.65, saturation about 0.5, colourfulness 75+, edge density 0.09-0.12 (cleaner surfaces, detail in shapes and props, not in noise).

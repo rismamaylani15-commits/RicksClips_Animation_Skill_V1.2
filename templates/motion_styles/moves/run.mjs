@@ -29,7 +29,7 @@ function armsback(t, ch) {
   return { ...P, cam: c.bx + 160 };
 }
 export default { title: 'RUN  ·  pick A, B or C', dur: 6, styles: [
-  { key: 'A', name: 'Cartoon dash', blurb: 'leans in, legs wheel round, fists pump', pose: dash },
-  { key: 'B', name: 'Panic flail', blurb: 'knees high, arms flailing, screaming', pose: panic },
-  { key: 'C', name: 'Arms-back sprint', blurb: 'flat forward, arms stiff behind', pose: armsback },
+  { key: 'A', name: 'Cartoon dash', blurb: 'leans in, legs wheel round, fists pump', pose: dash, speed: 210 / .17 },
+  { key: 'B', name: 'Panic flail', blurb: 'knees high, arms flailing, screaming', pose: panic, speed: 150 / .2 },
+  { key: 'C', name: 'Arms-back sprint', blurb: 'flat forward, arms stiff behind', pose: armsback, speed: 170 / .11 },
 ] };

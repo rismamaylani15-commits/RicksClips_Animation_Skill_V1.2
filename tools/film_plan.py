@@ -577,7 +577,7 @@ def bake_performance(F):
             if body and not first and ("place" in a or "visible" in a): bf = _on_cut(cuts, bf, cur_place)   # no pop-in / pop-out on screen
             if "place" in a: cur_place = a["place"]
             if body: keys.append((bf, body))
-            if "pos" in a and not first and "place" not in a: keys.append((tf + 1, dict(_move=(list(a["pos"]), a.get("walk", False), int(round(a.get("move_s", 0.5) * fps)), bool(a.get("linear"))))))
+            if "pos" in a and not first and "place" not in a: keys.append((tf + 1, dict(_move=(list(a["pos"]), a.get("walk", False), int(round(a.get("move_s", 0.5) * fps)), bool(a.get("linear")), a.get("speed")))))   # act "speed" (m/s): a run faster than the cast walk_speed
             if a.get("exit"): keys.append((tf, dict(visible=False)))
             if "say" in a:                                                       # quoted line: [first word index, last word index] in words.json
                 i0, i1 = a["say"]
@@ -592,11 +592,11 @@ def bake_performance(F):
             while ki < len(keys) and keys[ki][0] <= f:
                 ch = dict(keys[ki][1]); ki += 1
                 if "_move" in ch:
-                    to, walk, dur, lin = ch.pop("_move")
+                    to, walk, dur, lin, spd = ch.pop("_move")
                     if move:                                                                                 # a new move that starts before the last one has landed starts from where the figure IS (2026-11-10: it used to snap back to the old start)
                         m0, d0, a_, b_ = move[:4]; u0 = min(1.0, (f - m0) / float(d0)); st["pos"] = vlerp(a_, b_, u0 if (move[4] or move[5]) else fast_in(u0))
                     dist = vlen(vsub(to, st["pos"]))
-                    if walk: dur = max(dur, int(dist / info.get("walk_speed", 1.1) * fps))
+                    if walk: dur = max(dur, int(dist / (spd or info.get("walk_speed", 1.1)) * fps))
                     move = (f, max(1, dur), list(st["pos"]), to, walk, lin)
                 if "_mouth" in ch: mouth = ch.pop("_mouth")
                 if "place" in ch and "pos" in ch: move = None                                               # arrived in a new place: no move carries over
